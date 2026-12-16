@@ -5,6 +5,23 @@
   "catalogue_url": "https://www.epfo.gov.in/circulars",
   "documents": [
     {
+      "id": "jd-2021-02-12",
+      "title": "Member profile correction in name, father, spouse or gender: minor and major corrections",
+      "circular_no": "WSU/KYC/Correction process (E-15189)/2874",
+      "issued_on": "2021-02-12",
+      "authority": "EPFO WSU administrative circular",
+      "source_url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/WSU_KYC_Correction_2874-5.pdf",
+      "source_file": "sources/jd-2021-02-12.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "notes": [
+        "Classifies corrections as minor or major and names the approving officers. Cover date and handwritten number 2874 were checked against the page image; the OCR misreads the number.",
+        "It is the earliest circular with this classification found in the collection; it does not itself say that it is the first. The 2013, 2016 and 2017 circulars it refers to are not part of this history."
+      ],
+      "local_pdf": "pdfs/jd-2021-02-12.pdf"
+    },
+    {
       "id": "jd-2023-08-22",
       "title": "Joint Declaration SOP for member profile updation (2023)",
       "circular_no": "WSU/2022/Rationalisation of work areas/Joint Declaration (E-54018)/3638",
@@ -130,6 +147,29 @@
     }
   ],
   "relationships": [
+    {
+      "id": "jd-2023-08-22--jd-2021-02-12",
+      "source": "jd-2023-08-22",
+      "target": "jd-2021-02-12",
+      "type": "supersedes",
+      "scope": "Earlier circulars, guidelines and instructions on member profile updation",
+      "verification": "source_checked",
+      "effective_from": "2023-08-22",
+      "effective_date_evidence": {
+        "document_id": "jd-2023-08-22",
+        "page_number": 2,
+        "quote": "Effective Date: Date of issue",
+        "interpretation": "Document control page expressly specifies date of issue; cover supplies issue date."
+      },
+      "evidence": {
+        "document_id": "jd-2023-08-22",
+        "page_number": 1,
+        "quote": "In supersession of all the earlier circulars/guidelines/instructions with respect\nto member profile updation"
+      },
+      "notes": [
+        "The cover supersedes all earlier instructions without listing them; physical page 19 of the same SOP lists circular (E-15189)/2874 dated 12-2-2021 among its references."
+      ]
+    },
     {
       "id": "jd-2024-01-16--jd-2023-08-22",
       "source": "jd-2024-01-16",

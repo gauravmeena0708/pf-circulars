@@ -246,7 +246,7 @@
       "question": "What evidence is available before the first curated SOP?",
       "as_of": "2023-08-21",
       "kind": "history_guardrail",
-      "expected_document_count": 0
+      "expected_document_count": 1
     },
     {
       "id": "jd22",
@@ -336,7 +336,7 @@
       "as_of": "2026-10-28",
       "kind": "history_guardrail",
       "expected_conclusion": "evidence_inventory_only",
-      "expected_document_count": 8
+      "expected_document_count": 9
     }
   ]
 }

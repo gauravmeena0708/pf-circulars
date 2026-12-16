@@ -1,9 +1,13 @@
 """Registered policy histories with explicit, conservative hybrid fallback."""
 
+import logging
 from datetime import datetime
 
+from epfo import named_circulars
 from epfo.policy_history import PolicyHistory, UnknownPolicyMatter, _date
 from epfo.policy_registry import registered_policies, select_policy
+
+LOG = logging.getLogger(__name__)
 
 
 def is_jd_question(query):
@@ -23,11 +27,67 @@ def _issued_on(metadata):
     return None
 
 
-def route_retrieval(query, as_of, hybrid_search, mode="auto", history_factory=None, topic=None):
+def _named_index_chunks(named_search, cutoff):
+    """Indexed excerpts of a circular the question names. Extra evidence, so a failure is not fatal."""
+    if named_search is None:
+        return []
+    try:
+        return named_search(cutoff)
+    except Exception:
+        LOG.warning("Named circular lookup failed", exc_info=True)
+        return []
+
+
+def _mark_named_pages(query, history, report, chunks):
+    """Mark the best pages of curated circulars the question names, adding pages not yet included."""
+    dates = {d.isoformat() for d in named_circulars.named_dates(query)}
+    named = []
+    for doc in report["documents"]:
+        if doc["issued_on"] not in dates and not named_circulars.names_number(query, doc["circular_no"]):
+            continue
+        if doc["status"] == "not_yet_effective" or doc.get("document_role") == "consultation":
+            continue
+        for _, page in named_circulars.rank(query, history.pages.get(doc["id"], []))[: named_circulars.MAX_SOURCES]:
+            chunk = next(
+                (
+                    c
+                    for c in chunks
+                    if c.get("document_id") == doc["id"] and c["metadata"]["page_number"] == page["page_number"]
+                ),
+                None,
+            )
+            if chunk is None:
+                chunk = _page_chunk(doc, page, "curated source page; applicability not certified")
+            chunk["metadata"]["named_in_question"] = True
+            named.append(chunk)
+    return named + [c for c in chunks if not any(c is n for n in named)]
+
+
+def _page_chunk(doc, page, evidence_status):
+    return {
+        "document_id": doc["id"],
+        "text": page["text"],
+        "metadata": {
+            "title": doc["title"],
+            "circular_no": doc["circular_no"],
+            "date": doc["issued_on"],
+            "english_pdf_link": doc["source_url"],
+            "source_host_kind": doc.get("source_host_kind", "issuer_hosted"),
+            "authority": doc.get("authority"),
+            "page_number": page["page_number"],
+            "page_provenance": "physical_pdf_page",
+            "evidence_status": evidence_status,
+            "policy_document_status": doc["status"],
+        },
+    }
+
+
+def route_retrieval(query, as_of, hybrid_search, mode="auto", history_factory=None, topic=None, named_search=None):
     """Return answer chunks plus a separate policy review report.
 
     ``hybrid_search`` is lazy so curated evidence works without embedding services.
     Fallback is supplementary evidence, never a legal-currentness determination.
+    ``named_search(cutoff)`` returns excerpts of circulars the question names by date or number.
     """
     cutoff = _date(as_of)
     policies = registered_policies()
@@ -37,7 +97,8 @@ def route_retrieval(query, as_of, hybrid_search, mode="auto", history_factory=No
     if policy is None:
         if topic:
             raise ValueError('Choose a policy collection before selecting a matter')
-        return {"route": "hybrid", "chunks": hybrid_search(), "policy_context": None, "report": None}
+        chunks = named_circulars.add_named(hybrid_search(), _named_index_chunks(named_search, cutoff))
+        return {"route": "hybrid", "chunks": chunks, "policy_context": None, "report": None}
 
     warning = None
     try:
@@ -93,24 +154,9 @@ def route_retrieval(query, as_of, hybrid_search, mode="auto", history_factory=No
             if doc["status"] == "not_yet_effective":
                 continue
             page = history.page(*key)
-            chunks.append(
-                {
-                    "text": page["text"],
-                    "metadata": {
-                        "title": doc["title"],
-                        "circular_no": doc["circular_no"],
-                        "date": doc["issued_on"],
-                        "english_pdf_link": doc["source_url"],
-                        "source_host_kind": doc.get("source_host_kind", "issuer_hosted"),
-                        "authority": doc.get("authority"),
-                        "page_number": key[1],
-                        "page_provenance": "physical_pdf_page",
-                        "policy_change_evidence": True,
-                        "evidence_status": "curated relationship or commencement page",
-                        "policy_document_status": doc["status"],
-                    },
-                }
-            )
+            chunk = _page_chunk(doc, page, "curated relationship or commencement page")
+            chunk["metadata"]["policy_change_evidence"] = True
+            chunks.append(chunk)
             included_pages.add(key)
 
     supporting = []
@@ -162,6 +208,16 @@ def route_retrieval(query, as_of, hybrid_search, mode="auto", history_factory=No
                 supporting_metadata.update(page_number=None, page_provenance="document_only")
             supporting.append({**candidate, "metadata": supporting_metadata})
         chunks.extend(supporting)
+
+    if warning is None:
+        chunks = _mark_named_pages(query, history, report, chunks)
+    if not any(c["metadata"].get("named_in_question") for c in chunks):
+        named = _named_index_chunks(named_search, cutoff)
+        for chunk in named:
+            chunk["metadata"]["evidence_status"] = (
+                "circular named in the question; amendment and applicability unverified"
+            )
+        chunks = named_circulars.add_named(chunks, named)
 
     context = {
         "as_of": as_of,

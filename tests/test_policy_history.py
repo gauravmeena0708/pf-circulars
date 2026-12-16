@@ -14,14 +14,15 @@ def history():
 
 def test_historical_cutoff_has_no_future_documents_or_relationships(history):
     snapshot = history.snapshot("2024-01-15")
-    assert [d["id"] for d in snapshot["documents"]] == ["jd-2023-08-22"]
-    assert snapshot["relationships"] == []
+    assert [d["id"] for d in snapshot["documents"]] == ["jd-2021-02-12", "jd-2023-08-22"]
+    assert [r["id"] for r in snapshot["relationships"]] == ["jd-2023-08-22--jd-2021-02-12"]
 
 
 def test_partial_modification_does_not_become_whole_document_supersession(history):
     snapshot = history.snapshot("2024-03-11")
-    assert {r["type"] for r in snapshot["relationships"]} == {"partially_modifies"}
-    assert all(r["status"] == "relationship_verified_timing_unresolved" for r in snapshot["relationships"])
+    changes = [r for r in snapshot["relationships"] if r["source"].startswith("jd-2024")]
+    assert {r["type"] for r in changes} == {"partially_modifies"}
+    assert all(r["status"] == "relationship_verified_timing_unresolved" for r in changes)
     assert (
         next(d for d in snapshot["documents"] if d["id"] == "jd-2023-08-22")["status"] == "effective_date_established"
     )
@@ -89,7 +90,7 @@ def test_reject_unbacked_relationship_and_effective_date(tmp_path):
         if mutate == "quote":
             broken["relationships"][0]["evidence"]["quote"] = "invented text"
         else:
-            broken["documents"][0]["effective_date_evidence"] = None
+            next(d for d in broken["documents"] if d["effective_from"])["effective_date_evidence"] = None
         path = tmp_path / "policy.json"
         path.write_text(json.dumps(broken))
         with pytest.raises(ValueError):
