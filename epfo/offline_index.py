@@ -501,12 +501,15 @@ def search(
         args.append(lang)
     sql = (
         "select d.id, d.rel_path, d.cir_date, d.subject, d.ref_no, d.division, d.lang, p.page_no, p.method, "
-        "snippet(pages, 0, '[', ']', ' … ', 18), bm25(pages) as score "
+        "p.rowid, bm25(pages) as score "
         "from pages p join documents d on d.id = cast(p.doc_id as integer) "
-        f"where {' and '.join(where)} order by score limit ?"
+        f"where {' and '.join(where)} order by score"
     )
+    # Read ranked pages until there are enough documents: a limit on pages would let one long
+    # document push out others. Snippets are slow, so they are made only for the pages returned.
+    snippet = "select snippet(pages, 0, '[', ']', ' … ', 18) from pages where pages match ? and rowid = ?"
     seen, out = set(), []
-    for r in db.execute(sql, [*args, limit * 5]):
+    for r in db.execute(sql, args):
         if r[0] in seen:
             continue
         seen.add(r[0])
@@ -519,7 +522,7 @@ def search(
                 lang=r[6],
                 page=r[7],
                 method=r[8],
-                snippet=re.sub(r'\s+', ' ', r[9] or ''),
+                snippet=re.sub(r'\s+', ' ', db.execute(snippet, (args[0], r[9])).fetchone()[0] or ''),
                 path=str(root / r[1]).replace('/', os.sep),
             )
         )
@@ -595,6 +598,13 @@ def export_pf_circular(db: sqlite3.Connection, repo: Path, max_pages: int = 5, l
             'indexed_at': now,
             'source': 'offline_index',
         }
+        if isinstance(old.get('pages'), list):
+            # The importer reads page texts in preference to ocr_content, so they must not go stale.
+            page_texts = list(old['pages'])
+            page_texts += [''] * (max(r[0] for r in rows) - len(page_texts))
+            for number, body, _ in rows:
+                page_texts[number - 1] = body or page_texts[number - 1]
+            shards[year][url]['pages'] = page_texts
         stats['updated' if old else 'added'] += 1
         changed.add(year)
     for year in sorted(changed):

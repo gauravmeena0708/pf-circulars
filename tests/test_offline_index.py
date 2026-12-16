@@ -1,6 +1,7 @@
 """Offline circular index: letterhead removal, scanning, the OCR queue, search and the pf-circular export."""
 
 import json
+from pathlib import Path
 
 import pymupdf
 import pytest
@@ -223,3 +224,33 @@ def test_the_command_takes_its_folder_from_the_environment(tmp_path, monkeypatch
     monkeypatch.setenv('OFFLINE_INDEX_ROOT', str(tmp_path))
     assert cli.main(['status']) == 0
     assert (tmp_path / cli.DEFAULT_DB_NAME).exists()
+
+
+def test_a_long_document_does_not_push_other_documents_out_of_the_results(tmp_path):
+    folder = tmp_path / 'site/Circulars/Y2020-2021'
+    folder.mkdir(parents=True)
+    filler = 'This circular explains the general office procedure for records, registers and returns in detail.'
+    make_pdf(folder / 'Long.pdf', [f'gratuity gratuity gratuity gratuity {filler}'] * 30)
+    for name in ('Short_a.pdf', 'Short_b.pdf'):
+        make_pdf(folder / name, [f'gratuity {filler}\n{filler}\n{filler}'])
+    db = oi.connect(tmp_path / 'idx.sqlite')
+    oi.scan(db, tmp_path / 'site', [], log=lambda *_: None)
+    hits = oi.search(db, 'gratuity', tmp_path / 'site', limit=3)
+    assert [Path(hit['path']).name for hit in hits][0] == 'Long.pdf'
+    assert {Path(hit['path']).name for hit in hits} == {'Long.pdf', 'Short_a.pdf', 'Short_b.pdf'}
+    assert all('[gratuity]' in hit['snippet'] for hit in hits)
+    assert len(oi.search(db, 'gratuity', tmp_path / 'site', limit=2)) == 2
+
+
+def test_export_refreshes_stored_page_texts_and_keeps_later_pages(site, tmp_path):
+    root, db, _ = site
+    repo = tmp_path / 'pf-circular'
+    (repo / 'data').mkdir(parents=True)
+    url = oi.URL_BASE + 'Y2016-2017/RRC_RecArrearDues_8093.pdf'
+    old = {'ocr_content': 'old', 'pages_indexed': '1', 'pages': ['old one', 'old two', 'page three']}
+    path = repo / 'data/index-2016-2017.json'
+    path.write_text(json.dumps({url: old}), encoding='utf-8')
+    oi.export_pf_circular(db, repo, log=lambda *_: None)
+    pages = json.loads(path.read_text(encoding='utf-8'))[url]['pages']
+    assert 'not immediately realisable' in pages[0] and 'instalment cases' in pages[1]
+    assert pages[2] == 'page three'
