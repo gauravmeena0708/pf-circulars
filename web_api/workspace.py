@@ -309,8 +309,7 @@ def chat(
 
     from . import app as root
 
-    token = x_hf_token or config.HF_TOKEN
-    if not token:
+    if not (x_hf_token or config.answers_configured()):
         raise HTTPException(503, 'AI generation needs a Hugging Face token. Add one under Session settings.')
     if not x_hf_token:
         allowed, retry = root.limiter().try_acquire()
@@ -326,7 +325,7 @@ def chat(
         history = list(entry['history'])[-8:]
         response = ''
         try:
-            model = initialize_llm(hf_token=token)
+            model = initialize_llm(hf_token=x_hf_token)
             question = request.question
             if request.mode == 'note':
                 question = (

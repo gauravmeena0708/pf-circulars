@@ -3,7 +3,6 @@
 import asyncio
 import json
 import logging
-import os
 import sqlite3
 import threading
 import time
@@ -165,6 +164,8 @@ def corpus_date():
 
 @app.get('/api/catalog')
 def catalog():
+    from epfo import config
+
     path = ROOT / 'vector_store/data_index/faiss_index.passages.db'
     count = None
     if path.exists():
@@ -195,7 +196,7 @@ def catalog():
         policies=policies,
         passage_count=count,
         corpus_as_of=latest.isoformat() if latest else None,
-        answer_enabled=bool(os.environ.get('HF_TOKEN')),
+        answer_enabled=config.answers_configured(),
         today=date.today().isoformat(),
     )
 
@@ -369,7 +370,7 @@ def answer(
         raise HTTPException(410, 'Evidence expired. Search again before generating an answer.')
     if not packet['chunks']:
         raise HTTPException(422, 'No source evidence was found.')
-    if not (x_hf_token or config.HF_TOKEN):
+    if not (x_hf_token or config.answers_configured()):
         raise HTTPException(503, 'AI generation is not configured. The source evidence remains available.')
     allowed, retry = (True, 0) if x_hf_token else limiter().try_acquire()
     if not allowed:

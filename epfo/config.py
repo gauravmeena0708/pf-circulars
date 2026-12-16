@@ -8,6 +8,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 HF_TOKEN = os.environ.get("HF_TOKEN")
+# When set, shared answers go straight to Groq and HF_TOKEN is not used for them.
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 HF_INFERENCE_PROVIDER = os.environ.get("HF_INFERENCE_PROVIDER", "groq")
 
 EMBEDDING_MODEL_NAME = 'sentence-transformers/all-MiniLM-L6-v2'
@@ -47,7 +49,7 @@ CHUNK_SIZE = 800
 CHUNK_OVERLAP = 150
 
 # Shared LLM Rate Limiting
-# Protects the server-side default HF_TOKEN from being exhausted by
+# Protects the server-side key (GROQ_API_KEY or HF_TOKEN) from being exhausted by
 # concurrent users. A session that supplies its own Hugging Face token
 # draws on that user's own account/budget instead, so it is not
 # subject to this limit. Set LLM_RATE_LIMIT_MAX_REQUESTS to 0 to disable.
@@ -61,3 +63,8 @@ TOP_N_RETRIEVAL = 5  # Number of relevant chunks to retrieve
 # --- Logging ---
 LOG_LEVEL = "INFO"  # e.g., DEBUG, INFO, WARNING, ERROR, CRITICAL
 LOG_FORMAT = '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+
+
+def answers_configured():
+    """True when the server can generate answers without a visitor's own token."""
+    return bool(GROQ_API_KEY or HF_TOKEN)

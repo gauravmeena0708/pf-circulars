@@ -15,7 +15,7 @@ python eval/answers/run.py --out report.json         # all cases with generated 
 python eval/answers/run.py --case dr-2025-07         # one case
 ```
 
-Generating answers needs `HF_TOKEN` and uses paid inference. The exit status is 1 if any
+Generating answers needs `GROQ_API_KEY` or `HF_TOKEN` and uses paid inference. The exit status is 1 if any
 case fails.
 
 **A full run uses a large share of the daily token allowance, which the live Space shares.**

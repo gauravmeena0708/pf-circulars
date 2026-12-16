@@ -6,7 +6,7 @@ policy was chosen, the expected source was retrieved and cited, each expected fa
 stated, nothing listed as wrong is stated, citations refer to real sources, and the
 answer is in the requested language. No model judges another model.
 
-    python eval/answers/run.py                      # all cases; needs HF_TOKEN and uses paid inference
+    python eval/answers/run.py                      # all cases; needs GROQ_API_KEY or HF_TOKEN and uses paid inference
     python eval/answers/run.py --retrieval-only     # routing and sources only; no inference
     python eval/answers/run.py --case dr-2025-07 --case cpps-any-bank
     python eval/answers/run.py --out report.json    # keep the answers for review
@@ -76,7 +76,7 @@ def run_case(client, case, token, generate=True, detail='brief'):
                 'POST',
                 f"/api/answers/{search['packet_id']}",
                 json={'language': case.get('language', 'English'), 'detail': detail},
-                headers={'X-HF-Token': token},
+                headers={'X-HF-Token': token} if token else {},
             ) as stream:
                 if stream.status_code != 200:
                     stream.read()
@@ -122,9 +122,10 @@ def main():
     os.chdir(ROOT)
     from epfo import config
 
-    token = config.HF_TOKEN
-    if not args.retrieval_only and not token:
-        parser.error('HF_TOKEN is not set; use --retrieval-only or add it to .env')
+    # With GROQ_API_KEY the server's own key is used, so no personal token is sent.
+    token = None if config.GROQ_API_KEY else config.HF_TOKEN
+    if not args.retrieval_only and not config.answers_configured():
+        parser.error('Neither GROQ_API_KEY nor HF_TOKEN is set; use --retrieval-only or add it to .env')
     from fastapi.testclient import TestClient
 
     from web_api.app import app

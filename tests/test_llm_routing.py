@@ -1,8 +1,9 @@
-"""The answer model is called through the Hugging Face router, without the Hub's provider list."""
+"""Where answer requests go: straight to Groq, or through the Hugging Face router."""
 
 import json
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from types import SimpleNamespace
 
 import pytest
 
@@ -40,6 +41,7 @@ def router(monkeypatch):
     server = HTTPServer(('127.0.0.1', 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     monkeypatch.setattr(answer_generator, 'HF_ROUTER_URL', f'http://127.0.0.1:{server.server_port}/v1')
+    monkeypatch.setattr(answer_generator, 'GROQ_URL', f'http://127.0.0.1:{server.server_port}/groq/v1')
     yield seen
     server.shutdown()
     server.server_close()
@@ -75,3 +77,38 @@ def test_an_unsupported_provider_is_named_instead_of_blaming_the_token():
     assert 'is not served by provider' in text
     assert 'HF_TOKEN' not in text
     assert answer_generator.llm_error_kind(text) == 'model_not_served'
+
+
+@pytest.mark.parametrize('repo', ['openai/gpt-oss-20b', 'openai/gpt-oss-20b:groq'])
+def test_a_groq_key_sends_shared_answers_straight_to_groq(router, monkeypatch, repo):
+    monkeypatch.setattr(config, 'GROQ_API_KEY', 'gsk_test')
+    monkeypatch.setattr(config, 'HF_TOKEN', 'hf_server')
+    monkeypatch.setattr(config, 'LLM_REPO_ID', repo)
+    list(answer_generator.initialize_llm().stream('Question?'))
+    (request,) = router
+    assert request['path'] == '/groq/v1/chat/completions'
+    assert request['auth'] == 'Bearer gsk_test'
+    assert request['model'] == 'openai/gpt-oss-20b'
+
+
+def test_a_visitors_own_token_still_goes_to_hugging_face(router, monkeypatch):
+    monkeypatch.setattr(config, 'GROQ_API_KEY', 'gsk_test')
+    list(answer_generator.initialize_llm(hf_token='hf_visitor').stream('Question?'))
+    (request,) = router
+    assert request['path'] == '/v1/chat/completions'
+    assert request['auth'] == 'Bearer hf_visitor'
+
+
+def test_either_server_key_enables_answers(monkeypatch):
+    monkeypatch.setattr(config, 'HF_TOKEN', '')
+    assert not config.answers_configured()
+    monkeypatch.setattr(config, 'GROQ_API_KEY', 'gsk_test')
+    assert config.answers_configured()
+
+
+def test_a_rejected_groq_key_is_not_reported_as_a_hugging_face_problem():
+    error = Exception('rejected')
+    error.response = SimpleNamespace(status_code=401, url=answer_generator.GROQ_URL + '/chat/completions')
+    text = answer_generator.describe_llm_error(error)
+    assert 'GROQ_API_KEY' in text and 'Hugging Face' not in text
+    assert answer_generator.llm_error_kind(text) == 'token_rejected'

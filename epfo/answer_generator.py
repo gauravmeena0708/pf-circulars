@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
 logging.basicConfig(level=config.LOG_LEVEL, format=config.LOG_FORMAT)
 
 HF_ROUTER_URL = "https://router.huggingface.co/v1"
+GROQ_URL = "https://api.groq.com/openai/v1"
 
 
 def routed_model_name():
@@ -32,6 +33,8 @@ def describe_llm_error(e):
     provider = getattr(config, "HF_INFERENCE_PROVIDER", "configured")
     response = getattr(e, "response", None)
     status = getattr(response, "status_code", None)
+    if status in (401, 403) and str(getattr(response, "url", "")).startswith(GROQ_URL):
+        return f"Groq rejected the server's API key ({status}). Check that GROQ_API_KEY is valid."
     if status == 401:
         return "The Hugging Face token was rejected (401). Check that HF_TOKEN is valid."
     if status == 402:
@@ -61,14 +64,14 @@ def describe_llm_error(e):
     suffix = f" (HTTP {status})" if status else ""
     return (
         f"The language-model service is temporarily unavailable{suffix}. "
-        f"Verify that the Hugging Face provider '{provider}' is enabled and "
-        "that HF_TOKEN has Inference Providers permission."
+        "Please try again shortly. If this continues, check the provider settings and key on the server."
     )
 
 
 # Wording fixed by describe_llm_error; a streamed provider failure reaches the reader as this text.
 _ERROR_KINDS = (
     ("(401)", "token_rejected"),
+    ("Groq rejected", "token_rejected"),
     ("(402)", "credits_exhausted"),
     ("(403)", "token_not_allowed"),
     ("is not served by provider", "model_not_served"),
@@ -443,24 +446,30 @@ def get_llm_answer(
 
 
 def initialize_llm(hf_token=None, max_new_tokens=None):
-    token = hf_token or config.HF_TOKEN
+    """Build the chat model. A visitor's own Hugging Face token always goes to Hugging Face;
+    otherwise GROQ_API_KEY, when set, is used directly with Groq, and HF_TOKEN is the fallback."""
+    direct = bool(config.GROQ_API_KEY and not hf_token)
+    token = config.GROQ_API_KEY if direct else hf_token or config.HF_TOKEN
     if not token:
-        logger.error("Hugging Face API token (HF_TOKEN) is not set. LLM cannot be initialized.")
-        raise ValueError("HF_TOKEN not found. LLM initialization failed.")
+        logger.error("Neither GROQ_API_KEY nor HF_TOKEN is set. LLM cannot be initialized.")
+        raise ValueError("GROQ_API_KEY or HF_TOKEN not found. LLM initialization failed.")
+    base_url = GROQ_URL if direct else HF_ROUTER_URL
+    model_name = config.LLM_REPO_ID.split(":")[0] if direct else routed_model_name()
 
     try:
-        logger.info(f"Initializing Chat LLM via HuggingFaceEndpoint: {routed_model_name()}, Task: {config.LLM_TASK}")
+        logger.info(f"Initializing Chat LLM {model_name} at {base_url}")
         kwargs = {
-            "repo_id": routed_model_name(),
+            "repo_id": model_name,
             "task": config.LLM_TASK,
             "temperature": config.LLM_TEMPERATURE,
             "max_new_tokens": max_new_tokens or getattr(config, "LLM_MAX_NEW_TOKENS", 2048),
-            "huggingfacehub_api_token": token,
         }
+        if not direct:  # the Groq key is given only to the client that calls Groq
+            kwargs["huggingfacehub_api_token"] = token
         endpoint = HuggingFaceEndpoint(**kwargs)
-        # Call the router directly. With a provider name, huggingface_hub first checks the Hub's
+        # Call the service by URL. With a provider name, huggingface_hub first checks the Hub's
         # model-to-provider list, which can omit a provider that the router still serves.
-        endpoint.client = InferenceClient(base_url=HF_ROUTER_URL, api_key=token, timeout=endpoint.timeout)
+        endpoint.client = InferenceClient(base_url=base_url, api_key=token, timeout=endpoint.timeout)
         chat_kwargs = {}
         reasoning_effort = getattr(config, "LLM_REASONING_EFFORT", "")
         if reasoning_effort:
