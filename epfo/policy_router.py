@@ -212,7 +212,16 @@ def route_retrieval(query, as_of, hybrid_search, mode="auto", history_factory=No
     if warning is None:
         chunks = _mark_named_pages(query, history, report, chunks)
     if not any(c["metadata"].get("named_in_question") for c in chunks):
-        named = _named_index_chunks(named_search, cutoff)
+        drafts = [d for d in documents.values() if d.get("document_role") == "consultation"]
+        named = [
+            c
+            for c in _named_index_chunks(named_search, cutoff)
+            if not any(
+                c["metadata"].get("policy_document_id") == d["id"]
+                or named_circulars.same_number(c["metadata"].get("circular_no"), d["circular_no"])
+                for d in drafts
+            )
+        ]
         for chunk in named:
             chunk["metadata"]["evidence_status"] = (
                 "circular named in the question; amendment and applicability unverified"
