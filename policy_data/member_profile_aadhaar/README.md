@@ -11,7 +11,7 @@ dates, relationship statuses, source pages and gaps, with a downloadable review.
 
 The timeline contains 11 records: the referenced July 2014 baseline, a source-checked
 November 2016 seeding campaign, an unfetched April 2020 DOB-proof circular, and the
-eight related JD records. It reuses the seven fetched JD PDFs' 148 extracted pages
+nine related JD records. It reuses the eight fetched JD PDFs' 150 extracted pages
 and adds one fully extracted page from the original 2016 PDF. Shared source files
 are referenced by relative path, rather than duplicated. The 2016 PDF was downloaded
 from the current [official circular catalogue](https://www.epfo.gov.in/circulars),

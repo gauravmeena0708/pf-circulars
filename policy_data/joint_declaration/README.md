@@ -22,8 +22,8 @@ Tesseract English language data. Neither CLI search nor evaluation calls an LLM.
 
 ## Evidence and verification
 
-`policy.json` contains eight document records, including one unfetched December
-2025 candidate. Seven PDFs were downloaded from links in the current official
+`policy.json` contains nine document records, including one unfetched December
+2025 candidate. Eight PDFs were downloaded from links in the current official
 [EPFO circular catalogue](https://www.epfo.gov.in/circulars). Each source JSON records
 the download URL, PDF SHA-256, total physical pages, extracted physical page numbers,
 and native/OCR extraction method. The raw PDFs are not stored in Git; they are re-fetched from the recorded URL and checked against the hash. OCR text is retained
@@ -31,9 +31,16 @@ unchanged, including errors; metadata corrections are separately curated from th
 cover image. For example, January 2025 OCR reads the handwritten suffix as `004`,
 while the visually checked cover reads `006`.
 
-The current extraction covers all 148 physical pages of the seven recovered PDFs, including historical SOP annexures. Extraction completeness does not establish that every attached provision remains applicable.
+The 12 February 2021 circular (No. WSU/KYC/Correction process (E-15189)/2874) is the
+earliest record here. It classifies corrections as minor or major and names the approving
+officers. It is the earliest such circular found in the collection, not proof that none came
+before it. The August 2023 SOP supersedes "all the earlier circulars" on member profile
+updation and lists this one among its references. The 2013, 2016 and 2017 circulars it
+refers to are not included.
 
-Five relationships are source-checked and one target remains unverified. The loader
+The current extraction covers all 150 physical pages of the eight recovered PDFs, including historical SOP annexures. Extraction completeness does not establish that every attached provision remains applicable.
+
+Six relationships are source-checked and one target remains unverified. The loader
 checks that quoted relationship and effective-date passages occur on the claimed
 physical page. This protects against accidental provenance drift; it does not
 replace policy review. The version 3 cover says “earlier SOP” without identifying
@@ -117,4 +124,4 @@ gates. Hosted generated answers are evidence-limited summaries, not a complete
 determination of applicable law. Tests cover routing, fallback, prompt propagation
 and Streamlit controls; the development cases are still not a held-out benchmark.
 
-All 148 physical pages of the seven recovered JD PDFs are now extracted and vectorised, including historical attachments and annexures. Earlier selective-page limitations have been removed; missing original documents and uncertain relationships remain explicit.
+All 150 physical pages of the eight recovered JD PDFs are extracted, including historical attachments and annexures. Earlier selective-page limitations have been removed; missing original documents and uncertain relationships remain explicit.

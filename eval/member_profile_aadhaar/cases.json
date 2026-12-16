@@ -197,7 +197,7 @@
       "question": "Does the timeline certify all applicable Aadhaar rules?",
       "as_of": "2026-10-28",
       "expected_conclusion": "evidence_inventory_only",
-      "expected_document_count": 11
+      "expected_document_count": 12
     }
   ]
 }

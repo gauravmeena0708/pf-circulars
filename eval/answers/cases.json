@@ -345,6 +345,37 @@
    "review": "draft"
   },
   {
+   "id": "jd-2021-minor-major-introduced",
+   "question": "when was major and minor category of member profile change introduced and by which circular? check circular related to 12 feb march 2021",
+   "as_of": "2026-12-16",
+   "expect_policy": "jd",
+   "must_cite": [
+    "jd-2021-02-12"
+   ],
+   "must_state": [
+    {
+     "fact": "circular dated 12 February 2021",
+     "any": [
+      "12(?:th)?[ -]+Feb(?:ruary)?,?[ -]+2021",
+      "12[./-]0?2[./-]2021",
+      "2021-02-12",
+      "Feb(?:ruary)? 12,? 2021"
+     ]
+    }
+   ],
+   "must_not_state": [
+    {
+     "claim": "the 2021 circular is unrelated",
+     "any": [
+      "unrelated",
+      "only deals with KYC"
+     ]
+    }
+   ],
+   "source": "WSU/KYC/Correction process (E-15189)/2874 dated 12/02/2021, page 1",
+   "review": "draft"
+  },
+  {
    "id": "jd-2023-uncovered-matters",
    "question": "Under the 2023 joint declaration SOP, what governs matters that the SOP does not cover?",
    "as_of": "2023-08-22",

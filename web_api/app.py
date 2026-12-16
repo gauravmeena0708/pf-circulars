@@ -133,6 +133,13 @@ def hybrid_search(question, extra=0):
         )
 
 
+@lru_cache(maxsize=1)
+def circular_index():
+    from epfo.named_circulars import CircularIndex
+
+    return CircularIndex(ROOT / 'vector_store/data_index/faiss_index.passages.db')
+
+
 @lru_cache(maxsize=16)
 def history_for(id):
     return PolicyHistory(policy_by_id(id).path)
@@ -274,7 +281,12 @@ def search(request: SearchRequest, http_request: Request):
 
     try:
         result = route_retrieval(
-            request.question.strip(), request.as_of.isoformat(), run_hybrid, mode=request.policy, topic=request.topic
+            request.question.strip(),
+            request.as_of.isoformat(),
+            run_hybrid,
+            mode=request.policy,
+            topic=request.topic,
+            named_search=lambda cutoff: circular_index().find(request.question, cutoff),
         )
     except ValueError as error:
         usage.record('search_failed', outcome='invalid_request')
