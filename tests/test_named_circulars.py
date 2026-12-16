@@ -6,7 +6,7 @@ from datetime import date
 import pytest
 
 from epfo.answer_generator import bounded_prompt
-from epfo.named_circulars import CircularIndex, add_named, named_dates
+from epfo.named_circulars import CircularIndex, add_named, named_dates, rank
 from epfo.policy_history import PolicyHistory
 from epfo.policy_registry import registered_policies
 from epfo.policy_router import route_retrieval
@@ -146,3 +146,9 @@ def test_named_consultation_draft_is_not_evidence(identity):
         named_search=lambda day: [{'text': 'DRAFT PROPOSAL', 'metadata': dict(meta, named_in_question=True)}],
     )
     assert not any('DRAFT PROPOSAL' in c['text'] for c in result['chunks'])
+
+
+def test_word_endings_do_not_hide_the_right_page():
+    question = 'who approves corrections under the circular dated 12.02.2021'
+    pages = [{'text': 'Correction in member profile.'}, {'text': 'Authority competent to approve a correction.'}]
+    assert rank(question, pages)[0][1] is pages[1]
