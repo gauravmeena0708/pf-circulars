@@ -1,10 +1,14 @@
 """The answer evaluation scores by fixed rules, and its cases point at real, in-date sources."""
 
+import importlib.util
 import json
 import re
 import sys
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / 'eval/answers'))
@@ -100,3 +104,65 @@ def test_cases_name_real_sources_issued_by_the_evidence_date():
         for document in case.get('must_cite', []):
             issued = history.documents[document]['issued_on']
             assert issued <= case.get('as_of', date.today().isoformat()), case['id']
+
+
+@pytest.fixture
+def evaluate(monkeypatch):
+    """Run one case against scripted answer responses; returns (result, waits)."""
+    spec = importlib.util.spec_from_file_location('answer_eval_run', ROOT / 'eval/answers/run.py')
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    waits = []
+    monkeypatch.setattr(runner.time, 'sleep', waits.append)
+
+    class Response:
+        def __init__(self, status, text='', headers=None):
+            self.status_code, self.text, self.headers = status, text, headers or {}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def read(self):
+            pass
+
+        def iter_lines(self):
+            return [json.dumps({'text': self.text}), json.dumps({'done': True})]
+
+    def run(*responses):
+        queue = [Response(*response) for response in responses]
+        client = SimpleNamespace(
+            post=lambda *a, **kw: SimpleNamespace(status_code=200, json=lambda: {**SEARCH, 'packet_id': 'p'}),
+            stream=lambda *a, **kw: queue.pop(0),
+        )
+        return runner.run_case(client, {**CASE, 'id': 'x', 'question': 'DR rate?'}, None), waits
+
+    return run
+
+
+GOOD = (200, 'Dearness relief is 58% of basic pension from 1 July 2025 [2].')
+
+
+def test_the_apps_own_rate_limit_is_waited_out_and_not_scored(evaluate):
+    result, waits = evaluate((429, 'Generation limit reached.', {'Retry-After': '12'}), GOOD)
+    assert result['failures'] == []
+    assert waits == [12] and result['attempts'] == 2
+
+
+def test_the_providers_rate_limit_is_still_waited_out(evaluate):
+    limited = (200, 'The language-model provider is rate-limiting requests (429). Please retry shortly.')
+    result, waits = evaluate(limited, GOOD)
+    assert result['failures'] == [] and waits == [30]
+
+
+def test_a_rate_limit_that_never_clears_is_reported_once(evaluate):
+    result, waits = evaluate(*[(429, 'Generation limit reached.', {'Retry-After': '12'})] * 5)
+    assert len(result['failures']) == 1 and '429' in result['failures'][0]
+    assert waits == [12] * 4
+
+
+def test_other_request_errors_are_not_retried(evaluate):
+    result, waits = evaluate((503, 'not configured'))
+    assert len(result['failures']) == 1 and waits == []

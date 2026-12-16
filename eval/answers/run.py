@@ -69,8 +69,11 @@ def run_case(client, case, token, generate=True, detail='brief'):
     ]
     failures = checks.check_retrieval(case, search)
     if generate and search['sources']:
-        # The provider limits tokens per minute; a rate-limited attempt is repeated, not scored.
+        # A rate-limited attempt is repeated, not scored. The provider limits tokens per minute and
+        # says so in the answer text; the app limits requests per minute and replies with HTTP 429.
         for attempt in range(RATE_LIMIT_ATTEMPTS):
+            last = attempt == RATE_LIMIT_ATTEMPTS - 1
+            wait = None
             started = time.monotonic()
             with client.stream(
                 'POST',
@@ -78,15 +81,19 @@ def run_case(client, case, token, generate=True, detail='brief'):
                 json={'language': case.get('language', 'English'), 'detail': detail},
                 headers={'X-HF-Token': token} if token else {},
             ) as stream:
-                if stream.status_code != 200:
+                if stream.status_code == 429 and not last:
+                    wait = int(stream.headers.get('Retry-After', RATE_LIMIT_WAIT))
+                elif stream.status_code != 200:
                     stream.read()
                     failures.append(f'answer request failed: {stream.status_code} {stream.text[:200]}')
                     answer, error = '', None
                 else:
                     answer, error = read_answer(stream)
-            if RATE_LIMITED not in (answer or '') + (error or '') or attempt == RATE_LIMIT_ATTEMPTS - 1:
-                break
-            time.sleep(RATE_LIMIT_WAIT)
+            if wait is None:
+                if last or RATE_LIMITED not in (answer or '') + (error or ''):
+                    break
+                wait = RATE_LIMIT_WAIT
+            time.sleep(wait)
         result['attempts'] = attempt + 1
         result['seconds'] = round(time.monotonic() - started, 1)
         if RATE_LIMITED in (answer or ''):
