@@ -187,6 +187,17 @@ checks each generated answer by fixed rules: the policy chosen, the source cited
 stated, and that nothing issued after the evidence date is stated. The expected facts are
 drafts until reviewed; see [eval/answers/README.md](eval/answers/README.md).
 
+## Offline search of local circulars (optional)
+If you keep a local copy of the EPFO website's circulars folder, you can search its full text, including scanned pages, without a network connection. The website does not use this index.
+
+Set `OFFLINE_INDEX_ROOT` in `.env` to the folder that holds the PDFs and `circulars.sql`, then:
+```bash
+python -m scripts.offline_index scan      # read text pages and queue scanned ones
+python -m scripts.offline_index ocr       # Tesseract, resumable; can take hours
+python -m scripts.offline_index search "closed establishment" --from 2014
+```
+Results do not show whether a circular was later superseded or withdrawn.
+
 ## Policy version and date histories
 
 Hosted search supports 31 curated policy histories, registered in
