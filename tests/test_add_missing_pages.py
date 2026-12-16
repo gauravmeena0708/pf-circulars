@@ -113,3 +113,30 @@ def test_hindi_text_counts_as_prose():
 def test_output_never_overwrites_the_input(tmp_path):
     with pytest.raises(ValueError, match='separate'):
         tool.build(tmp_path, tmp_path, [])
+
+
+def test_a_second_run_does_not_extend_a_long_list(tmp_path):
+    names = 'abcdefghijklmnopqrstuvwxy'
+    lists = [' '.join(f'{a}{b}kumar' for b in names[:15]) for a in names]
+    pages = [(FIRST, 'text', None), *((page, 'text', None) for page in lists)]
+    added, report = _missing(tmp_path, [(FIRST, _meta())], pages)
+    assert len(added) == tool.MAX_TABLE_CHUNKS and report['chunks_skipped_long_list'] == 5
+    (tmp_path / 'again').mkdir()
+    assert _missing(tmp_path / 'again', [(FIRST, _meta()), *added], pages)[0] == []
+
+
+def test_a_second_run_does_not_add_a_shared_annexure_to_the_next_circular(tmp_path):
+    other = _meta(english_pdf_link=LINK.replace('One%20Two', 'Other'), circular_no='WSU/9999/21')
+    rows = [(FIRST, _meta()), (THIRD, other)]
+
+    def missing(folder, rows):
+        folder.mkdir()
+        offline = _offline(folder, [(FIRST, 'text', None), (SECOND, 'text', None)])
+        with closing(sqlite3.connect(offline)) as db, db:
+            db.execute("insert into documents values (2, 'Circulars/Y2020-2021/Other.pdf', 2, 'en')")
+            db.executemany("insert into pages values (2, ?, ?, 'text', null)", [(1, THIRD), (2, SECOND)])
+        return tool.missing_passages(offline, tool.indexed_circulars(_passages(folder, rows)))[0]
+
+    added = missing(tmp_path / 'one', rows)
+    assert len(added) == 1
+    assert missing(tmp_path / 'two', rows + added) == []

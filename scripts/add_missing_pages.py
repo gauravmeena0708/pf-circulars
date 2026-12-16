@@ -138,7 +138,12 @@ def missing_passages(offline_db, circulars):
                 found = sequences(chunk)
                 if len(found) < MIN_WORDS - 2:
                     continue
+                key = hash(tuple(words(chunk)))
+                prose = is_prose(chunk)
                 if len(found & held) / len(found) >= HELD_SHARE:
+                    # Held text counts towards both limits below, or each run would add a little more.
+                    seen.add(key)
+                    tables[path] += not prose
                     counts['chunks_already_held'] += 1
                     continue
                 letters = sum(c.isalpha() for c in chunk)
@@ -146,7 +151,7 @@ def missing_passages(offline_db, circulars):
                 if digits > MAX_DIGIT_SHARE * (letters + digits):
                     counts['chunks_skipped_figures'] += 1
                     continue
-                if not is_prose(chunk):
+                if not prose:
                     if ocr:
                         counts['chunks_skipped_unreadable_scan'] += 1
                         continue
@@ -155,7 +160,6 @@ def missing_passages(offline_db, circulars):
                         counts['chunks_skipped_long_list'] += 1
                         continue
                 # Annexures and forms are attached to many circulars, and some files are stored twice.
-                key = hash(tuple(words(chunk)))
                 if key in seen:
                     counts['chunks_skipped_repeated'] += 1
                     continue
