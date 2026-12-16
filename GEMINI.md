@@ -26,7 +26,7 @@ This project is an advanced Retrieval-Augmented Generation (RAG) system specific
 - `fetch.py`: Scrapes circular metadata from EPFO website into `circular-data.json`.
 - `fetch_manuals.py`: Downloads statutory manuals and schemes into `data/manuals/`.
 - `import_pf_circular_index.py`: Ingests and vectorizes precomputed OCR circular datasets into FAISS.
-- `index_manuals.py`: Ingests and vectorizes all statutory manuals into the FAISS store.
+- `scripts/index_manuals.py`: Ingests and vectorizes all statutory manuals into the FAISS store.
 - `update_indexer.py`: Automates downloading new PDFs and incrementally updating the FAISS index with deep OCR.
 - `pdf_parser.py`: Core logic for text and table extraction from PDFs.
 - `vector_indexer.py`: Manages creation, saving, and loading of the FAISS index and metadata.
@@ -60,5 +60,5 @@ pip install -r requirements.txt
 - **Run Streamlit Web App**: `streamlit run app.py`
 - **Query via CLI**: `python main.py data --query "What is the procedure for joint declaration?"`
 - **Import Precomputed OCR**: `python import_pf_circular_index.py`
-- **Index Statutory Manuals**: `python index_manuals.py`
+- **Index Statutory Manuals**: `python scripts/index_manuals.py`
 - **Manual Metadata Fetch**: `python fetch.py --action fetch`

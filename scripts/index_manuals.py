@@ -7,6 +7,10 @@ os.environ["OMP_NUM_THREADS"] = str(min(8, os.cpu_count() or 4))
 import io
 import logging
 import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import fitz  # PyMuPDF
 import numpy as np
@@ -27,11 +31,6 @@ try:
     from langchain_text_splitters import RecursiveCharacterTextSplitter
 except ImportError:
     from langchain.text_splitter import RecursiveCharacterTextSplitter
-
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from epfo import config
 from epfo.vector_indexer import create_empty_faiss_index, encode_normalized, load_faiss_index, save_faiss_index
