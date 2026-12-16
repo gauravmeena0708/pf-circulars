@@ -51,6 +51,9 @@ python scripts/update_circulars.py --check
 # Offline search over a local copy of the website's circulars folder (no network, no tokens)
 python -m scripts.offline_index search "closed establishment" --from 2014
 
+# Count indexed circulars whose later pages are missing (needs the offline index; changes nothing)
+python scripts/add_missing_pages.py --report-only
+
 # Re-check that every recorded original PDF still reproduces from its public URL
 python scripts/verify_policy_pdfs.py
 ```
@@ -70,7 +73,7 @@ Environment: `.env` at the root with `GROQ_API_KEY` (answers go straight to Groq
 - `frontend/src/` — `main.jsx` holds shared state; each page's markup is its own file.
 - `policy_data/`, `eval/`, `tests/`, `docs/`.
 
-`epfo/offline_index.py` and `scripts/offline_index.py` are a separate local tool: one SQLite FTS5 file built from the PDFs under `OFFLINE_INDEX_ROOT` (set in `.env`, or `--root`). The web app does not use it, and its database is never committed. Its results do not show whether a circular was superseded.
+`epfo/offline_index.py` and `scripts/offline_index.py` are a separate local tool: one SQLite FTS5 file built from the PDFs under `OFFLINE_INDEX_ROOT` (set in `.env`, or `--root`). The web app does not use it (`scripts/add_missing_pages.py` reads its page texts when the search index is extended), and its database is never committed. Its results do not show whether a circular was superseded.
 
 ## Architecture
 
@@ -112,6 +115,7 @@ The index is three aligned files in `vector_store/data_index/` (Git LFS): `faiss
 The Space cannot hold the index (1 GB repo limit), so the Docker build downloads the three files from public GitHub LFS at the commit pinned in `deploy/runtime-assets.json`, checking size and SHA-256. Consequences:
 
 - For a local index change: commit the files, push (LFS), then run `python scripts/fetch_runtime_assets.py --record-commit <full 40-char sha>` and commit the manifest in a **later** commit. Never push a manifest that points at a commit not yet on GitHub. Running that script with `--output` downloads all 290 MB; do not use it as a casual check.
+- Much of the collection was first indexed from text that stopped after a page or two. `python scripts/add_missing_pages.py --output-dir <staging dir outside the repo>` appends what an indexed circular lacks, from the page texts of the offline index, and leaves earlier passages unchanged. Added passages have `added_by: missing_pages`, a physical page number and the circular's title as their first line. Unreadable scans, pages of figures and long name lists are skipped and counted in the report.
 - Adding curated policy pages to the index: `python scripts/index_policy_evidence.py --index-dir vector_store/data_index --output-dir <staging dir outside the repo>`, check the ingestion report (original rows unchanged, ids aligned), then copy all three artifacts over.
 
 ### CI and deployment
