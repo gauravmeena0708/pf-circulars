@@ -103,7 +103,9 @@ def names_number(question, circular_no):
 
 
 def terms(text):
-    return [t for t in re.findall(r'[a-z0-9ऀ-ॿ]{2,}', (text or '').casefold()) if t not in _STOP]
+    """Meaningful words; "approves" and "approved" count as "approve"."""
+    found = (t for t in re.findall(r'[a-z0-9ऀ-ॿ]{2,}', (text or '').casefold()) if t not in _STOP)
+    return [t.rstrip('sd') if len(t) > 4 else t for t in found]
 
 
 def rank(question, items, text=lambda item: item['text']):
