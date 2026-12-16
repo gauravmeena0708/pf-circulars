@@ -1,0 +1,115 @@
+import json
+import sqlite3
+from contextlib import closing
+
+import pytest
+
+from scripts import add_missing_pages as tool
+
+LINK = 'https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/One%20Two.pdf'
+PATH = 'Circulars/Y2020-2021/One Two.pdf'
+FIRST = 'The minor correction is a change that expands the name of the member without altering how it is spoken by all.'
+SECOND = (
+    'The major correction is to be approved by the officer in charge of the region after verification of the records.'
+)
+THIRD = 'The records of all such cases shall be kept for audit and may be examined by the committee on a regular basis.'
+
+
+def _passages(tmp_path, rows):
+    path = tmp_path / 'passages.db'
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute('create table passages (id integer primary key, text text not null, metadata text not null)')
+        db.executemany(
+            'insert into passages values (?, ?, ?)', [(i, t, json.dumps(m)) for i, (t, m) in enumerate(rows)]
+        )
+    return path
+
+
+def _offline(tmp_path, pages, path=PATH):
+    target = tmp_path / 'offline.sqlite'
+    with closing(sqlite3.connect(target)) as db, db:
+        db.execute('create table documents (id integer, rel_path text, total_pages integer, lang text)')
+        db.execute('create table pages (doc_id, page_no, body, method, conf)')
+        db.execute("insert into documents values (1, ?, ?, 'en')", (path, len(pages)))
+        db.executemany('insert into pages values (1, ?, ?, ?, ?)', [(n, *page) for n, page in enumerate(pages, 1)])
+    return target
+
+
+def _meta(**extra):
+    return {
+        'english_pdf_link': LINK,
+        'title': 'Profile  correction',
+        'circular_no': 'WSU/2874/21',
+        'date': '12/02/2021',
+    } | extra
+
+
+def _missing(tmp_path, rows, pages, **kwargs):
+    return tool.missing_passages(_offline(tmp_path, pages, **kwargs), tool.indexed_circulars(_passages(tmp_path, rows)))
+
+
+def test_only_the_missing_page_is_added_with_its_page_number(tmp_path):
+    added, report = _missing(
+        tmp_path, [(FIRST, _meta(page_number='1-2'))], [(FIRST, 'text', None), (SECOND, 'ocr_eng', 91.0)]
+    )
+    ((text, meta),) = added
+    assert text == 'Profile correction\n' + SECOND
+    assert (meta['page_number'], meta['page_provenance'], meta['total_pages']) == (2, 'physical_pdf_page', 2)
+    assert meta['circular_no'] == 'WSU/2874/21' and meta['extraction_method'] == 'ocr_text'
+    assert report['circulars_completed'] == 1 and report['chunks_already_held'] == 1
+
+
+def test_a_second_run_adds_nothing(tmp_path):
+    rows = [(FIRST, _meta())]
+    pages = [(FIRST, 'text', None), (SECOND, 'text', None)]
+    added, _ = _missing(tmp_path, rows, pages)
+    (tmp_path / 'again').mkdir()
+    assert _missing(tmp_path / 'again', rows + added, pages)[0] == []
+
+
+def test_text_held_under_the_new_link_of_the_same_circular_is_not_repeated(tmp_path):
+    curated = _meta(
+        english_pdf_link='https://cdn.example/uploads/x-5.pdf', circular_no='No. WSU/2874/21', date='2021-02-12'
+    )
+    added, _ = _missing(
+        tmp_path, [(FIRST, _meta()), (SECOND, curated)], [(FIRST, 'text', None), (SECOND, 'text', None)]
+    )
+    assert added == []
+
+
+@pytest.mark.parametrize(
+    'page,reason',
+    [
+        ((THIRD, 'ocr_eng', 41.0), 'pages_skipped_poor_scan'),
+        (('1 23100075 3001951352 4480 ' * 12 + 'a b c d e f g h i j k l', 'text', None), 'chunks_skipped_figures'),
+        (
+            ('eae aR ofan sree fafa waa orate faye wre art srgad ' * 3, 'ocr_eng', 90.0),
+            'chunks_skipped_unreadable_scan',
+        ),
+    ],
+)
+def test_unusable_pages_are_left_out_and_counted(tmp_path, page, reason):
+    added, report = _missing(tmp_path, [(FIRST, _meta())], [(FIRST, 'text', None), page])
+    assert added == [] and report[reason] == 1
+
+
+def test_repeated_pages_are_added_once(tmp_path):
+    added, report = _missing(
+        tmp_path, [(FIRST, _meta())], [(SECOND, 'text', None), (THIRD, 'text', None), (SECOND, 'text', None)]
+    )
+    assert [m['page_number'] for _, m in added] == [1, 2] and report['chunks_skipped_repeated'] == 1
+
+
+def test_circulars_that_are_not_indexed_are_reported_not_added(tmp_path):
+    added, report = _missing(tmp_path, [(FIRST, _meta())], [(SECOND, 'text', None)], path='Circulars/other.pdf')
+    assert added == [] and report['documents_not_in_index'] == 1
+
+
+def test_hindi_text_counts_as_prose():
+    assert tool.is_prose('सदस्य के नाम में परिवर्तन के लिए अधिकारी की स्वीकृति आवश्यक है')
+    assert not tool.is_prose('RAHUL KUMAR DELHI NORTH OBC VENUE SCHOOL RAJESH SINGH ROHTAK')
+
+
+def test_output_never_overwrites_the_input(tmp_path):
+    with pytest.raises(ValueError, match='separate'):
+        tool.build(tmp_path, tmp_path, [])

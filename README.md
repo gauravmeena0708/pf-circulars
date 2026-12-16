@@ -152,11 +152,11 @@ python -m epfo.policy_history --policy-name jd --as-of 2025-01-16 --query "close
 
 | Corpus | Scope | Passages |
 | :--- | :--- | :--- |
-| **EPFO Circulars Archive** | 2006 – 2026 (about 8,900 circular PDFs), including the mapped pages of curated policy documents | **72,400** |
+| **EPFO Circulars Archive** | 2006 – 2026 (about 8,900 circular PDFs), including the mapped pages of curated policy documents | **111,057** |
 | **Statutory Manuals & Schemes** | 16 Manuals (Acts, MAP Parts I-IV, SOPs) | **10,519** |
-| **Total Knowledge Base** | **Full EPFO Policy & Procedural Corpus** | **82,919** |
+| **Total Knowledge Base** | **Full EPFO Policy & Procedural Corpus** | **121,576** |
 
-Counts as of 11 November 2026. The circular listing in `circular-data.json` holds 9,478 entries, the latest dated 14 May 2026.
+Counts as of 16 December 2026, after the missing later pages of 3,629 circulars were added. The circular listing in `circular-data.json` holds 9,478 entries, the latest dated 14 May 2026.
 
 ### Keeping the corpus current
 
