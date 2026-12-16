@@ -4,6 +4,7 @@ import json
 import logging
 import os
 
+from huggingface_hub import InferenceClient
 from langchain_core.messages import HumanMessage
 from langchain_huggingface import HuggingFaceEndpoint
 from langchain_huggingface.chat_models import ChatHuggingFace
@@ -13,6 +14,16 @@ from epfo.citation_provenance import page_label
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=config.LOG_LEVEL, format=config.LOG_FORMAT)
+
+HF_ROUTER_URL = "https://router.huggingface.co/v1"
+
+
+def routed_model_name():
+    """The model as the router expects it: 'repo:provider', or the bare repo for automatic choice."""
+    provider = config.HF_INFERENCE_PROVIDER
+    if ":" in config.LLM_REPO_ID or not provider or provider == "auto":
+        return config.LLM_REPO_ID
+    return f"{config.LLM_REPO_ID}:{provider}"
 
 
 def describe_llm_error(e):
@@ -33,9 +44,11 @@ def describe_llm_error(e):
             "HF_TOKEN is not allowed to call Inference Providers (403). Enable "
             "'Make calls to Inference Providers' on the token."
         )
-    if status == 404:
+    reason = str(e).lower()
+    if status == 404 or "not supported by" in reason or "model_not_supported" in reason:
+        suffix = f" ({status})" if status else ""
         return (
-            f"Model '{config.LLM_REPO_ID}' is not served by provider '{provider}' (404). "
+            f"Model '{config.LLM_REPO_ID}' is not served by provider '{provider}'{suffix}. "
             "Change LLM_REPO_ID or HF_INFERENCE_PROVIDER."
         )
     if status == 413:
@@ -58,7 +71,7 @@ _ERROR_KINDS = (
     ("(401)", "token_rejected"),
     ("(402)", "credits_exhausted"),
     ("(403)", "token_not_allowed"),
-    ("(404)", "model_not_served"),
+    ("is not served by provider", "model_not_served"),
     ("(413)", "request_too_large"),
     ("(429)", "rate_limited"),
     ("temporarily unavailable", "unavailable"),
@@ -436,18 +449,18 @@ def initialize_llm(hf_token=None, max_new_tokens=None):
         raise ValueError("HF_TOKEN not found. LLM initialization failed.")
 
     try:
-        logger.info(f"Initializing Chat LLM via HuggingFaceEndpoint: {config.LLM_REPO_ID}, Task: {config.LLM_TASK}")
+        logger.info(f"Initializing Chat LLM via HuggingFaceEndpoint: {routed_model_name()}, Task: {config.LLM_TASK}")
         kwargs = {
-            "repo_id": config.LLM_REPO_ID,
+            "repo_id": routed_model_name(),
             "task": config.LLM_TASK,
             "temperature": config.LLM_TEMPERATURE,
             "max_new_tokens": max_new_tokens or getattr(config, "LLM_MAX_NEW_TOKENS", 2048),
             "huggingfacehub_api_token": token,
         }
-        if getattr(config, "HF_INFERENCE_PROVIDER", None):
-            kwargs["provider"] = config.HF_INFERENCE_PROVIDER
-
         endpoint = HuggingFaceEndpoint(**kwargs)
+        # Call the router directly. With a provider name, huggingface_hub first checks the Hub's
+        # model-to-provider list, which can omit a provider that the router still serves.
+        endpoint.client = InferenceClient(base_url=HF_ROUTER_URL, api_key=token, timeout=endpoint.timeout)
         chat_kwargs = {}
         reasoning_effort = getattr(config, "LLM_REASONING_EFFORT", "")
         if reasoning_effort:

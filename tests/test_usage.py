@@ -104,6 +104,7 @@ def test_events_are_appended_to_the_log_file_when_configured(events, monkeypatch
         ('The language-model provider is rate-limiting requests (429). Please retry shortly.', 'rate_limited'),
         ('The Hugging Face token was rejected (401). Check that HF_TOKEN is valid.', 'token_rejected'),
         ("The language-model service is temporarily unavailable (HTTP 500). Verify that ...", 'unavailable'),
+        ("Model 'a/b' is not served by provider 'groq'. Change LLM_REPO_ID ...", 'model_not_served'),
         ('Dearness relief is 58% from 1 July 2025 [2].', None),
         ('A long answer that happens to mention (429) ' + 'and continues. ' * 40, None),
     ],

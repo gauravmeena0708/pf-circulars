@@ -55,7 +55,7 @@ python scripts/verify_policy_pdfs.py
 On Windows use the repo venv and force UTF-8 (source JSON contains Hindi OCR text; the system `python` may be the Store shim):
 `PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest -q`
 
-Environment: `.env` at the root with `HF_TOKEN` (only needed for generated answers; search, sources and PDF tools work without it), optional `LLM_REPO_ID` (default `openai/gpt-oss-20b`) and `HF_INFERENCE_PROVIDER` (default `groq`). Tunables are in `epfo/config.py`. Local OCR needs system Tesseract with English + Hindi data (`epfo/tesseract.py` finds the default Windows install). The index files need `git lfs pull`; three tests marked `needs_index` are skipped without them.
+Environment: `.env` at the root with `HF_TOKEN` (only needed for generated answers; search, sources and PDF tools work without it), optional `LLM_REPO_ID` (default `openai/gpt-oss-20b`) and `HF_INFERENCE_PROVIDER` (default `groq`; `auto` lets the router choose). `initialize_llm` calls the Hugging Face router directly as `model:provider`, because the provider list `huggingface_hub` checks first can omit a provider the router still serves. Tunables are in `epfo/config.py`. Local OCR needs system Tesseract with English + Hindi data (`epfo/tesseract.py` finds the default Windows install). The index files need `git lfs pull`; three tests marked `needs_index` are skipped without them.
 
 **Do not run the full answer evaluation casually.** It spends the same daily token allowance the live Space uses (Groq on-demand: 8,000 tokens a minute, 200,000 a day for `gpt-oss-20b`); two full runs in a day leave users without answers.
 
