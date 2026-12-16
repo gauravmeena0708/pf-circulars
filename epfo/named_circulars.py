@@ -86,9 +86,18 @@ def _compact(value):
     return re.sub(r'[^a-z0-9]', '', str(value or '').casefold())
 
 
+def _bare_number(circular_no):
+    """The number without the "HO No." that only some records start with."""
+    return re.sub(r'^(?:ho)?no', '', _compact(circular_no))
+
+
+def same_number(one, other):
+    return bool(_bare_number(one)) and _bare_number(one) == _bare_number(other)
+
+
 def names_number(question, circular_no):
     """True when the question quotes the circular's number, ignoring spaces, case and punctuation."""
-    number = re.sub(r'^(?:ho)?no', '', _compact(circular_no))
+    number = _bare_number(circular_no)
     # Short numbers such as "161" would match unrelated text.
     return len(number) >= 9 and any(c.isdigit() for c in number) and number in _compact(question)
 
@@ -187,7 +196,7 @@ class CircularIndex:
         candidates = [c for c in candidates if c[0] or c[1] >= 0.7 * candidates[0][1]]
         chunks, seen = [], set()
         for _, _, ranked in candidates:
-            number = _compact(ranked[0][1]['metadata'].get('circular_no'))
+            number = _bare_number(ranked[0][1]['metadata'].get('circular_no'))
             # The same circular can be indexed from two files; use the better match only.
             if number and number in seen:
                 continue

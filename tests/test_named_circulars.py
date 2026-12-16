@@ -1,4 +1,5 @@
 import json
+import re
 import sqlite3
 from datetime import date
 
@@ -6,6 +7,8 @@ import pytest
 
 from epfo.answer_generator import bounded_prompt
 from epfo.named_circulars import CircularIndex, add_named, named_dates
+from epfo.policy_history import PolicyHistory
+from epfo.policy_registry import registered_policies
 from epfo.policy_router import route_retrieval
 
 REPORTED = (
@@ -122,3 +125,24 @@ def test_indexed_dates_are_ordered_by_day_when_trimming():
     ]
     prompt = bounded_prompt('rules', chunks, policy_context={'as_of': '2025-01-01', 'limitations': []}, limit=9000)
     assert 'Title: New' in prompt and 'Title: Old' not in prompt
+
+
+@pytest.mark.parametrize('identity', [{'policy_document_id': True}, {'circular_no': True}])
+def test_named_consultation_draft_is_not_evidence(identity):
+    """A draft stays out even when the index holds its passages, with or without the policy id."""
+    history = PolicyHistory(next(p.path for p in registered_policies() if p.id == 'staff_transfer'))
+    draft = next(d for d in history.documents.values() if d.get('document_role') == 'consultation')
+    meta = {'date': draft['issued_on']}
+    if 'policy_document_id' in identity:
+        meta['policy_document_id'] = draft['id']
+    else:
+        meta['circular_no'] = 'HO No. ' + re.sub(r'^HO No\.? ?', '', draft['circular_no'])
+    question = f"What does the transfer policy circular {draft['circular_no']} dated {draft['issued_on']} say?"
+    result = route_retrieval(
+        question,
+        '2026-01-01',
+        list,
+        mode='staff_transfer',
+        named_search=lambda day: [{'text': 'DRAFT PROPOSAL', 'metadata': dict(meta, named_in_question=True)}],
+    )
+    assert not any('DRAFT PROPOSAL' in c['text'] for c in result['chunks'])
