@@ -116,7 +116,7 @@ HF_TOKEN="your_huggingface_token"
 LLM_REPO_ID="openai/gpt-oss-20b"
 HF_INFERENCE_PROVIDER="groq"
 ```
-*(Note: Full hybrid search, relevance scoring, and source citations work without a token. `HF_TOKEN` is only required for AI answer synthesis. To bill Groq instead of your Hugging Face credits, add a Groq API key under Hugging Face Settings → Inference Providers).*
+*(Note: Full hybrid search, relevance scoring, and source citations work without a token. `HF_TOKEN` is only required for AI answer synthesis. To bill Groq instead of your Hugging Face credits, add a Groq API key under Hugging Face Settings → Inference Providers. The app calls the Hugging Face router with `model:provider`; set `HF_INFERENCE_PROVIDER=auto` to let the router choose.)*
 
 ---
 
