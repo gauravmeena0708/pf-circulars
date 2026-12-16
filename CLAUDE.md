@@ -48,6 +48,9 @@ python eval/answers/run.py --case dr-2025-07    # one generated answer
 # New circulars: list, read, index, commit, push (see "Keeping the corpus current")
 python scripts/update_circulars.py --check
 
+# Offline search over a local copy of the website's circulars folder (no network, no tokens)
+python -m scripts.offline_index search "closed establishment" --from 2014
+
 # Re-check that every recorded original PDF still reproduces from its public URL
 python scripts/verify_policy_pdfs.py
 ```
@@ -66,6 +69,8 @@ Environment: `.env` at the root with `HF_TOKEN` (only needed for generated answe
 - `scripts/` — ingestion and maintenance. Scripts import each other as `from scripts import x` (and tests do the same), so a test's monkeypatch reaches the module a script uses; do not go back to `sys.path` tricks with bare `import x`.
 - `frontend/src/` — `main.jsx` holds shared state; each page's markup is its own file.
 - `policy_data/`, `eval/`, `tests/`, `docs/`.
+
+`epfo/offline_index.py` and `scripts/offline_index.py` are a separate local tool: one SQLite FTS5 file built from the PDFs under `OFFLINE_INDEX_ROOT` (set in `.env`, or `--root`). The web app does not use it, and its database is never committed. Its results do not show whether a circular was superseded.
 
 ## Architecture
 

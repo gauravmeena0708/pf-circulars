@@ -8,3 +8,7 @@ vector_store/*_backup/
 
 # Original policy PDFs are fetched from their public URLs (policy_pdfs.py), never committed
 policy_data/**/pdfs/
+
+# Offline circular index (data, rebuilt locally)
+_offline_index/
+*.sqlite
