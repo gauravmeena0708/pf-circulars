@@ -30,7 +30,7 @@ docker build -t epfo-workspace .
 docker run --rm -p 7860:7860 --env-file .env epfo-workspace
 ```
 
-Open `http://localhost:7860`. `HF_TOKEN` belongs in the Space secrets (or local
+Open `http://localhost:7860`. `GROQ_API_KEY` (or `HF_TOKEN`) belongs in the Space secrets (or local
 `.env`); it is needed for generated answers, not source review or PDF tools. An
 optional personal token is kept only in browser memory for the current visit.
 Uploaded files expire after 30 minutes and are isolated per browser session.
@@ -112,11 +112,12 @@ pip install -r requirements-dev.txt    # plus tests, lint and the ingestion scri
 ### 4. Configure Environment (Optional for LLM Synthesis)
 Create a `.env` file in the root directory:
 ```env
-HF_TOKEN="your_huggingface_token"
+GROQ_API_KEY="your_groq_key"          # answers go straight to Groq
+HF_TOKEN="your_huggingface_token"     # used for answers only when GROQ_API_KEY is not set
 LLM_REPO_ID="openai/gpt-oss-20b"
 HF_INFERENCE_PROVIDER="groq"
 ```
-*(Note: Full hybrid search, relevance scoring, and source citations work without a token. `HF_TOKEN` is only required for AI answer synthesis. To bill Groq instead of your Hugging Face credits, add a Groq API key under Hugging Face Settings → Inference Providers. The app calls the Hugging Face router with `model:provider`; set `HF_INFERENCE_PROVIDER=auto` to let the router choose.)*
+*(Note: Full hybrid search, relevance scoring, and source citations work without a token. AI answer synthesis needs `GROQ_API_KEY`, which is billed by Groq, or `HF_TOKEN`, which uses Hugging Face Inference Providers credits. With `HF_TOKEN` the app calls the Hugging Face router with `model:provider`; set `HF_INFERENCE_PROVIDER=auto` to let the router choose.)*
 
 ---
 

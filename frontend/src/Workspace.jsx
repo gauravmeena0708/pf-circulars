@@ -731,7 +731,7 @@ export function SessionSettings({ hasToken, onToken }) {
       </div>
       <p>
         {tr(
-          "The hosted app uses its configured Hugging Face token. You can provide your own token when the shared service is unavailable or rate limited. The model and provider remain configured on the server.",
+          "The hosted app uses its own configured AI service. You can provide your own Hugging Face token when the shared service is unavailable or rate limited. The model and provider remain configured on the server.",
         )}
       </p>
       <form

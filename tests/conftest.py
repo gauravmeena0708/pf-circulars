@@ -7,6 +7,14 @@ import pytest
 PASSAGES = Path(__file__).parents[1] / 'vector_store/data_index/faiss_index.passages.db'
 
 
+@pytest.fixture(autouse=True)
+def no_groq_key(monkeypatch):
+    """Tests must not depend on, or use, a developer's own Groq key from .env."""
+    from epfo import config
+
+    monkeypatch.setattr(config, 'GROQ_API_KEY', '')
+
+
 def index_available():
     """True when the search index is a real file rather than a Git LFS pointer."""
     try:

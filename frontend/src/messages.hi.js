@@ -357,8 +357,8 @@ export const hindi = {
     "आपका तैयार दस्तावेज़ डाउनलोड हो गया है।",
   "Use a personal Hugging Face token if you need one.":
     "ज़रूरत होने पर अपना Hugging Face टोकन इस्तेमाल करें।",
-  "The hosted app uses its configured Hugging Face token. You can provide your own token when the shared service is unavailable or rate limited. The model and provider remain configured on the server.":
-    "ऐप अपना निर्धारित Hugging Face टोकन इस्तेमाल करता है। साझा सेवा अनुपलब्ध होने या उसकी सीमा पूरी होने पर अपना टोकन दे सकते हैं। मॉडल और प्रदाता सर्वर पर तय होते हैं।",
+  "The hosted app uses its own configured AI service. You can provide your own Hugging Face token when the shared service is unavailable or rate limited. The model and provider remain configured on the server.":
+    "ऐप अपनी निर्धारित AI सेवा इस्तेमाल करता है। साझा सेवा अनुपलब्ध होने या उसकी सीमा पूरी होने पर अपना Hugging Face टोकन दे सकते हैं। मॉडल और प्रदाता सर्वर पर तय होते हैं।",
   "HUGGING FACE TOKEN": "Hugging Face टोकन",
   "Hugging Face token": "Hugging Face टोकन",
   "Use for this visit": "इस सत्र में इस्तेमाल करें",
