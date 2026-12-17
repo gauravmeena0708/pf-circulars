@@ -140,3 +140,53 @@ def test_a_second_run_does_not_add_a_shared_annexure_to_the_next_circular(tmp_pa
     added = missing(tmp_path / 'one', rows)
     assert len(added) == 1
     assert missing(tmp_path / 'two', rows + added) == []
+
+
+HINDI = 'लापता पेंशनभोगी के परिवार के अगले पात्र सदस्य को पारिवारिक पेंशन देने के संबंध में कार्यालय ज्ञापन की प्रति संलग्न है।'
+
+
+def _reread(tmp_path, text, conf=88.0, count=40, path=PATH):
+    target = tmp_path / 'poor_scans.sqlite'
+    with closing(sqlite3.connect(target)) as db, db:
+        db.execute(
+            'create table pages (rel_path text, page_no integer, text text, conf real, words integer, error text)'
+        )
+        db.execute('insert into pages values (?, 2, ?, ?, ?, null)', (path, text, conf, count))
+    return tool.reread_pages(target)
+
+
+def _with_reread(tmp_path, text, meta=None, **kwargs):
+    offline = _offline(tmp_path, [(FIRST, 'text', None), ('wat fas gwar', 'ocr_eng', 31.0)])
+    held = tool.indexed_circulars(_passages(tmp_path, [(FIRST, meta or _meta())]))
+    return tool.missing_passages(offline, held, _reread(tmp_path, text, **kwargs))
+
+
+def test_a_poor_scan_uses_its_second_reading(tmp_path):
+    ((text, meta),), report = _with_reread(tmp_path, HINDI)
+    assert text.endswith(HINDI) and meta['page_number'] == 2 and meta['extraction_method'] == 'ocr_text'
+    assert report['pages_read_again'] == 1
+
+
+def test_a_second_reading_that_is_still_poor_is_not_used(tmp_path):
+    added, report = _with_reread(tmp_path, HINDI, conf=45.0)
+    assert added == [] and report['pages_skipped_poor_scan'] == 1
+
+
+def test_right_to_information_papers_are_left_out_of_the_second_reading(tmp_path):
+    added, report = _with_reread(tmp_path, HINDI, meta=_meta(title='Supply of information under RTI Act, 2005'))
+    assert added == [] and report['pages_skipped_rti'] == 1
+
+
+def test_words_that_contain_rti_are_not_right_to_information():
+    assert not tool.RTI.search('Certificate for participation in sports, particulars')
+    assert tool.RTI.search('HRM_RTI_1464.pdf') and tool.RTI.search('सूचना का अधिकार अधिनियम')
+
+
+def test_the_copy_list_of_a_letter_is_cut_off(tmp_path):
+    ((text, _),), _ = _with_reread(tmp_path, HINDI + '\n\nप्रतिलिपि:\n1. सभी अपर केंद्रीय भविष्य निधि आयुक्त\n2. मुख्य अभियंता')
+    assert 'अभियंता' not in text and HINDI in text
+
+
+def test_a_hindi_list_of_offices_is_not_prose():
+    assert tool.is_prose(HINDI)
+    assert not tool.is_prose('महासचिव स्टाफ फेडरेशन मुख्य अभियंता निजी सचिव प्रभारी अधिकारी आंचलिक प्रशिक्षण संस्थान')

@@ -20,7 +20,7 @@ logging.basicConfig(level=config.LOG_LEVEL, format=config.LOG_FORMAT)
 # In-memory cache for BM25 index to avoid re-tokenizing corpus on every query
 _BM25_CACHE = {"corpus": None, "corpus_fingerprint": None, "bm25_instance": None}
 
-_BM25_CACHE_VERSION = 1
+_BM25_CACHE_VERSION = 2  # 2: Hindi words are indexed
 _BM25_STATE_FIELDS = (
     "k1",
     "b",
@@ -38,12 +38,13 @@ def _tokenize_for_bm25(text):
     """
     Tokenizes text for BM25 while preserving statutory references, circular numbers,
     forms, and sub-clauses (e.g. 'para 26(6)', 'form 13', 'wsu/2022/1', '1952').
+    Hindi words follow the English ones, without the danda that ends a Hindi sentence.
     """
     if not text:
         return []
     # Match alphanumeric words, including dashes, slashes, and parenthetical clauses
     tokens = re.findall(r'[a-zA-Z0-9]+(?:[\-\/\.][a-zA-Z0-9]+)*(?:\([a-zA-Z0-9]+\))*', text.lower())
-    return tokens
+    return tokens + re.findall(r'[\u0900-\u0963\u0966-\u097f]+', text)
 
 
 def _fingerprint_corpus(all_indexed_texts):
@@ -277,7 +278,9 @@ def retrieve_relevant_chunks(
         # 1. Dense Semantic Search (FAISS IndexFlatIP with normalized vectors)
         # -------------------------------------------------------------
         logger.info(f"Generating normalized embedding for query: '{query_text[:80]}...'")
-        query_embedding = embedding_model.encode(query_text, convert_to_tensor=False, normalize_embeddings=True)
+        query_embedding = embedding_model.encode(
+            config.EMBEDDING_QUERY_PREFIX + query_text, convert_to_tensor=False, normalize_embeddings=True
+        )
         query_embedding_np = np.array(query_embedding).astype('float32').reshape(1, -1)
 
         distances, indices = faiss_index.search(query_embedding_np, k=dense_k)

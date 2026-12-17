@@ -95,7 +95,7 @@ def resources():
 
     from epfo import config
     from epfo.passage_store import open_passage_store
-    from epfo.vector_indexer import load_faiss_binary_index
+    from epfo.vector_indexer import load_faiss_binary_index, require_current_model
 
     with _lock:
         directory = str(ROOT / config.DEFAULT_INDEX_DIR / 'data_index')
@@ -104,6 +104,7 @@ def resources():
         store = open_passage_store(directory)
         if index is None or store is None or index.ntotal != len(store):
             raise RuntimeError('Search index unavailable')
+        require_current_model(Path(directory) / f'{config.DEFAULT_INDEX_NAME}.passages.db')
         reranker = None
         if config.CROSS_ENCODER_MODEL_NAME:
             try:

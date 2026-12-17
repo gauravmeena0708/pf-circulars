@@ -45,10 +45,10 @@ Streamlit interface has been removed; it remains in the Git history.
   * **About 8,900 official circulars** spanning 2006 to 2026.
   * **16 Statutory Manuals & Schemes**: EPF & MP Act 1952, EPF Scheme 1952, EPS 1995, EDLI 1976, Compliance Manual, Pension Manual, Audit Manual, Recovery Manual, Exemption Manual, and 5-Part Manual of Accounting Procedure (MAP).
 * **Hybrid Retrieval (Dense + Sparse)**:
-  * **Dense Semantic Search**: FAISS index powered by `sentence-transformers/all-MiniLM-L6-v2`.
+  * **Dense Semantic Search**: FAISS index powered by the multilingual `intfloat/multilingual-e5-small`, so a Hindi question also finds English circulars.
   * **Sparse Lexical Search**: BM25Okapi for exact circular numbers, dates, section references, and statutory terms.
   * **Reciprocal Rank Fusion (RRF)**: Merges dense and sparse rankings for balanced precision.
-  * **Cross-Encoder Re-ranking**: `cross-encoder/ms-marco-MiniLM-L-6-v2` re-ranks top candidates for maximum relevance.
+  * **Cross-Encoder Re-ranking**: multilingual `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` re-ranks top candidates for maximum relevance.
 * **React + FastAPI workspace (`frontend/`, `web_api/`)**, the hosted application:
   * Research with an evidence-date cutoff, automatic routing to curated policy histories, and numbered citations with page provenance and original-PDF inspection.
   * Streaming answers in English or Hindi through Hugging Face Inference Providers (`openai/gpt-oss-20b` on Groq by default).
