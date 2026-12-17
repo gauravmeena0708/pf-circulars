@@ -12,7 +12,12 @@ HF_TOKEN = os.environ.get("HF_TOKEN")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 HF_INFERENCE_PROVIDER = os.environ.get("HF_INFERENCE_PROVIDER", "groq")
 
-EMBEDDING_MODEL_NAME = 'sentence-transformers/all-MiniLM-L6-v2'
+# Multilingual, so a question in Hindi also finds circulars written in English. After changing the
+# model, rebuild every vector with scripts/rebuild_vectors.py; the index records which model made it.
+EMBEDDING_MODEL_NAME = 'intfloat/multilingual-e5-small'
+# E5 models were trained with these markers and rank poorly without them.
+EMBEDDING_QUERY_PREFIX = 'query: '
+EMBEDDING_PASSAGE_PREFIX = 'passage: '
 
 if torch.cuda.is_available():
     EMBEDDING_DEVICE = "cuda"
@@ -34,7 +39,7 @@ LLM_REASONING_EFFORT = os.environ.get(
 ).strip()
 
 # Re-ranking & Hybrid Retrieval Model
-CROSS_ENCODER_MODEL_NAME = 'cross-encoder/ms-marco-MiniLM-L-6-v2'
+CROSS_ENCODER_MODEL_NAME = 'cross-encoder/mmarco-mMiniLMv2-L12-H384-v1'
 TOP_N_INITIAL_RETRIEVAL = 20
 USE_HYBRID_RETRIEVAL = True
 BM25_TOP_K = 40

@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import sqlite3
+from contextlib import closing
 
 import faiss
 import numpy as np
@@ -230,9 +231,7 @@ def create_faiss_index(texts_for_embedding, list_of_metadata, embedding_model):
     try:
         logger.info(f"Generating normalized embeddings for {len(texts_for_embedding)} text blocks...")
         # Explicit normalization ensures inner product equals cosine similarity
-        embeddings = embedding_model.encode(
-            texts_for_embedding, convert_to_tensor=False, normalize_embeddings=True, show_progress_bar=True
-        )
+        embeddings = encode_normalized(embedding_model, texts_for_embedding, show_progress_bar=True)
         embeddings_np = np.array(embeddings).astype('float32')
 
         if embeddings_np.ndim == 1:
@@ -269,15 +268,36 @@ def create_empty_faiss_index(dimension):
     return faiss.IndexIDMap(faiss.IndexFlatIP(dimension))
 
 
+# Indexes saved before the model was recorded were all made with this one.
+UNRECORDED_MODEL = 'sentence-transformers/all-MiniLM-L6-v2'
+
+
+def recorded_model(db_path):
+    """The embedding model that made the vectors saved beside this passages database."""
+    with closing(sqlite3.connect(db_path)) as conn:
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'index_info'").fetchone():
+            return UNRECORDED_MODEL
+        return conn.execute("SELECT value FROM index_info WHERE key = 'embedding_model'").fetchone()[0]
+
+
+def require_current_model(db_path):
+    """Raise when the vectors came from another model. The dimensions can match, so nothing else would notice."""
+    made_with = recorded_model(db_path)
+    if made_with != config.EMBEDDING_MODEL_NAME:
+        raise ValueError(
+            f"The index was built with {made_with}, not {config.EMBEDDING_MODEL_NAME}. Run scripts/rebuild_vectors.py."
+        )
+
+
 def encode_normalized(embedding_model, texts, **kwargs):
-    """Encodes texts with normalize_embeddings always forced True.
+    """Encodes passages with normalize_embeddings always forced True and the model's passage marker.
 
     Shared by every ingestion script's embedding step so a caller can never
     accidentally add un-normalized vectors into an inner-product index.
     """
     kwargs.setdefault("convert_to_tensor", False)
     kwargs["normalize_embeddings"] = True
-    return embedding_model.encode(texts, **kwargs)
+    return embedding_model.encode([config.EMBEDDING_PASSAGE_PREFIX + text for text in texts], **kwargs)
 
 
 def save_faiss_index(
@@ -317,6 +337,8 @@ def save_faiss_index(
                     for doc_id, (text, meta) in enumerate(zip(texts_for_retrieval, metadata_for_retrieval))
                 ),
             )
+            conn.execute("CREATE TABLE index_info (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+            conn.execute("INSERT INTO index_info VALUES ('embedding_model', ?)", (config.EMBEDDING_MODEL_NAME,))
             conn.commit()
         finally:
             conn.close()
@@ -382,6 +404,7 @@ def load_faiss_index(index_dir, embedding_model_for_dim_check=None, index_name=c
     if not os.path.exists(db_path):
         logger.warning(f"Passages database '{db_path}' not found.")
         return None, None, None
+    require_current_model(db_path)
     try:
         conn = sqlite3.connect(db_path)
         try:

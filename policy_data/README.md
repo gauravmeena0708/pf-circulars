@@ -96,7 +96,7 @@ kept distinct.
 --output-dir /tmp/policy-index` builds a separate candidate dense/passages/BM25
 index, deduplicates source/page/offset hashes, preserves old rows and verifies
 alignment. Check its ingestion report before publishing all three artifacts.
-This command uses the existing cached MiniLM model and normalized embeddings.
+This command uses the cached embedding model named in `epfo/config.py` and normalized embeddings.
 
 ## Delegation and EPFO employee benefits
 

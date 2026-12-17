@@ -11,7 +11,15 @@ SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
 
 
 @pytest.mark.parametrize(
-    'name', ['index_manuals', 'import_pf_circular_index', 'verify_policy_pdfs', 'add_missing_pages']
+    'name',
+    [
+        'index_manuals',
+        'import_pf_circular_index',
+        'verify_policy_pdfs',
+        'add_missing_pages',
+        'reread_poor_scans',
+        'rebuild_vectors',
+    ],
 )
 def test_script_finds_the_epfo_package_when_run_directly(name, tmp_path):
     env = {key: value for key, value in os.environ.items() if key != 'PYTHONPATH'}

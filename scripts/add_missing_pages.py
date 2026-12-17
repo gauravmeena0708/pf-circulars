@@ -8,6 +8,10 @@ the passages an indexed circular lacks, and writes a staged index with them appe
     python scripts/add_missing_pages.py --output-dir <folder outside the repo>
 
 Nothing already indexed is changed or renumbered, and a second run finds nothing to add.
+With --reread, pages the offline index read badly are taken from the second reading made by
+scripts/reread_poor_scans.py, which knows Hindi and sideways pages. Right to Information papers
+and the "copy to" lists at the end of letters are left out of that text.
+
 Added passages carry the physical page number of the PDF. Circulars that are not in the index,
 badly read scans, pages of figures and repeated pages are left out and counted in the report.
 Copy the three staged files over vector_store/data_index/ only after reading the report.
@@ -41,6 +45,16 @@ COMMON = frozenset(
     'were if under all such their other been per no'.split()
 )
 MIN_COMMON_SHARE = 0.08
+HINDI_COMMON = frozenset(
+    'के का की को में से है हैं पर और तथा एवं या यह इस कि जो ने द्वारा लिए अनुसार किया जाए जाता गया गई गए होगा नहीं '
+    'भी तो ही कर करने होने उक्त किसी अपने साथ अन्य'.split()
+)
+# Lower than for English: the letterhead printed above every letter has few of these words.
+MIN_HINDI_COMMON_SHARE = 0.06
+MIN_REREAD_WORDS = 15
+# Applications and replies name private people and their addresses.
+RTI = re.compile(r'(?<![a-z])rti(?![a-z])|right\s+to\s+information|सूचना\s+(?:का|के)\s+अधिकार', re.I)
+COPY_LIST = re.compile(r'^\W*(?:\d+\W+)?(?:प्रतिलिपि|copy\s*(?:to\b|forwarded))', re.I | re.M)
 # Native tables (jurisdictions, rates) are useful, but a long list must not swamp the index.
 MAX_TABLE_CHUNKS = 20
 SITE_PATH = re.compile(r'/site_docs/PDFs/(Circulars/.+\.pdf)$', re.I)
@@ -71,8 +85,10 @@ def sequences(text):
 def is_prose(text):
     """True for readable sentences in English or Hindi."""
     found = words(text)
-    devanagari = sum('\u0900' <= w[0] <= '\u097f' for w in found)
-    return devanagari > len(found) / 2 or sum(w in COMMON for w in found) >= MIN_COMMON_SHARE * len(found)
+    hindi = [w for w in found if '\u0900' <= w[0] <= '\u097f']
+    if len(hindi) > len(found) / 2:
+        return sum(w in HINDI_COMMON for w in hindi) >= MIN_HINDI_COMMON_SHARE * len(hindi)
+    return sum(w in COMMON for w in found) >= MIN_COMMON_SHARE * len(found)
 
 
 def site_path(link):
@@ -108,8 +124,19 @@ def indexed_circulars(passages_db):
     return {path: (meta, held[path] | by_number.get(same, set())) for path, (meta, same) in circulars.items()}
 
 
-def missing_passages(offline_db, circulars):
+def reread_pages(reread_db):
+    """{(local path, page): text} for the poor scans that were read well the second time."""
+    with sqlite3.connect(f'file:{Path(reread_db).as_posix()}?mode=ro', uri=True) as db:
+        rows = db.execute(
+            'select rel_path, page_no, text from pages where error is null and conf >= ? and words >= ?',
+            (MIN_OCR_CONFIDENCE, MIN_REREAD_WORDS),
+        )
+        return {(path.casefold(), page): text for path, page, text in rows}
+
+
+def missing_passages(offline_db, circulars, reread=None):
     """Return ([(text, metadata)], counts). Pages are read in document order."""
+    reread = reread or {}
     from langchain_text_splitters import RecursiveCharacterTextSplitter
 
     splitter = RecursiveCharacterTextSplitter(chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP)
@@ -132,8 +159,16 @@ def missing_passages(offline_db, circulars):
             counts['pages_compared'] += 1
             ocr = method != 'text'
             if ocr and confidence is not None and float(confidence) < MIN_OCR_CONFIDENCE:
-                counts['pages_skipped_poor_scan'] += 1
-                continue
+                body = reread.get((path, page))
+                if body is None:
+                    counts['pages_skipped_poor_scan'] += 1
+                    continue
+                if RTI.search(f'{path} {meta.get("title")} {body}'):
+                    counts['pages_skipped_rti'] += 1
+                    continue
+                copies = COPY_LIST.search(body)
+                body = body[: copies.start()] if copies else body
+                counts['pages_read_again'] += 1
             for chunk in splitter.split_text(body or ''):
                 found = sequences(chunk)
                 if len(found) < MIN_WORDS - 2:
@@ -229,6 +264,7 @@ def main():
     parser.add_argument('--root', default=os.environ.get('OFFLINE_INDEX_ROOT'), help='Folder of the offline index')
     parser.add_argument('--index-dir', type=Path, default=ROOT / 'vector_store/data_index')
     parser.add_argument('--output-dir', type=Path)
+    parser.add_argument('--reread', type=Path, help='poor_scans.sqlite written by scripts/reread_poor_scans.py')
     parser.add_argument('--report-only', action='store_true', help='Count what is missing and stop')
     args = parser.parse_args()
     if not args.root:
@@ -236,7 +272,8 @@ def main():
     if not args.report_only and not args.output_dir:
         parser.error('--output-dir is required unless --report-only is given')
     offline = Path(args.root) / '_offline_index' / 'circulars.sqlite'
-    added, report = missing_passages(offline, indexed_circulars(args.index_dir / 'faiss_index.passages.db'))
+    reread = reread_pages(args.reread) if args.reread else None
+    added, report = missing_passages(offline, indexed_circulars(args.index_dir / 'faiss_index.passages.db'), reread)
     if not args.report_only and added:
         if shutil.disk_usage(ROOT).free < 3 * 1024**3:
             parser.error('Less than 3 GB of free disk space')
