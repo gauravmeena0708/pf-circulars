@@ -109,3 +109,30 @@ def test_general_jd_procedure_retains_later_superseding_directions():
         numbered = prompt.split('POLICY EVIDENCE REVIEW')[0]
         assert '2025-01-16' in numbered
         assert 'In supersession of the directions' in numbered
+
+
+@pytest.mark.parametrize('detail', ['brief', 'detailed'])
+def test_origin_question_preserves_classification_and_original_citations_on_retry(detail):
+    from epfo.policy_router import route_retrieval
+
+    question = 'when was major and minor categories introduced in joint declaration member profile update process?'
+    result = route_retrieval(question, '2026-12-18', lambda: [])
+    chunks = result['chunks']
+    sources = {
+        (chunk['document_id'], chunk['metadata']['page_number']): (number, chunk['text'])
+        for number, chunk in enumerate(chunks, 1)
+    }
+    for limit in (18000, 9000):
+        prompt = bounded_prompt(
+            question, chunks, policy_context=result['policy_context'], limit=limit, answer_detail=detail
+        )
+        assert len(prompt.encode('utf-8')) <= limit
+        numbered = prompt.split('POLICY EVIDENCE REVIEW')[0]
+        for key in [('jd-2021-02-12', 1), ('jd-2023-08-22', 6)]:
+            number, text = sources[key]
+            section = numbered.split(f'Source [{number}]', 1)[1].split('Source [', 1)[0]
+            assert text in section
+        assert 'Classification of changes:' in numbered
+        if limit == 18000:
+            assert 'In supersession of the directions' in numbered
+    assert all('citation_number' not in c for c in chunks)

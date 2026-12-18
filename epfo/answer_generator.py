@@ -264,6 +264,29 @@ def _issue_day(chunk):
     return day.isoformat() if day else ""
 
 
+def _origin_pages(query, chunks):
+    """Keep the earliest matching circular and the first follow-up with a matching phrase."""
+    dated = [c for c in chunks if c.get("document_id") and _issue_day(c)]
+    matches = [c for c in dated if (c.get("score") or 0) > 0]
+    if not matches:
+        return [min(dated, key=_issue_day)] if dated else []
+    oldest = min(matches, key=_issue_day)
+
+    def phrases(text):
+        words = re.findall(r"[\w\u0900-\u097f]+", text.casefold())
+        return zip(words, words[1:], words[2:])
+
+    requested = set(phrases(query))
+    # The start of a table can state the queried phrase while a continuation
+    # scores higher from repeating the same individual words in every row.
+    for page in sorted(matches, key=_issue_day):
+        if page["document_id"] == oldest["document_id"]:
+            continue
+        if not requested.isdisjoint(phrases(page["text"])):
+            return [oldest, page]
+    return [oldest]
+
+
 def bounded_prompt(
     query,
     chunks,
@@ -283,6 +306,7 @@ def bounded_prompt(
         raise ValueError("Please shorten the question to 6,000 characters.")
     selected = [{**c, "citation_number": c.get("citation_number", i + 1)} for i, c in enumerate(chunks)]
     if policy_context:
+        priority = _origin_pages(query, selected) if ORIGIN_QUESTION.search(query) else []
         selected.sort(
             key=lambda c: (
                 _issue_day(c),
@@ -295,18 +319,13 @@ def bounded_prompt(
         )
         # One page per document before further pages of the same document.
         first, rest, seen = [], [], set()
-        for item in selected:
+        for item in priority:
+            selected.remove(item)
+        for item in priority + selected:
             meta = item.get("metadata", {})
             key = (meta.get("date"), meta.get("circular_no"), meta.get("title"))
             (rest if key in seen else first).append(item)
             seen.add(key)
-        if ORIGIN_QUESTION.search(query):
-            # The oldest circular answers "when was this introduced"; newest-first order would drop it first.
-            curated = [c for c in first if c.get("document_id")]
-            if curated:
-                oldest = min(curated, key=_issue_day)
-                first.remove(oldest)
-                first.insert(0, oldest)
         selected = first + rest
     # Whatever is dropped for size, the circular the reader asked about goes last.
     selected.sort(key=lambda c: not c.get("metadata", {}).get("named_in_question"))
