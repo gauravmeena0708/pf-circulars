@@ -10,7 +10,7 @@ pinned: false
 
 # EPFO Institutional Knowledge & Policy Research System
 
-An intelligent Retrieval-Augmented Generation (RAG) system for querying **about 8,900 Employees' Provident Fund Organisation (EPFO) circulars (2006–2026)** and **16 official statutory manuals, schemes, and acts** (82,919 indexed passages), with **31 curated, dated policy histories**.
+An intelligent Retrieval-Augmented Generation (RAG) system for querying **about 8,900 Employees' Provident Fund Organisation (EPFO) circulars (2006–2026)** and **16 official statutory manuals, schemes, and acts** (123,756 indexed passages, searchable in English and Hindi), with **31 curated, dated policy histories**.
 
 ---
 
