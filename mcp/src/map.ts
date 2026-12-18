@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// The MAP bundle is built in pf-manuals (tools/build_bundle.py) and published under data/map/.
+// The MAP bundle is built in pf-library (tools/build_bundle.py) and published under data/map/.
 const mapDataUrl = "https://gauravmeena0708.github.io/pf-circulars/data/map/";
 
 type Item = { num: string; eId: string; kind: string; page: number | null; text: string };
