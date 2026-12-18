@@ -10,7 +10,7 @@ pinned: false
 
 # EPFO Institutional Knowledge & Policy Research System
 
-An intelligent Retrieval-Augmented Generation (RAG) system for querying **about 8,900 Employees' Provident Fund Organisation (EPFO) circulars (2006–2026)** and **16 official statutory manuals, schemes, and acts** (124,697 indexed passages, searchable in English and Hindi), with **31 curated, dated policy histories**.
+An intelligent Retrieval-Augmented Generation (RAG) system for querying **about 8,900 Employees' Provident Fund Organisation (EPFO) circulars (2006–2026)** and **16 official statutory manuals, schemes, and acts** (125,325 indexed passages, searchable in English and Hindi), with **31 curated, dated policy histories**.
 
 ---
 
@@ -161,14 +161,14 @@ python -m epfo.policy_history --policy-name jd --as-of 2025-01-16 --query "close
 | Corpus | Scope | Passages |
 | :--- | :--- | :--- |
 | **EPFO Circulars Archive** | 2006 – 2026 (about 8,900 circular PDFs), including the mapped pages of curated policy documents | **114,178** |
-| **Statutory Manuals & Schemes** | 16 Manuals (Acts, MAP Parts I-IV, SOPs) | **10,519** |
-| **Total Knowledge Base** | **Full EPFO Policy & Procedural Corpus** | **124,697** |
+| **Statutory Manuals & Schemes** | 16 Manuals (Acts, MAP Parts I-IV, SOPs) | **11,147** |
+| **Total Knowledge Base** | **Full EPFO Policy & Procedural Corpus** | **125,325** |
 
 Counts as of 16 December 2026, after the missing later pages of 3,629 circulars were added. The circular listing in `circular-data.json` holds 9,478 entries, the latest dated 14 May 2026.
 
-**Known gaps in the statutory sources** (checked 18 December 2026):
+**Statutory sources: known limits and gaps** (checked 18 December 2026):
 
-- `EPF_Scheme_1952.pdf` is not the Scheme. EPFO's scheme page has no PDF of it, so the indexed file is a two-page website summary (12 passages). Questions about a particular paragraph of the EPF Scheme, 1952 have no statutory text to cite until a complete, authoritative copy is found and indexed. The Act (38 pages), EPS 1995 (48 pages) and EDLI 1976 (8 pages) are statutory texts.
+- `EPF_Scheme_1952.pdf` holds the full text of the EPF Scheme, 1952 as published on EPFO's [scheme page](https://www.epfo.gov.in/employees-provident-funds-scheme/) (640 passages). It replaced a two-page website summary on 18 December 2026. The page is web text, so these passages cite no page number. It is a consolidated text without amendment notes, and some paragraphs (26A, for example) appear in more than one wording. The Act (38 pages), EPS 1995 (48 pages) and EDLI 1976 (8 pages) are statutory texts.
 - `Manual_SOP_ClaimSettlement.pdf` is not indexed. EPFO's Manuals and Guidelines page still links it, but the file returns 404 (403 from the CDN).
 - The Code on Social Security, 2020, the Social Security (Central) Rules, 2026 and the three 2026 schemes are not indexed yet; `epfo-policy-compiler` holds their gazette copies.
 
