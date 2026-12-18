@@ -74,6 +74,22 @@ def test_no_matching_text_does_not_turn_into_a_rule_answer(history):
     assert report["documents"]  # The dated source inventory remains available.
 
 
+def test_question_words_do_not_outrank_the_pages_on_the_subject(history):
+    # "when" and "was" are rare in circulars; they used to put a contents page that
+    # happened to contain "when" ahead of the 2023 SOP's major/minor table.
+    report = history.search(
+        "when was major and minor categories introduced in joint declaration member profile update process?",
+        "2026-12-18",
+    )
+    pages = {(e["document_id"], e["metadata"]["page_number"]) for e in report["evidence"]}
+    assert ("jd-2021-02-12", 1) in pages
+    assert ("jd-2023-08-22", 6) in pages
+
+
+def test_a_question_of_only_question_words_still_searches(history):
+    assert history.search("when was", "2026-12-18")["evidence"]
+
+
 @pytest.mark.parametrize("value", ["16/01/2025", "2025-1-16", "2025-02-30", "2025-01-16T00:00:00"])
 def test_reject_ambiguous_or_invalid_dates(history, value):
     with pytest.raises(ValueError):

@@ -32,6 +32,18 @@ def _tokens(text):
     return re.findall(r"[a-z0-9]+", text.casefold())
 
 
+# Words that only frame a question. Circulars rarely use "when" or "was", so as query
+# terms they score as rare and distinctive, and a page can win on the question's wording
+# alone. Other short words ("who", "if", "or") stay: they help pick the right page.
+QUESTION_WORDS = frozenset("when was were did does do what why how which whom whose where".split())
+
+
+def _query_terms(query):
+    terms = set(_tokens(query)) - QUESTION_WORDS
+    # A question made only of such words still needs something to match.
+    return terms or set(_tokens(query))
+
+
 class UnknownPolicyMatter(ValueError):
     pass
 
@@ -163,7 +175,7 @@ class PolicyHistory:
             raise ValueError("Context budget must be positive")
         report = self.snapshot(as_of, topics=self.matching_topics(query) if topics is None else topics)
         allowed = {d["id"] for d in report["documents"]}
-        terms = set(_tokens(query))
+        terms = _query_terms(query)
         candidates = []
         for doc_id in sorted(allowed):
             document = self.documents[doc_id]
