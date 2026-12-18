@@ -18,6 +18,8 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Inches, Pt, RGBColor
 
+from epfo import PRODUCT_NAME
+
 NAVY_COLOR = RGBColor(26, 54, 93)  # #1A365D
 GRAY_COLOR = RGBColor(100, 116, 139)  # #64748B
 DARK_TEXT_COLOR = RGBColor(30, 41, 59)  # #1E293B
@@ -172,7 +174,7 @@ def create_research_report_docx(
     title_p = doc.add_paragraph()
     title_p.paragraph_format.space_before = Pt(0)
     title_p.paragraph_format.space_after = Pt(4)
-    run_title = title_p.add_run("EPFO Knowledge Assistant — Research & Citation Report")
+    run_title = title_p.add_run(f"{PRODUCT_NAME}\nResearch & Citation Report")
     run_title.font.name = "Calibri"
     run_title.font.size = Pt(20)
     run_title.bold = True

@@ -35,7 +35,7 @@ class TestDocxExport(unittest.TestCase):
             + "\n"
             + "\n".join(c.text for t in doc.tables for r in t.rows for c in r.cells)
         )
-        self.assertIn("EPFO Knowledge Assistant", all_text)
+        self.assertIn("EPFO Institutional Knowledge & Policy Research System", all_text)
         self.assertIn(query, all_text)
         self.assertIn("Standard Operating Procedure", all_text)
 

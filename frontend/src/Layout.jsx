@@ -44,7 +44,9 @@ export function Sidebar({
         </span>
         <span>
           {tr("EPFO")}
-          <span className="brand-sub">{tr("Knowledge assistant")}</span>
+          <span className="brand-sub">
+            {tr("Institutional Knowledge & Policy Research System")}
+          </span>
         </span>
       </a>
       <nav>

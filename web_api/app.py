@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from epfo import currency, policy_pdfs, usage
+from epfo import PRODUCT_NAME, currency, policy_pdfs, usage
 from epfo.citation_provenance import normalise_citation_stream
 from epfo.official_links import official_links, official_url
 from epfo.policy_history import PolicyHistory
@@ -53,7 +53,7 @@ async def lifespan(app):
             await task
 
 
-app = FastAPI(title='EPFO Research Workspace', version='1.0.0', lifespan=lifespan)
+app = FastAPI(title=PRODUCT_NAME, version='1.0.0', lifespan=lifespan)
 _lock = threading.RLock()
 _packets = {}
 _pdf_lock = threading.Lock()
