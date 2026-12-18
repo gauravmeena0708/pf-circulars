@@ -10,7 +10,7 @@ pinned: false
 
 # EPFO Institutional Knowledge & Policy Research System
 
-An intelligent Retrieval-Augmented Generation (RAG) system for querying **about 8,900 Employees' Provident Fund Organisation (EPFO) circulars (2006–2026)** **16 official statutory manuals, schemes, and acts**, and **the Code on Social Security, 2020 with its 2026 Rules and Schemes**, and **about 210 Gazette notifications and amending Acts of 1951–2005** (129,492 indexed passages, searchable in English and Hindi), with **31 curated, dated policy histories**.
+An intelligent Retrieval-Augmented Generation (RAG) system for querying **about 8,900 Employees' Provident Fund Organisation (EPFO) circulars (2006–2026)** **16 official statutory manuals, schemes, and acts**, and **the Code on Social Security, 2020 with its 2026 Rules and Schemes**, and **about 210 Gazette notifications and amending Acts of 1951–2005**, and **EPFO's recruitment rules and staff regulations** (131,176 indexed passages, searchable in English and Hindi), with **31 curated, dated policy histories**.
 
 ---
 
@@ -164,7 +164,8 @@ python -m epfo.policy_history --policy-name jd --as-of 2025-01-16 --query "close
 | **Statutory Manuals & Schemes** | 16 Manuals (Acts, MAP Parts I-IV, SOPs) | **11,147** |
 | **Code on Social Security & 2026 instruments** | The Code (India Code text), Social Security (Central) Rules 2026, EPF, EPS and EDLI Schemes 2026, their corrigenda and amendments, the Rs 25,000 wage ceiling (11 Gazette or India Code PDFs) | **2,403** |
 | **Gazette notifications 1951–2005** | 210 G.S.R., S.O. and S.R.O. notifications and amending Acts kept in the website's `OldCirculars_Notifications` folder | **1,764** |
-| **Total Knowledge Base** | **Full EPFO Policy & Procedural Corpus** | **129,492** |
+| **Recruitment rules & staff regulations** | 60 cadre recruitment rules and amendments, Staff Regulations 1962/2008/2025, CCA Rules 1971, Seniority Regulations 1989, residence allotment rules, delegation of powers | **1,684** |
+| **Total Knowledge Base** | **Full EPFO Policy & Procedural Corpus** | **131,176** |
 
 Counts as of 16 December 2026, after the missing later pages of 3,629 circulars were added. The circular listing in `circular-data.json` holds 9,478 entries, the latest dated 14 May 2026.
 
@@ -174,6 +175,7 @@ Counts as of 16 December 2026, after the missing later pages of 3,629 circulars 
 - `Manual_SOP_ClaimSettlement.pdf` is not indexed. EPFO's Manuals and Guidelines page still links it, but the file returns 404 (403 from the CDN).
 - The Code on Social Security, 2020 (India Code text as on 21 November 2025), the Social Security (Central) Rules, 2026, the EPF, EPS and EDLI Schemes, 2026, their three corrigenda, the two EPS amendments (G.S.R. 847(E) and 890(E)) and the wage ceiling notification S.O. 5109(E) were indexed on 18 December 2026 by `scripts/index_statutes.py`, which records each official address and SHA-256. Passages cite physical PDF pages and carry the notification date. The Gazette prints each instrument in Hindi and then English: English pages come from the PDF's text, Hindi pages from Tesseract, because the PDFs' Hindi text layer maps letters wrongly. Hindi OCR can misread numbers ("1995" read as "995"), so quote the English page. Corrigenda and amendments are separate passages: the Scheme passages show the text as first notified.
 - The Gazette notifications and amending Acts of 1951–2005 that the old website kept in `Circulars/OldCirculars_Notifications` were indexed on 18 December 2026 by `scripts/index_old_notifications.py`. They were never on the circulars listing. The number and date come from the file name; the title names the amending Scheme or Act when the text states it legibly (102 of 210). Many are old scans, so every page was also read with Tesseract, which replaces the PDF's own text where it reads clearly better (346 of 625 pages). A Gazette issue prints other ministries' notices too: only runs of text about provident funds, pensions and deposit-linked insurance were kept (804 other chunks left out), and a little unrelated text and some mastheads remain. Their old-site addresses now return 404, as for most pre-2025 circulars; the files are in the local mirror.
+- The recruitment rules of 60 cadres and the staff regulations on EPFO's Manuals and Guidelines page were indexed on 18 December 2026 by `scripts/index_staff_rules.py`, which reads their addresses from `docs/epfo-inventory/sources.csv`. 17 rules linked from that page return 404 (for example ACC (IS), Director (Vigilance), the engineering posts, RPFC II 2011, the 2006 EO/AO amendment); the script lists them. Passages are undated: the notification date is in the text. As for the old notifications, Tesseract replaces a page's own text only where it reads clearly better (235 of 544 pages). Some Gazette pages print a masthead in an old Hindi font that comes out as Latin letters. The blank APAR forms and the general procurement manuals on the same page are not indexed.
 
 `docs/epfo-inventory/` lists 535 public EPFO documents (annual reports, accounts, CBT and EC papers, manuals, historical editions, payroll files) as collection targets. They are discovery records from the official sites, not verified copies.
 
