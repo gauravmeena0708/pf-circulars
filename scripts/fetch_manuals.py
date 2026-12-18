@@ -35,8 +35,8 @@ PDF_URLS = {
 
 SCHEME_URLS = {
     "EPF_and_MP_Act_1952.pdf": "https://www.epfo.gov.in/epf-mp-act-1952",
-    # A summary web page, not the Scheme: see "Known gaps" in README.md.
-    "EPF_Scheme_1952.pdf": "https://www.epfo.gov.in/epf-scheme/",
+    # The full Scheme is published as web text; /epf-scheme/ is only a two-page summary.
+    "EPF_Scheme_1952.pdf": "https://www.epfo.gov.in/employees-provident-funds-scheme/",
     "Employees_Pension_Scheme_1995.pdf": "https://epfo.gov.in/eps-scheme/",
     "Employees_Deposit_Linked_Insurance_Scheme_1976.pdf": "https://epfo.gov.in/edli-scheme/",
 }
@@ -98,7 +98,11 @@ def scrape_and_create_pdf_from_html(name, url):
         story.append(Paragraph(doc_title, title_style))
         story.append(Spacer(1, 12))
 
-        for heading in main_content.find_all(["h1", "h2", "h3", "h4", "p", "li"]):
+        blocks = ["h1", "h2", "h3", "h4", "p", "li"]
+        for heading in main_content.find_all(blocks):
+            # A paragraph inside a list item is already part of the item's text.
+            if heading.find_parent(blocks):
+                continue
             txt = heading.get_text().strip()
             if not txt or len(txt) < 3:
                 continue
