@@ -166,6 +166,14 @@ python -m epfo.policy_history --policy-name jd --as-of 2025-01-16 --query "close
 
 Counts as of 16 December 2026, after the missing later pages of 3,629 circulars were added. The circular listing in `circular-data.json` holds 9,478 entries, the latest dated 14 May 2026.
 
+**Known gaps in the statutory sources** (checked 18 December 2026):
+
+- `EPF_Scheme_1952.pdf` is not the Scheme. EPFO's scheme page has no PDF of it, so the indexed file is a two-page website summary (12 passages). Questions about a particular paragraph of the EPF Scheme, 1952 have no statutory text to cite until a complete, authoritative copy is found and indexed. The Act (38 pages), EPS 1995 (48 pages) and EDLI 1976 (8 pages) are statutory texts.
+- `Manual_SOP_ClaimSettlement.pdf` is not indexed. EPFO's Manuals and Guidelines page still links it, but the file returns 404 (403 from the CDN).
+- The Code on Social Security, 2020, the Social Security (Central) Rules, 2026 and the three 2026 schemes are not indexed yet; `epfo-policy-compiler` holds their gazette copies.
+
+`docs/epfo-inventory/` lists 535 public EPFO documents (annual reports, accounts, CBT and EC papers, manuals, historical editions, payroll files) as collection targets. They are discovery records from the official sites, not verified copies.
+
 ### Keeping the corpus current
 
 New circulars are listed at <https://www.epfo.gov.in/circulars/> (the same page is served at
