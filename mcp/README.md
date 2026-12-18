@@ -49,7 +49,7 @@ Example arguments
 
 The server also serves the EPFO Manual of Accounting Procedure (MAP), Parts I, II-A, II-B, III and IV (1997), and the
 2024 Pension Manual and EDLI Manual (part `Pension` / `EDLI`, replacing III and II-B), with the
-circulars linked to each paragraph. The data is in [data/map](../data/map) and is built in the pf-manuals repository
+circulars linked to each paragraph. The data is in [archive/data/map](../archive/data/map) and is built in the pf-library repository
 by `tools/build_bundle.py`.
 
 - `search_map` finds MAP paragraphs and annexures by words or paragraph number, optionally within one part.

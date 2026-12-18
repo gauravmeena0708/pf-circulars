@@ -22,7 +22,7 @@ dates and divisions. A listing date alone does not establish when a rule took ef
 The Pages build reads the root catalogue and historical OCR in `archive/data/index-*.json`.
 New page texts come from `ocr_updates`. The build regenerates search postings and topic
 assignments together. The historical OCR can be partial. The manual bundle comes from
-`pf-manuals/tools/build_bundle.py` and includes machine-read links and known gaps.
+`pf-library/tools/build_bundle.py` and includes machine-read links and known gaps.
 Only public archive assets belong under `archive/data`. The workflow publishes only `_site`.
 
 ## Deployment
