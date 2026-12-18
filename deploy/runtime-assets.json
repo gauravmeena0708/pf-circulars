@@ -1,21 +1,21 @@
 {
   "repo": "gauravmeena0708/pf-circulars",
-  "revision": "5e19f46750142ba163a42efa98c2521124221762",
+  "revision": "fecb71759ceb0d0a5dc0e8743c5cabfdb5614071",
   "files": [
     {
       "path": "vector_store/data_index/faiss_index.bm25.json.gz",
-      "size": 21339313,
-      "sha256": "d4dc435aff6782157c1cc65867e4468a2239169574f095e53665625ffa005860"
+      "size": 21511761,
+      "sha256": "062ed246b438e3c55732f819c76c281bd5f74b19dfe53566ee34cf91a18b750a"
     },
     {
       "path": "vector_store/data_index/faiss_index.index",
-      "size": 191079354,
-      "sha256": "17781bc0887d63543a31906115b3f6862d5250d5f9f165272a676e513e8ff817"
+      "size": 192532258,
+      "sha256": "5b86334fc0cc33d9b5886e3db2b40d6bead86698020d3bc9c6ed7e11bc3bb31a"
     },
     {
       "path": "vector_store/data_index/faiss_index.passages.db",
-      "size": 223096832,
-      "sha256": "6631f9177dfb1d52053900c3fff26210913a507b9b43ebffe1df7de7d0b0d62e"
+      "size": 225587200,
+      "sha256": "c026f017c33a2be7847c01d99242830b85b183aa198f2308a47295ea0882f175"
     }
   ]
 }
