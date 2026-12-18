@@ -376,6 +376,48 @@
    "review": "draft"
   },
   {
+   "id": "jd-major-minor-in-jd-process",
+   "question": "when was major and minor categories introduced in joint declaration member profile update process?",
+   "as_of": "2026-12-18",
+   "expect_policy": "jd",
+   "must_cite": [
+    "jd-2021-02-12",
+    "jd-2023-08-22"
+   ],
+   "must_state": [
+    {
+     "fact": "circular dated 12 February 2021",
+     "any": [
+      "12(?:th)?[ -]+Feb(?:ruary)?,?[ -]+2021",
+      "12[./-]0?2[./-]2021",
+      "2021-02-12",
+      "Feb(?:ruary)? 12,? 2021"
+     ]
+    },
+    {
+     "fact": "JD SOP dated 22 August 2023",
+     "any": [
+      "22(?:nd)?[ -]+Aug(?:ust)?,?[ -]+2023",
+      "22[./-]0?8[./-]2023",
+      "2023-08-22",
+      "Aug(?:ust)? 22,? 2023"
+     ]
+    }
+   ],
+   "must_not_state": [
+    {
+     "claim": "the classification cannot be found in the JD process",
+     "any": [
+      "cannot be confirmed",
+      "does not relate to the Joint Declaration",
+      "not relate to the JD"
+     ]
+    }
+   ],
+   "source": "WSU/KYC/Correction process (E-15189)/2874 dated 12/02/2021, page 1; JD SOP (SOP No. JD/2022/1) dated 22/08/2023, para 4.7, page 6",
+   "review": "draft"
+  },
+  {
    "id": "jd-2023-uncovered-matters",
    "question": "Under the 2023 joint declaration SOP, what governs matters that the SOP does not cover?",
    "as_of": "2023-08-22",
