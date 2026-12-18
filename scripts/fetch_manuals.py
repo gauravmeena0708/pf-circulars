@@ -28,12 +28,14 @@ PDF_URLS = {
     "Recovery_Manual.pdf": "https://www.epfo.gov.in/wp-content/uploads/2025/11/Recovery_Manual.pdf",
     "Exemption_Manual.pdf": "https://www.epfo.gov.in/wp-content/uploads/2025/11/Exemption_Manual_08122023.pdf",
     "Audit_Manual.pdf": "https://www.epfo.gov.in/wp-content/uploads/2025/11/Audit_Manual_08122023.pdf",
+    # Linked from the Manuals and Guidelines page, but 404 since at least 18 December 2026.
     "Manual_SOP_ClaimSettlement.pdf": "https://www.epfo.gov.in/wp-content/uploads/2025/11/Manual_SOP_ClaimSettlement.pdf",
     "EPFServicesManual1972.pdf": "https://www.epfo.gov.in/wp-content/uploads/2025/11/EPFServicesManual1972.pdf",
 }
 
 SCHEME_URLS = {
     "EPF_and_MP_Act_1952.pdf": "https://www.epfo.gov.in/epf-mp-act-1952",
+    # A summary web page, not the Scheme: see "Known gaps" in README.md.
     "EPF_Scheme_1952.pdf": "https://www.epfo.gov.in/epf-scheme/",
     "Employees_Pension_Scheme_1995.pdf": "https://epfo.gov.in/eps-scheme/",
     "Employees_Deposit_Linked_Insurance_Scheme_1976.pdf": "https://epfo.gov.in/edli-scheme/",
