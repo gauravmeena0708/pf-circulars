@@ -85,6 +85,7 @@ textarea {
   font-size: 24px;
 }
 .brand-symbol {
+  flex-shrink: 0;
   width: 38px;
   height: 42px;
   border: 0;
@@ -96,6 +97,8 @@ textarea {
   display: none;
 }
 .brand-sub {
+  line-height: 1.4;
+  text-wrap: balance;
   color: #68736b;
   letter-spacing: 0;
   font-size: 12px;

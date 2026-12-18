@@ -1,6 +1,6 @@
 # Roadmap & Optimization Backlog: EPFO RAG System
 
-This document outlines the prioritized improvements for the **EPFO Circulars & Statutory Manuals RAG System**. It is divided into two distinct execution phases:
+This document outlines the prioritized improvements for the **EPFO Institutional Knowledge & Policy Research System**. It is divided into two distinct execution phases:
 1. **Phase 1: Hugging Face Spaces Deployment** (Near-term optimizations tailored for single-container, CPU-constrained, zero-cost hosting).
 2. **Phase 2: Enterprise Cloud Migration** (Long-term architectural evolution for deployment on AWS, GCP, Azure, or on-premises Kubernetes).
 

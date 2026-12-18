@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 import fitz
 from markdown_it import MarkdownIt
 
+from epfo import PRODUCT_NAME
+
 CSS = """body { font-family: sans-serif; font-size: 10.5pt; line-height: 1.5; color: #293e36; }
 h1 { font-size: 21pt; color: #285e4e; margin: 0 0 8pt; }
 h2 { font-size: 15pt; margin: 18pt 0 8pt; page-break-after: avoid; }
@@ -70,7 +72,7 @@ def _markdown(text, source_count=0):
 def _document(title, body, generated_at=None):
     timestamp = generated_at or datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
     html = (
-        '<p class="meta">EPFO Knowledge Assistant</p>'
+        f'<p class="meta">{escape(PRODUCT_NAME)}</p>'
         f'<h1>{escape(title)}</h1><p class="meta">Exported on {escape(timestamp)}</p>' + body
     )
     story = fitz.Story(html=html, user_css=CSS)
@@ -82,11 +84,11 @@ def _document(title, body, generated_at=None):
         return page_size, page_size + (45, 45, -45, -50), None
 
     with story.write_with_links(rectfn) as document:
-        document.set_metadata({"title": title, "author": "EPFO Knowledge Assistant"})
+        document.set_metadata({"title": title, "author": PRODUCT_NAME})
         for index, page in enumerate(document):
             page.insert_text(
                 (45, page_size.height - 25),
-                f"EPFO Knowledge Assistant | Page {index + 1} of {len(document)}",
+                f"{PRODUCT_NAME} | Page {index + 1} of {len(document)}",
                 fontsize=8,
                 color=(0.38, 0.43, 0.36),
             )

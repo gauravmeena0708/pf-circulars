@@ -22,7 +22,8 @@ export const hindi = {
   "From your file": "आपकी फ़ाइल के आधार पर",
   "Page numbers / ranges": "पृष्ठ संख्या / सीमा",
   "New question": "नया प्रश्न",
-  "Knowledge assistant": "जानकारी सहायक",
+  "Institutional Knowledge & Policy Research System":
+    "संस्थागत ज्ञान एवं नीति अनुसंधान प्रणाली",
   "Recent questions": "हाल के प्रश्न",
   "How can I help with EPFO?": "EPFO से जुड़ी किस बात में मदद चाहिए?",
   "Ask about PF, pensions, employer duties or staff matters.":
@@ -49,7 +50,6 @@ export const hindi = {
   "View all {count} collections": "सभी {count} संग्रह देखें",
   "Interface language": "इंटरफ़ेस की भाषा",
   EPFO: "EPFO",
-  "KNOWLEDGE ASSISTANT": "जानकारी सहायक",
   WORKSPACE: "कार्यस्थल",
   Workspace: "कार्यस्थल",
   "Ask about EPFO rules": "EPFO नियमों के बारे में पूछें",
