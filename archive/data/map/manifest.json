@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "build_id": "5fecbbd409b63f9aa4a1d8e4e6e8c88a301e340c447cb69847dbb451eae5c854",
+ "built": "2026-12-16",
+ "notice": "Machine-read text of the EPFO Manual of Accounting Procedure: the 1997 parts read from scanned copies by OCR, the 2024 Pension and EDLI Manuals from the published PDF's text layer. Check any quotation against the PDF page given before relying on it. Links between circulars and MAP paragraphs were read by one AI tool and checked by another; they are not an official consolidated text of the Manual.",
+ "source": "pf-manuals, tools/build_bundle.py",
+ "parts": [
+  {
+   "id": "map-part-1",
+   "short": "Part I",
+   "title": "Manual of Accounting Procedure, Part I: General (common to all the three Schemes)",
+   "edition": "1997 edition (adopted 02.12.1997)",
+   "chapters": 17,
+   "items": 536,
+   "annexures": 97,
+   "known_gaps": [
+    "9 paragraph numbers were not found in the scan and are missing here: 4.2.8, 4.2.9, 4.2.10, 4.2.11, 4.5.5, 7.9.2, 8.1.15, 11.2.11, 14.3.12."
+   ],
+   "file": "part-map-part-1.json"
+  },
+  {
+   "id": "map-part-2a",
+   "short": "Part II-A",
+   "title": "Manual of Accounting Procedure, Part II-A: Employees' Provident Funds Scheme, 1952",
+   "edition": "1997 edition (adopted 02.12.1997)",
+   "chapters": 14,
+   "items": 445,
+   "annexures": 9,
+   "known_gaps": [
+    "31 paragraph numbers were not found in the scan and are missing here: 1.2.2, 2.1.2, 3.1.9, 6.1.11, 6.1.17, 6.1.18, 7.1.6, 7.1.7, 7.1.8, 7.1.9, 8.4.8, 8.5.4, 8.5.7, 9.3.3, 9.3.4, 9.3.5, 9.3.6, 9.3.22, 9.3.23, 9.4.3, 9.19.2, 9.26.5, 9.26.6, 9.26.7, 10.1.6, 10.3.8, 10.16, 10.17, 10.21, 11.8.3.6, 12.4.6."
+   ],
+   "file": "part-map-part-2a.json"
+  },
+  {
+   "id": "map-part-2b",
+   "short": "Part II-B",
+   "title": "Manual of Accounting Procedure, Part II-B: The Employees' Deposit Linked Insurance Scheme, 1976",
+   "edition": "1997 edition (adopted 02.12.1997)",
+   "chapters": 2,
+   "items": 53,
+   "annexures": 3,
+   "known_gaps": [
+    "1 paragraph numbers were not found in the scan and are missing here: 2.7."
+   ],
+   "file": "part-map-part-2b.json"
+  },
+  {
+   "id": "map-part-3",
+   "short": "Part III",
+   "title": "Manual of Accounting Procedure, Part III: Employees' Pension Scheme, 1995",
+   "edition": "Edition before the 2024 revision; superseded by the Pension Manual (2024)",
+   "chapters": 15,
+   "items": 221,
+   "annexures": 16,
+   "known_gaps": [
+    "The scanned copy lacks chapter 8 except paragraph 8.8.",
+    "45 paragraph numbers were not found in the scan and are missing here: 2.7.2, 2.7.3, 3.2, 3.3, 3.7, 5.3.3, 5.3.4, 5.3.5, 6.1.4, 6.1.5, 6.2.4, 6.2.5, 6.2.9, 6.2.10, 6.2.16, 6.3.3, 6.3.4, 6.3.8, 6.3.9, 7.4.3, 7.5.7, 7.5.8, 7.5.11, 7.5.16, 7.5.18, 7.10.1.8, 7.10.1.11, 7.10.1.12, 9.3.9, 9.3.12, 9.3.20, 9.3.21, 9.3.22, 9.4.7, 10.2.8, 11.3.2, 11.3.3, 11.3.4, 11.3.5, 11.3.6, 12.2.5, 12.2.6, 12.2.8, 12.2.9, 12.3.8."
+   ],
+   "file": "part-map-part-3.json"
+  },
+  {
+   "id": "map-part-4",
+   "short": "Part IV",
+   "title": "Manual of Accounting Procedure, Part IV: Scheme on disbursement of pension through nationalised banks",
+   "edition": "1997 edition (adopted 02.12.1997)",
+   "chapters": 26,
+   "items": 99,
+   "annexures": 28,
+   "known_gaps": [
+    "3 paragraph numbers were not found in the scan and are missing here: 10.4, 14.14, 22.2."
+   ],
+   "file": "part-map-part-4.json"
+  },
+  {
+   "id": "pension-manual",
+   "short": "Pension Manual",
+   "title": "Pension Manual: Manual of Accounting Procedure, Employees' Pension Scheme, 1995 (revised)",
+   "edition": "Revised MAP Part III on EPS, 1995, approved by the CBT in its 236th meeting (30.11.2024); replaces Part III",
+   "chapters": 13,
+   "items": 708,
+   "annexures": 0,
+   "known_gaps": [],
+   "file": "part-pension-manual.json"
+  },
+  {
+   "id": "edli-manual",
+   "short": "EDLI Manual",
+   "title": "EDLI Manual: Manual of Accounting Procedure, Employees' Deposit Linked Insurance Scheme, 1976 (revised)",
+   "edition": "Revised MAP Part II-B on EDLI, 1976, approved by the CBT in its 236th meeting (30.11.2024); replaces Part II-B",
+   "chapters": 10,
+   "items": 198,
+   "annexures": 4,
+   "known_gaps": [],
+   "file": "part-edli-manual.json"
+  }
+ ],
+ "links": {
+  "file": "links.json",
+  "circulars": 158,
+  "links": 811
+ },
+ "files": {
+  "part-map-part-1.json": "d9748e1940c00b8a2d254d973af13293e465b7c3529dbb9a74c6811db5b5c877",
+  "part-map-part-2a.json": "477c4885d1348b80efcc09ebb69a889f10fc1109e965e9fbd033b437c4497506",
+  "part-map-part-2b.json": "bed6184cb39134044c9cf7f61c4c394121258ca38835a0682b7cae3f4db13dc5",
+  "part-map-part-3.json": "fbdb5fc984e5829bdd08d389bb2083cdfac69ea6fa020a06174136c10f1ffc4d",
+  "part-map-part-4.json": "41603020be97fefbc87dbc26137d2c943e8a089eb6103e2ed8f449bb9c8dd7fb",
+  "part-pension-manual.json": "49abb3b1736ba0608308a87e49476ade3462af0257737f86c7bc13b5d92e4a75",
+  "part-edli-manual.json": "f947a2bee32f6aa7a1a8039640486e35094689a17d5170c044d0b5b4914db9f4",
+  "links.json": "7df6f09baf49423fff2562a9131b41b030c4a4c91d9842c1f066b122ac7a004b"
+ }
+}

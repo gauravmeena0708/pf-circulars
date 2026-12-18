@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interactive Policy Intelligence Hub for 9,500+ EPFO circulars (2009–2027) with real-data network graph, policy milestones, division matrix, and topic atlas.">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>EPFO Circular Archive · Policy Intelligence Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <style>
+        :root {
+            --sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --ink: #0f172a;
+            --ink-2: #334155;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --line-strong: #cbd5e1;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --navy: #1e3a5f;
+            --focus-ring: rgba(37, 99, 235, 0.2);
+            --policy-color: #059669;
+            --admin-color: #4f46e5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Top Header */
+        .site-nav {
+            background: #ffffff;
+            border-bottom: 1px solid var(--line);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .site-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-seal {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 11px;
+            color: var(--navy);
+            background: #f1f5f9;
+        }
+
+        .brand-text h1 {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 130ms ease;
+        }
+
+        .nav-btn-secondary {
+            border: 1px solid var(--line-strong);
+            background: #ffffff;
+            color: var(--ink-2);
+        }
+
+        .nav-btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .nav-btn-primary {
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            color: #ffffff;
+        }
+
+        .tab-switcher {
+            flex-wrap: wrap;
+        }
+
+        .policy-changes-active > .filter-controls,
+        .policy-changes-active > .stats-pills {
+            display: none;
+        }
+
+        .policy-changes {
+            --policy-rule: #b5cec3;
+            --policy-ink: #17463b;
+            --policy-paper: #f5faf6;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: clamp(20px, 4vw, 52px);
+            background: var(--policy-paper);
+            border: 1px solid var(--policy-rule);
+            border-radius: 12px;
+        }
+
+        #policyChangesRetry[hidden] {
+            display: none;
+        }
+
+        #policyChangesRetry {
+            margin-top: 12px;
+        }
+
+        .policy-changes-heading {
+            border-bottom: 1px solid var(--policy-rule);
+            padding-bottom: 22px;
+            margin-bottom: 26px;
+        }
+
+        .policy-changes-heading h2 {
+            color: var(--policy-ink);
+            font: 500 clamp(27px, 4vw, 43px)/1.12 Georgia, serif;
+            letter-spacing: -0.025em;
+        }
+
+        .policy-changes-heading p,
+        .policy-evidence p {
+            margin-top: 10px;
+            color: var(--ink-2);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .policy-changes-grid:not([hidden]) {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            gap: clamp(16px, 4vw, 40px);
+            align-items: start;
+        }
+
+        .policy-changes-steps {
+            list-style: none;
+            border-left: 1px solid var(--policy-rule);
+            margin-left: 6px;
+            padding-left: 18px;
+        }
+
+        .policy-changes-steps li {
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .policy-changes-steps li::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 22px;
+            width: 9px;
+            height: 9px;
+            border: 1px solid var(--policy-ink);
+            border-radius: 50%;
+            background: var(--policy-paper);
+        }
+
+        .policy-changes-steps li:has([aria-current])::before {
+            background: var(--policy-ink);
+        }
+
+        .policy-changes-steps a {
+            display: grid;
+            gap: 5px;
+            padding: 12px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            color: var(--ink);
+            text-decoration: none;
+            line-height: 1.4;
+        }
+
+        .policy-changes-steps a:hover,
+        .policy-changes-steps a[aria-current] {
+            background: #e3f0e9;
+            border-color: var(--policy-rule);
+        }
+
+        .policy-changes-steps time,
+        .policy-evidence .policy-reference {
+            font: 500 12px/1.5 var(--mono);
+            color: var(--policy-ink);
+            overflow-wrap: anywhere;
+        }
+
+        .policy-evidence {
+            background: var(--surface);
+            border: 1px solid var(--policy-rule);
+            border-radius: 8px;
+            padding: clamp(16px, 3vw, 30px);
+        }
+
+        .policy-evidence h3 {
+            color: var(--policy-ink);
+            font: 500 25px/1.2 Georgia, serif;
+            margin-top: 6px;
+            scroll-margin-top: 10rem;
+        }
+
+        .policy-evidence h4 {
+            margin: 17px 0 7px;
+            padding-top: 13px;
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+        }
+
+        .policy-evidence ul {
+            display: grid;
+            gap: 10px;
+            list-style: none;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .policy-evidence a {
+            color: var(--policy-ink);
+            text-underline-offset: 3px;
+        }
+
+        .policy-evidence small {
+            display: block;
+            margin-top: 3px;
+            color: var(--ink-2);
+            line-height: 1.45;
+        }
+
+        @media (max-width: 650px) {
+            .policy-changes-grid:not([hidden]) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            body:has(.policy-changes-active) .site-nav {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            body:has(.policy-changes-active) :is(.site-nav, .controls-bar) {
+                position: static;
+            }
+
+            .policy-evidence h3 {
+                scroll-margin-top: 1rem;
+            }
+        }
+
+        /* Controls & Filter Bar */
+        .controls-bar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--line);
+            padding: 12px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            position: sticky;
+            top: 61px;
+            z-index: 30;
+        }
+
+        .tab-switcher {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 3px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 120ms ease;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--ink);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .filter-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Signal vs Noise Segmented Control */
+        .signal-switch {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 3px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+        }
+
+        .signal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 5px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 120ms ease;
+        }
+
+        .signal-btn.active {
+            background: #ffffff;
+            color: var(--ink);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .signal-btn[data-tier="policy"].active {
+            color: var(--policy-color);
+            font-weight: 700;
+        }
+
+        .signal-btn[data-tier="admin"].active {
+            color: var(--admin-color);
+            font-weight: 700;
+        }
+
+        .filter-select {
+            height: 34px;
+            padding: 0 10px;
+            border: 1px solid var(--line-strong);
+            border-radius: 6px;
+            background: #ffffff;
+            color: var(--ink-2);
+            font-size: 12px;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--focus-ring);
+        }
+
+        .stats-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-pill {
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: #f8fafc;
+            color: var(--ink-2);
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        .stat-pill b {
+            color: var(--accent);
+        }
+
+        /* Main Workspace */
+        .workspace {
+            flex: 1;
+            padding: 18px 24px 40px;
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+        }
+
+        /* View Panels */
+        .view-panel {
+            display: none;
+            flex-direction: column;
+            gap: 14px;
+            flex: 1;
+        }
+
+        .view-panel.active {
+            display: flex;
+        }
+
+        /* Card Container */
+        .chart-card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+            min-height: 640px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: #fafcff;
+        }
+
+        .chart-title h2 {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .chart-title p {
+            font-size: 11.5px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* Breadcrumb Bar */
+        .breadcrumb-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: var(--muted);
+            min-height: 28px;
+        }
+
+        .breadcrumb-item {
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            font: inherit;
+        }
+
+        .breadcrumb-item:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb-item.current {
+            color: var(--ink);
+            cursor: default;
+            font-weight: 700;
+        }
+
+        /* Treemap View */
+        .chart-svg-container {
+            flex: 1;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 580px;
+        }
+
+        .treemap-node {
+            cursor: pointer;
+            transition: filter 120ms ease;
+        }
+
+        .treemap-node:hover rect {
+            filter: brightness(0.92);
+        }
+
+        .treemap-node text {
+            font-family: var(--sans);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Network View Layout */
+        .network-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 340px;
+            gap: 1px;
+            background: var(--line);
+            min-height: 600px;
+            flex: 1;
+        }
+
+        .network-canvas-wrap {
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .network-toolbar {
+            padding: 10px 16px;
+            background: #ffffff;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .network-slider-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--ink-2);
+            font-weight: 600;
+        }
+
+        .network-slider-control input[type="range"] {
+            width: 130px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .network-sidebar {
+            background: #ffffff;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow-y: auto;
+            max-height: 640px;
+        }
+
+        .sidebar-placeholder {
+            text-align: center;
+            padding: 60px 16px;
+            color: var(--muted);
+            font-size: 12.5px;
+            line-height: 1.6;
+        }
+
+        .sidebar-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .sidebar-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .sidebar-section-heading {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .connection-chip-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .connection-chip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--ink-2);
+            cursor: pointer;
+            transition: all 120ms ease;
+        }
+
+        .connection-chip:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .connection-chip strong {
+            font-family: var(--mono);
+            font-size: 11px;
+        }
+
+        /* SVG Network Nodes & Links */
+        .network-link {
+            stroke: #cbd5e1;
+            stroke-opacity: 0.7;
+            transition: stroke 150ms ease, stroke-opacity 150ms ease;
+        }
+
+        .network-link.active {
+            stroke: var(--accent);
+            stroke-opacity: 1;
+        }
+
+        .network-link.dimmed {
+            stroke-opacity: 0.15;
+        }
+
+        .network-hit-link {
+            stroke: transparent;
+            stroke-width: 14px;
+            cursor: pointer;
+        }
+
+        .network-node {
+            cursor: pointer;
+            transition: transform 120ms ease;
+        }
+
+        .network-node circle {
+            stroke: #ffffff;
+            stroke-width: 2px;
+            transition: r 120ms ease, stroke 120ms ease, filter 120ms ease;
+        }
+
+        .network-node:hover circle {
+            filter: brightness(0.9);
+            stroke-width: 3px;
+        }
+
+        .network-node.active circle {
+            stroke: var(--ink);
+            stroke-width: 3px;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+        }
+
+        .network-node.dimmed {
+            opacity: 0.25;
+        }
+
+        .network-node text {
+            font-family: var(--sans);
+            font-size: 11px;
+            font-weight: 600;
+            fill: var(--ink);
+            pointer-events: none;
+            text-shadow: 0 1px 3px #ffffff, 0 -1px 3px #ffffff, 1px 0 3px #ffffff, -1px 0 3px #ffffff;
+        }
+
+        /* Milestone Chronicle View */
+        .milestones-shell {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px 24px;
+        }
+
+        .era-pills-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .era-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            background: #ffffff;
+            color: var(--ink-2);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 120ms ease;
+        }
+
+        .era-pill-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .era-pill-btn.active {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #ffffff;
+        }
+
+        .era-section {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .era-header {
+            padding: 14px 20px;
+            background: #fbfcfe;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .era-header h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .era-header span {
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        .milestone-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1px;
+            background: var(--line);
+        }
+
+        .milestone-card {
+            background: #ffffff;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .milestone-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .milestone-badge {
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .milestone-date {
+            font-family: var(--mono);
+            font-weight: 600;
+        }
+
+        .milestone-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--ink);
+        }
+
+        .milestone-desc {
+            font-size: 11.5px;
+            color: var(--ink-2);
+            line-height: 1.55;
+        }
+
+        .milestone-impact {
+            padding: 8px 10px;
+            border-radius: 6px;
+            background: #f8fafc;
+            border-left: 3px solid var(--accent);
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .milestone-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: auto;
+            padding: 7px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--line-strong);
+            background: #ffffff;
+            color: var(--ink-2);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 120ms ease;
+        }
+
+        .milestone-action-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* Division Matrix View */
+        .matrix-table-wrap {
+            overflow-x: auto;
+            width: 100%;
+            padding: 16px 20px;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 2px;
+            font-size: 11.5px;
+        }
+
+        .matrix-table th {
+            padding: 8px 6px;
+            font-weight: 700;
+            color: var(--muted);
+            text-align: center;
+            font-size: 10.5px;
+            white-space: nowrap;
+        }
+
+        .matrix-table th.row-label {
+            text-align: left;
+            padding-left: 10px;
+            color: var(--ink);
+            font-size: 12px;
+            min-width: 150px;
+        }
+
+        .matrix-cell-btn {
+            width: 100%;
+            min-width: 38px;
+            height: 34px;
+            border: none;
+            border-radius: 4px;
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 100ms ease, outline 100ms ease;
+        }
+
+        .matrix-cell-btn:hover {
+            transform: scale(1.08);
+            outline: 2px solid var(--ink);
+            z-index: 5;
+            position: relative;
+        }
+
+        /* Slide-over Document Drawer */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(2px);
+            z-index: 60;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 180ms ease;
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .document-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: min(540px, 100vw);
+            background: #ffffff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            z-index: 70;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .document-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--line);
+            background: #fafcff;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .drawer-header h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .drawer-header p {
+            font-size: 11.5px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .drawer-close-btn {
+            background: transparent;
+            border: 1px solid var(--line-strong);
+            border-radius: 6px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--muted);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 120ms ease;
+        }
+
+        .drawer-close-btn:hover {
+            color: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .drawer-search-bar {
+            padding: 10px 20px;
+            border-bottom: 1px solid var(--line);
+            background: #ffffff;
+        }
+
+        .drawer-search-input {
+            width: 100%;
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: 6px;
+            font-size: 12.5px;
+            outline: none;
+        }
+
+        .drawer-search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--focus-ring);
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Circular Cards in Drawer */
+        .circular-card {
+            padding: 13px 15px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #ffffff;
+            transition: all 120ms ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .circular-card:hover {
+            border-color: #94a3b8;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .card-top-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .card-cno {
+            font-family: var(--mono);
+            font-weight: 600;
+            color: var(--ink-2);
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.45;
+            color: var(--ink);
+        }
+
+        .card-tags {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tag-pill {
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .tag-policy { background: #ecfdf5; color: #047857; }
+        .tag-admin { background: #eef2ff; color: #4338ca; }
+        .tag-doctype { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+        .tag-division { background: #f1f5f9; color: var(--ink-2); font-weight: 600; }
+        .tag-domain { background: #f8fafc; color: var(--muted); border: 1px solid var(--line); }
+        .tag-lang-both { background: #fef3c7; color: #92400e; }
+        .tag-lang-single { background: #f8fafc; color: var(--muted); border: 1px solid var(--line); }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .card-read-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 5px;
+            border: 1px solid var(--accent);
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 120ms ease;
+        }
+
+        .card-read-btn:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        .card-pdf-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 4px 8px;
+            border-radius: 5px;
+            border: 1px solid var(--line-strong);
+            background: #f8fafc;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .card-pdf-link:hover {
+            color: var(--ink);
+            background: #ffffff;
+        }
+
+        /* Tooltip */
+        .explorer-tooltip {
+            position: absolute;
+            pointer-events: none;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 100ms ease;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 960px) {
+            .network-grid {
+                grid-template-columns: 1fr;
+            }
+            .network-sidebar {
+                max-height: 320px;
+                border-top: 1px solid var(--line);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-nav { padding: 10px 16px; }
+            .controls-bar { padding: 10px 16px; flex-direction: column; align-items: stretch; }
+            .workspace { padding: 12px 14px; }
+            .document-drawer { width: 100vw; }
+            .milestone-cards-grid { grid-template-columns: 1fr; }
+            .chart-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Site Header -->
+    <header class="site-nav">
+        <a class="site-brand" href="explore.html">
+            <div class="brand-seal">EPFO</div>
+            <div class="brand-text">
+                <h1>Circular Archive · Policy Intelligence Hub</h1>
+                <p>Policy Evolution, Cross-Domain Network & 18-Year Milestones (2009–2027)</p>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-btn nav-btn-secondary" title="Search all 9,500+ circulars in text ledger">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>Search Ledger</span>
+            </a>
+            <a href="map.html" class="nav-btn nav-btn-secondary" title="Manual of Accounting Procedure with linked circulars">
+                <span>Accounting Manual</span>
+            </a>
+            <a href="graph-demo.html" class="nav-btn nav-btn-secondary" title="Dedicated network view">
+                <span>Standalone Graph</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Global Controls & Filters Bar -->
+    <div class="controls-bar">
+        <div class="tab-switcher" role="tablist" aria-label="View selection">
+            <button type="button" id="tabAtlas" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelAtlas">
+                <span>📊</span> Policy Atlas
+            </button>
+            <button type="button" id="tabNetwork" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelNetwork">
+                <span>🕸️</span> Policy Network
+            </button>
+            <button type="button" id="tabMilestones" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelMilestones">
+                <span>🏛️</span> Milestone Chronicle
+            </button>
+            <button type="button" id="tabMatrix" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelMatrix">
+                <span>📅</span> Division Matrix
+            </button>
+            <button type="button" id="tabChanges" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelChanges">
+                Policy Changes
+            </button>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-controls">
+            <!-- Signal vs Noise Filter -->
+            <div class="signal-switch" role="group" aria-label="Signal tier filter">
+                <button type="button" id="tierAll" class="signal-btn" data-tier="all" title="View all 9,534 circulars">
+                    All (9,534)
+                </button>
+                <button type="button" id="tierPolicy" class="signal-btn active" data-tier="policy" title="Filter to public policy, schemes & member welfare">
+                    ★ Public Policy (~3,600)
+                </button>
+                <button type="button" id="tierAdmin" class="signal-btn" data-tier="admin" title="Filter to internal cadre, transfers & exams">
+                    Internal Admin (~5,900)
+                </button>
+            </div>
+
+            <!-- Financial Year Dropdown -->
+            <select id="yearFilterSelect" class="filter-select" aria-label="Filter by financial year">
+                <option value="">All Financial Years (2009–2027)</option>
+            </select>
+
+            <!-- Division Dropdown -->
+            <select id="divisionFilterSelect" class="filter-select" aria-label="Filter by originating division">
+                <option value="">All Divisions / Wings</option>
+            </select>
+
+            <!-- Document Type Dropdown -->
+            <select id="docTypeFilterSelect" class="filter-select" aria-label="Filter by document type">
+                <option value="">All Document Types</option>
+            </select>
+        </div>
+
+        <!-- Live Metrics Counter Pills -->
+        <div class="stats-pills">
+            <span class="stat-pill"><b id="statVisibleDocs">3,597</b> Circulars</span>
+            <span class="stat-pill"><b id="statVisibleDomains">13</b> Domains</span>
+            <span class="stat-pill"><b id="statBilingualPct">42%</b> Bilingual</span>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+
+        <!-- VIEW 1: POLICY ATLAS (TREEMAP) -->
+        <section id="panelAtlas" class="view-panel active" role="tabpanel" aria-labelledby="tabAtlas">
+            <nav id="breadcrumbNav" class="breadcrumb-bar" aria-label="Topic hierarchy">
+                <button type="button" class="breadcrumb-item current" data-id="root">All EPFO Circular Topics</button>
+            </nav>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <h2 id="atlasTitle">Policy Domain Treemap</h2>
+                        <p id="atlasSubtitle">Box size reflects circular volume. Click any colored block to zoom into subtopics; click a subtopic to open circulars.</p>
+                    </div>
+                </div>
+                <div class="chart-svg-container" id="treemapContainer">
+                    <!-- Treemap SVG injected by explore.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: POLICY NETWORK (D3 FORCE GRAPH) -->
+        <section id="panelNetwork" class="view-panel" role="tabpanel" aria-labelledby="tabNetwork">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <h2>Cross-Domain Relationship & Statutory Network</h2>
+                        <p>Interactive force network of policy domains, statutory hubs (7A/14B, Higher Pension, Exemption), and real shared circulars.</p>
+                    </div>
+                    <div class="filter-controls">
+                        <div class="network-slider-control">
+                            <label for="networkStrengthRange">Min Shared:</label>
+                            <input type="range" id="networkStrengthRange" min="2" max="40" value="4" step="1">
+                            <span id="networkStrengthOutput" class="stat-pill"><b>4+</b></span>
+                        </div>
+                        <select id="networkFocusSelect" class="filter-select">
+                            <option value="">All connected nodes</option>
+                        </select>
+                        <button type="button" id="networkResetBtn" class="nav-btn nav-btn-secondary" style="height:34px;padding:0 10px;">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="network-grid">
+                    <div class="network-canvas-wrap" id="networkContainer">
+                        <!-- SVG injected by explore.js -->
+                    </div>
+                    <aside class="network-sidebar" id="networkSidebar">
+                        <div class="sidebar-placeholder">
+                            Select any topic node to view its strongest relationships, or select a link line to inspect the shared circulars connecting them.
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: MILESTONE CHRONICLE (POLICY TIMELINE) -->
+        <section id="panelMilestones" class="view-panel" role="tabpanel" aria-labelledby="tabMilestones">
+            <div class="chart-card" style="min-height: auto;">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <h2>18-Year EPFO Policy Milestone Chronicle (2009–2027)</h2>
+                        <p>Chronological journey of landmark reforms, emergency COVID relief, the Higher Pension watershed, and CITES 2.0 modernization.</p>
+                    </div>
+                </div>
+                <div class="milestones-shell">
+                    <!-- Era quick jump buttons -->
+                    <div class="era-pills-bar" id="eraButtonsBar">
+                        <!-- Populated by explore.js -->
+                    </div>
+                    <!-- Timeline sections -->
+                    <div id="milestonesContainer" style="display:flex;flex-direction:column;gap:18px;">
+                        <!-- Injected by explore.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: DIVISION MATRIX (HEATMAP) -->
+        <section id="panelMatrix" class="view-panel" role="tabpanel" aria-labelledby="tabMatrix">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <h2>Operational Wings & Issuing Division Heatmap (2009–2027)</h2>
+                        <p>Publication volume and institutional focus across 18 financial years. Click any cell to inspect matching circulars.</p>
+                    </div>
+                </div>
+                <div class="matrix-table-wrap" id="matrixContainer">
+                    <!-- Table matrix injected by explore.js -->
+                </div>
+            </div>
+        </section>
+
+        <section id="panelChanges" class="view-panel" role="tabpanel" aria-labelledby="tabChanges">
+            <div class="policy-changes">
+                <header class="policy-changes-heading">
+                    <h2 id="policyChangesTitle">Online claim filing and verification</h2>
+                    <p id="policyChangesScope"></p>
+                </header>
+                <p id="policyChangesStatus" role="status">Loading the timeline…</p>
+                <button type="button" id="policyChangesRetry" class="nav-btn nav-btn-secondary" hidden>Retry timeline</button>
+                <div id="policyChangesContent" class="policy-changes-grid" hidden>
+                    <ol id="policyChangesSteps" class="policy-changes-steps" aria-label="Circulars in issue-date order"></ol>
+                    <article id="policyChangesEvidence" class="policy-evidence" aria-labelledby="policyEvidenceTitle"></article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Slide-Over Document Drawer -->
+    <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+    <aside id="documentDrawer" class="document-drawer" aria-labelledby="drawerTitle" aria-hidden="true">
+        <header class="drawer-header">
+            <div>
+                <h3 id="drawerTitle">Matching Circulars</h3>
+                <p id="drawerSubtitle">Loading records...</p>
+            </div>
+            <button type="button" id="drawerCloseBtn" class="drawer-close-btn" aria-label="Close document drawer">✕</button>
+        </header>
+        <div class="drawer-search-bar">
+            <input type="search" id="drawerSearchInput" class="drawer-search-input" placeholder="Search within these circulars (title, circular no, date)...">
+        </div>
+        <div class="drawer-body" id="drawerList">
+            <!-- Cards rendered by explore.js -->
+        </div>
+    </aside>
+
+    <!-- Floating Tooltip -->
+    <div id="explorerTooltip" class="explorer-tooltip" role="tooltip"></div>
+
+    <!-- Hub Script -->
+    <script src="explorer-data.js"></script>
+    <script src="explore.js?v=policy-changes"></script>
+    <script src="source-status.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "topic": "online-claims",
+  "title": "EPFO online claim filing and verification",
+  "scope": "Historical pilot covering the August 2017 claims SOP and the February to May 2018 filing and verification instructions.",
+  "documents": [
+    {
+      "id": "10800",
+      "title": "Claim settlement procedure issued",
+      "reference": "Manual/Amendment/2011/Pt./10800",
+      "issued_on": "2017-08-24",
+      "effective_on": null,
+      "summary": "EPFO issued a standard operating procedure for claim settlement. The cover circular says the SOP takes precedence where it conflicts with the Manual of Accounting Procedure.",
+      "evidence": {
+        "page": 1,
+        "provision": "Paragraph 2",
+        "official_pdf": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/Manual_SOP_ClaimSettlement_10800.pdf#page=1",
+        "reading_url": "https://abcaus.in/wp-content/uploads/2017/08/Manual_SOP_ClaimSettlement_10800.pdf#page=1",
+        "reading_source": "EPFO circular facsimile hosted by ABCAUS"
+      }
+    },
+    {
+      "id": "20514",
+      "title": "Online filing required above claim thresholds",
+      "reference": "WSU/17(1)2017/Frauds/20514",
+      "issued_on": "2018-02-27",
+      "effective_on": null,
+      "summary": "EPFO directed online-only filing for PF claims exceeding ₹10 lakh and EPS withdrawal claims exceeding ₹5 lakh, with the bank account seeded and verified before settlement.",
+      "evidence": {
+        "page": 1,
+        "provision": "Opening substantive paragraph",
+        "official_pdf": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/WSU_OnlineModeSettlement_20514.pdf#page=1",
+        "reading_url": "https://indiaemployerforum.wordpress.com/wp-content/uploads/2018/03/notification-on-mandatory-submission-of-claims-through-online.pdf#page=1",
+        "reading_source": "EPFO circular facsimile on page 1 of a compilation hosted by India Employer Forum"
+      }
+    },
+    {
+      "id": "1276",
+      "title": "Online-only filing put on hold",
+      "reference": "WSU/17(4)2015/F/Part/1276",
+      "issued_on": "2018-04-13",
+      "effective_on": null,
+      "summary": "EPFO put the online-only requirement on hold and directed offices to accept offline claims. It also directed that online claims be sent to employers for verification before settlement, with a three-day response period.",
+      "evidence": {
+        "page": 1,
+        "provision": "Paragraphs 2–3",
+        "official_pdf": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/WSU_OnlineClaims_1276.pdf#page=1",
+        "reading_url": "https://www.simadnh.org/images/userFiles/contents/pdf/Submission-of-claims-through-online-mode-in-case-of-settlement.pdf#page=1",
+        "reading_source": "EPFO circular facsimile hosted by the Silvassa Industries and Manufacturers Association"
+      }
+    },
+    {
+      "id": "3222",
+      "title": "Employer verification put on hold",
+      "reference": "WSU/17(4)2015/Frauds/part-I/3222",
+      "issued_on": "2018-05-14",
+      "effective_on": null,
+      "summary": "EPFO clarified that paragraph 3 of the April circular would remain on hold until the required software functionality was developed. The May circular identifies paragraph 3 specifically.",
+      "evidence": {
+        "page": 1,
+        "provision": "References (a)–(b) and paragraph 2",
+        "official_pdf": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/WSU_OnlineClaims_3222.pdf#page=1",
+        "reading_url": "https://gauravmeena0708.github.io/pf-circular/?fy=2018-2019&doc=WSU_OnlineClaims_3222.pdf",
+        "reading_source": "Archive OCR of the original one-page EPFO PDF, corroborated against a cached copy of the official PDF"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "1276",
+      "to": "20514",
+      "type": "holds_in_abeyance",
+      "to_provision": "Online-only filing requirement",
+      "source_page": 1,
+      "source_provision": "Paragraph 2"
+    },
+    {
+      "from": "3222",
+      "to": "1276",
+      "type": "holds_in_abeyance",
+      "to_provision": "Paragraph 3, employer verification of online claims",
+      "source_page": 1,
+      "source_provision": "Paragraph 2",
+      "condition": "Until the required software functionality was developed"
+    },
+    {
+      "from": "3222",
+      "to": "20514",
+      "type": "cites",
+      "source_page": 1,
+      "source_provision": "Reference (a)"
+    }
+  ]
+}

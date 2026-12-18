@@ -109,3 +109,10 @@ def test_same_file_name_in_another_upload_folder_is_a_different_circular(tmp_pat
     importer.run_import(str(tmp_path))
     # The new-site link is indexed although "161.pdf" is already held; the retired-site name match is skipped.
     assert {m['english_pdf_link'] for m in saved} == {NEWER}
+
+
+def test_bilingual_records_queue_each_unread_url_once(tmp_path):
+    root = workspace(tmp_path, [dict(record(NEW), hindi_pdf_link=NEWER)], recorded=[NEW])
+    waiting = job.pending(root)
+    assert len(waiting) == 1
+    assert waiting[0]['english_pdf_link'] is None and waiting[0]['hindi_pdf_link'] == NEWER

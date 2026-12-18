@@ -3,7 +3,7 @@
 The issuer lists circulars at https://www.epfo.gov.in/circulars/ (also served at
 https://pmvbry.epfindia.gov.in/circulars/). The page carries every listed circular in
 its HTML, but only part of the archive, so this script merges: existing records are
-never removed or rewritten, and only circulars that are not already held are added.
+preserved, and an explicitly labelled Hindi copy can fill a missing link.
 
     python fetch.py --dry-run          # show what would be added
     python fetch.py                    # update circular-data.json
@@ -84,8 +84,8 @@ def parse_listing(page_html):
         entries.append(
             {
                 "title": " ".join(heading.get_text(" ", strip=True).split()),
-                "division": meta[0] if meta else "",
-                "date": _date(meta[1]) if len(meta) > 1 else "",
+                "division": next((v for v in meta if v and not re.fullmatch(DATE, v)), ""),
+                "date": next((_date(v) for v in meta if _date(v)), ""),
                 "url": link["href"].strip() if link else "",
             }
         )
@@ -103,14 +103,15 @@ def to_record(entry):
         match = LETTER_DATE.search(title)
         if match:
             title_date = _date(match.group("date"))
+    hindi = bool(re.search(r"\(\s*Hindi\s*\)", title, re.I))
     return {
         "serial_no": "",
         "title": title,
         "circular_no": circular_no,
         # The letter's own date is preferred; the listing date is the upload date when they differ.
         "date": title_date or entry["date"],
-        "hindi_pdf_link": None,
-        "english_pdf_link": entry["url"],
+        "hindi_pdf_link": entry["url"] if hindi else None,
+        "english_pdf_link": None if hindi else entry["url"],
         "division": entry["division"],
     }
 
@@ -153,11 +154,19 @@ def _file_key(url):
 
 
 def merge(existing, listed):
-    """Return (records, added): existing records unchanged, unseen circulars first."""
-    titles, files = set(), set()
+    """Return (records, added): preserve historical records and fill missing Hindi links."""
+    existing = list(existing)
+    titles, files, urls = set(), set(), set()
+    references = set()
+    by_title = {}
+    for i, item in enumerate(existing):
+        by_title.setdefault(_normalise(item["title"]), []).append(i)
     for record in existing:
         titles |= _title_keys(record.get("title", ""))
+        if record.get("date") and record.get("circular_no"):
+            references.add((_normalise(record["circular_no"]), record["date"]))
         for field in ("english_pdf_link", "hindi_pdf_link"):
+            urls.add(record.get(field))
             key = _file_key(record.get(field))
             if key:
                 files.add(key)
@@ -165,10 +174,29 @@ def merge(existing, listed):
     for entry in listed:
         if not _is_pdf_link(entry["url"]):
             continue
+        if entry["url"] in urls:
+            continue
+        record = to_record(entry)
+        urls.add(entry["url"])
+        if record["hindi_pdf_link"]:
+            base = re.sub(r"\(\s*Hindi\s*\)", "", entry["title"], flags=re.I)
+            matches = by_title.get(_normalise(base), [])
+            if len(matches) == 1 and not existing[matches[0]].get("hindi_pdf_link"):
+                i = matches[0]
+                existing[i] = dict(existing[i], hindi_pdf_link=entry["url"])
+            else:
+                added.append(record)
+            continue
         title_keys, file_key = _title_keys(entry["title"]), _file_key(entry["url"])
         if title_keys & titles or (file_key and file_key in files):
             continue
-        added.append(to_record(entry))
+        reference = (_normalise(record["circular_no"]), record["date"])
+        if reference in references:
+            # One number can cover multiple distinct orders. Flag rather than collapse them.
+            print(f"Review shared reference {record['circular_no']} on {record['date']}: {entry['url']}")
+        if all(reference):
+            references.add(reference)
+        added.append(record)
         titles |= title_keys
         if file_key:
             files.add(file_key)
@@ -182,6 +210,9 @@ def download_listing():
             response = requests.get(url, headers=HEADERS, timeout=60)
             response.raise_for_status()
             response.encoding = "utf-8"
+            if len(parse_listing(response.text)) < MIN_EXPECTED_ENTRIES:
+                last_error = "Incomplete listing"
+                continue
             return response.text, url
         except requests.exceptions.RequestException as error:
             print(f"  Could not read {url}: {error}")
@@ -203,8 +234,10 @@ def fetch_circular_metadata(html_path=None, data_file=CIRCULAR_DATA_FILE, dry_ru
     records, added = merge(existing, listed)
     print(f"{len(existing)} circulars already held; {len(added)} new")
     for record in added:
-        print(f"  + {record['date'] or 'undated'} | {record['title'][:110]} | {record['english_pdf_link']}")
-    if added and not dry_run:
+        print(
+            f"  + {record['date'] or 'undated'} | {record['title'][:110]} | {record['english_pdf_link'] or record['hindi_pdf_link']}"
+        )
+    if records != existing and not dry_run:
         save_json_file(records, data_file)
     return added
 

@@ -10,9 +10,17 @@ pinned: false
 
 # EPFO Institutional Knowledge & Policy Research System
 
-An intelligent Retrieval-Augmented Generation (RAG) system for querying **about 8,900 Employees' Provident Fund Organisation (EPFO) circulars (2006–2026)** and **16 official statutory manuals, schemes, and acts** (123,756 indexed passages, searchable in English and Hindi), with **31 curated, dated policy histories**.
+An intelligent Retrieval-Augmented Generation (RAG) system for querying **about 8,900 Employees' Provident Fund Organisation (EPFO) circulars (2006–2026)** and **16 official statutory manuals, schemes, and acts** (124,697 indexed passages, searchable in English and Hindi), with **31 curated, dated policy histories**.
 
 ---
+
+## Circular archive and research workspace
+
+[Browse the archive](https://gauravmeena0708.github.io/pf-circulars/) or
+[open the research assistant](https://huggingface.co/spaces/gauravmeena0708/epfo-circulars).
+Both use `circular-data.json`. The static site includes keyword search, topic exploration,
+manual paragraphs and links to circulars. See [the archive build guide](archive/README.md)
+for local preview, MCP tests and deployment order.
 
 ## React research and office workspace
 
@@ -152,9 +160,9 @@ python -m epfo.policy_history --policy-name jd --as-of 2025-01-16 --query "close
 
 | Corpus | Scope | Passages |
 | :--- | :--- | :--- |
-| **EPFO Circulars Archive** | 2006 – 2026 (about 8,900 circular PDFs), including the mapped pages of curated policy documents | **111,057** |
+| **EPFO Circulars Archive** | 2006 – 2026 (about 8,900 circular PDFs), including the mapped pages of curated policy documents | **114,178** |
 | **Statutory Manuals & Schemes** | 16 Manuals (Acts, MAP Parts I-IV, SOPs) | **10,519** |
-| **Total Knowledge Base** | **Full EPFO Policy & Procedural Corpus** | **121,576** |
+| **Total Knowledge Base** | **Full EPFO Policy & Procedural Corpus** | **124,697** |
 
 Counts as of 16 December 2026, after the missing later pages of 3,629 circulars were added. The circular listing in `circular-data.json` holds 9,478 entries, the latest dated 14 May 2026.
 

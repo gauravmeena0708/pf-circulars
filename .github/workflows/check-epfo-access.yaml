@@ -1,0 +1,40 @@
+name: Check EPFO access
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests beautifulsoup4
+      - name: Read the listing and verify a sample PDF signature
+        run: |
+          python - <<'PY'
+          from urllib.parse import urlparse
+          import requests
+          from scripts import fetch
+
+          html, host = fetch.download_listing()
+          rows = fetch.parse_listing(html)
+          print(host, len(rows), "entries")
+          for row in rows:
+              url = row["url"]
+              parsed = urlparse(url)
+              if parsed.scheme != "https" or parsed.hostname not in {
+                  "pmvbry-cdn.epfindia.gov.in", "www.epfo.gov.in", "pmvbry.epfindia.gov.in"
+              } or not parsed.path.lower().endswith(".pdf"):
+                  continue
+              with requests.get(url, headers=fetch.HEADERS, timeout=45, stream=True, allow_redirects=False) as response:
+                  print(url, response.status_code)
+                  response.raise_for_status()
+                  if response.raw.read(5, decode_content=True) != b"%PDF-":
+                      raise SystemExit("Unexpected response instead of a PDF")
+              break
+          else:
+              raise SystemExit("No PDF on a recognised host")
+          PY

@@ -1,0 +1,267 @@
+"""Build the GitHub Pages site from the shared catalogue and OCR records."""
+
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+import unicodedata
+from collections import defaultdict
+from contextlib import chdir
+from datetime import datetime
+from pathlib import Path
+
+from scripts.archive_topics import run_classification
+
+ROOT = Path(__file__).resolve().parents[1]
+SEARCH_INDEX_VERSION = 2
+
+
+def load_json_file(path):
+    return json.loads(Path(path).read_bytes()) if Path(path).exists() else {}
+
+
+def save_compact_json_file(data, path):
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+
+
+def tokenize_for_search(value):
+    """Returns normalized Unicode word tokens shared by the static search index."""
+    normalized = unicodedata.normalize('NFKC', html.unescape(str(value or ''))).casefold()
+    tokens = []
+    current = []
+
+    for character in normalized:
+        if unicodedata.category(character)[0] in {'L', 'M', 'N'}:
+            current.append(character)
+        elif current:
+            token = ''.join(current)
+            if len(token) >= 2:
+                tokens.append(token)
+            current = []
+
+    if current:
+        token = ''.join(current)
+        if len(token) >= 2:
+            tokens.append(token)
+
+    return tokens
+
+
+def posting_bucket(token):
+    """Maps a token to a safe, cacheable GitHub Pages filename bucket."""
+    first = token[0] if token else ''
+    return first if first in 'abcdefghijklmnopqrstuvwxyz0123456789' else 'other'
+
+
+def circular_dedupe_key(circular):
+    """
+    Returns a stable identity key for a circular so the same underlying PDF
+    scraped into two year buckets (e.g. a dated financial year and the
+    'Old Circulars' fallback bucket) is only indexed once. Includes the PDF
+    basename because EPFO issues batches of genuinely distinct circulars
+    sharing one file number and date (e.g. one flood-relief circular number
+    sent as 9 different zonal-office PDFs on the same day) — (circular_no,
+    date) alone is not a safe identity key; only an identical file should
+    collapse two rows.
+    """
+    circular_no = re.sub(r'\s+', ' ', (circular.get('circular_no') or '').strip().lower())
+    date = (circular.get('date') or '').strip()
+    url = circular.get('english_pdf_link') or circular.get('hindi_pdf_link') or ''
+    basename = url if '/wp-content/' in url else url.rsplit('/', 1)[-1].lower()
+    if circular_no:
+        return (circular_no, date, basename)
+    title = re.sub(r'\s+', ' ', (circular.get('title') or '').strip().lower())
+    return (title, date, basename)
+
+
+def build_static_search_index():
+    """
+    Builds the compact, all-years search assets used by the GitHub Pages UI.
+
+    The catalog contains only display metadata. Full OCR text stays in the
+    existing year files, while token-to-document postings are split by first
+    character so ordinary searches download only the buckets they need.
+    """
+    metadata = load_json_file('data/metadata.json') or {}
+    years = metadata.get('years', [])
+    if not years:
+        print("No metadata found. Run fetch first.")
+        return
+
+    documents = []
+    postings = defaultdict(list)
+    documents_with_text = 0
+    seen_keys = {}
+    duplicates = []
+
+    for year in years:
+        circulars = load_json_file(f'data/circulars-{year}.json') or []
+        indexed_data = load_json_file(f'data/index-{year}.json') or {}
+
+        for circular in circulars:
+            dedupe_key = circular_dedupe_key(circular)
+            if dedupe_key in seen_keys:
+                duplicates.append(
+                    {
+                        'title': circular.get('title'),
+                        'circular_no': circular.get('circular_no'),
+                        'kept_year': seen_keys[dedupe_key],
+                        'dropped_year': year,
+                        'dropped_url': circular.get('english_pdf_link') or circular.get('hindi_pdf_link'),
+                    }
+                )
+                continue
+            seen_keys[dedupe_key] = year
+
+            english_link = circular.get('english_pdf_link')
+            hindi_link = circular.get('hindi_pdf_link')
+            ocr_link = None
+            if english_link and english_link in indexed_data:
+                ocr_link = english_link
+            elif hindi_link and hindi_link in indexed_data:
+                ocr_link = hindi_link
+
+            ocr_record = indexed_data.get(ocr_link, {}) if ocr_link else {}
+            ocr_content = ocr_record.get('ocr_content', '') or ''
+            if not ocr_content.strip() or ocr_content.startswith('OCR_ERROR:') or ocr_record.get('method') == 'failed':
+                ocr_content = ''
+                ocr_link = None
+            # Guard the comparisons: without this, a missing OCR link and a
+            # missing English link compare equal (None == None) and incorrectly
+            # mark the document as having an English reproduction.
+            ocr_source = (
+                1 if ocr_link and ocr_link == english_link else (2 if ocr_link and ocr_link == hindi_link else 0)
+            )
+
+            document_id = len(documents)
+            documents.append(
+                [
+                    circular.get('serial_no'),
+                    circular.get('title'),
+                    circular.get('circular_no'),
+                    circular.get('date'),
+                    hindi_link,
+                    english_link,
+                    year,
+                    ocr_source,
+                    circular.get('division') or 'Head Office',
+                    circular.get('sub_division') or '',
+                    circular.get('doc_type') or 'Circular',
+                    circular.get('addl_link') or None,
+                    circular.get('addl_link_title') or None,
+                ]
+            )
+
+            searchable_parts = [
+                circular.get('title'),
+                circular.get('circular_no'),
+                circular.get('date'),
+                circular.get('division') or 'Head Office',
+                circular.get('doc_type') or 'Circular',
+                ocr_content,
+            ]
+            document_tokens = set()
+            for part in searchable_parts:
+                document_tokens.update(tokenize_for_search(part))
+
+            for token in sorted(document_tokens):
+                postings[token].append(document_id)
+
+            if ocr_link:
+                documents_with_text += 1
+
+    output_directory = os.path.join('data', 'search')
+    os.makedirs(output_directory, exist_ok=True)
+
+    bucket_contents = defaultdict(dict)
+    for token in sorted(postings):
+        bucket_contents[posting_bucket(token)][token] = postings[token]
+
+    buckets = sorted(bucket_contents)
+    digest = hashlib.sha256(json.dumps(documents, ensure_ascii=False).encode('utf-8'))
+    for token in sorted(postings):
+        digest.update(json.dumps([token, postings[token]], ensure_ascii=False).encode('utf-8'))
+    build_id = digest.hexdigest()
+    manifest = {
+        'version': SEARCH_INDEX_VERSION,
+        'build_id': build_id,
+        'years': years,
+        'document_count': len(documents),
+        'documents_with_text': documents_with_text,
+        'buckets': buckets,
+    }
+    catalog = {
+        'version': SEARCH_INDEX_VERSION,
+        'build_id': build_id,
+        'documents': documents,
+    }
+
+    save_compact_json_file(catalog, os.path.join(output_directory, 'catalog.json'))
+    for bucket in buckets:
+        save_compact_json_file(
+            bucket_contents[bucket],
+            os.path.join(output_directory, f'postings-{bucket}.json'),
+        )
+
+    if duplicates:
+        save_compact_json_file(duplicates, os.path.join(output_directory, 'duplicates.json'))
+        print(f"Removed {len(duplicates)} duplicate circular(s) also listed under another year bucket.")
+
+    print(
+        f"Built static search index for {len(documents)} documents "
+        f"({documents_with_text} with reproduced text, {len(buckets)} buckets)."
+    )
+
+    run_classification()
+    save_compact_json_file(manifest, os.path.join(output_directory, 'manifest.json'))
+
+
+def year_for(record):
+    if record.get('financial_year'):
+        return record['financial_year']
+    try:
+        date = datetime.strptime(record['date'], '%d/%m/%Y')
+    except (ValueError, TypeError, KeyError):
+        return 'Unknown'
+    start = date.year - int(date.month < 4)
+    return f'{start}-{start + 1}'
+
+
+def build():
+    source = ROOT / 'archive'
+    target = ROOT / '_site'
+    target.mkdir(exist_ok=True)
+    with chdir(target):
+        for pattern in ('*.html', '*.js'):
+            for path in source.glob(pattern):
+                shutil.copy(path, '.')
+        shutil.copytree(source / 'data', 'data', dirs_exist_ok=True)
+        records = json.loads((ROOT / 'circular-data.json').read_bytes())
+        save_compact_json_file({'available': None}, 'data/source-status.json')
+        texts = {}
+        for folder in (source / 'data', ROOT / 'ocr_updates'):
+            for path in sorted(folder.glob('index-*.json')):
+                texts.update(load_json_file(path))
+        years = defaultdict(list)
+        for record in records:
+            years[year_for(record)].append(record)
+        for year, rows in years.items():
+            rows.sort(key=lambda row: '-'.join((row.get('date') or '').split('/')[::-1]), reverse=True)
+            save_compact_json_file(rows, f'data/circulars-{year}.json')
+            index = load_json_file(source / 'data' / f'index-{year}.json')
+            for row in rows:
+                for field in ('english_pdf_link', 'hindi_pdf_link'):
+                    url = row.get(field)
+                    if url in texts:
+                        index[url] = texts[url]
+            save_compact_json_file(index, f'data/index-{year}.json')
+        save_compact_json_file(
+            {'years': sorted(years, key=lambda y: '' if y == 'Unknown' else y, reverse=True)}, 'data/metadata.json'
+        )
+        build_static_search_index()
+
+
+if __name__ == '__main__':
+    build()

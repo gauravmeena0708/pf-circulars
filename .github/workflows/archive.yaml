@@ -1,0 +1,53 @@
+name: Circular archive
+on:
+  push:
+    branches: [main]
+    paths:
+      - archive/**
+      - mcp/**
+      - scripts/build_archive.py
+      - scripts/archive_topics.py
+      - circular-data.json
+      - ocr_updates/**
+      - .github/workflows/archive.yaml
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m scripts.build_archive
+      - run: |
+          cd _site
+          node ../archive/tests/test_explorer.js
+          node ../archive/tests/test_map_page.js
+      - run: npm --prefix mcp ci
+      - run: npm --prefix mcp run type-check
+      - run: npm --prefix mcp test
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment: github-pages
+    concurrency: pages
+    steps:
+      - uses: actions/deploy-pages@v4

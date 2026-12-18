@@ -228,7 +228,7 @@ export function Topbar({ page, menu, setMenu }) {
           {tr("RESEARCH & OFFICE WORKSPACE")}
         </span>
         <a
-          href="https://www.epfo.gov.in/circulars"
+          href="https://gauravmeena0708.github.io/pf-circulars/"
           target="_blank"
           rel="noreferrer"
         >

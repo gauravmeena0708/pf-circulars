@@ -1,0 +1,41 @@
+# Circular archive
+
+Migrated from [pf-circular at a692839](https://github.com/gauravmeena0708/pf-circular/tree/a692839).
+That repository retains the original history. Keep its existing Pages site online for old links.
+
+Run these commands from the repository root with Python 3.11+ and Node 24.
+
+```sh
+python scripts/update_circulars.py --check
+python -m scripts.build_archive
+npm --prefix mcp ci
+npm --prefix mcp run type-check
+npm --prefix mcp test
+python -m http.server 8080 --directory _site --bind 127.0.0.1
+```
+
+The local updater reads EPFO's current listing. It retains historical URLs, and checks the
+alternate host if the primary listing is unavailable or incomplete. Review candidate dates,
+shared references and newly attached language copies before publishing. The listing can omit
+dates and divisions. A listing date alone does not establish when a rule took effect.
+
+The Pages build reads the root catalogue and historical OCR in `archive/data/index-*.json`.
+New page texts come from `ocr_updates`. The build regenerates search postings and topic
+assignments together. The historical OCR can be partial. The manual bundle comes from
+`pf-manuals/tools/build_bundle.py` and includes machine-read links and known gaps.
+Only public archive assets belong under `archive/data`. The workflow publishes only `_site`.
+
+## Deployment
+
+1. Set GitHub Pages to GitHub Actions for pf-circulars. Run the archive workflow on main.
+2. Verify index.html, explore.html, map.html and data/search/manifest.json at the new Pages URL.
+3. Only then redeploy the existing MCP worker from mcp/ so its data URLs switch to the new site.
+4. Preserve the old site for existing bookmarks. Disable duplicate ingestion there after cutover.
+
+The Hugging Face workflow excludes archive, MCP and Pages files. For index changes push the
+LFS commit first, then record that published SHA in the runtime manifest in a follow-up commit.
+Keep issuer fetching local until access from GitHub-hosted runners has been verified.
+
+Use the manual **Check EPFO access** workflow to test a hosted runner without modifying
+the catalogue. Its output identifies the host, listing count and first PDF response.
+A successful run only verifies that runner at that time.

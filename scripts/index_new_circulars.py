@@ -54,10 +54,11 @@ def pending(root=ROOT):
     done = recorded_urls(root / 'ocr_updates')
     waiting, seen = [], set()
     for record in reversed(records):
-        url = (record.get('english_pdf_link') or '').strip()
-        if _is_new_site_pdf(url) and url not in done and url not in seen:
-            waiting.append(record)
-            seen.add(url)
+        for field in ('english_pdf_link', 'hindi_pdf_link'):
+            url = (record.get(field) or '').strip()
+            if _is_new_site_pdf(url) and url not in done and url not in seen:
+                waiting.append(record if field == 'english_pdf_link' else dict(record, english_pdf_link=None))
+                seen.add(url)
     return waiting
 
 
@@ -88,22 +89,28 @@ def _reader(max_pages, dpi):
 
     def read(path, title):
         # The Hindi model adds noise to English scans, so use it only for Hindi-titled circulars.
-        hindi = any('\u0900' <= ch <= '\u097f' for ch in title or '')
+        hindi = '(hindi)' in (title or '').lower() or any('\u0900' <= ch <= '\u097f' for ch in title or '')
         return ocr_local_circulars.read_pdf(path, max_pages, dpi, 'eng+hin' if hindi else 'eng')
 
     return read
 
 
-def read_circulars(records, download=download_pdf, read=None, max_pages=30, dpi=250):
+def read_circulars(records, download=download_pdf, read=None, max_pages=10000, dpi=250):
     """Return ({url: text record}, [(url, reason)]) for the given circular records."""
     read = read or _reader(max_pages, dpi)
     texts, failed = {}, []
     with tempfile.TemporaryDirectory() as folder:
         for number, record in enumerate(records, 1):
-            url = record['english_pdf_link'].strip()
+            url = (record.get('english_pdf_link') or record['hindi_pdf_link']).strip()
             try:
                 path = download(url, os.path.join(folder, f'{number}.pdf'))
                 text = read(path, record.get('title'))
+                if not text.get('ocr_content', '').strip():
+                    raise ValueError('No readable text')
+                if Path(path).is_file():
+                    import hashlib
+
+                    text['sha256'] = hashlib.sha256(Path(path).read_bytes()).hexdigest()
             except Exception as error:
                 # Not recorded, so the circular stays waiting and is tried again next run.
                 print(f'[{number}/{len(records)}] FAILED {url}: {error}', flush=True)
@@ -201,7 +208,7 @@ def main():
     parser.add_argument('--ocr-only', action='store_true', help='Write ocr_updates/ but do not touch the index')
     parser.add_argument('--probe-url', help='Download and read one PDF, then stop without writing anything')
     parser.add_argument('--limit', type=int, default=0, help='Read at most this many circulars (0 = all)')
-    parser.add_argument('--max-pages', type=int, default=30)
+    parser.add_argument('--max-pages', type=int, default=10000)
     parser.add_argument('--dpi', type=int, default=250)
     args = parser.parse_args()
 

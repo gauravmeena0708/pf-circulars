@@ -108,7 +108,7 @@ def test_only_unseen_circulars_with_a_pdf_are_added():
     records, added = fetch.merge(EXISTING, fetch.parse_listing(PAGE))
     assert [record["english_pdf_link"] for record in added] == [CDN + "212.pdf", CDN + "QuarterlyReview_Grievance.pdf"]
     # Existing records keep their content and order, after the new ones.
-    assert records[len(added) :] == EXISTING
+    assert records[len(added) :] == enriched()
     assert records[: len(added)] == added
 
 
@@ -154,4 +154,28 @@ def test_new_circulars_are_written_and_dry_run_writes_nothing(tmp_path, monkeypa
     assert json.loads(data.read_text(encoding="utf-8")) == EXISTING
     fetch.fetch_circular_metadata(html_path=str(page), data_file=str(data))
     saved = json.loads(data.read_text(encoding="utf-8"))
-    assert len(saved) == len(EXISTING) + 2 and saved[2:] == EXISTING
+    assert len(saved) == len(EXISTING) + 2 and saved[2:] == enriched()
+
+
+def enriched():
+    return [*EXISTING[:-1], dict(EXISTING[-1], hindi_pdf_link=CDN + "hindi-copy-of-campaign.pdf")]
+
+
+def test_single_date_and_hindi_only():
+    page = box("Notice (Hindi)", "23/07/2026", "", CDN + "2.pdf").replace('<span class="meta-item"></span>', '')
+    entry = fetch.parse_listing(page)[0]
+    assert entry['date'] == '23/07/2026' and not entry['division']
+    records, _ = fetch.merge([], [entry])
+    assert records[0]['hindi_pdf_link'] == entry['url'] and not records[0]['english_pdf_link']
+    assert fetch.merge(records, [entry]) == (records, [])
+
+
+def test_fallback_when_primary_returns_a_block_page(monkeypatch):
+    from types import SimpleNamespace
+
+    pages = iter(["<html>Access denied</html>", PAGE])
+    monkeypatch.setattr(fetch, "MIN_EXPECTED_ENTRIES", 1)
+    monkeypatch.setattr(
+        fetch.requests, "get", lambda *a, **kw: SimpleNamespace(text=next(pages), raise_for_status=lambda: None)
+    )
+    assert fetch.download_listing() == (PAGE, fetch.LISTING_URLS[1])

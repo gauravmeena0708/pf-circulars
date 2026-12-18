@@ -55,6 +55,8 @@ def load_all_circular_metadata(pf_circular_data_dir):
             with open(main_circular_data_file, encoding='utf-8') as f:
                 items = json.load(f)
                 for item in items:
+                    if item.get("hindi_pdf_link"):
+                        url_to_meta[item["hindi_pdf_link"].strip()] = item
                     link = item.get("english_pdf_link")
                     if link:
                         clean_link = link.strip()
@@ -178,7 +180,8 @@ def run_import(
     skipped_count = 0
     added_circulars_count = 0
 
-    for index_file in index_files:
+    indexed_hashes = set()
+    for index_file in sorted(index_files):
         try:
             with open(index_file, encoding='utf-8') as f:
                 data = json.load(f)
@@ -198,7 +201,14 @@ def run_import(
             # document. The new site reuses names such as "161.pdf" across upload folders, so
             # its links are compared in full.
             name_identifies = "/site_docs/" in pdf_url or not pdf_url.lower().startswith(("http://", "https://"))
+            digest = val.get("sha256")
             if pdf_url in already_indexed or (name_identifies and filename in already_indexed):
+                if digest:
+                    indexed_hashes.add(digest)
+                skipped_count += 1
+                continue
+            if digest and digest in indexed_hashes:
+                logger.info("Duplicate PDF content at %s", pdf_url)
                 skipped_count += 1
                 continue
 
@@ -243,7 +253,9 @@ def run_import(
                         "title": item_meta.get("title"),
                         "circular_no": item_meta.get("circular_no"),
                         "date": item_meta.get("date"),
-                        "english_pdf_link": pdf_url,
+                        "english_pdf_link": item_meta.get("english_pdf_link")
+                        if item_meta.get("hindi_pdf_link") == pdf_url
+                        else pdf_url,
                         "hindi_pdf_link": item_meta.get("hindi_pdf_link"),
                         "division": item_meta.get("division"),
                         "sub_division": item_meta.get("sub_division"),
@@ -252,6 +264,8 @@ def run_import(
                     }
                 )
 
+            if digest:
+                indexed_hashes.add(digest)
             already_indexed.add(pdf_url)
             already_indexed.add(filename)
             added_circulars_count += 1

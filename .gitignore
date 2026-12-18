@@ -12,3 +12,8 @@ policy_data/**/pdfs/
 # Offline circular index (data, rebuilt locally)
 _offline_index/
 *.sqlite
+
+!archive/data/
+!archive/data/**
+_site/
+mcp/node_modules/
