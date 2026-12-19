@@ -41,6 +41,12 @@ def test_registered_paths_and_explicit_followups():
     policies = registered_policies()
     assert {p.id for p in policies} == {
         "jd",
+        "inoperative_accounts",
+        "account_freezing",
+        "establishment_inspection",
+        "employer_dsc",
+        "office_accommodation",
+        "parliament_questions",
         "edli_benefits",
         "eps_withdrawal",
         "nomination_death_claims",

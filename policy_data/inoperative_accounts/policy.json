@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "inoperative_accounts",
+  "reviewed_on": "2026-12-19",
+  "documents": [
+    {
+      "id": "inoperative-2024-02-07",
+      "title": "Transaction-less and inoperative accounts SOP",
+      "circular_no": "WSU/2023/12/Inoperative Accounts in EPF (E-300140)",
+      "issued_on": "2024-02-07",
+      "authority": "EPFO administrative circular / procedure",
+      "source_url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SOP_for_transaction_less_inoperative_accounts.pdf",
+      "source_file": "sources/inoperative-2024-02-07.json",
+      "local_pdf": "pdfs/inoperative-2024-02-07.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "sop_family": "inoperative_accounts",
+      "sop_role": "sop",
+      "stated_version": null,
+      "subject_evidence": {
+        "document_id": "inoperative-2024-02-07",
+        "page_number": 1,
+        "quote": "Sub: Standard Operating Procedure (SOP) for handling Transaction-less\nand Inoperative accounts in EPFO-reg\n\nMadam /Sir,\n\nIn supersession of all the earlier circulars/guidelines/instructions with respect\nto inoperative and transaction-less a"
+      },
+      "notes": "Original cover date, identity and subject visually checked. Enclosed SOP dates and deployment dates remain distinct. OCR body text is not a certified transcription. Current applicability and completeness are not established.",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/SOP_for_transaction_less_inoperative_accounts.pdf"
+    },
+    {
+      "id": "inoperative-2024-08-02",
+      "title": "Transaction-less and inoperative accounts SOP version 2.0",
+      "circular_no": "WSU/2023/12/InoperativeAccountsinEPF/3978",
+      "issued_on": "2024-08-02",
+      "authority": "EPFO administrative circular / procedure",
+      "source_url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_SOP_WSU_02082024-5.pdf",
+      "source_file": "sources/inoperative-2024-08-02.json",
+      "local_pdf": "pdfs/inoperative-2024-08-02.pdf",
+      "verification": "source_checked",
+      "effective_from": "2024-08-02",
+      "effective_date_evidence": {
+        "document_id": "inoperative-2024-08-02",
+        "page_number": 2,
+        "quote": "Effective Date: \nDate of Issue \n \nReview Date:  \nAfter 6 months \n \n \nREAD BY \nNAME \nTITLE \nSIGNATURE \nDATE"
+      },
+      "version_label": "Version 2.0",
+      "source_host_kind": "issuer_hosted",
+      "sop_family": "inoperative_accounts",
+      "sop_role": "sop",
+      "stated_version": "2.0",
+      "subject_evidence": {
+        "document_id": "inoperative-2024-08-02",
+        "page_number": 1,
+        "quote": "Sub: Standard Operating Procedure (SOP) for Transaction-less and\nInoperative accounts in EPFO (version 2.0)- reg.\n\nMadam//Sir,\n\nIn supersession of earlier SOP, the Competent Authority has approved the\nSOP version 2.0 for Transaction-less an"
+      },
+      "notes": "Original cover date, identity and subject visually checked. Enclosed SOP dates and deployment dates remain distinct. OCR body text is not a certified transcription. Current applicability and completeness are not established.",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/Circular_SOP_WSU_02082024.pdf"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "inop-v2-earlier-sop",
+      "source": "inoperative-2024-08-02",
+      "target": "inoperative-2024-02-07",
+      "type": "supersedes",
+      "verification": "target_unverified",
+      "scope": "Earlier SOP is stated generically; exact earlier target remains unverified.",
+      "evidence": {
+        "document_id": "inoperative-2024-08-02",
+        "page_number": 1,
+        "quote": "In supersession of earlier SOP, the Competent Authority has approved the\nSOP version 2.0 for Transaction-less and Inoperative accounts in EPFO,\n\n2. In order to handle Transaction-less and Inoperative accounts , the Field\nOffices should do a stronger due diligence so that, cases of impersonation/ identity\ntheft or otherwise do not occur.\n\n(This issues with the approval of CPFC)\n\nEncl: As Above Vo”\n\nRaman Dhanasekar\nRPFC-I (WSU)\n\nCopy to:\n\n1. OSD to CPFC, FA and CAO, CVO, Director PDUNASS for information please.\n\n2. All ACC(HQ)s Head office, All ACCs Head Office, All RPFCs Head Office for\ninformation please. ~\n\n3. IS Division for development of functionality and further necessary action please"
+      },
+      "effective_from": null,
+      "effective_date_evidence": null
+    }
+  ],
+  "limitations": [
+    "Selected recovered originals only. Issue-date filtering does not establish complete legal applicability.",
+    "Source issue dates were checked on covers. Supersession targets and commencement are not inferred from recency or version labels.",
+    "Original PDFs are held locally with SHA-256 and physical-page text. Public URL byte reproduction was not verified in this batch.",
+    "OCR can lose table cells, names or numbers. Original scans remain necessary for precise operational use.",
+    "Code and scheme changes in 2026 and all later SOPs/amendments are not exhaustively integrated.",
+    "The February SOP states no completed effective-date field. The August document explicitly identifies version 2.0 and date of issue as effective. Its generic earlier-SOP target remains unverified.",
+    "Later 2026 pilot/automation announcements are not proof of complete operative account-settlement instructions."
+  ]
+}

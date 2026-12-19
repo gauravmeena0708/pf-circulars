@@ -55,5 +55,21 @@ await until(() => d.querySelectorAll('.policy-card').length===expected && title(
 change('mobile-policy','edli_benefits','change');
 await until(() => title().includes('EDLI'));
 assert.equal(d.querySelector('[data-policy="edli_benefits"]').getAttribute('aria-pressed'),'true');
+
+d.querySelector('[data-view="sops"]').click();
+await until(()=>d.getElementById('page-title').textContent==='SOPs & procedures');
+assert.ok(!d.querySelector('[data-policy="dearness"]'));
+assert.equal(d.getElementById('sop-gaps').hidden,false);
+change('query','inoperative');
+await until(()=>title().includes('Inoperative'));
+assert.ok(d.getElementById('policy-detail').textContent.includes('Version 2.0'));
+change('as-of','2024-08-01','change');
+await until(()=>!d.querySelector('#doc-inoperative-2024-08-02'));
+assert.ok(d.querySelector('#doc-inoperative-2024-02-07'));
+assert.ok(w.location.search.includes('view=sops'));
+change('query','EPFiGMS');
+await until(()=>d.getElementById('policy-detail').textContent.includes('No matching'));
+assert.ok(d.querySelector('#sop-gaps details').open);
+assert.ok(d.getElementById('sop-gaps').textContent.includes('user manual'));
 dom.window.close();
 console.log('Policy UI navigation, versions, dates, copy links, empty states and safe rendering passed.');

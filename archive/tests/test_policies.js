@@ -42,3 +42,12 @@ const html = fs.readFileSync('policies.html','utf8');
 for (const asset of ['policies.css','policies.js','policies-data.js']) assert.ok(fs.existsSync(asset),asset);
 assert.ok(html.includes('aria-label="Main navigation"'));
 console.log('Policy catalogue data, dates, links, versions and static assets passed.');
+
+const sopPolicies = D.filterPolicies(index.policies,'','','sops');
+assert.ok(sopPolicies.some(p=>p.id==='inoperative_accounts'));
+assert.ok(!sopPolicies.some(p=>p.id==='dearness'));
+assert.equal(D.documentsAsOf(read('account_freezing'),'','sops').find(d=>d.id==='freeze-2024-07-04').sop_role,'deployment');
+assert.equal(D.versionLabel({stated_version:'2.0',title:'Procedure'}),'Version 2.0');
+assert.ok(index.sop_pending_sources.some(s=>s.id==='epfigms_legacy_manual' && s.issued_on===null));
+assert.ok(index.sop_families.some(s=>s.id==='exemption_2026'));
+assert.ok(!D.documentsAsOf(read('inoperative_accounts'),'2024-08-01','sops').some(d=>d.stated_version==='2.0'));

@@ -16,6 +16,52 @@ BASE = Path(__file__).parents[1] / 'policy_data'
 
 COLLECTIONS = [
     dict(
+        id='inoperative_accounts',
+        docs=2,
+        rels=1,
+        route=['transaction-less accounts SOP version 2', 'inoperative accounts due diligence'],
+        not_route=['delegation of power to authorise claims out of inoperative accounts Account Officer'],
+        unverified=['inop-v2-earlier-sop'],
+        effective={'2024-08-02': '2024-08-02'},
+    ),
+    dict(
+        id='account_freezing',
+        docs=2,
+        rels=1,
+        route=['freezing and defreezing UAN', 'freeze establishment account SOP'],
+        not_route=['freezing dearness allowance'],
+        effective={'2023-12-22': '2023-12-22', '2024-07-04': '2024-06-30'},
+    ),
+    dict(
+        id='establishment_inspection',
+        docs=2,
+        rels=0,
+        route=['inspection of establishments SOP', 'inspection SOP FAQs'],
+        not_route=['compliance audit of exempted trusts'],
+        effective={'2023-07-31': '2023-08-01'},
+    ),
+    dict(
+        id='employer_dsc',
+        docs=1,
+        rels=0,
+        route=['employer DSC approval', 'DSC e-sign requests from employer'],
+        not_route=['DSC for staff APAR'],
+    ),
+    dict(
+        id='office_accommodation',
+        docs=1,
+        rels=0,
+        route=['SOP for hiring accommodation for EPFO offices'],
+        not_route=['residential lease rent entitlement'],
+    ),
+    dict(
+        id='parliament_questions',
+        docs=1,
+        rels=0,
+        route=['SOP for handling Parliament Questions'],
+        not_route=['Parliament pension benefits'],
+    ),
+    dict(
         id='edli_benefits',
         docs=10,
         rels=3,
@@ -68,7 +114,7 @@ COLLECTIONS = [
     ),
     dict(
         id='exemption',
-        docs=91,
+        docs=93,
         rels=30,
         route=[
             'grant of exemption under section 17 for an establishment',
@@ -114,8 +160,8 @@ COLLECTIONS = [
     ),
     dict(
         id='claim_forms_payments',
-        docs=59,
-        rels=7,
+        docs=61,
+        rels=8,
         route=['NEFT payment to EPF beneficiaries', 'composite claim form for death cases', 'fake cheques precautions'],
         not_route=['staff provident fund interest rate'],
         unverified=[
@@ -156,7 +202,7 @@ COLLECTIONS = [
     ),
     dict(
         id='international_workers',
-        docs=33,
+        docs=34,
         rels=5,
         route=['international worker certificate of coverage', 'social security agreement India'],
         not_route=['EPF claim settlement'],

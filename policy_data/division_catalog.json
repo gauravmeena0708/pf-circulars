@@ -2872,7 +2872,8 @@
        ],
        "status_kind": "active",
        "collections": [
-        "claim_authority"
+        "claim_authority",
+        "inoperative_accounts"
        ],
        "span": [
         2024,

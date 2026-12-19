@@ -24,6 +24,7 @@
       <p class="eyebrow">POLICY LIBRARY</p>
       <h1 id="page-title">Policies &amp; versions</h1>
       <p class="intro">Explore policy histories, follow recorded changes and open the evidence behind each instruction.</p>
+      <div class="view-switch" role="group" aria-label="Library view"><button type="button" data-view="policies" aria-pressed="true">All policies</button><button type="button" data-view="sops" aria-pressed="false">SOPs &amp; procedures</button></div>
       <div class="stats" id="stats" aria-live="polite"><span>Loading the catalogue…</span></div>
     </section>
     <form class="toolbar" id="filters" role="search">
@@ -33,6 +34,7 @@
       <p id="date-help">The date filters issue dates. Later instructions with retrospective effect stay hidden.</p>
     </form>
     <div id="load-error" role="alert" hidden></div>
+    <section id="sop-gaps" hidden aria-label="SOP sources still under review"></section>
     <div class="workspace">
       <aside aria-label="Policy collections">
         <div class="list-heading"><h2>Collections</h2><span id="result-count" role="status"></span></div>

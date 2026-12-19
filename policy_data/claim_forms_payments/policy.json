@@ -1304,7 +1304,9 @@
         "document_id": "claim_forms_payments-2017-12-13-0b24e7",
         "page_number": 1,
         "quote": "Standard Operating Procedure (SOP) for settlement of claims in EPFO ·"
-      }
+      },
+      "sop_family": "claim_settlement",
+      "sop_role": "clarification"
     },
     {
       "id": "claim_forms_payments-2020-08-11-eb3e66",
@@ -1349,6 +1351,60 @@
         "page_number": 1,
         "quote": "Payment of EPF benefits to subscriber’s payment bank account-Reg"
       }
+    },
+    {
+      "id": "claims-sop-2017-08-24",
+      "title": "SOP for settlement of claims in EPFO",
+      "circular_no": "Manual/Amendment/2011/Pt/10800",
+      "issued_on": "2017-08-24",
+      "authority": "EPFO administrative circular / procedure",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/Manual_SOP_ClaimSettlement_10800.pdf",
+      "source_file": "sources/claims-sop-2017-08-24.json",
+      "local_pdf": "pdfs/claims-sop-2017-08-24.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "sop_family": "claim_settlement",
+      "sop_role": "sop",
+      "stated_version": null,
+      "subject_evidence": {
+        "document_id": "claims-sop-2017-08-24",
+        "page_number": 1,
+        "quote": "Subject: Standard Operating Procedure (SOP) for settlement of claims in EPFO. \nSir, \nPlease find enclosed the Standard Operating Procedure (SOP) for settlement of claims \nin EPFO, duly approved by the CPFC. \n2. \nThe Standard Operating Proce"
+      },
+      "notes": "Original cover date, identity and subject visually checked. Enclosed SOP dates and deployment dates remain distinct. OCR body text is not a certified transcription. Current applicability and completeness are not established.",
+      "topics": [
+        "claim_forms"
+      ]
+    },
+    {
+      "id": "claims-sop-2017-09-26",
+      "title": "Clarification of claim-settlement SOP for paragraphs 68J and 68N",
+      "circular_no": "Manual/Amendment/2011/Pt/14006",
+      "issued_on": "2017-09-26",
+      "authority": "EPFO administrative circular / procedure",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/Manual_SOP_ClaimSettlement_14006.pdf",
+      "source_file": "sources/claims-sop-2017-09-26.json",
+      "local_pdf": "pdfs/claims-sop-2017-09-26.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "sop_family": "claim_settlement",
+      "sop_role": "clarification",
+      "stated_version": null,
+      "subject_evidence": {
+        "document_id": "claims-sop-2017-09-26",
+        "page_number": 1,
+        "quote": "Sub: \nStandard Operating Procedure (SOP) for settlement of claims in EPFO. \nRef: \nHead Office circular of even number dated 24.08.2017 (placed on EPFO website at SI. \nNo. 269 on 'Office orders/circulars' for 2017-18) \nSir, \nPlease refer to "
+      },
+      "notes": "Original cover date, identity and subject visually checked. Enclosed SOP dates and deployment dates remain distinct. OCR body text is not a certified transcription. Current applicability and completeness are not established.",
+      "topics": [
+        "claim_forms"
+      ]
     }
   ],
   "relationships": [
@@ -1456,6 +1512,21 @@
         "quote": "a revised Composite Claim Form for death cases, approved by CPFC, is attached herewith"
       },
       "scope": "The August 2017 circular substitutes a revised composite claim form for death cases for the form introduced in the 3 March 2017 circular (which replaced Forms 20, 10-D and 5-IF); read the August circular and its enclosure for the current form."
+    },
+    {
+      "id": "claims-sept-modifies-aug",
+      "source": "claims-sop-2017-09-26",
+      "target": "claims-sop-2017-08-24",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "scope": "Page 4 points (ii) and (vii), concerning self-declarations under paragraphs 68J and 68N only.",
+      "evidence": {
+        "document_id": "claims-sop-2017-09-26",
+        "page_number": 1,
+        "quote": "Head Office circular of even number dated 24.08.2017 (placed on EPFO website at SI. \nNo. 269 on 'Office orders/circulars' for 2017-18) \nSir, \nPlease refer to the above said subject. On page No. 4 of the above-mentioned SOP, \npoint No. (ii) and (vii) may be read as under:-\n(ii) 68J:- No documents are required. Member would be required to submit a self-\ndeclaration to that effect. \n(vii) 68N:- Member would be required to submit only a self-certification to that effect. \nIn this regard, copy of relevant circular No. Manual/ Amendment/2011/Pt/1832 dated \n27.04.2017 is enclosed for ready reference. \nYours faithfully, \nEncl: As above"
+      },
+      "effective_from": null,
+      "effective_date_evidence": null
     }
   ],
   "limitations": [

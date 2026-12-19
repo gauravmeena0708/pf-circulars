@@ -15,7 +15,9 @@
   const details = (title,...body) => el('details',{},el('summary',{},title),...body);
   const cache = new Map();
   let index = [], selected = '', requestedDocument = '', request = 0, newest = true;
+  let view = 'policies', inventory = {};
   const params = new URLSearchParams(location.search);
+  view = params.get('view') === 'sops' ? 'sops' : 'policies';
   $('query').value = params.get('q') || '';
   const cutoff = params.get('as_of') || '';
   if (/^\d{4}-\d{2}-\d{2}$/.test(cutoff)) $('as-of').value = cutoff;
@@ -26,20 +28,21 @@
   }
   function saveLocation() {
     const params = new URLSearchParams();
+    if (view === 'sops') params.set('view','sops');
     if ($('query').value.trim()) params.set('q', $('query').value.trim());
     if ($('as-of').value) params.set('as_of', $('as-of').value);
     const hash = selected ? '#' + encodeURIComponent(selected) + (requestedDocument ? '/' + encodeURIComponent(requestedDocument) : '') : '';
     history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + hash);
   }
   function renderList() {
-    const results = D.filterPolicies(index, $('query').value, $('as-of').value);
+    const results = D.filterPolicies(index, $('query').value, $('as-of').value, view);
     $('result-count').textContent = results.length + ' of ' + index.length;
     if (!results.some(p => p.id === selected)) {
       selected = results[0]?.id || '';
       requestedDocument = '';
     }
     $('policy-list').replaceChildren(...results.map(p => {
-      const docs = D.documentsAsOf(p, $('as-of').value);
+      const docs = D.documentsAsOf(p, $('as-of').value, view);
       const latest = docs.reduce((a,d) => d.issued_on > a ? d.issued_on : a, '');
       return el('button',{class:'policy-card','data-policy':p.id,'aria-pressed':String(p.id === selected)},
         el('strong',{},p.label),el('small',{},
@@ -50,6 +53,7 @@
     if (!results.length) $('policy-list').append(el('p',{class:'empty'},'No matching collections. Try a shorter search or clear the date.'));
     $('mobile-policy').replaceChildren(...results.map(p => el('option',{value:p.id},p.label)));
     $('mobile-policy').value = selected;
+    if(view==='sops' && !results.length && $('query').value) $('sop-gaps').querySelector('details')?.setAttribute('open','');
     saveLocation();
   }
   function relationNodes(policy, doc, relations) {
@@ -76,6 +80,7 @@
       el('div',{class:'date-line'},el('time',{datetime:doc.issued_on},D.date(doc.issued_on)),
         version ? pill(version) : null,doc.document_role === 'consultation' ? pill('Consultation draft','warn') : null),
       el('h4',{},doc.title),
+      doc.sop_role ? pill(({sop:'SOP',deployment:'Deployment letter',implementation:'Implementation circular',clarification:'Clarification',faq:'FAQ',procedure:'Procedure',related_instruction:'Related instruction'})[doc.sop_role] || doc.sop_role,'neutral') : null,
       el('div',{class:'ref'},(doc.circular_no || 'Circular number not recorded') + (doc.authority ? ' · ' + doc.authority : '')),
       el('div',{class:'dates'},el('span',{},'Stated effective date ',el('strong',{},doc.effective_from ? D.date(doc.effective_from) : 'Not established')),
         doc.publication_date && doc.publication_date !== doc.issued_on ? el('span',{},'Published ' + D.date(doc.publication_date)) : null),
@@ -91,8 +96,8 @@
   }
   function renderDetail(policy) {
     const cutoff = $('as-of').value;
-    const docs = D.documentsAsOf(policy,cutoff).sort((a,b) => (newest ? -1 : 1) * (a.issued_on.localeCompare(b.issued_on) || a.id.localeCompare(b.id)));
-    const relationships = D.visibleRelationships(policy,cutoff);
+    const docs = D.documentsAsOf(policy,cutoff,view).sort((a,b) => (newest ? -1 : 1) * (a.issued_on.localeCompare(b.issued_on) || a.id.localeCompare(b.id)));
+    const relationships = D.visibleRelationships(policy,cutoff,view);
     const order = el('select',{id:'history-order','aria-label':'Timeline order'},
       el('option',{value:'newest'},'Newest first'),el('option',{value:'oldest'},'Oldest first'));
     order.value = newest ? 'newest' : 'oldest';
@@ -151,17 +156,34 @@
     catch { button.textContent = 'Link shown in address bar'; }
   });
   window.addEventListener('hashchange',() => { readHash(); renderList(); showSelected(); });
+  function renderView() {
+    const isSop=view==='sops';
+    $('page-title').textContent=isSop?'SOPs & procedures':'Policies & versions';
+    document.title=(isSop?'SOPs & procedures':'Policies & versions')+' · EPFO Research Library';
+    document.querySelector('.intro').textContent=isSop?'Browse SOP originals, recorded versions, amendments, FAQs and deployment instructions.':'Explore policy histories, follow recorded changes and open the evidence behind each instruction.';
+    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+    const docs=index.flatMap(p=>D.documentsAsOf(p,'',view));
+    const count=isSop?(inventory.sop_families||[]).length:index.length;
+    $('stats').replaceChildren(...[[count,isSop?'SOP families':'policy collections'],[docs.length,'document entries'],[docs.filter(d=>d.has_page_text).length,'entries with page text']]
+      .map(([n,label])=>el('span',{},el('strong',{},String(n)),label)));
+    $('sop-gaps').hidden=!isSop;
+    if(isSop) $('sop-gaps').replaceChildren(el('details',{class:'limits'},
+      el('summary',{},'Sources still under review · '+(inventory.sop_pending_sources||[]).length),
+      el('p',{},'These references have no established issue date or lack an operative original. They are outside the dated evidence below.'),
+      el('ul',{},(inventory.sop_pending_sources||[]).map(p=>el('li',{},el('strong',{},p.title),' — '+p.reason+' ',link(p.source_url,'View reference ↗'))))));
+  }
+  document.querySelector('.view-switch').addEventListener('click',e=>{
+    const b=e.target.closest('[data-view]');if(!b)return;
+    view=b.dataset.view;requestedDocument='';renderView();renderList();showSelected();
+  });
   async function init() {
     try {
       const response = await fetch('data/policies/index.json');
       if (!response.ok) throw new Error('Catalogue download failed');
       const data = await response.json();
       index = data.policies;
-      const docs = index.flatMap(p => p.documents);
-      $('stats').replaceChildren(...[
-        [index.length,'policy collections'],[docs.length,'document entries'],
-        [docs.filter(d => d.has_page_text).length,'entries with page text']
-      ].map(([count,label]) => el('span',{},el('strong',{},String(count)),label)));
+      inventory = data;
+      renderView();
       readHash();
       if (!index.some(p => p.id === selected)) selected = index[0]?.id || '';
       renderList();

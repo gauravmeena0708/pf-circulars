@@ -1827,7 +1827,9 @@
         "document_id": "exemption-2023-08-22-306e8c",
         "page_number": 1,
         "quote": "standard Operation Procedure (SOP) for Grant of Exemption - regarding"
-      }
+      },
+      "sop_family": "exemption_grant",
+      "sop_role": "sop"
     },
     {
       "id": "exemption-2023-10-06-a12031",
@@ -1849,7 +1851,9 @@
         "document_id": "exemption-2023-10-06-a12031",
         "page_number": 1,
         "quote": "Standard Operation Procedure (SOP) for Management and Regulation of"
-      }
+      },
+      "sop_family": "exemption_management",
+      "sop_role": "sop"
     },
     {
       "id": "exemption-2024-07-11-5b1ea2",
@@ -1871,7 +1875,9 @@
         "document_id": "exemption-2024-07-11-5b1ea2",
         "page_number": 1,
         "quote": "Standard Operating Procedure (SOP) for Management and Regulation of"
-      }
+      },
+      "sop_family": "exemption_management",
+      "sop_role": "sop"
     },
     {
       "id": "exemption-2024-08-13-22e956",
@@ -1882,7 +1888,7 @@
       "topics": [
         "exemption"
       ],
-      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/2SOP_Surrender_Exemption_04122023_compressed_merged.pdf",
+      "source_url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/2SOP_Surrender_Exemption_04122023_compressed_merged-2.pdf",
       "source_file": "sources/exemption-2024-08-13-22e956.json",
       "verification": "source_checked",
       "effective_from": null,
@@ -1893,7 +1899,10 @@
         "document_id": "exemption-2024-08-13-22e956",
         "page_number": 1,
         "quote": "Deployment of Online System for Surrender of Exemption and Transfer"
-      }
+      },
+      "sop_family": "exemption_surrender",
+      "sop_role": "deployment",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/2SOP_Surrender_Exemption_04122023_compressed_merged.pdf"
     },
     {
       "id": "exemption-2025-06-17-d34bbf",
@@ -2026,6 +2035,61 @@
         "page_number": 1,
         "quote": "Launch of “AMNESTY, 2026” for regularisation of exemption status of"
       }
+    },
+    {
+      "id": "ex-sop-review-2026-07-10",
+      "title": "Monthly review under the new simplified exemption SOP",
+      "circular_no": "E-III/10(62)2026/SOP/Circular/118",
+      "issued_on": "2026-07-10",
+      "authority": "EPFO administrative circular / procedure",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2026-2027/Intruction_MonthlyReviewExemption_10072026.pdf",
+      "source_file": "sources/ex-sop-review-2026-07-10.json",
+      "local_pdf": "pdfs/ex-sop-review-2026-07-10.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "sop_family": "exemption_2026",
+      "sop_role": "implementation",
+      "stated_version": null,
+      "subject_evidence": {
+        "document_id": "ex-sop-review-2026-07-10",
+        "page_number": 1,
+        "quote": "Subject: Instructions for Monthly review of the Regional Offcies on Exemption matters\nMadam/Sir,\n\nAs per Para 6(c) of Chapter 1 of the new simplified SOP on EPF Exemption, approved by the\n239th CBT, the Zonal Office is required to take a mo"
+      },
+      "notes": "Original cover date, identity and subject visually checked. Enclosed SOP dates and deployment dates remain distinct. OCR body text is not a certified transcription. Current applicability and completeness are not established.",
+      "topics": [
+        "exemption"
+      ]
+    },
+    {
+      "id": "ex-surrender-sop-2023-10-30",
+      "title": "SOP for surrender of EPF exemption (original enclosed in deployment packet)",
+      "circular_no": "E-III/10(168)2021/SOPforsurrenderofexemption/1612",
+      "issued_on": "2023-10-30",
+      "authority": "EPFO SOP / original enclosed circular",
+      "source_url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/2SOP_Surrender_Exemption_04122023_compressed_merged-2.pdf",
+      "source_file": "sources/ex-surrender-sop-2023-10-30.json",
+      "local_pdf": "pdfs/ex-surrender-sop-2023-10-30.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "topics": [
+        "exemption"
+      ],
+      "sop_family": "exemption_surrender",
+      "sop_role": "sop",
+      "stated_version": null,
+      "subject_evidence": {
+        "document_id": "ex-surrender-sop-2023-10-30",
+        "page_number": 3,
+        "quote": "Standard Operating Procedure (SOP) for Surrender of EPF Exemption - regarding\nMadam/Sir,\n\nPlease find attached herewith the SOP for Surrender of EPF Exemption. With reference to the\nstatutory provisions contained in Section 17(4) of the EPF"
+      },
+      "notes": "The original 30 October 2023 circular begins at physical page 3 of the 2024 deployment packet. The enclosure date is distinct from the covering letter and website posting date. The full public packet is the hash-pinned PDF; no page numbers are renumbered.",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/2SOP_Surrender_Exemption_04122023_compressed_merged.pdf"
     }
   ],
   "relationships": [
@@ -2488,6 +2552,7 @@
     "Several circulars before 2012 were issued only to zones or regions and refer to Income Tax recognition rules since changed; the effect of later changes in tax law is not assessed.",
     "Transfer of securities and past accumulations on cancellation of exemption and the Pattern of Investment 2015 for exempted trusts (Finance) are included from 2015; the Finance circulars before 2015 and the Investment Pattern of 2003 are not. EDLI exemption circulars issued by the Pension Division (2017-2022) are included; the 2009 Gazette notification on investment pattern is not included because its first page is a Gazette notification, not an EPFO circular.",
     "Dates follow the letter, not the issuer listing; entries whose letter date differs carry a date_note.",
-    "PDFs were read from the issuer mirror on 4 November 2026 because the public site returned 404 for these paths; recorded SHA-256 values apply to those files. Scanned pages are OCR. Issue dates were checked against the document headers."
+    "PDFs were read from the issuer mirror on 4 November 2026 because the public site returned 404 for these paths; recorded SHA-256 values apply to those files. Scanned pages are OCR. Issue dates were checked against the document headers.",
+    "The full issued simplified exemption SOP approved in 2026 has not been recovered. The 10 July 2026 monthly-review letter is implementation evidence only. Neither the announcement nor the letter establishes the full text, complete commencement conditions or a verified replacement of every earlier SOP."
   ]
 }

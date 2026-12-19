@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "employer_dsc",
+  "reviewed_on": "2026-12-19",
+  "documents": [
+    {
+      "id": "dsc-2024-10-10",
+      "title": "Guidelines for employer DSC and e-sign approval",
+      "circular_no": "Compliance/SOP(DSC)/2022/5550",
+      "issued_on": "2024-10-10",
+      "authority": "EPFO administrative circular / procedure",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/Circular_Compliance_10102024.pdf",
+      "source_file": "sources/dsc-2024-10-10.json",
+      "local_pdf": "pdfs/dsc-2024-10-10.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "sop_family": "employer_dsc",
+      "sop_role": "procedure",
+      "stated_version": null,
+      "subject_evidence": {
+        "document_id": "dsc-2024-10-10",
+        "page_number": 1,
+        "quote": "Sub: Guidelines for processing of Digital Signature Certificate (DSC) /\nE-Sign requests submitted by an employer — reg.\n\nRef: Circular No. Coord/40(24)2010/DPG Review Meeting/485 dt. 11.12.2015\nCircular No. Coord/40(24)2010/DPG Review Meeti"
+      },
+      "notes": "Original cover date, identity and subject visually checked. Enclosed SOP dates and deployment dates remain distinct. OCR body text is not a certified transcription. Current applicability and completeness are not established."
+    }
+  ],
+  "relationships": [],
+  "limitations": [
+    "Selected recovered originals only. Issue-date filtering does not establish complete legal applicability.",
+    "Source issue dates were checked on covers. Supersession targets and commencement are not inferred from recency or version labels.",
+    "Original PDFs are held locally with SHA-256 and physical-page text. Public URL byte reproduction was not verified in this batch.",
+    "OCR can lose table cells, names or numbers. Original scans remain necessary for precise operational use.",
+    "Code and scheme changes in 2026 and all later SOPs/amendments are not exhaustively integrated.",
+    "The cited 2014/2015 DSC instructions and all subsequent amendments are not fully incorporated. Employer approval workflow is separate from member Aadhaar correction and staff APAR DSC."
+  ]
+}

@@ -2,6 +2,60 @@
   "schema_version": 1,
   "policies": [
     {
+      "id": "inoperative_accounts",
+      "label": "Inoperative and transaction-less accounts SOP",
+      "scope": "Transaction-less and inoperative member accounts, due diligence and settlement workflow. Earlier sanction delegation remains in claim_authority.",
+      "path": "inoperative_accounts/policy.json",
+      "include": "inoperative|transaction[- ]?less|dormant.*(?:epf|pf|account)",
+      "exclude": "delegat|authori[sz]|sanction.*power|\\b(?:AO|APFC|RPFC)\\b.*limit",
+      "route": "inoperative_accounts_policy"
+    },
+    {
+      "id": "account_freezing",
+      "label": "Freezing and de-freezing MID / UAN / establishments",
+      "scope": "SOP and functionality deployment for freezing/de-freezing MID, UAN and establishment accounts.",
+      "path": "account_freezing/policy.json",
+      "include": "(?:freez|unfreez).*(?:uan|mid|establish|account)|(?:uan|mid|establish|account).*(?:freez|unfreez)",
+      "exclude": "dearness",
+      "route": "account_freezing_policy"
+    },
+    {
+      "id": "establishment_inspection",
+      "label": "Establishment inspection SOP and FAQs",
+      "scope": "Inspection SOP implementation and related FAQs. The cited March 2023 original remains a source gap.",
+      "path": "establishment_inspection/policy.json",
+      "include": "inspection.*(?:establish|sop|faq)|(?:establish|sop|faq).*inspection",
+      "exclude": "compliance audit|grant.*exemption|surrender",
+      "route": "establishment_inspection_policy"
+    },
+    {
+      "id": "employer_dsc",
+      "label": "Employer DSC / e-sign approval procedure",
+      "scope": "Processing employer DSC/e-sign requests. Not staff APAR certificates or member Aadhaar correction.",
+      "path": "employer_dsc/policy.json",
+      "include": "(?:dsc|digital signature|e[- ]?sign).*(?:employer|approv|request|register)|(?:employer|approv).*(?:dsc|digital signature|e[- ]?sign)",
+      "exclude": "APAR|SPARROW|staff|employee",
+      "route": "employer_dsc_policy"
+    },
+    {
+      "id": "office_accommodation",
+      "label": "Hiring accommodation for EPFO offices",
+      "scope": "Office accommodation hiring, checklist and conflicts of interest. Not residential lease entitlement.",
+      "path": "office_accommodation/policy.json",
+      "include": "(?:hiring|hire|rent|accommodation).*(?:epfo offices|office accommodation|office buildings)|(?:epfo office|office accommodation|office building).*(?:hiring|hire|rent)",
+      "exclude": "residential|officer accommodation",
+      "route": "office_accommodation_policy"
+    },
+    {
+      "id": "parliament_questions",
+      "label": "Handling Parliament Questions SOP",
+      "scope": "Internal procedure for handling parliamentary questions and preparing replies. Not substantive pension/benefit questions raised in Parliament.",
+      "path": "parliament_questions/policy.json",
+      "include": "parliament(?:ary)? questions?.*(?:sop|procedure|handling|deadline)|(?:sop|procedure|handling|deadline).*(?:parliament|lok sabha|rajya sabha)",
+      "exclude": "",
+      "route": "parliament_questions_policy"
+    },
+    {
       "id": "edli_benefits",
       "label": "EDLI assurance and death benefits",
       "scope": "EDLI member assurance claims, calculation evidence, continuous service and death-claim procedure. Initial historical coverage; not EDLI exemption or current-applicability certification.",

@@ -1,6 +1,6 @@
 # Registered policy version and date histories
 
-The registry now contains 34 policy collections. Recent additions include EDLI
+The registry now contains 40 policy collections. Recent additions include EDLI
 benefits, EPS withdrawal benefit/scheme certificates, and member nomination/death
 claims. These are initial historical collections with explicit gaps, including
 2026 transitions. See each collection README for source coverage. Older counts
@@ -214,3 +214,23 @@ official_pdf_bytes_verified=false. Notification, publication and retrospective
 commencement remain distinct. The 2026 Table-IV passed automated bilingual and
 PDF row-alignment checks for all 113 factors, which agree with the 2024 Table D.
 Identical factors do not establish identical entitlement conditions.
+
+
+## SOP histories and inventory
+
+sop_catalog.json groups SOPs with clarifications, FAQs, implementation circulars
+and deployment letters. It records 13 families with links to canonical policy
+collections. The Pages SOP view uses explicit document metadata, with no guess
+based on a circular number or training title.
+
+Six additional chatbot collections cover transaction-less/inoperative accounts,
+account freezing, establishment inspection, employer DSC approval, office
+accommodation hiring and Parliament Questions. Existing claim-settlement,
+international-worker, Joint Declaration and exemption histories carry their
+related SOP entries. The 30 October 2023 surrender original is separately dated
+within its later deployment packet, preserving physical page 3 as its cover.
+
+The full 2026 simplified exemption SOP remains a missing original. Official
+approval and the July implementation letter are linked with that limitation.
+EPFiGMS is an undated user manual despite the catalogue's SOP label. Pending
+sources stay outside dated chatbot evidence. See tests/test_sop_histories.py.

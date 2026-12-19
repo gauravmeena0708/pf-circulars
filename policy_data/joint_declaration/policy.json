@@ -19,7 +19,10 @@
         "Classifies corrections as minor or major and names the approving officers. Cover date and handwritten number 2874 were checked against the page image; the OCR misreads the number.",
         "It is the earliest circular with this classification found in the collection; it does not itself say that it is the first. The 2013, 2016 and 2017 circulars it refers to are not part of this history."
       ],
-      "local_pdf": "pdfs/jd-2021-02-12.pdf"
+      "local_pdf": "pdfs/jd-2021-02-12.pdf",
+      "sop_family": "joint_declaration",
+      "sop_role": "related_instruction",
+      "stated_version": null
     },
     {
       "id": "jd-2023-08-22",
@@ -40,7 +43,10 @@
       "notes": [
         "Cover dated 22.08.2023 and stamped 23 AUG 2023. March 2024 modification cites 23.08.2023 and the same circular /3638; retain both dates as provenance."
       ],
-      "local_pdf": "pdfs/jd-2023-08-22.pdf"
+      "local_pdf": "pdfs/jd-2023-08-22.pdf",
+      "sop_family": "joint_declaration",
+      "sop_role": "sop",
+      "stated_version": null
     },
     {
       "id": "jd-2024-01-16",
@@ -53,7 +59,10 @@
       "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
-      "local_pdf": "pdfs/jd-2024-01-16.pdf"
+      "local_pdf": "pdfs/jd-2024-01-16.pdf",
+      "sop_family": "joint_declaration",
+      "sop_role": "related_instruction",
+      "stated_version": null
     },
     {
       "id": "jd-2024-03-11",
@@ -66,7 +75,10 @@
       "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
-      "local_pdf": "pdfs/jd-2024-03-11.pdf"
+      "local_pdf": "pdfs/jd-2024-03-11.pdf",
+      "sop_family": "joint_declaration",
+      "sop_role": "related_instruction",
+      "stated_version": null
     },
     {
       "id": "jd-2024-03-26",
@@ -84,7 +96,10 @@
         "quote": "Effective Date: Date of issue",
         "interpretation": "Document control page expressly specifies date of issue; cover supplies issue date."
       },
-      "local_pdf": "pdfs/jd-2024-03-26.pdf"
+      "local_pdf": "pdfs/jd-2024-03-26.pdf",
+      "sop_family": "joint_declaration",
+      "sop_role": "sop",
+      "stated_version": "2.0"
     },
     {
       "id": "jd-2024-07-31",
@@ -102,7 +117,10 @@
         "quote": "Effective Date: Date of issue",
         "interpretation": "Document control page expressly specifies date of issue; cover supplies issue date."
       },
-      "local_pdf": "pdfs/jd-2024-07-31.pdf"
+      "local_pdf": "pdfs/jd-2024-07-31.pdf",
+      "sop_family": "joint_declaration",
+      "sop_role": "sop",
+      "stated_version": "3.0"
     },
     {
       "id": "jd-2025-01-16",
@@ -115,7 +133,10 @@
       "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
-      "local_pdf": "pdfs/jd-2025-01-16.pdf"
+      "local_pdf": "pdfs/jd-2025-01-16.pdf",
+      "sop_family": "joint_declaration",
+      "sop_role": "related_instruction",
+      "stated_version": null
     },
     {
       "id": "jd-2025-08-13",
@@ -128,7 +149,10 @@
       "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
-      "local_pdf": "pdfs/jd-2025-08-13.pdf"
+      "local_pdf": "pdfs/jd-2025-08-13.pdf",
+      "sop_family": "joint_declaration",
+      "sop_role": "related_instruction",
+      "stated_version": null
     },
     {
       "id": "jd-2025-12-26",
@@ -143,7 +167,10 @@
       "effective_date_evidence": null,
       "notes": [
         "Repository catalogue and official web search identify this record. Original PDF fetch failed; no verified page or amendment edge is asserted."
-      ]
+      ],
+      "sop_family": "joint_declaration",
+      "sop_role": "related_instruction",
+      "stated_version": null
     }
   ],
   "relationships": [

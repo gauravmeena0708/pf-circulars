@@ -66,3 +66,11 @@ node ../archive/tests/test_policies_dom.mjs
 
 The DOM test uses the existing frontend jsdom dependency. Install frontend
 development dependencies first with npm --prefix frontend ci.
+
+
+The SOP view is policies.html?view=sops. It uses sop_family, sop_role and
+stated_version metadata from the same histories used by the chatbot. All-policy
+view and SOP view preserve their mode in share links. Roles distinguish SOPs,
+FAQs, implementation circulars, clarifications and deployment letters. The
+Sources still under review panel exposes missing/undated sources separately
+and does not turn announcements into dated operative evidence.

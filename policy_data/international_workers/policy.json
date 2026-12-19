@@ -770,6 +770,34 @@
         "page_number": 1,
         "quote": "Payment to the Overseas Bank Accounts of International Workers &"
       }
+    },
+    {
+      "id": "coc-japan-2026-03-27",
+      "title": "India-Japan COC extension consent procedure",
+      "circular_no": "IWU/7(13)2008/Japan/E-55049/51",
+      "issued_on": "2026-03-27",
+      "authority": "EPFO administrative circular / procedure",
+      "source_url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2026/12/SOP_IndiaJapanConsentProcessSimplification_COC-3.pdf",
+      "source_file": "sources/coc-japan-2026-03-27.json",
+      "local_pdf": "pdfs/coc-japan-2026-03-27.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "sop_family": "coc_japan",
+      "sop_role": "procedure",
+      "stated_version": null,
+      "subject_evidence": {
+        "document_id": "coc-japan-2026-03-27",
+        "page_number": 1,
+        "quote": "Subject: Simplification of procedure for extension of Certificate of Coverage (COC)\ncases under Article 7.2 of the Social Security Agreement between India\nand Japan — reg.\n\nRef: Circular No. IWU/7(31)2017/Application for COC & COC software "
+      },
+      "notes": "Original cover date, identity and subject visually checked. Enclosed SOP dates and deployment dates remain distinct. OCR body text is not a certified transcription. Current applicability and completeness are not established.",
+      "topics": [
+        "international_workers"
+      ],
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/SOP_IndiaJapanConsentProcess_SimplificationForCOC_27032026.pdf"
     }
   ],
   "relationships": [
@@ -857,6 +885,7 @@
     "The 2026 circular on payment to overseas bank accounts changes the procedure of the 20 October 2014 circular without stating that it is withdrawn, so the link is recorded as a partial modification; instructions of 23 March 2017 on payment on the date of leaving service are also in the set and are not stated to be replaced.",
     "Dates of a few early circulars are blank or partly legible in the scan; their issue dates follow the issuer listing.",
     "Dates follow the letter, not the issuer listing; entries whose letter date differs carry a date_note.",
-    "PDFs were read from the issuer mirror on 4 November 2026 because the public site returned 404 for these paths; recorded SHA-256 values apply to those files. Scanned pages are OCR. Issue dates were checked against the document headers."
+    "PDFs were read from the issuer mirror on 4 November 2026 because the public site returned 404 for these paths; recorded SHA-256 values apply to those files. Scanned pages are OCR. Issue dates were checked against the document headers.",
+    "The 27 March 2026 India-Japan COC procedure is included. It is scoped to extension consent and is not a general replacement of all international-worker instructions."
   ]
 }

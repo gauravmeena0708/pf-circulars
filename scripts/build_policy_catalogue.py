@@ -25,6 +25,9 @@ DOCUMENT_FIELDS = (
     "subject_evidence",
     "effective_date_evidence",
     "topics",
+    "sop_family",
+    "sop_role",
+    "stated_version",
 )
 RELATION_FIELDS = (
     "id",
@@ -73,7 +76,10 @@ def build(output):
             json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf8"
         )
         documents = [
-            {k: d.get(k) for k in ("id", "title", "circular_no", "issued_on", "has_page_text")}
+            {
+                k: d.get(k)
+                for k in ("id", "title", "circular_no", "issued_on", "has_page_text", "sop_family", "sop_role")
+            }
             for d in payload["documents"]
         ]
         index["policies"].append(
@@ -85,6 +91,10 @@ def build(output):
                 documents=documents,
             )
         )
+    inventory_path = Path(__file__).resolve().parents[1] / "policy_data/sop_catalog.json"
+    inventory = json.loads(inventory_path.read_bytes())
+    index["sop_families"] = inventory["families"]
+    index["sop_pending_sources"] = inventory["pending_sources"]
     index["policies"].sort(key=lambda p: p["label"].casefold())
     (output / "index.json").write_text(
         json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf8"

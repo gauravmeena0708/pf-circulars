@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "parliament_questions",
+  "reviewed_on": "2026-12-19",
+  "documents": [
+    {
+      "id": "pq-2015-08-03",
+      "title": "SOP for handling Parliament Questions in EPFO",
+      "circular_no": "PQ/6(92)/2014/Calendar/8140",
+      "issued_on": "2015-08-03",
+      "authority": "EPFO administrative circular / procedure",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/PQ_HandlingPQ_8140.pdf",
+      "source_file": "sources/pq-2015-08-03.json",
+      "local_pdf": "pdfs/pq-2015-08-03.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "sop_family": "parliament_questions",
+      "sop_role": "sop",
+      "stated_version": null,
+      "subject_evidence": {
+        "document_id": "pq-2015-08-03",
+        "page_number": 1,
+        "quote": "Sub: -\nStandard\nOperating\nProcedure for\nhandling\nParliament\nQuestions\nin EPFO-\nregarding.\nSir,\nCentral\nProvident\nFund Commissioner\nhas approved\nthe Standard Operating\nProcedure for handling Parliament Questions (copy enclosed). It is advise"
+      },
+      "notes": "Original cover date, identity and subject visually checked. Enclosed SOP dates and deployment dates remain distinct. OCR body text is not a certified transcription. Current applicability and completeness are not established. The printed letter date is 3 August 2015. The 4 August stamp/catalogue date is not used as the issue date."
+    }
+  ],
+  "relationships": [],
+  "limitations": [
+    "Selected recovered originals only. Issue-date filtering does not establish complete legal applicability.",
+    "Source issue dates were checked on covers. Supersession targets and commencement are not inferred from recency or version labels.",
+    "Original PDFs are held locally with SHA-256 and physical-page text. Public URL byte reproduction was not verified in this batch.",
+    "OCR can lose table cells, names or numbers. Original scans remain necessary for precise operational use.",
+    "Code and scheme changes in 2026 and all later SOPs/amendments are not exhaustively integrated.",
+    "The issue date is the printed 3 August 2015 letter date. The 4 August stamp/catalogue date is separate. Later parliamentary-session calendars do not automatically amend this SOP."
+  ]
+}
