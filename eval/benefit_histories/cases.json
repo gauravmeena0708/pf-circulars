@@ -1,0 +1,98 @@
+[
+  {
+    "id": "edli-weekends",
+    "policy": "edli_benefits",
+    "question": "Do weekends and holidays between jobs break continuous service for EDLI benefits?",
+    "as_of": "2025-12-17",
+    "document": "edli-2025-12-17",
+    "page": 2
+  },
+  {
+    "id": "edli-transfer",
+    "policy": "edli_benefits",
+    "question": "Transfer accounts after death for calculation of EDLI assurance benefits",
+    "as_of": "2023-11-25",
+    "document": "edli-2023-11-25",
+    "page": 1
+  },
+  {
+    "id": "edli-supplement",
+    "policy": "edli_benefits",
+    "question": "Is a supplementary claim needed for due minimum EDLI benefits?",
+    "as_of": "2023-01-02",
+    "document": "edli-2023-01-02",
+    "page": 1
+  },
+  {
+    "id": "eps-table-d",
+    "policy": "eps_withdrawal",
+    "question": "Withdrawal benefit Table D completed months and age 58 exception",
+    "as_of": "2024-06-24",
+    "document": "eps-wb-2024-06-24",
+    "page": 1
+  },
+  {
+    "id": "eps-service",
+    "policy": "eps_withdrawal",
+    "question": "How is service history updated on surrender of a scheme certificate?",
+    "as_of": "2022-02-21",
+    "document": "eps-wb-2022-02-21",
+    "page": 1
+  },
+  {
+    "id": "minor-bank",
+    "policy": "nomination_death_claims",
+    "question": "Death claim guardianship certificate for bank accounts of minor children",
+    "as_of": "2025-08-13",
+    "document": "death-2025-08-13",
+    "page": 1
+  },
+  {
+    "id": "accident",
+    "policy": "nomination_death_claims",
+    "question": "Death claims after an industrial accident and action taken report",
+    "as_of": "2020-07-17",
+    "document": "death-2020-07-17",
+    "page": 1
+  },
+  {
+    "id": "nomination",
+    "policy": "nomination_death_claims",
+    "question": "What are the e-nomination requirements for member Aadhaar and e-sign?",
+    "as_of": "2019-06-06",
+    "document": "nom-2019-06-06",
+    "page": 1
+  },
+  {
+    "id": "hindi-death",
+    "policy": "nomination_death_claims",
+    "question": "मृत्यु दावा guardianship certificate minor children bank account",
+    "as_of": "2025-08-13",
+    "document": "death-2025-08-13",
+    "page": 1
+  },
+  {
+    "id": "edli-new-2026",
+    "policy": "edli_benefits",
+    "question": "EDLI Scheme 2026 average monthly wages multiplied thirty-five assurance benefit",
+    "as_of": "2026-12-19",
+    "document": "edli-scheme-2026-06-29",
+    "page": 17
+  },
+  {
+    "id": "eps-new-2026",
+    "policy": "eps_withdrawal",
+    "question": "EPS withdrawal benefit 2026 continuous period thirty-six months",
+    "as_of": "2026-12-19",
+    "document": "eps-scheme-2026-06-29",
+    "page": 52
+  },
+  {
+    "id": "eps-corrigenda-2026",
+    "policy": "eps_withdrawal",
+    "question": "EPS 2026 corrigenda corrections to page 55",
+    "as_of": "2026-12-19",
+    "document": "eps-corr-2026-08-04",
+    "page": 2
+  }
+]

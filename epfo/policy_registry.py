@@ -17,6 +17,7 @@ class RegisteredPolicy:
     include: str
     exclude: str
     route: str
+    suggest: str = ""
 
     def matches(self, query):
         return bool(re.search(self.include, query, re.I)) and not bool(
@@ -32,6 +33,7 @@ def registered_policies(path=REGISTRY_PATH):
         policy = RegisteredPolicy(**{**entry, "path": path.parent / entry["path"]})
         re.compile(policy.include)
         re.compile(policy.exclude)
+        re.compile(policy.suggest)
         if any(p.id == policy.id or p.label == policy.label for p in policies):
             raise ValueError("Duplicate registered policy")
         policies.append(policy)

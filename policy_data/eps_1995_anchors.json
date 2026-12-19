@@ -1,0 +1,221 @@
+{
+  "url": "https://www.epfo.gov.in/eps-scheme/",
+  "sha256": "6761e011a2db97685510ae82ae09a4ae7ac8388274cc85f52d4cd5568458a3d4",
+  "anchors": {
+    "1": {
+      "heading": "1. Short title, commencement and application",
+      "fragment": "ShortTitle",
+      "opening": "Short title commencement and application 1 This Scheme may be"
+    },
+    "2": {
+      "heading": "2. Definitions",
+      "fragment": "Definitions",
+      "opening": "Definitions l In this Scheme unless the context otherwise requires"
+    },
+    "3": {
+      "heading": "3. Employees' Pension Fund",
+      "fragment": "EmployeesPensionFund",
+      "opening": "Employees Pension Fund 1 From and out of the contributions"
+    },
+    "4": {
+      "heading": "4. Payment of contribution",
+      "fragment": "PaymentOfContribution",
+      "opening": "Payment of contribution 1 The employer shall pay the contribution"
+    },
+    "5": {
+      "heading": "5. Recovery of damages for default in payment of any",
+      "fragment": "RecoveryOfDamages",
+      "opening": "Recovery of damages for default in payment of any 1"
+    },
+    "6": {
+      "heading": "6. Membership of the Employees' Pension Scheme",
+      "fragment": "MembershipOfScheme",
+      "opening": "Membership of the Employees Pension Subject to sub paragraph 3"
+    },
+    "7": {
+      "heading": "7. Option for joining the Scheme",
+      "fragment": "OptionForJoiningScheme",
+      "opening": "Option for joining the Scheme 1 Members referred to under"
+    },
+    "8": {
+      "heading": "8. Resolution of doubts",
+      "fragment": "ResolutionOfDoubts",
+      "opening": "Resolution of If any doubt arises whether an employee is"
+    },
+    "9": {
+      "heading": "9. Determination of eligible service",
+      "fragment": "DeterminationOfEligibleService",
+      "opening": "Determination of eligible The eligible service shall be determined as"
+    },
+    "10": {
+      "heading": "10. Determination of Pensionable Service",
+      "fragment": "DeterminationOfPensionableService",
+      "opening": "Determination of Pensionable Service 1 The pensionable service of the"
+    },
+    "11": {
+      "heading": "11. Determination of Pensionable Salary",
+      "fragment": "DeterminationOfPensionableSalary",
+      "opening": "Determination of Pensionable 1 The pensionable salary shall be the"
+    },
+    "12": {
+      "heading": "12. Monthly Member's Pension",
+      "fragment": "MonthlyMembersPension",
+      "opening": "Monthly Member s 1 A member shall be entitled to"
+    },
+    "13": {
+      "heading": "13. Option for Return of Capital",
+      "fragment": "OptionForReturnOfCapital",
+      "opening": "13 Option for Return of Capital Deleted by G S"
+    },
+    "14": {
+      "heading": "14. Benefits on leaving service before being eligible for monthly member's pension",
+      "fragment": "BenefitsBeforeEligibility",
+      "opening": "Benefits on leaving service before being eligible for monthly member"
+    },
+    "15": {
+      "heading": "15. Benefits on permanent and total disablement during the service",
+      "fragment": "BenefitsOnDisablement",
+      "opening": "Benefits on permanent and total disablement during the 1 A"
+    },
+    "16": {
+      "heading": "16. Benefits to the family on the death of a member",
+      "fragment": "BenefitsToFamily",
+      "opening": "Benefits to the family on the death of a 1"
+    },
+    "17": {
+      "heading": "17. Payments on exercise of option",
+      "fragment": "PaymentsOnOption",
+      "opening": "Payments on exercise of option 1 Beneficiaries of the deceased"
+    },
+    "18": {
+      "heading": "18. Particulars to be supplied by the employees already employed at the time of commencement of the Employees' Pension Scheme",
+      "fragment": "ParticularsByEmployees",
+      "opening": "Particulars to be supplied by the employees already employed at"
+    },
+    "19": {
+      "heading": "19. Preparation of Contribution Cards",
+      "fragment": "PreparationOfContributionCards",
+      "opening": "Preparation of Contribution Cards The employer shall prepare an Employees"
+    },
+    "20": {
+      "heading": "20. Duties of Employers",
+      "fragment": "DutiesOfEmployers",
+      "opening": "Duties of 1 Every employer shall send to the Commissioner"
+    },
+    "21": {
+      "heading": "21. Employer to furnish particulars of ownership",
+      "fragment": "EmployerToFurnishOwnership",
+      "opening": "Employer to furnish particulars of ownership Every employer in relation"
+    },
+    "22": {
+      "heading": "22. Duties of contractors",
+      "fragment": "DutiesOfContractors",
+      "opening": "Duties of contractors Every contractor shall within seven days of"
+    },
+    "23": {
+      "heading": "23. Allotment of Account Numbers",
+      "fragment": "AllotmentOfAccountNumbers",
+      "opening": "Allotment of Account Numbers 1 For purposes of this Scheme"
+    },
+    "24": {
+      "heading": "24. Declaration by persons taking up employment after the Fund has been established",
+      "fragment": "DeclarationByNewEmployees",
+      "opening": "Declaration by persons taking up employment after the Fund has"
+    },
+    "25": {
+      "heading": "25. Employees' Pension Fund Account",
+      "fragment": "PensionFundAccount",
+      "opening": "Employees Pension Fund Account The account called the Employees Pension"
+    },
+    "26": {
+      "heading": "26. Investment of the Employees' Pension Fund",
+      "fragment": "InvestmentOfPensionFund",
+      "opening": "Investment of the Employees Pension Fund l All moneys accruing"
+    },
+    "27": {
+      "heading": "27. Disposal of the Fund",
+      "fragment": "DisposalOfFund",
+      "opening": "Disposal of the Fund l Subject to the provisions of"
+    },
+    "28": {
+      "heading": "28. Administration Account",
+      "fragment": "AdministrationAccount",
+      "opening": "Administration Omitted by G S R 3 dated 29 12"
+    },
+    "29": {
+      "heading": "29. Format and manner of maintenance of Accounts",
+      "fragment": "MaintenanceOfAccounts",
+      "opening": "Format and manner of maintenance of Accounts Format and manner"
+    },
+    "30": {
+      "heading": "30. Audit",
+      "fragment": "Audit",
+      "opening": "Audit of Accounts The accounts of the Employees Pension Fund"
+    },
+    "31": {
+      "heading": "31. Rounding up of the Benefits",
+      "fragment": "RoundingUpBenefits",
+      "opening": "Rounding up of the Benefits All items of benefits shall"
+    },
+    "32": {
+      "heading": "32. Valuation of the Employees' Pension Fund and review of the rates of contributions and quantum of the pension and other benefits",
+      "fragment": "ValuationOfFund",
+      "opening": "Valuation of the Employees Pension Fund and review of the"
+    },
+    "33": {
+      "heading": "33. Disbursement of Pension and other benefits",
+      "fragment": "DisbursementOfPension",
+      "opening": "Disbursement of Pension and other benefits 1 The Commissioner shall"
+    },
+    "34": {
+      "heading": "34. Registers, Records, etc",
+      "fragment": "RegistersRecords",
+      "opening": "Registers Records etc The Commissioner shall with the approval of"
+    },
+    "35": {
+      "heading": "35. Power to issue",
+      "fragment": "PowerToIssue",
+      "opening": "Power to issue The Central Government may issue such directions"
+    },
+    "36": {
+      "heading": "36. Regional Committee",
+      "fragment": "RegionalCommittee",
+      "opening": "Regional The Regional Committee set up under paragraph 4 of"
+    },
+    "37": {
+      "heading": "37. Annual Report",
+      "fragment": "AnnualReport",
+      "opening": "Annual The Central Board shall cause to be included in"
+    },
+    "38": {
+      "heading": "38. Application of the provisions of the Employees' Provident Funds Scheme, 1952",
+      "fragment": "ApplicationOfEPFScheme",
+      "opening": "Application of the provisions of the Employees Provident Funds Scheme"
+    },
+    "39": {
+      "heading": "39. Exemption from the operation of the Pension Scheme",
+      "fragment": "ExemptionFromScheme",
+      "opening": "Exemption from the operation of the Pension Scheme The appropriate"
+    },
+    "40": {
+      "heading": "40. Information to the Central Government",
+      "fragment": "InformationToCentralGovernment",
+      "opening": "Information to the Central Government The Central Board shall furnish"
+    },
+    "41": {
+      "heading": "41. Interpretation",
+      "fragment": "Interpretation",
+      "opening": "Where any doubt arises with regard to the interpretation of"
+    },
+    "42": {
+      "heading": "42. Punishment for failure to submit return",
+      "fragment": "PunishmentForFailure",
+      "opening": "Punishment for failure to submit return If any person"
+    },
+    "43": {
+      "heading": "43. Payment of pension in the case of a person charged with the offence of murder",
+      "fragment": "PaymentOfPensionInMurderCase",
+      "opening": "Payment of pension in the case of a person charged"
+    }
+  }
+}

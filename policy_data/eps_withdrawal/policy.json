@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "id": "eps_withdrawal",
+  "reviewed_on": "2026-12-19",
+  "documents": [
+    {
+      "id": "eps-wb-2022-02-21",
+      "title": "Updating service history on surrender of scheme certificate",
+      "circular_no": "E-file 44611",
+      "issued_on": "2022-02-21",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/Pension_ServiceHistoryUpdation_21022022.pdf",
+      "source_file": "sources/eps-wb-2022-02-21.json",
+      "local_pdf": "pdfs/eps-wb-2022-02-21.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "eps-wb-2022-02-21",
+        "page_number": 1,
+        "quote": "Updation of Service history of the member based on Scheme Certificate as per\nProvisions of Chap"
+      },
+      "notes": "Original identity, date and subject checked against PDF page 1. OCR body and tables are not a certified transcription. Complete applicability and currentness are not established.",
+      "topics": [
+        "legacy"
+      ]
+    },
+    {
+      "id": "eps-wb-2024-06-24",
+      "title": "Modification of Table D for EPS withdrawal benefit",
+      "circular_no": "e-37633/1920",
+      "issued_on": "2024-06-24",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/Circular_Pension_TableD_24062024.pdf",
+      "source_file": "sources/eps-wb-2024-06-24.json",
+      "local_pdf": "pdfs/eps-wb-2024-06-24.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "eps-wb-2024-06-24",
+        "page_number": 1,
+        "quote": "Modification in Table D under EPS’ 95 for the purpose of calculation\nof withdrawal benefit in t"
+      },
+      "notes": "Original identity, date and subject checked against PDF page 1. OCR body and tables are not a certified transcription. Complete applicability and currentness are not established.",
+      "topics": [
+        "legacy"
+      ]
+    },
+    {
+      "id": "eps-scheme-2026-06-29",
+      "title": "Employees Pension Scheme 2026 — principal gazette",
+      "circular_no": "G.S.R. 527(E)",
+      "issued_on": "2026-06-29",
+      "authority": "Ministry of Labour and Employment gazette notification",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+      "source_file": "sources/eps-scheme-2026-06-29.json",
+      "local_pdf": "pdfs/eps-scheme-2026-06-29.pdf",
+      "verification": "source_checked",
+      "effective_from": "2026-06-29",
+      "effective_date_evidence": {
+        "document_id": "eps-scheme-2026-06-29",
+        "page_number": 43,
+        "quote": "It shall come into force on the date of its publication in the Official Gazette.  \n \n(3) Subject to "
+      },
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "eps-scheme-2026-06-29",
+        "page_number": 43,
+        "quote": "G.S.R. 527(E).—  In exercise of the powers conferred by clause (b) of sub-section (1) of section 15 \nof the Code on Social Security (36 of 2"
+      },
+      "notes": "Native text from the original gazette. Principal scheme extracts include English physical pages only. Verify applicable conditions and savings before applying.",
+      "publication_date": "2026-06-29",
+      "topics": [
+        "scheme_2026"
+      ]
+    },
+    {
+      "id": "eps-corr-2026-08-04",
+      "title": "Corrigenda to EPS 2026",
+      "circular_no": "G.S.R. 704(E)",
+      "issued_on": "2026-08-04",
+      "authority": "Ministry of Labour and Employment gazette notification",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/275187.pdf",
+      "source_file": "sources/eps-corr-2026-08-04.json",
+      "local_pdf": "pdfs/eps-corr-2026-08-04.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "eps-corr-2026-08-04",
+        "page_number": 1,
+        "quote": "G.S.R. 704(E).— In the Employees’ Pension Scheme, 2026, published in the Gazette of India, Extraordinary, \nPart II, Section 3, Sub-section ("
+      },
+      "notes": "Native text from the original gazette. Principal scheme extracts include English physical pages only. Verify applicable conditions and savings before applying.",
+      "topics": [
+        "scheme_2026"
+      ]
+    },
+    {
+      "id": "eps-amend-2026-09-25",
+      "title": "EPS 2026 amendment — paragraph 7 membership",
+      "circular_no": "G.S.R. 847(E)",
+      "issued_on": "2026-09-25",
+      "authority": "Ministry of Labour and Employment gazette notification",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/276595.pdf",
+      "source_file": "sources/eps-amend-2026-09-25.json",
+      "local_pdf": "pdfs/eps-amend-2026-09-25.pdf",
+      "verification": "source_checked",
+      "effective_from": "2026-09-17",
+      "effective_date_evidence": {
+        "document_id": "eps-amend-2026-09-25",
+        "page_number": 2,
+        "quote": "This notification shall come into force on the 17th September, 2026. \n [F. No. R-15025/03/2026-SS-II"
+      },
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "eps-amend-2026-09-25",
+        "page_number": 2,
+        "quote": "G.S.R. 847(E).— In exercise of the powers conferred by clause (b) of sub-section (1) of section 15 of the \nCode on Social Security, 2020 (36"
+      },
+      "notes": "Native text from the original gazette. Principal scheme extracts include English physical pages only. Verify applicable conditions and savings before applying. Notification date, publication date and retrospective commencement are distinct. Issue-date filtering does not reconstruct everything retrospectively applicable.",
+      "publication_date": "2026-09-29",
+      "topics": [
+        "scheme_2026"
+      ]
+    },
+    {
+      "id": "eps-amend-2026-10-15",
+      "title": "EPS 2026 amendment — paragraph 4 contribution wage limit",
+      "circular_no": "G.S.R. 890(E)",
+      "issued_on": "2026-10-15",
+      "authority": "Ministry of Labour and Employment gazette notification",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/277193.pdf",
+      "source_file": "sources/eps-amend-2026-10-15.json",
+      "local_pdf": "pdfs/eps-amend-2026-10-15.pdf",
+      "verification": "source_checked",
+      "effective_from": "2026-09-17",
+      "effective_date_evidence": {
+        "document_id": "eps-amend-2026-10-15",
+        "page_number": 2,
+        "quote": "This notification shall come into force on the 17th September, 2026. \n \n[F. No. R-15025/01/2026-SS-I"
+      },
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "eps-amend-2026-10-15",
+        "page_number": 2,
+        "quote": "G.S.R. 890(E).— In exercise of the powers conferred by clause (b) of sub-section (1) of section 15 \nof the Code on Social Security, 2020 (36"
+      },
+      "notes": "Native text from the original gazette. Principal scheme extracts include English physical pages only. Verify applicable conditions and savings before applying. Notification date, publication date and retrospective commencement are distinct. Issue-date filtering does not reconstruct everything retrospectively applicable.",
+      "publication_date": "2026-10-15",
+      "topics": [
+        "scheme_2026"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "eps-corr-2026-08-04-modifies-principal",
+      "source": "eps-corr-2026-08-04",
+      "target": "eps-scheme-2026-06-29",
+      "type": "partially_modifies",
+      "scope": "Only the listed page/line corrections in the gazette.",
+      "verification": "source_checked",
+      "evidence": {
+        "document_id": "eps-corr-2026-08-04",
+        "page_number": 1,
+        "quote": "G.S.R. 704(E).— In the Employees’ Pension Scheme, 2026, published in the Gazette of India, Extraordinary, \nPart II, Section 3, Sub-section (i) vide G.S.R. 527(E), dated 29th June, 2026, Issue No .475, -  \n \n1. In page. 44, line 20, for “security agreement” read “social security agreement”. \n2. In page. 45, line 26, for “pay” read “wages”. \n3. In page. 46, line 17, for “employer, by way of penalty, damages” read “employer, damages”. \n4. In page. 47, line 34, for “wage ceiling” read “wage ceiling "
+      },
+      "effective_from": null,
+      "effective_date_evidence": null
+    },
+    {
+      "id": "eps-amend-2026-09-25-modifies-principal",
+      "source": "eps-amend-2026-09-25",
+      "target": "eps-scheme-2026-06-29",
+      "type": "partially_modifies",
+      "scope": "Paragraph 7(1) membership clause (iii) only.",
+      "verification": "source_checked",
+      "evidence": {
+        "document_id": "eps-amend-2026-09-25",
+        "page_number": 2,
+        "quote": "G.S.R. 847(E).— In exercise of the powers conferred by clause (b) of sub-section (1) of section 15 of the \nCode on Social Security, 2020 (36 of 2020), the Central Government hereby makes the following amendments in the \nEmployees’ Pension Scheme, 2026, namely:- \nIn sub-paragraph (1) of Paragraph 7, the following clause shall be inserted, namely:- \n“(iii) who has been a member of the Employees’ Provident Funds Scheme, 2026, but not the member of this Scheme"
+      },
+      "effective_from": "2026-09-17",
+      "effective_date_evidence": {
+        "document_id": "eps-amend-2026-09-25",
+        "page_number": 2,
+        "quote": "This notification shall come into force on the 17th September, 2026. \n [F. No. R-15025/03/2026-SS-II"
+      }
+    },
+    {
+      "id": "eps-amend-2026-10-15-modifies-principal",
+      "source": "eps-amend-2026-10-15",
+      "target": "eps-scheme-2026-06-29",
+      "type": "partially_modifies",
+      "scope": "Paragraph 4(2) contribution wage wording and first proviso only.",
+      "verification": "source_checked",
+      "evidence": {
+        "document_id": "eps-amend-2026-10-15",
+        "page_number": 2,
+        "quote": "G.S.R. 890(E).— In exercise of the powers conferred by clause (b) of sub-section (1) of section 15 \nof the Code on Social Security, 2020 (36 of 2020), the Central Government hereby makes the following \namendments in the Employees’ Pension Scheme, 2026, namely:- \nIn the said Scheme, in paragraph 4, in sub-paragraph (2),- \n(i) \nfor the words “such sum as may be specified by the Central Government”, the words “wages \nupto rupees fifteen thousand (Rs. 15,000/-"
+      },
+      "effective_from": "2026-09-17",
+      "effective_date_evidence": {
+        "document_id": "eps-amend-2026-10-15",
+        "page_number": 2,
+        "quote": "This notification shall come into force on the 17th September, 2026. \n \n[F. No. R-15025/01/2026-SS-I"
+      }
+    },
+    {
+      "id": "eps-corr-2026-08-04-modifies-principal-continued",
+      "source": "eps-corr-2026-08-04",
+      "target": "eps-scheme-2026-06-29",
+      "type": "partially_modifies",
+      "scope": "Only the corrections listed on physical PDF page 2 of this corrigendum.",
+      "verification": "source_checked",
+      "evidence": {
+        "document_id": "eps-corr-2026-08-04",
+        "page_number": 2,
+        "quote": "In page. 55,  \n(i) line 23, for “sub-paragraph (8) of paragraph 12”, read “clause (b) of sub-paragraph (10) of paragraph 12”; \n(ii) line 25, for “12” read “13”. \n9. In page. 58, line 11, for “Fund” read “Funds”. \n10. In page. 71,  \n(i) line 16, for “2,42I” read “2,421”. \n(ii) line 25, for “1065b” re"
+      },
+      "effective_from": null,
+      "effective_date_evidence": null
+    }
+  ],
+  "limitations": [
+    "Initial source inventory, not a complete entitlement or amendment history.",
+    "Issue-date filtering does not establish retrospective applicability or commencement. No whole-document effective date has been inferred.",
+    "Originals were recovered from the local public-website archive. Hashes identify those copies; live URL reproduction has not been verified in this batch.",
+    "Physical page provenance is retained. OCR tables may lose columns or digits. Read the original before using any numeric factor. No benefit calculator is supplied.",
+    "The scheme-certificate process is included, but the full EPS 1995 baseline, FPS 1971 transition, and all earlier and later instructions remain gaps.",
+    "Principal 2026 gazettes, August corrigenda and recorded EPS amendments are included. Historical originals, all intervening amendments and case-specific savings remain incomplete.",
+    "Commencement evidence is recorded only where the source states it. Retrospective amendments remain unavailable before their issue date under the current search cutoff.",
+    "The 113 Table D factors agree in Hindi and English and with PDF row alignment. This does not determine eligibility, service rounding or applicability. Table-IV in the 2026 Scheme requires separate validation."
+  ],
+  "topics": [
+    {
+      "id": "legacy",
+      "label": "Legacy scheme evidence",
+      "include": "\\b(?:1976|1995|1971)\\b"
+    },
+    {
+      "id": "scheme_2026",
+      "label": "2026 scheme and amendments",
+      "include": "\\b2026\\b"
+    }
+  ]
+}

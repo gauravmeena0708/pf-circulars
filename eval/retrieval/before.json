@@ -1,0 +1,982 @@
+{
+  "group/advances": {
+    "all_pages5": {
+      "n": 4,
+      "sum": 4
+    },
+    "doc1": {
+      "n": 4,
+      "sum": 4
+    },
+    "doc5": {
+      "n": 4,
+      "sum": 4
+    },
+    "page1": {
+      "n": 4,
+      "sum": 4
+    },
+    "page5": {
+      "n": 4,
+      "sum": 4
+    },
+    "rr": {
+      "n": 4,
+      "sum": 4.0
+    }
+  },
+  "group/apar_sparrow": {
+    "all_pages5": {
+      "n": 5,
+      "sum": 5
+    },
+    "doc1": {
+      "n": 5,
+      "sum": 4
+    },
+    "doc5": {
+      "n": 5,
+      "sum": 5
+    },
+    "page1": {
+      "n": 5,
+      "sum": 4
+    },
+    "page5": {
+      "n": 5,
+      "sum": 5
+    },
+    "rr": {
+      "n": 5,
+      "sum": 4.25
+    }
+  },
+  "group/bank_kyc": {
+    "all_pages5": {
+      "n": 2,
+      "sum": 2
+    },
+    "doc1": {
+      "n": 2,
+      "sum": 2
+    },
+    "doc5": {
+      "n": 2,
+      "sum": 2
+    },
+    "page1": {
+      "n": 2,
+      "sum": 2
+    },
+    "page5": {
+      "n": 2,
+      "sum": 2
+    },
+    "rr": {
+      "n": 2,
+      "sum": 2.0
+    }
+  },
+  "group/claim_forms_payments": {
+    "all_pages5": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc1": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc5": {
+      "n": 6,
+      "sum": 6
+    },
+    "page1": {
+      "n": 6,
+      "sum": 6
+    },
+    "page5": {
+      "n": 6,
+      "sum": 6
+    },
+    "rr": {
+      "n": 6,
+      "sum": 6.0
+    }
+  },
+  "group/coss_2020": {
+    "all_pages5": {
+      "n": 27,
+      "sum": 19
+    },
+    "doc1": {
+      "n": 27,
+      "sum": 20
+    },
+    "doc5": {
+      "n": 27,
+      "sum": 22
+    },
+    "page1": {
+      "n": 27,
+      "sum": 19
+    },
+    "page5": {
+      "n": 27,
+      "sum": 19
+    },
+    "rr": {
+      "n": 27,
+      "sum": 21.0
+    }
+  },
+  "group/damages_7a": {
+    "all_pages5": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc1": {
+      "n": 6,
+      "sum": 5
+    },
+    "doc5": {
+      "n": 6,
+      "sum": 6
+    },
+    "page1": {
+      "n": 6,
+      "sum": 5
+    },
+    "page5": {
+      "n": 6,
+      "sum": 6
+    },
+    "rr": {
+      "n": 6,
+      "sum": 5.5
+    }
+  },
+  "group/dearness": {
+    "all_pages5": {
+      "n": 5,
+      "sum": 5
+    },
+    "doc1": {
+      "n": 5,
+      "sum": 5
+    },
+    "doc5": {
+      "n": 5,
+      "sum": 5
+    },
+    "page1": {
+      "n": 5,
+      "sum": 4
+    },
+    "page5": {
+      "n": 5,
+      "sum": 5
+    },
+    "rr": {
+      "n": 5,
+      "sum": 5.0
+    }
+  },
+  "group/delegation": {
+    "all_pages5": {
+      "n": 4,
+      "sum": 4
+    },
+    "doc1": {
+      "n": 4,
+      "sum": 4
+    },
+    "doc5": {
+      "n": 4,
+      "sum": 4
+    },
+    "page1": {
+      "n": 4,
+      "sum": 3
+    },
+    "page5": {
+      "n": 4,
+      "sum": 4
+    },
+    "rr": {
+      "n": 4,
+      "sum": 4.0
+    }
+  },
+  "group/ecr_returns": {
+    "all_pages5": {
+      "n": 6,
+      "sum": 5
+    },
+    "doc1": {
+      "n": 6,
+      "sum": 5
+    },
+    "doc5": {
+      "n": 6,
+      "sum": 6
+    },
+    "page1": {
+      "n": 6,
+      "sum": 4
+    },
+    "page5": {
+      "n": 6,
+      "sum": 5
+    },
+    "rr": {
+      "n": 6,
+      "sum": 5.5
+    }
+  },
+  "group/edli_2026": {
+    "all_pages5": {
+      "n": 6,
+      "sum": 4
+    },
+    "doc1": {
+      "n": 6,
+      "sum": 5
+    },
+    "doc5": {
+      "n": 6,
+      "sum": 5
+    },
+    "page1": {
+      "n": 6,
+      "sum": 4
+    },
+    "page5": {
+      "n": 6,
+      "sum": 4
+    },
+    "rr": {
+      "n": 6,
+      "sum": 5.0
+    }
+  },
+  "group/employee_benefits": {
+    "all_pages5": {
+      "n": 4,
+      "sum": 4
+    },
+    "doc1": {
+      "n": 4,
+      "sum": 4
+    },
+    "doc5": {
+      "n": 4,
+      "sum": 4
+    },
+    "page1": {
+      "n": 4,
+      "sum": 2
+    },
+    "page5": {
+      "n": 4,
+      "sum": 4
+    },
+    "rr": {
+      "n": 4,
+      "sum": 4.0
+    }
+  },
+  "group/epf_interest_rate": {
+    "all_pages5": {
+      "n": 5,
+      "sum": 5
+    },
+    "doc1": {
+      "n": 5,
+      "sum": 5
+    },
+    "doc5": {
+      "n": 5,
+      "sum": 5
+    },
+    "page1": {
+      "n": 5,
+      "sum": 5
+    },
+    "page5": {
+      "n": 5,
+      "sum": 5
+    },
+    "rr": {
+      "n": 5,
+      "sum": 5.0
+    }
+  },
+  "group/epf_scheme_2026": {
+    "all_pages5": {
+      "n": 31,
+      "sum": 18
+    },
+    "doc1": {
+      "n": 31,
+      "sum": 22
+    },
+    "doc5": {
+      "n": 31,
+      "sum": 25
+    },
+    "page1": {
+      "n": 31,
+      "sum": 16
+    },
+    "page5": {
+      "n": 31,
+      "sum": 18
+    },
+    "rr": {
+      "n": 31,
+      "sum": 23.5
+    }
+  },
+  "group/eps_2026": {
+    "all_pages5": {
+      "n": 14,
+      "sum": 7
+    },
+    "doc1": {
+      "n": 14,
+      "sum": 9
+    },
+    "doc5": {
+      "n": 14,
+      "sum": 9
+    },
+    "page1": {
+      "n": 14,
+      "sum": 6
+    },
+    "page5": {
+      "n": 14,
+      "sum": 7
+    },
+    "rr": {
+      "n": 14,
+      "sum": 9.0
+    }
+  },
+  "group/eps_corrections": {
+    "all_pages5": {
+      "n": 1,
+      "sum": 1
+    },
+    "doc1": {
+      "n": 1,
+      "sum": 1
+    },
+    "doc5": {
+      "n": 1,
+      "sum": 1
+    },
+    "page1": {
+      "n": 1,
+      "sum": 1
+    },
+    "page5": {
+      "n": 1,
+      "sum": 1
+    },
+    "rr": {
+      "n": 1,
+      "sum": 1.0
+    }
+  },
+  "group/exemption": {
+    "all_pages5": {
+      "n": 6,
+      "sum": 5
+    },
+    "doc1": {
+      "n": 6,
+      "sum": 3
+    },
+    "doc5": {
+      "n": 6,
+      "sum": 5
+    },
+    "page1": {
+      "n": 6,
+      "sum": 3
+    },
+    "page5": {
+      "n": 6,
+      "sum": 5
+    },
+    "rr": {
+      "n": 6,
+      "sum": 3.7
+    }
+  },
+  "group/higher_pension": {
+    "all_pages5": {
+      "n": 3,
+      "sum": 2
+    },
+    "doc1": {
+      "n": 3,
+      "sum": 2
+    },
+    "doc5": {
+      "n": 3,
+      "sum": 2
+    },
+    "page1": {
+      "n": 3,
+      "sum": 2
+    },
+    "page5": {
+      "n": 3,
+      "sum": 2
+    },
+    "rr": {
+      "n": 3,
+      "sum": 2.0
+    }
+  },
+  "group/international_workers": {
+    "all_pages5": {
+      "n": 6,
+      "sum": 5
+    },
+    "doc1": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc5": {
+      "n": 6,
+      "sum": 6
+    },
+    "page1": {
+      "n": 6,
+      "sum": 5
+    },
+    "page5": {
+      "n": 6,
+      "sum": 5
+    },
+    "rr": {
+      "n": 6,
+      "sum": 6.0
+    }
+  },
+  "group/is_hardware_norms": {
+    "all_pages5": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc1": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc5": {
+      "n": 6,
+      "sum": 6
+    },
+    "page1": {
+      "n": 6,
+      "sum": 5
+    },
+    "page5": {
+      "n": 6,
+      "sum": 6
+    },
+    "rr": {
+      "n": 6,
+      "sum": 6.0
+    }
+  },
+  "group/is_security_systems": {
+    "all_pages5": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc1": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc5": {
+      "n": 6,
+      "sum": 6
+    },
+    "page1": {
+      "n": 6,
+      "sum": 6
+    },
+    "page5": {
+      "n": 6,
+      "sum": 6
+    },
+    "rr": {
+      "n": 6,
+      "sum": 6.0
+    }
+  },
+  "group/legacy": {
+    "doc1": {
+      "n": 9,
+      "sum": 2
+    },
+    "doc5": {
+      "n": 9,
+      "sum": 2
+    },
+    "rr": {
+      "n": 9,
+      "sum": 2.0
+    }
+  },
+  "group/legal_case_handling": {
+    "all_pages5": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc1": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc5": {
+      "n": 6,
+      "sum": 6
+    },
+    "page1": {
+      "n": 6,
+      "sum": 5
+    },
+    "page5": {
+      "n": 6,
+      "sum": 6
+    },
+    "rr": {
+      "n": 6,
+      "sum": 6.0
+    }
+  },
+  "group/legal_panel": {
+    "all_pages5": {
+      "n": 5,
+      "sum": 4
+    },
+    "doc1": {
+      "n": 5,
+      "sum": 3
+    },
+    "doc5": {
+      "n": 5,
+      "sum": 5
+    },
+    "page1": {
+      "n": 5,
+      "sum": 3
+    },
+    "page5": {
+      "n": 5,
+      "sum": 4
+    },
+    "rr": {
+      "n": 5,
+      "sum": 3.833333333333333
+    }
+  },
+  "group/member_profile_aadhaar": {
+    "all_pages5": {
+      "n": 33,
+      "sum": 25
+    },
+    "doc1": {
+      "n": 33,
+      "sum": 24
+    },
+    "doc5": {
+      "n": 33,
+      "sum": 28
+    },
+    "page1": {
+      "n": 33,
+      "sum": 22
+    },
+    "page5": {
+      "n": 33,
+      "sum": 26
+    },
+    "rr": {
+      "n": 33,
+      "sum": 25.45
+    }
+  },
+  "group/mid_delinking": {
+    "all_pages5": {
+      "n": 3,
+      "sum": 2
+    },
+    "doc1": {
+      "n": 3,
+      "sum": 3
+    },
+    "doc5": {
+      "n": 3,
+      "sum": 3
+    },
+    "page1": {
+      "n": 3,
+      "sum": 1
+    },
+    "page5": {
+      "n": 3,
+      "sum": 2
+    },
+    "rr": {
+      "n": 3,
+      "sum": 3.0
+    }
+  },
+  "group/official_language": {
+    "all_pages5": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc1": {
+      "n": 6,
+      "sum": 6
+    },
+    "doc5": {
+      "n": 6,
+      "sum": 6
+    },
+    "page1": {
+      "n": 6,
+      "sum": 5
+    },
+    "page5": {
+      "n": 6,
+      "sum": 6
+    },
+    "rr": {
+      "n": 6,
+      "sum": 6.0
+    }
+  },
+  "group/pension_member_rules": {
+    "all_pages5": {
+      "n": 5,
+      "sum": 5
+    },
+    "doc1": {
+      "n": 5,
+      "sum": 5
+    },
+    "doc5": {
+      "n": 5,
+      "sum": 5
+    },
+    "page1": {
+      "n": 5,
+      "sum": 5
+    },
+    "page5": {
+      "n": 5,
+      "sum": 5
+    },
+    "rr": {
+      "n": 5,
+      "sum": 5.0
+    }
+  },
+  "group/pension_payment": {
+    "all_pages5": {
+      "n": 5,
+      "sum": 4
+    },
+    "doc1": {
+      "n": 5,
+      "sum": 4
+    },
+    "doc5": {
+      "n": 5,
+      "sum": 4
+    },
+    "page1": {
+      "n": 5,
+      "sum": 2
+    },
+    "page5": {
+      "n": 5,
+      "sum": 4
+    },
+    "rr": {
+      "n": 5,
+      "sum": 4.0
+    }
+  },
+  "group/quality_complaints": {
+    "all_pages5": {
+      "n": 3,
+      "sum": 3
+    },
+    "doc1": {
+      "n": 3,
+      "sum": 3
+    },
+    "doc5": {
+      "n": 3,
+      "sum": 3
+    },
+    "page1": {
+      "n": 3,
+      "sum": 3
+    },
+    "page5": {
+      "n": 3,
+      "sum": 3
+    },
+    "rr": {
+      "n": 3,
+      "sum": 3.0
+    }
+  },
+  "group/recruitment_promotion": {
+    "all_pages5": {
+      "n": 5,
+      "sum": 5
+    },
+    "doc1": {
+      "n": 5,
+      "sum": 3
+    },
+    "doc5": {
+      "n": 5,
+      "sum": 5
+    },
+    "page1": {
+      "n": 5,
+      "sum": 3
+    },
+    "page5": {
+      "n": 5,
+      "sum": 5
+    },
+    "rr": {
+      "n": 5,
+      "sum": 4.0
+    }
+  },
+  "group/spf_interest": {
+    "all_pages5": {
+      "n": 4,
+      "sum": 3
+    },
+    "doc1": {
+      "n": 4,
+      "sum": 2
+    },
+    "doc5": {
+      "n": 4,
+      "sum": 3
+    },
+    "page1": {
+      "n": 4,
+      "sum": 2
+    },
+    "page5": {
+      "n": 4,
+      "sum": 3
+    },
+    "rr": {
+      "n": 4,
+      "sum": 2.5
+    }
+  },
+  "group/staff_transfer": {
+    "all_pages5": {
+      "n": 5,
+      "sum": 5
+    },
+    "doc1": {
+      "n": 5,
+      "sum": 4
+    },
+    "doc5": {
+      "n": 5,
+      "sum": 5
+    },
+    "page1": {
+      "n": 5,
+      "sum": 4
+    },
+    "page5": {
+      "n": 5,
+      "sum": 5
+    },
+    "rr": {
+      "n": 5,
+      "sum": 4.5
+    }
+  },
+  "group/transfer_claims": {
+    "all_pages5": {
+      "n": 5,
+      "sum": 5
+    },
+    "doc1": {
+      "n": 5,
+      "sum": 5
+    },
+    "doc5": {
+      "n": 5,
+      "sum": 5
+    },
+    "page1": {
+      "n": 5,
+      "sum": 5
+    },
+    "page5": {
+      "n": 5,
+      "sum": 5
+    },
+    "rr": {
+      "n": 5,
+      "sum": 5.0
+    }
+  },
+  "group/unsupported": {
+    "abstained": {
+      "n": 6,
+      "sum": 0
+    }
+  },
+  "hindi": {
+    "all_pages5": {
+      "n": 22,
+      "sum": 9
+    },
+    "doc1": {
+      "n": 22,
+      "sum": 17
+    },
+    "doc5": {
+      "n": 22,
+      "sum": 19
+    },
+    "page1": {
+      "n": 22,
+      "sum": 8
+    },
+    "page5": {
+      "n": 22,
+      "sum": 9
+    },
+    "rr": {
+      "n": 22,
+      "sum": 18.0
+    }
+  },
+  "legacy": {
+    "doc1": {
+      "n": 9,
+      "sum": 2
+    },
+    "doc5": {
+      "n": 9,
+      "sum": 2
+    },
+    "rr": {
+      "n": 9,
+      "sum": 2.0
+    }
+  },
+  "overall": {
+    "abstained": {
+      "n": 6,
+      "sum": 0
+    },
+    "all_pages5": {
+      "n": 238,
+      "sum": 192
+    },
+    "doc1": {
+      "n": 247,
+      "sum": 194
+    },
+    "doc5": {
+      "n": 247,
+      "sum": 214
+    },
+    "page1": {
+      "n": 238,
+      "sum": 166
+    },
+    "page5": {
+      "n": 238,
+      "sum": 193
+    },
+    "rr": {
+      "n": 247,
+      "sum": 202.73333333333335
+    }
+  },
+  "policy": {
+    "all_pages5": {
+      "n": 160,
+      "sum": 144
+    },
+    "doc1": {
+      "n": 160,
+      "sum": 136
+    },
+    "doc5": {
+      "n": 160,
+      "sum": 151
+    },
+    "page1": {
+      "n": 160,
+      "sum": 121
+    },
+    "page5": {
+      "n": 160,
+      "sum": 145
+    },
+    "rr": {
+      "n": 160,
+      "sum": 142.23333333333335
+    }
+  },
+  "statute": {
+    "all_pages5": {
+      "n": 56,
+      "sum": 39
+    },
+    "doc1": {
+      "n": 56,
+      "sum": 39
+    },
+    "doc5": {
+      "n": 56,
+      "sum": 42
+    },
+    "page1": {
+      "n": 56,
+      "sum": 37
+    },
+    "page5": {
+      "n": 56,
+      "sum": 39
+    },
+    "rr": {
+      "n": 56,
+      "sum": 40.5
+    }
+  },
+  "unsupported": {
+    "abstained": {
+      "n": 6,
+      "sum": 0
+    }
+  }
+}

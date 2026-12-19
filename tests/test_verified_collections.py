@@ -16,6 +16,29 @@ BASE = Path(__file__).parents[1] / 'policy_data'
 
 COLLECTIONS = [
     dict(
+        id='edli_benefits',
+        docs=9,
+        rels=2,
+        effective={'2025-07-18': '2025-07-18', '2026-06-29': '2026-06-29'},
+        route=['EDLI assurance benefit for continuous service', 'ईडीएलआई लाभ'],
+        not_route=['EDLI exemption application', 'EDLI investment budget'],
+    ),
+    dict(
+        id='eps_withdrawal',
+        docs=6,
+        rels=4,
+        effective={'2026-06-29': '2026-06-29', '2026-09-25': '2026-09-17', '2026-10-15': '2026-09-17'},
+        route=['Form 10C withdrawal benefit', 'scheme certificate service history', 'Table D completed months'],
+        not_route=['staff CCS pension', 'higher pension joint option'],
+    ),
+    dict(
+        id='nomination_death_claims',
+        docs=3,
+        rels=0,
+        route=['member e-nomination', 'death claim guardianship certificate', 'nominee legal heir'],
+        not_route=['nomination for training', 'nomination of staff liaison officer', 'EDLI assurance benefit'],
+    ),
+    dict(
         id='is_hardware_norms',
         docs=13,
         rels=4,

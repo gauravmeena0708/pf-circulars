@@ -838,6 +838,74 @@
    "must_state": [],
    "source": "No curated policy applies; checks standard search returns sources and the answer cites them",
    "review": "draft"
+  },
+  {
+   "id": "cpps-revision-office",
+   "question": "Who revises the existing PPO for a PoHW case?",
+   "as_of": "2025-01-17",
+   "expect_policy": "cpps",
+   "must_cite": [
+    "cpps-2025-01-17"
+   ],
+   "must_state": [
+    {
+     "fact": "Same issuing regional office",
+     "any": [
+      "same (?:regional office|RO)",
+      "issuing (?:RO|regional office)",
+      "original(?:ly)? issued"
+     ]
+    }
+   ],
+   "source": "CPPS circular dated 17/01/2025, page 2",
+   "review": "draft"
+  },
+  {
+   "id": "aadhaar-validated-members",
+   "question": "Which Aadhaar-validated member groups are covered by the January 2025 simplification?",
+   "as_of": "2025-01-16",
+   "expect_policy": "aadhaar",
+   "must_cite": [
+    "jd-2025-01-16"
+   ],
+   "must_state": [
+    {
+     "fact": "Distinguishes UANs by the October 2017 cutoff",
+     "any": [
+      "Oct(?:ober)?[ ,.-]+2017",
+      "01[./-]10[./-]2017"
+     ]
+    }
+   ],
+   "source": "Simplification of Joint Declaration dated 16/01/2025, page 1",
+   "review": "draft"
+  },
+  {
+   "id": "pension-commencement-average",
+   "question": "How is average monthly pay calculated for pension commencement before and after 1 September 2014?",
+   "as_of": "2023-06-01",
+   "expect_policy": "higher_pension",
+   "must_cite": [
+    "pohw-2023-06-01"
+   ],
+   "must_state": [
+    {
+     "fact": "12 months before exit for commencement before 01/09/2014",
+     "any": [
+      "\\b12[- ]months?",
+      "twelve months"
+     ]
+    },
+    {
+     "fact": "60 months before exit for commencement after 01/09/2014",
+     "any": [
+      "\\b60[- ]months?",
+      "sixty months"
+     ]
+    }
+   ],
+   "source": "Pension/SC/HigherPension/2022 dated 01/06/2023, page 1",
+   "review": "draft"
   }
  ]
 }

@@ -17,3 +17,4 @@ _offline_index/
 !archive/data/**
 _site/
 mcp/node_modules/
+.codex-attachments/

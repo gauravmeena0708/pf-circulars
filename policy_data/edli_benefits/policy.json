@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "id": "edli_benefits",
+  "reviewed_on": "2026-12-19",
+  "documents": [
+    {
+      "id": "edli-2021-04-29",
+      "title": "Circulation of EDLI amendment GSR 299(E) dated 28 April 2021",
+      "circular_no": "E-file 27058",
+      "issued_on": "2021-04-29",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/EDLI_Notification_27058.pdf",
+      "source_file": "sources/edli-2021-04-29.json",
+      "local_pdf": "pdfs/edli-2021-04-29.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "edli-2021-04-29",
+        "page_number": 1,
+        "quote": "Gazette Notifcation No.GSR 299(E) dated 28.04.2021 - Reg.\n \nMadam/Sir,\n \n      Please fid eiclo"
+      },
+      "notes": "Original identity, date and subject checked against PDF page 1. OCR body and tables are not a certified transcription. Complete applicability and currentness are not established.",
+      "topics": [
+        "legacy"
+      ]
+    },
+    {
+      "id": "edli-2023-01-02",
+      "title": "Due minimum EDLI benefit and supplementary claims",
+      "circular_no": "E-file 52780",
+      "issued_on": "2023-01-02",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2022-2023/EDLI_Circular_02012023.pdf",
+      "source_file": "sources/edli-2023-01-02.json",
+      "local_pdf": "pdfs/edli-2023-01-02.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "edli-2023-01-02",
+        "page_number": 1,
+        "quote": "Due minimum benefit to be paid from EDLI fund to the eligiblefamily\nmembers - Gazette Notificat"
+      },
+      "notes": "Original identity, date and subject checked against PDF page 1. OCR body and tables are not a certified transcription. Complete applicability and currentness are not established.",
+      "topics": [
+        "legacy"
+      ]
+    },
+    {
+      "id": "edli-2023-11-25",
+      "title": "Transfer after death and previous membership for EDLI assurance",
+      "circular_no": "Pension/EDLI Matters/2023/2168",
+      "issued_on": "2023-11-25",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/Circular_Pension_EDLI_28112023.pdf",
+      "source_file": "sources/edli-2023-11-25.json",
+      "local_pdf": "pdfs/edli-2023-11-25.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "edli-2023-11-25",
+        "page_number": 1,
+        "quote": "Transfer of Accounts after the death of member for calculation of Assurance\nBenefit under EDLI "
+      },
+      "notes": "Original identity, date and subject checked against PDF page 1. OCR body and tables are not a certified transcription. Complete applicability and currentness are not established.",
+      "topics": [
+        "legacy"
+      ]
+    },
+    {
+      "id": "edli-2025-12-17",
+      "title": "EDLI continuous service and treatment of weekends and closed holidays",
+      "circular_no": "791942/EDLI/Continuous/Service/Clarification/2024/1412640/41",
+      "issued_on": "2025-12-17",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/Circular_EDLIPara22(3)_EDLI1976.pdf",
+      "source_file": "sources/edli-2025-12-17.json",
+      "local_pdf": "pdfs/edli-2025-12-17.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "edli-2025-12-17",
+        "page_number": 1,
+        "quote": "the provisions of para 22 of Employees Deposit Linked Insurance Scheme, 1976 have been amended\nto ra"
+      },
+      "notes": "Original identity, date and subject checked against PDF page 1. OCR body and tables are not a certified transcription. Complete applicability and currentness are not established.",
+      "topics": [
+        "legacy"
+      ]
+    },
+    {
+      "id": "death-2020-07-17",
+      "title": "Priority settlement of death claims after industrial accidents",
+      "circular_no": "EDLI/3(39)SOM/2020/246",
+      "issued_on": "2020-07-17",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/EDLI_SettlementClaims_246.pdf",
+      "source_file": "../nomination_death_claims/sources/death-2020-07-17.json",
+      "local_pdf": "../nomination_death_claims/pdfs/death-2020-07-17.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "death-2020-07-17",
+        "page_number": 1,
+        "quote": "Settlement of death claims on priority basis in events of industrial accidents,\netc.\n\nSir,\n\nIt "
+      },
+      "notes": "Original identity, date and subject checked against PDF page 1. OCR body and tables are not a certified transcription. Complete applicability and currentness are not established.",
+      "topics": [
+        "legacy"
+      ]
+    },
+    {
+      "id": "death-2025-08-13",
+      "title": "Minor children bank accounts and guardianship certificates",
+      "circular_no": "WSU/Death Claims/E-1115891/2025-26/95",
+      "issued_on": "2025-08-13",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/WSUCircular_13082025_SimplificationOfDeathClaims.pdf",
+      "source_file": "../nomination_death_claims/sources/death-2025-08-13.json",
+      "local_pdf": "../nomination_death_claims/pdfs/death-2025-08-13.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "death-2025-08-13",
+        "page_number": 1,
+        "quote": "Non-requirement of Guardianship Certificate\nfor settlements to bank accounts of minor children "
+      },
+      "notes": "Original identity, date and subject checked against PDF page 1. OCR body and tables are not a certified transcription. Complete applicability and currentness are not established.",
+      "topics": [
+        "legacy"
+      ]
+    },
+    {
+      "id": "edli-gsr-2025-07-18",
+      "title": "EDLI amendment 2025 — minimum assurance, continuity and last contribution",
+      "circular_no": "G.S.R. 476(E)",
+      "issued_on": "2025-07-18",
+      "authority": "Ministry of Labour and Employment gazette notification",
+      "source_url": "https://egazette.gov.in/WriteReadData/2025/264789.pdf",
+      "source_file": "sources/edli-gsr-2025-07-18.json",
+      "local_pdf": "pdfs/edli-gsr-2025-07-18.pdf",
+      "verification": "source_checked",
+      "effective_from": "2025-07-18",
+      "effective_date_evidence": {
+        "document_id": "edli-gsr-2025-07-18",
+        "page_number": 2,
+        "quote": "It shall come into effect from the date of its publication in the Official Gazette. \n2.         In the Employees’ Deposi"
+      },
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "edli-gsr-2025-07-18",
+        "page_number": 2,
+        "quote": "G.S.R. 476(E).— In exercise of the powers conferred by section 6C read with sub-section (1) of section 7 of \nthe Employees' Provident Funds "
+      },
+      "notes": "Native text from the original gazette. Principal scheme extracts include English physical pages only. Verify applicable conditions and savings before applying.",
+      "publication_date": "2025-07-18",
+      "topics": [
+        "legacy"
+      ]
+    },
+    {
+      "id": "edli-scheme-2026-06-29",
+      "title": "EDLI Scheme 2026 — principal gazette",
+      "circular_no": "G.S.R. 526(E)",
+      "issued_on": "2026-06-29",
+      "authority": "Ministry of Labour and Employment gazette notification",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/273942.pdf",
+      "source_file": "sources/edli-scheme-2026-06-29.json",
+      "local_pdf": "pdfs/edli-scheme-2026-06-29.pdf",
+      "verification": "source_checked",
+      "effective_from": "2026-06-29",
+      "effective_date_evidence": {
+        "document_id": "edli-scheme-2026-06-29",
+        "page_number": 13,
+        "quote": "It shall come into force on the date of its publication in the Official Gazette. \n            (3) Su"
+      },
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "edli-scheme-2026-06-29",
+        "page_number": 12,
+        "quote": "G.S.R. 526(E).— In exercise of the powers conferred by clause (c) of sub-section (1) of section 15 of the \nCode on Social Security (36 of 20"
+      },
+      "notes": "Native text from the original gazette. Principal scheme extracts include English physical pages only. Verify applicable conditions and savings before applying.",
+      "publication_date": "2026-06-29",
+      "topics": [
+        "scheme_2026"
+      ]
+    },
+    {
+      "id": "edli-corr-2026-08-04",
+      "title": "Corrigenda to EDLI Scheme 2026",
+      "circular_no": "G.S.R. 705(E)",
+      "issued_on": "2026-08-04",
+      "authority": "Ministry of Labour and Employment gazette notification",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/275188.pdf",
+      "source_file": "sources/edli-corr-2026-08-04.json",
+      "local_pdf": "pdfs/edli-corr-2026-08-04.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "edli-corr-2026-08-04",
+        "page_number": 1,
+        "quote": "G.S.R. 705(E).— In the Employees’ Deposit-Linked Insurance Scheme,2026, published in the Gazette of \nIndia, Extraordinary, Part II, Section "
+      },
+      "notes": "Native text from the original gazette. Principal scheme extracts include English physical pages only. Verify applicable conditions and savings before applying.",
+      "topics": [
+        "scheme_2026"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edli-corr-2026-08-04-modifies-principal",
+      "source": "edli-corr-2026-08-04",
+      "target": "edli-scheme-2026-06-29",
+      "type": "partially_modifies",
+      "scope": "Only the listed page/line corrections in the gazette.",
+      "verification": "source_checked",
+      "evidence": {
+        "document_id": "edli-corr-2026-08-04",
+        "page_number": 1,
+        "quote": "G.S.R. 705(E).— In the Employees’ Deposit-Linked Insurance Scheme,2026, published in the Gazette of \nIndia, Extraordinary, Part II, Section 3, Sub-section (i), vide G.S.R. 526(E), dated the 29th June, 2026, Issue No.474, - \n1) In page 13, - \n(i) line 14, for “46” read “44”;  \n(ii) line 21, for \"Applications\", read “Application\"; \n(iii)  line 25, for \"Deposit Linked\", read “Deposit-Linked\".  \n2) In page 14, -  \n(i) line 1, for “from the employer by way of penalty, damages at the rate and\" read “f"
+      },
+      "effective_from": null,
+      "effective_date_evidence": null
+    },
+    {
+      "id": "edli-corr-2026-08-04-modifies-principal-continued",
+      "source": "edli-corr-2026-08-04",
+      "target": "edli-scheme-2026-06-29",
+      "type": "partially_modifies",
+      "scope": "Only the corrections listed on physical PDF page 2 of this corrigendum.",
+      "verification": "source_checked",
+      "evidence": {
+        "document_id": "edli-corr-2026-08-04",
+        "page_number": 2,
+        "quote": "In page 16, - \n(i) \nline 20, for \"Provident Fund during preceding twelve months\" read \"Provident Fund \nexempted under section 143 of the Code, as the case may be, during the preceding twelve \nmonths\"; \n(ii) \nline 30, for \"Provident Fund exempted together\", read \"Provident Fund exempted under \nsectio"
+      },
+      "effective_from": null,
+      "effective_date_evidence": null
+    }
+  ],
+  "limitations": [
+    "Initial source inventory, not a complete entitlement or amendment history.",
+    "Issue-date filtering does not establish retrospective applicability or commencement. No whole-document effective date has been inferred.",
+    "Originals were recovered from the local public-website archive. Hashes identify those copies; live URL reproduction has not been verified in this batch.",
+    "Physical page provenance is retained. OCR tables may lose columns or digits. Read the original before using any numeric factor. No benefit calculator is supplied.",
+    "The December 2025 circular refers to GSR 299(E) as dated 29 April 2021. The enclosed gazette in the April circular is dated 28 April 2021. Preserve this distinction.",
+    "EDLI exemptions and private insurance products are outside scope.",
+    "Principal 2026 gazettes, August corrigenda and recorded EPS amendments are included. Historical originals, all intervening amendments and case-specific savings remain incomplete.",
+    "Commencement evidence is recorded only where the source states it. Retrospective amendments remain unavailable before their issue date under the current search cutoff.",
+    "The 2024 GSR 715(E) original remains unrecovered. No complete EDLI benefit continuity conclusion is established."
+  ],
+  "topics": [
+    {
+      "id": "legacy",
+      "label": "Legacy scheme evidence",
+      "include": "\\b(?:1976|1995|1971)\\b"
+    },
+    {
+      "id": "scheme_2026",
+      "label": "2026 scheme and amendments",
+      "include": "\\b2026\\b"
+    }
+  ]
+}

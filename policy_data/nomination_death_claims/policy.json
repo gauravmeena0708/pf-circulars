@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "nomination_death_claims",
+  "reviewed_on": "2026-12-19",
+  "documents": [
+    {
+      "id": "nom-2019-06-06",
+      "title": "Provision of e-Nomination at Member Interface at Unified Portal",
+      "circular_no": "NDC/2017/UAN/Pt./3143",
+      "issued_on": "2019-06-06",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2019-2020/NDC_eNomination_UnP_3143.PDF",
+      "source_file": "sources/nom-2019-06-06.json",
+      "local_pdf": "pdfs/nom-2019-06-06.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "nom-2019-06-06",
+        "page_number": 1,
+        "quote": "Provision of e-Nomination at Member Interface at Unified Portal\n\nMadam/Sir,\n\nA facility for fil"
+      },
+      "notes": "Original identity, date and subject checked against PDF page 1. OCR body and tables are not a certified transcription. Complete applicability and currentness are not established."
+    },
+    {
+      "id": "death-2020-07-17",
+      "title": "Priority settlement of death claims after industrial accidents",
+      "circular_no": "EDLI/3(39)SOM/2020/246",
+      "issued_on": "2020-07-17",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/EDLI_SettlementClaims_246.pdf",
+      "source_file": "sources/death-2020-07-17.json",
+      "local_pdf": "pdfs/death-2020-07-17.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "death-2020-07-17",
+        "page_number": 1,
+        "quote": "Settlement of death claims on priority basis in events of industrial accidents,\netc.\n\nSir,\n\nIt "
+      },
+      "notes": "Original identity, date and subject checked against PDF page 1. OCR body and tables are not a certified transcription. Complete applicability and currentness are not established."
+    },
+    {
+      "id": "death-2025-08-13",
+      "title": "Minor children bank accounts and guardianship certificates",
+      "circular_no": "WSU/Death Claims/E-1115891/2025-26/95",
+      "issued_on": "2025-08-13",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/WSUCircular_13082025_SimplificationOfDeathClaims.pdf",
+      "source_file": "sources/death-2025-08-13.json",
+      "local_pdf": "pdfs/death-2025-08-13.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "death-2025-08-13",
+        "page_number": 1,
+        "quote": "Non-requirement of Guardianship Certificate\nfor settlements to bank accounts of minor children "
+      },
+      "notes": "Original identity, date and subject checked against PDF page 1. OCR body and tables are not a certified transcription. Complete applicability and currentness are not established."
+    }
+  ],
+  "relationships": [],
+  "limitations": [
+    "Initial source inventory, not a complete entitlement or amendment history.",
+    "Issue-date filtering does not establish retrospective applicability or commencement. No whole-document effective date has been inferred.",
+    "Old and 2026 scheme transition provisions, corrigenda and amendments are inventoried separately and are not yet integrated into this policy history. In particular this history cannot certify current rules after the 2026 changes.",
+    "Originals were recovered from the local public-website archive. Hashes identify those copies; live URL reproduction has not been verified in this batch.",
+    "Physical page provenance is retained. OCR tables may lose columns or digits. Read the original before using any numeric factor. No benefit calculator is supplied.",
+    "EPF balance, EPS survivor pension and EDLI insurance have distinct eligibility rules. Nomination alone does not settle all three entitlements.",
+    "Nomination family definitions, disputed heirs, missing members and all later instructions remain incomplete."
+  ]
+}

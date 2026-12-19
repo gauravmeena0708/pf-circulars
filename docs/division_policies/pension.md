@@ -20,3 +20,12 @@ Titles are the evidence; circulars were not read in full.
 | 12 | RTI replies | about 100, 2011-2023 | Operational | |
 
 Repo collections touching this division: Pension payment / CPPS; Higher pension / PoHW; Transfer claims (EPS service).
+
+
+## Initial benefit histories added in December 2026
+
+The library now includes EDLI assurance benefits, EPS withdrawal benefits and
+scheme certificates, and shared member nomination/death-claim procedure.
+These histories cover selected originals and explicitly retain amendment and
+2026 transition gaps. Scheme amendments in the table above link to the EDLI and
+EPS collections. Their existence does not establish a complete rule history.

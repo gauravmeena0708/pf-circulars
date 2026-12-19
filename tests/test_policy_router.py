@@ -96,3 +96,26 @@ def test_no_early_sources_means_no_invented_answer_context():
     )
     assert result["chunks"] == []
     assert result["policy_context"]["conclusion"] == "complete_applicability_not_established"
+
+
+def test_ambiguous_sop_only_suggests_sources():
+    from epfo.policy_router import route_retrieval
+
+    question = "Which earlier SOP was superseded when version 2 was approved?"
+    cutoff = "2024-03-26"
+    general = {"text": "General search result", "metadata": {}}
+    future = {"text": "Later issue", "metadata": {"date": "2025-01-01"}}
+    result = route_retrieval(question, cutoff, lambda: [general, future])
+    assert result["route"] == "hybrid" and result["policy_context"] is None
+    assert result["chunks"][0] == general and future not in result["chunks"]
+    assert any(c.get("document_id") == "jd-2024-03-26" and c["metadata"]["page_number"] == 1 for c in result["chunks"])
+    assert all("Possible topic" in c["metadata"]["evidence_status"] for c in result["chunks"][1:])
+    assert route_retrieval(question, cutoff, lambda: [], mode="hybrid")["chunks"] == []
+
+
+def test_repeated_subject_uses_eligible_edition():
+    from epfo.policy_router import route_retrieval
+
+    result = route_retrieval("Compliance Audit of exempted establishments", "2011-02-02", lambda: [])
+    assert result["chunks"][0]["document_id"] == "exemption-2011-02-02-255893"
+    assert all(c["metadata"]["date"] <= "2011-02-02" for c in result["chunks"])

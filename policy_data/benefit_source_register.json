@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-19",
+  "limitations": [
+    "Inventory links do not establish legal transitions, supersession or applicability.",
+    "Null dates and URLs remain unresolved; no date has been inferred from file names.",
+    "The July 2025 EDLI amendment was downloaded from official eGazette in this batch. Other recorded PDF URLs have not all been re-downloaded.",
+    "Source editions and corrigenda need individual review before legal equivalence or operative transition is asserted."
+  ],
+  "documents": [
+    {
+      "id": "EPF_MP_Act_1952_as_amended_Dec2024_English",
+      "title": "EPF & MP Act, 1952 as amended up to December 2024 (English)",
+      "filename": "EPF_MP_Act_1952_as_amended_Dec2024_English.pdf",
+      "sha256": "f8eb1a5d45a1c8d5c66d992b9c21e89c75a1ec1cf093dab3750f658435befe72",
+      "inventory_digest_matches": true,
+      "source_url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/archive/acts/epf-mp-act-1952-dec-2024-english.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "EPF_MP_Act_1952_as_amended_Dec2024_Hindi",
+      "title": "EPF & MP Act, 1952 as amended up to December 2024 (Hindi)",
+      "filename": "EPF_MP_Act_1952_as_amended_Dec2024_Hindi.pdf",
+      "sha256": "af00ed0af968849458a87e27f02fcc4b3583d0f352f3da9e14369497dda0c65d",
+      "inventory_digest_matches": true,
+      "source_url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/archive/acts/epf-mp-act-1952-dec-2024-hindi.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "EPF_MP_Act_1952_as_enacted_04Mar1952",
+      "title": "EPF & MP Act, 1952 as enacted, 4 March 1952",
+      "filename": "EPF_MP_Act_1952_as_enacted_04Mar1952.pdf",
+      "sha256": "6e88289de417803f0efcf2fcc7988c62036d0bf0cc01483c8a508c0c778b4794",
+      "inventory_digest_matches": true,
+      "source_url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/archive/acts/epf-mp-act-1952-original.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "EPF_Scheme_1952_as_notified_02Sep1952",
+      "title": "EPF Scheme, 1952 as notified, 2 September 1952",
+      "filename": "EPF_Scheme_1952_as_notified_02Sep1952.pdf",
+      "sha256": "047ee274044dab04d2965ee4283c49938ad2baec347dd274c2cfc147850e6266",
+      "inventory_digest_matches": true,
+      "source_url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/archive/acts/epf-scheme-1952-original.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "EPF_Scheme_1952_consolidated_web",
+      "title": "EPF Scheme, 1952 consolidated text (EPFO web page)",
+      "filename": "EPF_Scheme_1952_consolidated_web.html",
+      "sha256": "95108c793cbb02121f02e15238d610229af1741df6aa101076ee1403634411c6",
+      "inventory_digest_matches": true,
+      "source_url": "https://www.epfo.gov.in/employees-provident-funds-scheme/",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "EPS_1995_consolidated_web",
+      "title": "Employees' Pension Scheme, 1995 (EPFO web page)",
+      "filename": "EPS_1995_consolidated_web.html",
+      "sha256": "6761e011a2db97685510ae82ae09a4ae7ac8388274cc85f52d4cd5568458a3d4",
+      "inventory_digest_matches": true,
+      "source_url": "https://www.epfo.gov.in/eps-scheme/",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "EDLI_Scheme_1976_consolidated_web",
+      "title": "EDLI Scheme, 1976 (EPFO web page)",
+      "filename": "EDLI_Scheme_1976_consolidated_web.html",
+      "sha256": "d7b6d29eff6be9395fd326db5f20aba299e93542591313c7b6137648fe2fcac3",
+      "inventory_digest_matches": true,
+      "source_url": "https://www.epfo.gov.in/edli-scheme/",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "EPF_MP_Act_1952_web",
+      "title": "EPF & MP Act, 1952 (EPFO web page)",
+      "filename": "EPF_MP_Act_1952_web.html",
+      "sha256": "efb38c7636a2e4db8a63dfd9ad522b5bd8f3dcfa948dd6fb84bf4052ca0755cc",
+      "inventory_digest_matches": true,
+      "source_url": "https://www.epfo.gov.in/epf-mp-act-1952",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "Code_on_Social_Security_2020_Act36",
+      "title": "Code on Social Security, 2020 (Act 36 of 2020, Gazette)",
+      "filename": "Code_on_Social_Security_2020_Act36.pdf",
+      "sha256": "975235e57b8b8c3f4a09f6c9f0dbb2bfc663c15faf3715108ea33113ef565be7",
+      "inventory_digest_matches": true,
+      "source_url": null,
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "SO2060E_2023_CoSS_commencement_EPS",
+      "title": "S.O. 2060(E), 2023: commencement of CoSS provisions for EPS",
+      "filename": "SO2060E_2023_CoSS_commencement_EPS.pdf",
+      "sha256": "c249864d6374eb7913dff9bb5e3a781e7a8f889a4f78a9093f65e710ee151d6b",
+      "inventory_digest_matches": true,
+      "source_url": null,
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "EPF_Scheme_2026_GSR525E",
+      "title": "EPF Scheme, 2026, G.S.R. 525(E)",
+      "filename": "EPF_Scheme_2026_GSR525E.pdf",
+      "sha256": "4e062db5bf5d8b904ae1c0d4af10950dc01de7df8360398dfe197d6d06aef489",
+      "inventory_digest_matches": true,
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "EPS_2026_GSR527E",
+      "title": "Employees' Pension Scheme, 2026, G.S.R. 527(E)",
+      "filename": "EPS_2026_GSR527E.pdf",
+      "sha256": "6bd9d6fb82a1e0e6efcc6dff3901485aaf101dd621a68b8592409585e18a6592",
+      "inventory_digest_matches": true,
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": "2026-06-29",
+      "effective_from": "2026-06-29",
+      "effective_date_evidence": {
+        "document_id": "eps-scheme-2026-06-29",
+        "page_number": 43,
+        "quote": "It shall come into force on the date of its publication in the Official Gazette.  \n \n(3) Subject to "
+      },
+      "role": "gazette_notification",
+      "verification": "date_identity_subject_checked",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ],
+      "source_file": "policy_data/eps_withdrawal/sources/eps-scheme-2026-06-29.json",
+      "curated_document_ids": [
+        "eps-scheme-2026-06-29"
+      ]
+    },
+    {
+      "id": "EDLI_Scheme_2026_GSR526E",
+      "title": "EDLI Scheme, 2026, G.S.R. 526(E)",
+      "filename": "EDLI_Scheme_2026_GSR526E.pdf",
+      "sha256": "a4a61bcf182dcaab026ad49ab50044d088f91930b9967494ac559054daecc957",
+      "inventory_digest_matches": true,
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/273942.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": "2026-06-29",
+      "effective_from": "2026-06-29",
+      "effective_date_evidence": {
+        "document_id": "edli-scheme-2026-06-29",
+        "page_number": 13,
+        "quote": "It shall come into force on the date of its publication in the Official Gazette. \n            (3) Su"
+      },
+      "role": "gazette_notification",
+      "verification": "date_identity_subject_checked",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ],
+      "source_file": "policy_data/edli_benefits/sources/edli-scheme-2026-06-29.json",
+      "curated_document_ids": [
+        "edli-scheme-2026-06-29"
+      ]
+    },
+    {
+      "id": "EPF_Scheme_2026_Corrigendum_GSR703_04Aug2026",
+      "title": "EPF Scheme 2026 corrigendum, G.S.R. 703, 4 August 2026",
+      "filename": "EPF_Scheme_2026_Corrigendum_GSR703_04Aug2026.pdf",
+      "sha256": "053c7ce5bf50809737dea4820ce7ad0cfcdf4ebf500e06b4b2c06dea691bc428",
+      "inventory_digest_matches": true,
+      "source_url": null,
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "EPS_2026_Corrigendum_GSR704_04Aug2026",
+      "title": "EPS 2026 corrigendum, G.S.R. 704, 4 August 2026",
+      "filename": "EPS_2026_Corrigendum_GSR704_04Aug2026.pdf",
+      "sha256": "642aded84463e48119fea7bf846dfe30d77233f0623bbe99f2239f32d066a7fc",
+      "inventory_digest_matches": true,
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/275187.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": "2026-08-04",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "gazette_notification",
+      "verification": "date_identity_subject_checked",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ],
+      "source_file": "policy_data/eps_withdrawal/sources/eps-corr-2026-08-04.json",
+      "curated_document_ids": [
+        "eps-corr-2026-08-04"
+      ]
+    },
+    {
+      "id": "EDLI_2026_Corrigendum_GSR705_04Aug2026",
+      "title": "EDLI 2026 corrigendum, G.S.R. 705, 4 August 2026",
+      "filename": "EDLI_2026_Corrigendum_GSR705_04Aug2026.pdf",
+      "sha256": "8e739f4b6aa49e5de351dbcd79c47df9e9ff84daab56cc4c524286ad9bf508b0",
+      "inventory_digest_matches": true,
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/275188.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": "2026-08-04",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "gazette_notification",
+      "verification": "date_identity_subject_checked",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ],
+      "source_file": "policy_data/edli_benefits/sources/edli-corr-2026-08-04.json",
+      "curated_document_ids": [
+        "edli-corr-2026-08-04"
+      ]
+    },
+    {
+      "id": "EPS_2026_Amendment_GSR847_25Sep2026",
+      "title": "EPS 2026 amendment, G.S.R. 847, 25 September 2026",
+      "filename": "EPS_2026_Amendment_GSR847_25Sep2026.pdf",
+      "sha256": "86fd628ab0c61f22f9e801138c51a107d8a4d4618d2c077c6234e9c5a10eb22f",
+      "inventory_digest_matches": true,
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/276595.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": "2026-09-25",
+      "effective_from": "2026-09-17",
+      "effective_date_evidence": {
+        "document_id": "eps-amend-2026-09-25",
+        "page_number": 2,
+        "quote": "This notification shall come into force on the 17th September, 2026. \n [F. No. R-15025/03/2026-SS-II"
+      },
+      "role": "gazette_notification",
+      "verification": "date_identity_subject_checked",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ],
+      "source_file": "policy_data/eps_withdrawal/sources/eps-amend-2026-09-25.json",
+      "curated_document_ids": [
+        "eps-amend-2026-09-25"
+      ]
+    },
+    {
+      "id": "EPS_2026_Amendment_GSR890_15Oct2026",
+      "title": "EPS 2026 amendment, G.S.R. 890, 15 October 2026",
+      "filename": "EPS_2026_Amendment_GSR890_15Oct2026.pdf",
+      "sha256": "836fddb3bc4b54657ea26c847c9fc061e19b4f6f0d8097b3a68f3751c10528dc",
+      "inventory_digest_matches": true,
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/277193.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": "2026-10-15",
+      "effective_from": "2026-09-17",
+      "effective_date_evidence": {
+        "document_id": "eps-amend-2026-10-15",
+        "page_number": 2,
+        "quote": "This notification shall come into force on the 17th September, 2026. \n \n[F. No. R-15025/01/2026-SS-I"
+      },
+      "role": "gazette_notification",
+      "verification": "date_identity_subject_checked",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ],
+      "source_file": "policy_data/eps_withdrawal/sources/eps-amend-2026-10-15.json",
+      "curated_document_ids": [
+        "eps-amend-2026-10-15"
+      ]
+    },
+    {
+      "id": "SO2061E_2023_EPS_9.49pct",
+      "title": "S.O. 2061(E), 2023: EPS 9.49 per cent",
+      "filename": "SO2061E_2023_EPS_9.49pct.pdf",
+      "sha256": "848ecc00d05b9ef9441664e5b36ef8083c6c8b137efb5d443fb26f8556a78cab",
+      "inventory_digest_matches": true,
+      "source_url": null,
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "50_Landmark_Judgments_EPF_MP_Act",
+      "title": "50 landmark judgments under the EPF & MP Act",
+      "filename": "50_Landmark_Judgments_EPF_MP_Act.pdf",
+      "sha256": "53e0ecc58ceb9b446c12d906c797c17a5ff782977a85395b2bdaadfcd864f9e6",
+      "inventory_digest_matches": true,
+      "source_url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/e-resources/other/50-landmark-judgments-epf-mp-act.pdf",
+      "edition_note": "Edition or consolidation date is part of the title. Publication and commencement still require source review.",
+      "issued_on": null,
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "source_inventory",
+      "verification": "local_copy_digest_checked; content and transition review pending",
+      "collections": [
+        "edli_benefits",
+        "eps_withdrawal",
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "edli-2021-04-29",
+      "title": "Circulation of EDLI amendment GSR 299(E) dated 28 April 2021",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/EDLI_Notification_27058.pdf",
+      "sha256": "121234805b1ef5f5a9d8ce39f44b5a98334539ec907bb2312f049ee63b961f50",
+      "issued_on": "2021-04-29",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "operational_circular",
+      "verification": "date_identity_subject_checked",
+      "source_file": "policy_data/edli_benefits/sources/edli-2021-04-29.json",
+      "collections": [
+        "edli_benefits"
+      ],
+      "curated_document_ids": [
+        "edli-2021-04-29"
+      ]
+    },
+    {
+      "id": "edli-2023-01-02",
+      "title": "Due minimum EDLI benefit and supplementary claims",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2022-2023/EDLI_Circular_02012023.pdf",
+      "sha256": "6e5bf3c7f0c2629e0ff2a92fb67f5e6170aad0e631d8ffa9ae4bca0e196c2381",
+      "issued_on": "2023-01-02",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "operational_circular",
+      "verification": "date_identity_subject_checked",
+      "source_file": "policy_data/edli_benefits/sources/edli-2023-01-02.json",
+      "collections": [
+        "edli_benefits"
+      ],
+      "curated_document_ids": [
+        "edli-2023-01-02"
+      ]
+    },
+    {
+      "id": "edli-2023-11-25",
+      "title": "Transfer after death and previous membership for EDLI assurance",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/Circular_Pension_EDLI_28112023.pdf",
+      "sha256": "62beeaa6b57f7b69450cbb5af3489d57f47ced3a7e6bf7bff633a519aa660381",
+      "issued_on": "2023-11-25",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "operational_circular",
+      "verification": "date_identity_subject_checked",
+      "source_file": "policy_data/edli_benefits/sources/edli-2023-11-25.json",
+      "collections": [
+        "edli_benefits"
+      ],
+      "curated_document_ids": [
+        "edli-2023-11-25"
+      ]
+    },
+    {
+      "id": "edli-2025-12-17",
+      "title": "EDLI continuous service and treatment of weekends and closed holidays",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/Circular_EDLIPara22(3)_EDLI1976.pdf",
+      "sha256": "8cf6e3f13aa57fa76401451813cae56af726e469cc16ceaaeeec3a97c53701e4",
+      "issued_on": "2025-12-17",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "operational_circular",
+      "verification": "date_identity_subject_checked",
+      "source_file": "policy_data/edli_benefits/sources/edli-2025-12-17.json",
+      "collections": [
+        "edli_benefits"
+      ],
+      "curated_document_ids": [
+        "edli-2025-12-17"
+      ]
+    },
+    {
+      "id": "death-2020-07-17",
+      "title": "Priority settlement of death claims after industrial accidents",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/EDLI_SettlementClaims_246.pdf",
+      "sha256": "14d7f6a051384a0161778d44683819ea023435a08d777c2d5ab7d98905c67a66",
+      "issued_on": "2020-07-17",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "operational_circular",
+      "verification": "date_identity_subject_checked",
+      "source_file": "policy_data/nomination_death_claims/sources/death-2020-07-17.json",
+      "collections": [
+        "edli_benefits",
+        "nomination_death_claims"
+      ],
+      "curated_document_ids": [
+        "death-2020-07-17"
+      ]
+    },
+    {
+      "id": "death-2025-08-13",
+      "title": "Minor children bank accounts and guardianship certificates",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/WSUCircular_13082025_SimplificationOfDeathClaims.pdf",
+      "sha256": "5208222468ff018b6a102339b1aba11ed188f0ae05c5931d7473baa74f576989",
+      "issued_on": "2025-08-13",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "operational_circular",
+      "verification": "date_identity_subject_checked",
+      "source_file": "policy_data/nomination_death_claims/sources/death-2025-08-13.json",
+      "collections": [
+        "edli_benefits",
+        "nomination_death_claims"
+      ],
+      "curated_document_ids": [
+        "death-2025-08-13"
+      ]
+    },
+    {
+      "id": "eps-wb-2022-02-21",
+      "title": "Updating service history on surrender of scheme certificate",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/Pension_ServiceHistoryUpdation_21022022.pdf",
+      "sha256": "9f95fdf2aa559c3f85b1182a300edfe555d1bbe3ce3d2fcdf2c794e5e59c3196",
+      "issued_on": "2022-02-21",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "operational_circular",
+      "verification": "date_identity_subject_checked",
+      "source_file": "policy_data/eps_withdrawal/sources/eps-wb-2022-02-21.json",
+      "collections": [
+        "eps_withdrawal"
+      ],
+      "curated_document_ids": [
+        "eps-wb-2022-02-21"
+      ]
+    },
+    {
+      "id": "eps-wb-2024-06-24",
+      "title": "Modification of Table D for EPS withdrawal benefit",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/Circular_Pension_TableD_24062024.pdf",
+      "sha256": "57eddfb3d35ef069f4cec19e62c8dd543bbe4f5ad4a619d597849d09a445cc0d",
+      "issued_on": "2024-06-24",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "operational_circular",
+      "verification": "date_identity_subject_checked",
+      "source_file": "policy_data/eps_withdrawal/sources/eps-wb-2024-06-24.json",
+      "collections": [
+        "eps_withdrawal"
+      ],
+      "curated_document_ids": [
+        "eps-wb-2024-06-24"
+      ]
+    },
+    {
+      "id": "nom-2019-06-06",
+      "title": "Provision of e-Nomination at Member Interface at Unified Portal",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2019-2020/NDC_eNomination_UnP_3143.PDF",
+      "sha256": "1f8d4deea954e4fb961cf59265ddae9e29b2f86b4423b40ea5d3a84c16df8cf5",
+      "issued_on": "2019-06-06",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "role": "operational_circular",
+      "verification": "date_identity_subject_checked",
+      "source_file": "policy_data/nomination_death_claims/sources/nom-2019-06-06.json",
+      "collections": [
+        "nomination_death_claims"
+      ]
+    },
+    {
+      "id": "edli-gsr-2025-07-18",
+      "title": "EDLI amendment 2025 — minimum assurance, continuity and last contribution",
+      "sha256": "3aec04306350becde958e763812332668944554703499524ea2f07811ec98b1e",
+      "collections": [
+        "edli_benefits"
+      ],
+      "source_url": "https://egazette.gov.in/WriteReadData/2025/264789.pdf",
+      "issued_on": "2025-07-18",
+      "effective_from": "2025-07-18",
+      "effective_date_evidence": {
+        "document_id": "edli-gsr-2025-07-18",
+        "page_number": 2,
+        "quote": "It shall come into effect from the date of its publication in the Official Gazette. \n2.         In the Employees’ Deposi"
+      },
+      "source_file": "policy_data/edli_benefits/sources/edli-gsr-2025-07-18.json",
+      "verification": "date_identity_subject_checked",
+      "role": "gazette_notification",
+      "curated_document_ids": [
+        "edli-gsr-2025-07-18"
+      ]
+    }
+  ]
+}

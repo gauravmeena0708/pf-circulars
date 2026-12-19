@@ -1,0 +1,694 @@
+{
+  "schema_version": 1,
+  "document_id": "eps-wb-2024-06-24",
+  "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/Circular_Pension_TableD_24062024.pdf",
+  "pdf_sha256": "57eddfb3d35ef069f4cec19e62c8dd543bbe4f5ad4a619d597849d09a445cc0d",
+  "verification": "Native Hindi and English factors agree; PDF row coordinates agree",
+  "limitations": [
+    "This is the 2024 gazette table only. It is not a current entitlement calculator.",
+    "The covering circular contains settlement-date and age-58 conditions.",
+    "No service rounding, eligible wage determination or transition applicability is inferred.",
+    "The 2026 Scheme uses Table-IV and requires separate review.",
+    "Automated bilingual and coordinate checks do not constitute an independent legal review."
+  ],
+  "rows": [
+    {
+      "months": 1,
+      "factor": "0.08",
+      "english_page": 7,
+      "hindi_page": 3
+    },
+    {
+      "months": 2,
+      "factor": "0.17",
+      "english_page": 7,
+      "hindi_page": 3
+    },
+    {
+      "months": 3,
+      "factor": "0.25",
+      "english_page": 7,
+      "hindi_page": 3
+    },
+    {
+      "months": 4,
+      "factor": "0.33",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 5,
+      "factor": "0.42",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 6,
+      "factor": "0.51",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 7,
+      "factor": "0.60",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 8,
+      "factor": "0.68",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 9,
+      "factor": "0.77",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 10,
+      "factor": "0.85",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 11,
+      "factor": "0.94",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 12,
+      "factor": "1.02",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 13,
+      "factor": "1.10",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 14,
+      "factor": "1.18",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 15,
+      "factor": "1.26",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 16,
+      "factor": "1.34",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 17,
+      "factor": "1.42",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 18,
+      "factor": "1.51",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 19,
+      "factor": "1.59",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 20,
+      "factor": "1.67",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 21,
+      "factor": "1.75",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 22,
+      "factor": "1.83",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 23,
+      "factor": "1.91",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 24,
+      "factor": "1.99",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 25,
+      "factor": "2.07",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 26,
+      "factor": "2.16",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 27,
+      "factor": "2.24",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 28,
+      "factor": "2.32",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 29,
+      "factor": "2.40",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 30,
+      "factor": "2.49",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 31,
+      "factor": "2.57",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 32,
+      "factor": "2.65",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 33,
+      "factor": "2.73",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 34,
+      "factor": "2.82",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 35,
+      "factor": "2.90",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 36,
+      "factor": "2.98",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 37,
+      "factor": "3.06",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 38,
+      "factor": "3.15",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 39,
+      "factor": "3.23",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 40,
+      "factor": "3.32",
+      "english_page": 7,
+      "hindi_page": 4
+    },
+    {
+      "months": 41,
+      "factor": "3.40",
+      "english_page": 8,
+      "hindi_page": 4
+    },
+    {
+      "months": 42,
+      "factor": "3.49",
+      "english_page": 8,
+      "hindi_page": 4
+    },
+    {
+      "months": 43,
+      "factor": "3.57",
+      "english_page": 8,
+      "hindi_page": 4
+    },
+    {
+      "months": 44,
+      "factor": "3.65",
+      "english_page": 8,
+      "hindi_page": 4
+    },
+    {
+      "months": 45,
+      "factor": "3.74",
+      "english_page": 8,
+      "hindi_page": 4
+    },
+    {
+      "months": 46,
+      "factor": "3.82",
+      "english_page": 8,
+      "hindi_page": 4
+    },
+    {
+      "months": 47,
+      "factor": "3.91",
+      "english_page": 8,
+      "hindi_page": 4
+    },
+    {
+      "months": 48,
+      "factor": "3.99",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 49,
+      "factor": "4.08",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 50,
+      "factor": "4.16",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 51,
+      "factor": "4.25",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 52,
+      "factor": "4.33",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 53,
+      "factor": "4.42",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 54,
+      "factor": "4.51",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 55,
+      "factor": "4.59",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 56,
+      "factor": "4.68",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 57,
+      "factor": "4.76",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 58,
+      "factor": "4.85",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 59,
+      "factor": "4.93",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 60,
+      "factor": "5.02",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 61,
+      "factor": "5.11",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 62,
+      "factor": "5.20",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 63,
+      "factor": "5.28",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 64,
+      "factor": "5.37",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 65,
+      "factor": "5.46",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 66,
+      "factor": "5.55",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 67,
+      "factor": "5.63",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 68,
+      "factor": "5.72",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 69,
+      "factor": "5.81",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 70,
+      "factor": "5.90",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 71,
+      "factor": "5.98",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 72,
+      "factor": "6.07",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 73,
+      "factor": "6.16",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 74,
+      "factor": "6.25",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 75,
+      "factor": "6.34",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 76,
+      "factor": "6.42",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 77,
+      "factor": "6.51",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 78,
+      "factor": "6.60",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 79,
+      "factor": "6.69",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 80,
+      "factor": "6.78",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 81,
+      "factor": "6.87",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 82,
+      "factor": "6.95",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 83,
+      "factor": "7.04",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 84,
+      "factor": "7.13",
+      "english_page": 8,
+      "hindi_page": 5
+    },
+    {
+      "months": 85,
+      "factor": "7.22",
+      "english_page": 9,
+      "hindi_page": 5
+    },
+    {
+      "months": 86,
+      "factor": "7.31",
+      "english_page": 9,
+      "hindi_page": 5
+    },
+    {
+      "months": 87,
+      "factor": "7.40",
+      "english_page": 9,
+      "hindi_page": 5
+    },
+    {
+      "months": 88,
+      "factor": "7.49",
+      "english_page": 9,
+      "hindi_page": 5
+    },
+    {
+      "months": 89,
+      "factor": "7.58",
+      "english_page": 9,
+      "hindi_page": 5
+    },
+    {
+      "months": 90,
+      "factor": "7.68",
+      "english_page": 9,
+      "hindi_page": 5
+    },
+    {
+      "months": 91,
+      "factor": "7.77",
+      "english_page": 9,
+      "hindi_page": 5
+    },
+    {
+      "months": 92,
+      "factor": "7.86",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 93,
+      "factor": "7.95",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 94,
+      "factor": "8.04",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 95,
+      "factor": "8.13",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 96,
+      "factor": "8.22",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 97,
+      "factor": "8.31",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 98,
+      "factor": "8.41",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 99,
+      "factor": "8.50",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 100,
+      "factor": "8.59",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 101,
+      "factor": "8.68",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 102,
+      "factor": "8.78",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 103,
+      "factor": "8.87",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 104,
+      "factor": "8.96",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 105,
+      "factor": "9.05",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 106,
+      "factor": "9.15",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 107,
+      "factor": "9.24",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 108,
+      "factor": "9.33",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 109,
+      "factor": "9.33",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 110,
+      "factor": "9.33",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 111,
+      "factor": "9.33",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 112,
+      "factor": "9.33",
+      "english_page": 9,
+      "hindi_page": 6
+    },
+    {
+      "months": 113,
+      "factor": "9.33",
+      "english_page": 9,
+      "hindi_page": 6
+    }
+  ]
+}

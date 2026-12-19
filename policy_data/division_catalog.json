@@ -1816,7 +1816,7 @@
    "title": "Pension division (with Actuarial and IWU sub-divisions): policies and status",
    "source_file": "docs/division_policies/pension.md",
    "intro": "Source: issuer's circulars table (`division = PENSION`, 416 circulars, 2006-2026; sub-divisions Pension 350, Actuarial 40, IWU 17). \"Managed by\" means \"issued by\". Status is stated only where a circular title says it; otherwise the last circular found is shown. Titles are the evidence; circulars were not read in full.",
-   "notes": "Repo collections touching this division: Pension payment / CPPS; Higher pension / PoHW; Transfer claims (EPS service).",
+   "notes": "Repo collections touching this division: Pension payment / CPPS; Higher pension / PoHW; Transfer claims (EPS service). The library now includes EDLI assurance benefits, EPS withdrawal benefits and scheme certificates, and shared member nomination/death-claim procedure. These histories cover selected originals and explicitly retain amendment and 2026 transition gaps. Scheme amendments in the table above link to the EDLI and EPS collections. Their existence does not establish a complete rule history.",
    "sections": [
     {
      "heading": "",
@@ -1919,7 +1919,10 @@
         "Titles"
        ],
        "status_kind": "other",
-       "collections": [],
+       "collections": [
+        "edli_benefits",
+        "eps_withdrawal"
+       ],
        "span": [
         2014,
         2021
@@ -2056,6 +2059,12 @@
       }
      ],
      "text": ""
+    },
+    {
+     "heading": "Initial benefit histories added in December 2026",
+     "columns": [],
+     "rows": [],
+     "text": "The library now includes EDLI assurance benefits, EPS withdrawal benefits and scheme certificates, and shared member nomination/death-claim procedure. These histories cover selected originals and explicitly retain amendment and 2026 transition gaps. Scheme amendments in the table above link to the EDLI and EPS collections. Their existence does not establish a complete rule history."
     }
    ],
    "row_count": 12,

@@ -1,8 +1,11 @@
 # Registered policy version and date histories
 
-The hosted search supports the 31 policies registered in `registry.json` (684 documents
-as of 11 November 2026). The sections below were added as each group of policies was
-built and describe the state at that time.
+The registry now contains 34 policy collections. Recent additions include EDLI
+benefits, EPS withdrawal benefit/scheme certificates, and member nomination/death
+claims. These are initial historical collections with explicit gaps, including
+2026 transitions. See each collection README for source coverage. Older counts
+and dated implementation notes below describe their original batches.
+
 Choose a policy or Automatic, set **Evidence as of**, then submit a question.
 Automatic recognises registered scopes in registry order; the more specific Aadhaar
 scope precedes JD. Choose an explicit policy for short follow-up questions. Standard
@@ -179,3 +182,27 @@ exemption SOPs (2023-2024) name the circulars they supersede in annexures, so th
 Limits are stated in each collection's limitations; the Official Language collection holds only the
 English-titled circulars and the Hindi-titled ones are not yet included. Shared checks live in
 `tests/test_verified_collections.py`. Index: 78,697 -> 82,919 passages.
+
+
+## Shared benefit source register
+
+benefit_source_register.json records 30 source editions and operational originals
+for the first benefit expansion. Local file digests are checked against the
+archive inventory. Unknown public URLs and issue/commencement dates remain null.
+It is an inventory, with no inferred legal transitions. 4 source URLs remain
+unresolved. The nomination_death_claims/inventory.json lists shared originals and
+the remaining family/nomination evidence gaps.
+
+Sixteen distinct original PDFs provide 96 extracted physical pages across the three
+new collections. The principal 2026 schemes retain their English physical pages.
+The EDLI history reuses death-claim source JSON. PDFs are held in ignored pdfs
+folders and downloaded on demand by hash. The July 2025 EDLI amendment was
+downloaded from official eGazette. Other URLs have not all been reproduced online.
+
+The follow-up batch records source-backed commencement and scoped corrections.
+benefit_transitions.json preserves express savings in the supersession statements.
+The 2024 Table D data passed bilingual factor and native PDF row-alignment checks.
+Its 113 factors are not an entitlement calculator.
+
+Run the offline retrieval checks with
+python -m pytest -q tests/test_benefit_histories.py.

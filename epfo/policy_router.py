@@ -1,9 +1,12 @@
 """Registered policy histories with explicit, conservative hybrid fallback."""
 
+import json
 import logging
+import re
 from datetime import datetime
+from functools import lru_cache
 
-from epfo import named_circulars
+from epfo import named_circulars, provisions
 from epfo.policy_history import PolicyHistory, UnknownPolicyMatter, _date
 from epfo.policy_registry import registered_policies, select_policy
 
@@ -82,6 +85,58 @@ def _page_chunk(doc, page, evidence_status):
     }
 
 
+@lru_cache(maxsize=128)
+def _catalogue(path):
+    return tuple((d["title"].casefold(), d["id"], d["issued_on"]) for d in json.loads(path.read_bytes())["documents"])
+
+
+def _policy_leads(query, as_of, policies):
+    """Additional search results only. An ambiguous question cannot establish policy scope."""
+    prefix = " ".join(query.casefold().split())
+    for policy in policies:
+        try:
+            titles = set()
+            if len(prefix) >= 60 and not prefix.endswith("?"):
+                titles = {
+                    key
+                    for title, key, issued in _catalogue(policy.path)
+                    if title.startswith(prefix) and issued <= as_of
+                }
+            if not titles and not (
+                policy.suggest
+                and re.search(policy.suggest, query, re.I)
+                and not (policy.exclude and re.search(policy.exclude, query, re.I))
+            ):
+                continue
+            history = PolicyHistory(policy.path)
+            report = history.search(query, as_of)
+            docs = {
+                d["id"]: d
+                for d in report["documents"]
+                if d["status"] != "not_yet_effective" and d.get("document_role") != "consultation"
+            }
+            leads = []
+            for e in report["evidence"]:
+                key = e["document_id"]
+                if key not in docs or (titles and key not in titles):
+                    continue
+                page = history.page(key, e["metadata"]["page_number"])
+                leads.append(
+                    _page_chunk(
+                        docs[key],
+                        page,
+                        "Possible topic match only. Confirm the subject with the user before applying this source.",
+                    )
+                )
+                if len(leads) == 3:
+                    break
+            if leads:
+                return leads
+        except (OSError, KeyError, ValueError):
+            LOG.warning("Could not load supplementary policy pages for %s", policy.id)
+    return []
+
+
 def route_retrieval(query, as_of, hybrid_search, mode="auto", history_factory=None, topic=None, named_search=None):
     """Return answer chunks plus a separate policy review report.
 
@@ -93,11 +148,24 @@ def route_retrieval(query, as_of, hybrid_search, mode="auto", history_factory=No
     policies = registered_policies()
     if mode not in {"auto", "hybrid", *(p.id for p in policies)}:
         raise ValueError("Unknown retrieval mode")
+    # A numbered provision in a specific edition takes priority over a topical
+    # keyword. Explicit policy/matter choices still belong to the curated route.
+    if mode in {"auto", "hybrid"} and not topic:
+        exact = provisions.find(query, cutoff)
+        if exact is not None:
+            return {"route": "hybrid", "chunks": exact, "policy_context": None, "report": None}
     policy = select_policy(query, mode, policies)
     if policy is None:
         if topic:
             raise ValueError('Choose a policy collection before selecting a matter')
-        chunks = named_circulars.add_named(hybrid_search(), _named_index_chunks(named_search, cutoff))
+        chunks = hybrid_search()
+        if mode == "auto":
+            leads = _policy_leads(query, as_of, policies)
+            if leads:
+                # Keep a general search result first for questions without an explicit topic.
+                chunks = [chunk for chunk in chunks if (_issued_on(chunk.get("metadata", {})) or cutoff) <= cutoff]
+                chunks = chunks[:1] + leads + chunks[1:]
+        chunks = named_circulars.add_named(chunks, _named_index_chunks(named_search, cutoff))
         return {"route": "hybrid", "chunks": chunks, "policy_context": None, "report": None}
 
     warning = None

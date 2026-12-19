@@ -193,6 +193,25 @@ class PolicyHistory:
         ranked = []
         navigation_request = bool(re.search(r"\bcontrol\b|effective date|\bversion\b", query, re.I))
         wanted_version = re.search(r"\bversion\s*(\d+(?:\.\d+)?)", query, re.I)
+        # Identical circular subjects recur. For title lookups prefer the newest eligible
+        # cover pages, without interpreting a later issue date as supersession.
+        title_matches = {
+            d["id"] for d in report["documents"] if len(terms) >= 3 and _normalise(d["title"]) == _normalise(query)
+        }
+        priority_pages = set()
+        if re.search(r"\bfrom when\b|\bwhen\b.*\b(?:apply|effective|commence)", query, re.I):
+            priority_pages.update(
+                (d["id"], d["effective_date_evidence"]["page_number"])
+                for d in report["documents"]
+                if d.get("effective_date_evidence")
+            )
+        if re.search(r"\bsupersed", query, re.I):
+            priority_pages.update(
+                (r["source"], r["evidence"]["page_number"])
+                for r in report["relationships"]
+                if r["type"] == "supersedes" and r["verification"] == "source_checked"
+            )
+        restrictions = re.search(r"\b(?:block\w*|disallow\w*|prohibit\w*|ineligible)\b", query, re.I)
         for doc_id, page, start, chunk, counts in candidates:
             score = sum(
                 (1 + math.log(counts[t])) * math.log(1 + len(candidates) / frequencies[t]) for t in terms if counts[t]
@@ -208,9 +227,22 @@ class PolicyHistory:
                     r"version\s*[:\s]*" + re.escape(wanted_version.group(1)) + r"\b", page["text"], re.I
                 ):
                     score *= 2
+            if (doc_id, page["page_number"]) in priority_pages:
+                score *= 3
+            if restrictions and re.search(
+                r"\b(?:not (?:be )?(?:allowed|permitted|eligible)|prohibited|ineligible)\b", chunk, re.I
+            ):
+                score *= 2
             if score:
                 ranked.append((score, doc_id, page, start, chunk))
-        ranked.sort(key=lambda x: (-x[0], x[1], x[2]["page_number"], x[3]))
+
+        def sort_key(row):
+            score, doc_id, page, start, _ = row
+            cover = len(title_matches) > 1 and doc_id in title_matches and page["page_number"] == 1
+            issued = _date(self.documents[doc_id]["issued_on"]).toordinal() if cover else 0
+            return (not cover, -issued, -score, doc_id, page["page_number"], start)
+
+        ranked.sort(key=sort_key)
         # First evidence page per document, then further pages: avoid allowing a
         # long historical SOP to consume the whole context budget.
         first, rest, seen_docs = [], [], set()

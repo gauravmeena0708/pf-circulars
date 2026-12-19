@@ -1,0 +1,20 @@
+{
+  "document_id": "eps-wb-2022-02-21",
+  "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/Pension_ServiceHistoryUpdation_21022022.pdf",
+  "pdf_sha256": "9f95fdf2aa559c3f85b1182a300edfe555d1bbe3ce3d2fcdf2c794e5e59c3196",
+  "total_pdf_pages": 2,
+  "extracted_on": "2026-12-19",
+  "page_numbering": "physical PDF page, one-based",
+  "pages": [
+    {
+      "page_number": 1,
+      "text": "eutewsi, yer wratera\n94 Ud RGMIR Aaa, HRA ROR\nayfereg PY uaa, 14, wleoroht aera wary, aE fecett 110066\n— EPFO, HEAD OFFICE\n\nMINISTRY OF LABOUR & EMPLOYMENT, GOVERNMENT OF INDIA\nBHAVISHYA NIDHI BHAWAN, 14, BHIKAIJI CAMA PLACE, NEW DELHI 110066 wes CIRCULATION\n\nwww.epfindia.gov.in\nE-file no. 44611 dated: 21.02.2022\n\nTo\n\nAll Addl. CPFCs, ZO\nAll RPFC-| /OICs, ROs\n\nSub: —_ Updation of Service history of the member based on Scheme Certificate as per\nProvisions of Chapter 7 Point 4 of MAP Part Ill-reg.\n\nMadam / Sir,\nReference is invited to the above cited subject.\n\nIt is observed that certain grievances have been received regarding updation of service\nhistory of the member based on Scheme Certificate. The provisions of Chapter 7 Point 4 of MAP Part\nlll are very clear that any member holding Scheme Certificate can surrender it through his new\nemployer who in turn has to forward it to concerned Regional office along with Form 5 / Form 4 (PS)\nfor necessary updation of service history of concerned member by that RO.\n\nIn view of above, Pension Division had sought clarification from IS Division whether the facility to\nupdate service history of the member based on Scheme Certificate as per the Manual provisions is\npresently available in the system. In response to the same, IS Division has informed that \"Application\nsoftware has the provision to insert/update the service history of the member ID while surrendering\nthe Scheme Certificate\".\n\nIt is accordingly requested to follow the procedure of MAP Part-Ill and such cases may be\ndisposed as per Process Flow enclosed herewith.\n\n[This issues with the approval of ACC-HQ (Pension).]\n\nYours faithfully,\n\n(Vishal Agarwal)\nRPFC-I (Pension)\n\nCopy to:\n\nRO, Tambaram, TN w.r.t Grievance NO. SRTAM/E/2021/11820.\n\n(Vishal Aga 7\nRPFC-I (Pension)",
+      "extraction_method": "tesseract_eng_180dpi"
+    },
+    {
+      "page_number": 2,
+      "text": "Scheme Certificate Receipt \n(Pen DA    Verifier    Approver) \n•  Process Flow \nScheme Certificate Receipt (with Form 5) \nSC Verification Confirmation \n(Pen DA    Verifier    Approver) \nS.C Issued Office \n(other office) \nDispatch \nClaim Id Generation  \nusing current  \nMember id \n(Receipt DA) \nSC Received Office     \n(Same Office) \nSC Received Office \nClaim Id Generation  \nusing  current  \nmember id(Receipt DA) \nScheme Certificate Receipt \n(Pen DA    Verifier    Approver) \n Return Log Entry \n(Rct DA) \n  SC Verification Approval \n(Pen DA    Verifier    Approver \n \n Despatch",
+      "extraction_method": "native"
+    }
+  ]
+}

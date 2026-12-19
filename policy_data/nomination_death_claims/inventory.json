@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-19",
+  "collection": "nomination_death_claims",
+  "shared_sources": [
+    "nom-2019-06-06",
+    "death-2020-07-17",
+    "death-2025-08-13"
+  ],
+  "related_collections": [
+    "edli_benefits",
+    "eps_withdrawal",
+    "pension_member_rules"
+  ],
+  "gaps": [
+    "Scheme-specific family definitions and nomination validity",
+    "Disputed succession and legal heirs",
+    "Complete EPS survivor pension history",
+    "Missing and presumed-dead members",
+    "Old/new scheme transition and all later amendments"
+  ],
+  "separate_entitlements": [
+    "EPF accumulated balance",
+    "EPS survivor pension",
+    "EDLI insurance assurance"
+  ]
+}

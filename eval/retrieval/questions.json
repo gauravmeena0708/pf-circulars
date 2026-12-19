@@ -1,0 +1,3272 @@
+[
+ {
+  "id": "advances/advances-0",
+  "group": "advances",
+  "question": "What illness auto claim processing limit was deployed on 10 April 2024?",
+  "as_of": "2024-04-16",
+  "expected": [
+   {
+    "doc": "advances-2024-04-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/circular_WSU_16042024-3.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "advances/advances-1",
+  "group": "advances",
+  "question": "Was the COVID-19 advance discontinued with immediate effect for exempted trusts?",
+  "as_of": "2024-06-12",
+  "expected": [
+   {
+    "doc": "advances-2024-06-12",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/WSU_CircularCovid-19_advance-discontinue.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "advances/advances-2",
+  "group": "advances",
+  "question": "Does self-declaration under Para 68B(7) require 60 months after completion of dwelling house?",
+  "as_of": "2025-04-17",
+  "expected": [
+   {
+    "doc": "advances-2025-04-17",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Advance_UnderPara_68B-7_Self-Declaration-1.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "advances/advances-3",
+  "group": "advances",
+  "question": "What increase from one lakh to five lakh is reported for auto-settlement?",
+  "as_of": "2025-06-24",
+  "expected": [
+   {
+    "doc": "advances-2025-06-24",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/10/PressRelease_24062025-1.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "advances/advances-4",
+  "group": "pension_payment",
+  "question": "What partial-withdrawal categories and minimum service did the CBT approve?",
+  "as_of": "2025-10-13",
+  "expected": [
+   {
+    "doc": "advances-2025-10-13",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/10/PressBrief_MOLEChairs238thMeetingCBT_EPF_13102025.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "apar_sparrow/apar-2024-25-initial",
+  "group": "apar_sparrow",
+  "question": "How must APARs for 2024-25 be filed and what are the timelines?",
+  "as_of": "2025-08-26",
+  "expected": [
+   {
+    "doc": "apar-2025-08-26",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/Circular_Sparrow_26082025.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "apar_sparrow/apar-2024-25-corrigendum",
+  "group": "apar_sparrow",
+  "question": "Corrigendum year in timelines for APAR 2024-25 January 2026",
+  "as_of": "2025-10-01",
+  "expected": [
+   {
+    "doc": "apar-2025-10-01",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/Corrigendum_APAR_01102025.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "apar_sparrow/apar-2024-25-latest",
+  "group": "apar_sparrow",
+  "question": "Revision of timelines for APAR 2024-25 reviewing officer",
+  "as_of": "2026-03-25",
+  "expected": [
+   {
+    "doc": "apar-2026-03-25",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/Circular_RevisionOfAPAR_25032026.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "apar_sparrow/apar-2025-26-self-appraisal",
+  "group": "apar_sparrow",
+  "question": "Revision of timelines APAR 2025-26 self appraisal",
+  "as_of": "2026-08-13",
+  "expected": [
+   {
+    "doc": "apar-2026-08-13",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2026-2027/Circular_APAR_13082026.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "apar_sparrow/vcc-rpfc2",
+  "group": "apar_sparrow",
+  "question": "Who issues vigilance clearance for Group B C D officials in RPFC-II headed offices?",
+  "as_of": "2017-09-07",
+  "expected": [
+   {
+    "doc": "apar-2017-09-07",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRM7_Guidelines_VCC_11844.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "bank_kyc/bank_kyc-0",
+  "group": "bank_kyc",
+  "question": "Which Bank KYC validations allowed relaxation of cheque passbook image upload?",
+  "as_of": "2024-05-28",
+  "expected": [
+   {
+    "doc": "bank-2024-05-28",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_WSU_28052024-7.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "bank_kyc/bank_kyc-1",
+  "group": "bank_kyc",
+  "question": "Is employer approval required for bank account seeding after bank NPCI verification?",
+  "as_of": "2025-04-03",
+  "expected": [
+   {
+    "doc": "bank-2025-04-03",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_RemovalOfUploadingImage-1.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "claim_forms_payments/claim_forms_payments-2009-11-04",
+  "group": "claim_forms_payments",
+  "question": "Addition of columns in the Claim Forms - Form 19, Form 20, Form 10C, Form 5(IF) and Form 31 in mode of remittance - inclusion of payments through Core",
+  "as_of": "2009-11-04",
+  "expected": [
+   {
+    "doc": "claim_forms_payments-2009-11-04-b50b5b",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/AddColPmtMode.PDF",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "claim_forms_payments/claim_forms_payments-2011-09-19",
+  "group": "claim_forms_payments",
+  "question": "Fraudulent payments in the Accounts of EPFO through fake cheques - precautionary measure to avoid fraudulent payment",
+  "as_of": "2011-09-19",
+  "expected": [
+   {
+    "doc": "claim_forms_payments-2011-09-19-ac6934",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/Bkg_Agrmt_27794.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "claim_forms_payments/claim_forms_payments-2013-03-15",
+  "group": "claim_forms_payments",
+  "question": "Instructions in regard to making 100% payment through NEFT/RTGS where beneficiaries bank accounts is in NEFT/RTGS enabled bank",
+  "as_of": "2013-03-15",
+  "expected": [
+   {
+    "doc": "claim_forms_payments-2013-03-15-f88c99",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/Bkg_Fraud_40764.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "claim_forms_payments/claim_forms_payments-2014-08-20",
+  "group": "claim_forms_payments",
+  "question": "Implementation of CCPAP Module of Payment",
+  "as_of": "2014-08-20",
+  "expected": [
+   {
+    "doc": "claim_forms_payments-2014-08-20-986510",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2014-2015/Bkg_CCPAPModule_275.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "claim_forms_payments/claim_forms_payments-2015-12-04",
+  "group": "claim_forms_payments",
+  "question": "Simplified UAN based withdrawal claim Form Nos. 19 (UAN), 10C (UAN) and 31 (UAN) - Instructions thereof",
+  "as_of": "2015-12-04",
+  "expected": [
+   {
+    "doc": "claim_forms_payments-2015-12-04-215c9c",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/WSU_ChangesMAP_32056.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "claim_forms_payments/claim_forms_payments-2023-11-01",
+  "group": "claim_forms_payments",
+  "question": "Payment of EPF benefits to subscriber’s payment bank account",
+  "as_of": "2023-11-01",
+  "expected": [
+   {
+    "doc": "claim_forms_payments-2023-11-01-14207a",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/Circular_Banking_02112023.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "cpps/cpps-0",
+  "group": "pension_payment",
+  "question": "Can pension claims use any scheduled commercial bank branch?",
+  "as_of": "2025-01-17",
+  "expected": [
+   {
+    "doc": "cpps-2025-01-17",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/CPPS_Circular_17012025-3.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "cpps/cpps-1",
+  "group": "pension_payment",
+  "question": "Which office revises an existing PPO including PoHW?",
+  "as_of": "2025-01-17",
+  "expected": [
+   {
+    "doc": "cpps-2025-01-17",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/CPPS_Circular_17012025-3.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "cpps/cpps-2",
+  "group": "pension_payment",
+  "question": "What weekly and monthly pension scroll payment schedule is specified until further notice?",
+  "as_of": "2025-01-17",
+  "expected": [
+   {
+    "doc": "cpps-2025-01-17",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/CPPS_Circular_17012025-3.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "cpps/cpps-3",
+  "group": "pension_payment",
+  "question": "What did CBT approve about IPPB doorstep digital life certificates?",
+  "as_of": "2025-10-13",
+  "expected": [
+   {
+    "doc": "advances-2025-10-13",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/10/PressBrief_MOLEChairs238thMeetingCBT_EPF_13102025.pdf",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "damages_7a/damages_7a-2007-10-17",
+  "group": "damages_7a",
+  "question": "Arrangement of Powers under Section 7A, 7B, 7C/14B Order",
+  "as_of": "2007-10-17",
+  "expected": [
+   {
+    "doc": "damages_7a-2007-10-17-7a8136",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/YOld Circulars/Powers7A14B.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "damages_7a/damages_7a-2012-09-11",
+  "group": "damages_7a",
+  "question": "Arrangements for smooth exercise of powers under Section 7A, 7B, 7C and 14B of the EPF & MP Act, 1952- Administrative scrutiny of the orders- Instruct",
+  "as_of": "2012-09-11",
+  "expected": [
+   {
+    "doc": "damages_7a-2012-09-11-143a40",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/Coord_11525.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "damages_7a/damages_7a-2015-11-02",
+  "group": "damages_7a",
+  "question": "Levy of Penal Damages under Section 14B and Interest u/s. 7Q of the EPF & MP Act, 1952",
+  "as_of": "2015-11-02",
+  "expected": [
+   {
+    "doc": "damages_7a-2015-11-02-d1d044",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/C3_Damages_Interest_021115.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "damages_7a/damages_7a-2018-03-05",
+  "group": "damages_7a",
+  "question": "Review of long pending 7A/14B cases and confirmation of number of cases pending with all RO, under Section 7A/14B",
+  "as_of": "2018-03-05",
+  "expected": [
+   {
+    "doc": "damages_7a-2018-03-05-2d70d2",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/C1_Review_7A14B_27519.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "damages_7a/damages_7a-2021-08-19",
+  "group": "damages_7a",
+  "question": "Review of 7-A inquiries pending for more than 3 years",
+  "as_of": "2021-08-19",
+  "expected": [
+   {
+    "doc": "damages_7a-2021-08-19-46ca9b",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/Comp_Review7A_1027.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "damages_7a/damages_7a-2026-07-31",
+  "group": "damages_7a",
+  "question": "Notification of Authorised Officers and Officers competent to levy and recover damages under Chapter III of the Code on Social Security, 2020 — Initia",
+  "as_of": "2026-07-31",
+  "expected": [
+   {
+    "doc": "damages_7a-2026-07-31-87bb2d",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2026-2027/Circular_AuthorisedOfficers_Sec125&128_CoSS31072026.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "dearness/dr-2025-07",
+  "group": "dearness",
+  "question": "What dearness relief rate applies to pensioners from 1 July 2025?",
+  "as_of": "2025-10-13",
+  "expected": [
+   {
+    "doc": "dr-2025-10-13",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/Circular_GrantOfDA_Pensioner.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "dearness/da-2026-01",
+  "group": "dearness",
+  "question": "Dearness allowance revised rate effective from 01.01.2026",
+  "as_of": "2026-04-24",
+  "expected": [
+   {
+    "doc": "da-2026-04-24",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2026-2027/Circular_EnhancementOfDA_ 24042026.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "dearness/da-2021-31",
+  "group": "dearness",
+  "question": "Dearness allowance enhanced from 28% to 31% with effect from 1st July 2021",
+  "as_of": "2021-10-28",
+  "expected": [
+   {
+    "doc": "da-2021-10-28",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/HRD_RevsiedDA_500.pdf",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "dearness/freeze-2020",
+  "group": "dearness",
+  "question": "Freezing of dearness allowance and dearness relief at current rates till July 2021",
+  "as_of": "2020-04-29",
+  "expected": [
+   {
+    "doc": "dadr-2020-04-29",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/Freezing_of_DA_DR.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "dearness/dr-2016-reset",
+  "group": "dearness",
+  "question": "Dearness relief 7th Central Pay Commission nil from 1 January 2016 and 2% from 1 July 2016",
+  "as_of": "2016-11-23",
+  "expected": [
+   {
+    "doc": "dr-2016-11-23",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/HRD_DA_7CPC_476.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "delegation/pid-2020",
+  "group": "delegation",
+  "question": "physical infrastructure PID powers",
+  "as_of": "2020-01-17",
+  "expected": [
+   {
+    "doc": "delegation-2020-01-17-f8b101",
+    "url": "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/09/HRD_DOP_PID_320-2.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "delegation/pid-2022",
+  "group": "delegation",
+  "question": "physical infrastructure PID CPFC financial powers",
+  "as_of": "2022-07-08",
+  "expected": [
+   {
+    "doc": "delegation-2022-07-08-dd9a9f",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_Delegation_of_Power_PID_08072022.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "delegation/pid-corrigendum",
+  "group": "delegation",
+  "question": "physical infrastructure PID corrigendum",
+  "as_of": "2022-07-14",
+  "expected": [
+   {
+    "doc": "delegation-2022-07-14-5f0991",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/PID_Corrigendum_14072022-3.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "delegation/pid-2023",
+  "group": "delegation",
+  "question": "physical infrastructure PID re-delegation",
+  "as_of": "2023-03-09",
+  "expected": [
+   {
+    "doc": "delegation-2023-03-09-db238b",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/HRD_DelofPower_13032023.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "ecr_returns/ecr_returns-2012-05-23",
+  "group": "ecr_returns",
+  "question": "Amendment in Employees' Provident Fund Scheme, 1952 for submission of E-returns",
+  "as_of": "2012-05-23",
+  "expected": [
+   {
+    "doc": "ecr_returns-2012-05-23-9d468e",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/Coord_2537.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "ecr_returns/ecr_returns-2017-09-29",
+  "group": "ecr_returns",
+  "question": "Filing of Returns, Transmitting details of Members' Account Electronically and Better Management of Investment made by the Trust of Exempted Establish",
+  "as_of": "2017-09-29",
+  "expected": [
+   {
+    "doc": "ecr_returns-2017-09-29-3dd6e8",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/Exem_OnlineReturn_ExEstt_10735.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "ecr_returns/ecr_returns-2024-11-22",
+  "group": "ecr_returns",
+  "question": "UAN Activation and seeding Bank Account with AADHAAR for available the benefits under ELI Scheme",
+  "as_of": "2024-11-22",
+  "expected": [
+   {
+    "doc": "ecr_returns-2024-11-22-9c84d4",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/CircularUAN Activation_22112024.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "ecr_returns/ecr_returns-2025-02-21",
+  "group": "ecr_returns",
+  "question": "UAN Activation and seeding Bank Account with AADHAAR for availing the benefits under ELI Scheme- Extension up to 15.03.2025- regarding",
+  "as_of": "2025-02-21",
+  "expected": [
+   {
+    "doc": "ecr_returns-2025-02-21-713548",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/ExtensionOfDateForELIScheme_UAN_21022025.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "ecr_returns/ecr_returns-2025-09-26",
+  "group": "ecr_returns",
+  "question": "Launch of the revamped Electronic Challan-cum-Return )ECR) for wage month September - 2025 onwards",
+  "as_of": "2025-09-26",
+  "expected": [
+   {
+    "doc": "ecr_returns-2025-09-26-04d53c",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/ECRRevamp_26092025.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "ecr_returns/ecr_returns-2026-01-22",
+  "group": "ecr_returns",
+  "question": "Extension of the due date for filing of the Electronic Challan-cum-Return (ECR) for wage month December, 2025 – reg.",
+  "as_of": "2026-01-22",
+  "expected": [
+   {
+    "doc": "ecr_returns-2026-01-22-a5a872",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/Circular_ExtensionOfECR_22012026.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "employee_benefits/briefcase-oct1",
+  "group": "employee_benefits",
+  "question": "briefcase monetary ceiling",
+  "as_of": "2024-10-01",
+  "expected": [
+   {
+    "doc": "employee_benefits-2024-10-01-7c189e",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_HRD_Briefcase_01102024-1.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "employee_benefits/briefcase-corrigendum",
+  "group": "employee_benefits",
+  "question": "briefcase Level 6 and 7 reimbursement",
+  "as_of": "2024-10-15",
+  "expected": [
+   {
+    "doc": "employee_benefits-2024-10-15-f63845",
+    "url": "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/09/Circular_HRD_15102024.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "employee_benefits/laptop",
+  "group": "employee_benefits",
+  "question": "laptop notebook eligibility",
+  "as_of": "2024-12-18",
+  "expected": [
+   {
+    "doc": "employee_benefits-2024-12-18-992efd",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_LaptopEntitlement_18122024-1.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "employee_benefits/newspaper",
+  "group": "employee_benefits",
+  "question": "newspaper reimbursement guidelines",
+  "as_of": "2018-04-17",
+  "expected": [
+   {
+    "doc": "employee_benefits-2018-04-17-754c44",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/HRD_NewsP_Reimbursement_35.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "epf_interest_rate/roi-2023-24",
+  "group": "epf_interest_rate",
+  "question": "What interest rate was declared for EPF members for 2023-24?",
+  "as_of": "2024-05-31",
+  "expected": [
+   {
+    "doc": "roi-2024-05-31",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/Circular_Investment_23072024_Hi.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "epf_interest_rate/roi-2024-25",
+  "group": "epf_interest_rate",
+  "question": "Rate of interest on EPF for 2024-25",
+  "as_of": "2025-05-26",
+  "expected": [
+   {
+    "doc": "roi-2025-05-26",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/DeclarationOfROI_2024_25.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "epf_interest_rate/roi-2025-26",
+  "group": "epf_interest_rate",
+  "question": "EPF interest rate for 2025-26 financial year",
+  "as_of": "2026-07-01",
+  "expected": [
+   {
+    "doc": "roi-2026-07-01",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2026-2027/Circular_ROI_01072026.pdf",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "epf_interest_rate/roi-2020-21",
+  "group": "epf_interest_rate",
+  "question": "EPF interest rate for the year 2020-21",
+  "as_of": "2021-10-30",
+  "expected": [
+   {
+    "doc": "roi-2021-10-30",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/INV_ROI_EPF_30102021_new.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "epf_interest_rate/roi-interim-2011",
+  "group": "epf_interest_rate",
+  "question": "Rate for settlement of claims in 2011-12 pending declaration",
+  "as_of": "2011-04-27",
+  "expected": [
+   {
+    "doc": "roi-2011-04-27",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/OO_ROI_3197.PDF",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "eps_corrections/eps_corrections-0",
+  "group": "transfer_claims",
+  "question": "How are concurrent EPS pensions aggregated subject to wage ceiling?",
+  "as_of": "2024-01-29",
+  "expected": [
+   {
+    "doc": "transfer-2024-01-29",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/EPS-entitlement_multiple_accounts-1.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "eps_corrections/eps_corrections-1",
+  "group": "eps_corrections",
+  "question": "How are erroneous EPS contributions transferred between Account 10 and Account 1 with interest?",
+  "as_of": "2025-12-19",
+  "expected": [
+   {
+    "doc": "eps-2025-12-19",
+    "url": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2025/12/RECTIFICATION-OF-ERRORNEOUS-EPS-CONTRIBUTION.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "exemption/exemption-2008-07-28",
+  "group": "exemption",
+  "question": "Compliance Audit of Exempted Establishments",
+  "as_of": "2008-07-28",
+  "expected": [
+   {
+    "doc": "exemption-2008-07-28-a4be7d",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/YOld Circulars/AuditExempt.pdf",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "id": "exemption/exemption-2011-02-02",
+  "group": "exemption",
+  "question": "Compliance Audit of exempted establishments",
+  "as_of": "2011-02-02",
+  "expected": [
+   {
+    "doc": "exemption-2011-02-02-255893",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2010-2011/Ex_CompAudit_94690.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "exemption/exemption-2014-06-06",
+  "group": "exemption",
+  "question": "Grant of exemption from the provisions of EDLI Scheme, 1976 under Section 17(2A) of the EPF & MP Act, 1952",
+  "as_of": "2014-06-06",
+  "expected": [
+   {
+    "doc": "exemption-2014-06-06-1b752e",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2014-2015/Comp_EDLIExemption_6105.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "exemption/exemption-2016-11-11",
+  "group": "exemption",
+  "question": "Amendment in Gazette Notification of Pattern of Investment 2015 for EPF Exempted Establishments",
+  "as_of": "2016-11-11",
+  "expected": [
+   {
+    "doc": "exemption-2016-11-11-e822cd",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/IMC_NotificationAmendPatternInv2015_21015.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "exemption/exemption-2018-05-01",
+  "group": "exemption",
+  "question": "Grant of Exemption from the provisions of EDLI Scheme, 1976 under Section 17(2A) & 17(2B) of the EPF Scheme, 1952",
+  "as_of": "2018-05-01",
+  "expected": [
+   {
+    "doc": "exemption-2018-05-01-4e9b44",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/EDLI_Exemption_2181.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "exemption/exemption-2026-07-11",
+  "group": "exemption",
+  "question": "Launch of \"AMNESTY, 2026\" for regularization of exemption status of Provident Fund Trusts recognized under the Income Tax Act, 1961 (43 of 1961) but n",
+  "as_of": "2026-07-11",
+  "expected": [
+   {
+    "doc": "exemption-2026-07-11-c5e71d",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2026-2027/Circular_AmnestySchemeExemption_11072026.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "higher_pension/higher_pension-0",
+  "group": "higher_pension",
+  "question": "What average monthly pay applies to pension commencement before September 2014?",
+  "as_of": "2023-06-01",
+  "expected": [
+   {
+    "doc": "pohw-2023-06-01",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_Pension_14062023-1.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "higher_pension/higher_pension-1",
+  "group": "higher_pension",
+  "question": "What wage details and salary slip are admissible for proof of joint option?",
+  "as_of": "2023-06-14",
+  "expected": [
+   {
+    "doc": "pohw-2023-06-14",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_-Penion_266_14062023.pdf",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "higher_pension/higher_pension-2",
+  "group": "higher_pension",
+  "question": "What special audit exercise deadline applies to PoHW disposal?",
+  "as_of": "2025-07-25",
+  "expected": [
+   {
+    "doc": "pohw-2025-07-25",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/89.pdf",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "international_workers/international_workers-2008-11-14",
+  "group": "international_workers",
+  "question": "Notification in two schemes of Employees Provident Fund & Misc. Provision Act, 1952 for (i) Employees' Pension (Third Amendment Scheme 2008) for inter",
+  "as_of": "2008-11-14",
+  "expected": [
+   {
+    "doc": "international_workers-2008-11-14-8385fe",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/YOld Circulars/notification_schemes.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "international_workers/international_workers-2011-08-30",
+  "group": "international_workers",
+  "question": "Compliance in respect of International Workers",
+  "as_of": "2011-08-30",
+  "expected": [
+   {
+    "doc": "international_workers-2011-08-30-8cf165",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/Compliance10235.PDF",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "international_workers/international_workers-2012-11-27",
+  "group": "international_workers",
+  "question": "Settlement of claims in respect of International Workers",
+  "as_of": "2012-11-27",
+  "expected": [
+   {
+    "doc": "international_workers-2012-11-27-c6eff7",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/IWU_Korea_25713.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "international_workers/international_workers-2015-02-03",
+  "group": "international_workers",
+  "question": "Social Security Agreement between Republic of India and the Kingdom of Norway",
+  "as_of": "2015-02-03",
+  "expected": [
+   {
+    "doc": "international_workers-2015-02-03-ce80f0",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2014-2015/IWU_SSA_Norway_36198.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "international_workers/international_workers-2017-03-23",
+  "group": "international_workers",
+  "question": "Payment of PF and withdrawl benefit under Pension scheme on the date of leaving service to International workers",
+  "as_of": "2017-03-23",
+  "expected": [
+   {
+    "doc": "international_workers-2017-03-23-a34bee",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/IWU7_PaymentPFwithdrawlbenefit_Pen_34140.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "international_workers/international_workers-2026-03-18",
+  "group": "international_workers",
+  "question": "Payment to the Overseas Bank Accounts of International Workers & their beneficiaries belonging to SSA countries - Regarding",
+  "as_of": "2026-03-18",
+  "expected": [
+   {
+    "doc": "international_workers-2026-03-18-144d3e",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/Circular_PaymentForeignBankAccount_IWsWithAnnexure_18032026.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_hardware_norms/is_hardware_norms-2008-05-19",
+  "group": "is_hardware_norms",
+  "question": "Policy Decision on use of Thin Clients in place of Dumb Terminals in the field offices",
+  "as_of": "2008-05-19",
+  "expected": [
+   {
+    "doc": "is_hardware_norms-2008-05-19-5111da",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/YOld Circulars/Thin_Client.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_hardware_norms/is_hardware_norms-2009-03-06",
+  "group": "is_hardware_norms",
+  "question": "Norms for basic minimum number of Desktops etc.",
+  "as_of": "2009-03-06",
+  "expected": [
+   {
+    "doc": "is_hardware_norms-2009-03-06-cb0fd1",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/YOld Circulars/BasicMinNorms_Comp.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_hardware_norms/is_hardware_norms-2009-10-07",
+  "group": "is_hardware_norms",
+  "question": "Supplemental norms for IT equipment covering requirements for Head Office, Office of ACCs (Zones), NATRSS/ZTIs, Zonal Vigilance Offices, Zonal Audit O",
+  "as_of": "2009-10-07",
+  "expected": [
+   {
+    "doc": "is_hardware_norms-2009-10-07-6fb515",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/SuppliNorms.PDF",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_hardware_norms/is_hardware_norms-2016-01-19",
+  "group": "is_hardware_norms",
+  "question": "Purchase of Thin Clients revised specification",
+  "as_of": "2016-01-19",
+  "expected": [
+   {
+    "doc": "is_hardware_norms-2016-01-19-a18430",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/IS_Specifications_ThinClient_21492.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_hardware_norms/is_hardware_norms-2017-11-09",
+  "group": "is_hardware_norms",
+  "question": "Supplementary Norms for Mobile Devices covering the requirement of registration of Digital Life Certificate (DLC) of Jeevan Praman for Pensioners thro",
+  "as_of": "2017-11-09",
+  "expected": [
+   {
+    "doc": "is_hardware_norms-2017-11-09-204d21",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/IS_Norms_Mobile Device_09112017.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_hardware_norms/is_hardware_norms-2025-12-11",
+  "group": "is_hardware_norms",
+  "question": "Revised Model Technical Specifications of Desktop PCs, Laptop PCs & Tablet PCs - circular dated 11-12-2025",
+  "as_of": "2025-12-11",
+  "expected": [
+   {
+    "doc": "is_hardware_norms-2025-12-11-35b53e",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/Circular_OnSpecification_compressed.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_security_systems/is_security_systems-2012-11-26",
+  "group": "is_security_systems",
+  "question": "Office Order regarding the procedure for addressing the J-Tracks",
+  "as_of": "2012-11-26",
+  "expected": [
+   {
+    "doc": "is_security_systems-2012-11-26-9846ed",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/R1_JTrack_25664.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_security_systems/is_security_systems-2016-04-05",
+  "group": "is_security_systems",
+  "question": "Regulation of anti-piracy policies (Revised)",
+  "as_of": "2016-04-05",
+  "expected": [
+   {
+    "doc": "is_security_systems-2016-04-05-b7edd0",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/IS_Anti-PiracyPolicy_127.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_security_systems/is_security_systems-2020-01-17",
+  "group": "is_security_systems",
+  "question": "Raising issues in Issue Tracker and inter alia responding in CPGRAM/RTI and vice versa",
+  "as_of": "2020-01-17",
+  "expected": [
+   {
+    "doc": "is_security_systems-2020-01-17-ab2ae5",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2019-2020/IS_IssueTracking_CPGRSM_30.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_security_systems/is_security_systems-2022-05-18",
+  "group": "is_security_systems",
+  "question": "Cyber Security Advisory No. 2022/01 : Password Security Best Practices",
+  "as_of": "2022-05-18",
+  "expected": [
+   {
+    "doc": "is_security_systems-2022-05-18-175c4a",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2022-2023/NDC_CISO_Security_PW_1182.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_security_systems/is_security_systems-2022-07-01",
+  "group": "is_security_systems",
+  "question": "Cyber Security Advisory No. 2022/03 - Protection against Mobile based Malware",
+  "as_of": "2022-07-01",
+  "expected": [
+   {
+    "doc": "is_security_systems-2022-07-01-25e1d4",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2022-2023/CISO_Security_2022_1401_01072022.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "is_security_systems/is_security_systems-2026-07-23",
+  "group": "is_security_systems",
+  "question": "Deployment of the Samadhan Setu Web Application and Discontinuation of the Issue Tracker Portal",
+  "as_of": "2026-07-23",
+  "expected": [
+   {
+    "doc": "is_security_systems-2026-07-23-fcaa65",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2026-2027/Samadhan-Setu-Web-Application.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd01",
+  "group": "member_profile_aadhaar",
+  "question": "What did the 2023 cover say should govern matters not contained in the SOP?",
+  "as_of": "2023-08-22",
+  "expected": [
+   {
+    "doc": "jd-2023-08-22",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SOP_JointDeclarations_29082023-7.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd02",
+  "group": "member_profile_aadhaar",
+  "question": "What is the effective date specified on the 2023 SOP document control page?",
+  "as_of": "2023-08-22",
+  "expected": [
+   {
+    "doc": "jd-2023-08-22",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SOP_JointDeclarations_29082023-7.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd03",
+  "group": "member_profile_aadhaar",
+  "question": "Which instruction removes Aadhaar as acceptable proof for correction of date of birth?",
+  "as_of": "2024-01-16",
+  "expected": [
+   {
+    "doc": "jd-2024-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_WSU_16012024.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd04",
+  "group": "member_profile_aadhaar",
+  "question": "Which table of Annexure I was changed for date of birth proof?",
+  "as_of": "2024-02-01",
+  "expected": [
+   {
+    "doc": "jd-2024-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_WSU_16012024.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd05",
+  "group": "member_profile_aadhaar",
+  "question": "Which March direction adds documents for correction of father mother name?",
+  "as_of": "2024-03-11",
+  "expected": [
+   {
+    "doc": "jd-2024-03-11",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circualr_WSU_11032024-1.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd06",
+  "group": "member_profile_aadhaar",
+  "question": "Where were PAN card and driving license added for parent name correction?",
+  "as_of": "2024-03-12",
+  "expected": [
+   {
+    "doc": "jd-2024-03-11",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circualr_WSU_11032024-1.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd07",
+  "group": "member_profile_aadhaar",
+  "question": "Which earlier SOP was superseded when version 2 was approved?",
+  "as_of": "2024-03-26",
+  "expected": [
+   {
+    "doc": "jd-2024-03-26",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SOP_WSU_new-1.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd08",
+  "group": "member_profile_aadhaar",
+  "question": "Where does version 2 state its Effective Date Date of issue?",
+  "as_of": "2024-03-26",
+  "expected": [
+   {
+    "doc": "jd-2024-03-26",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SOP_WSU_new-1.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd09",
+  "group": "member_profile_aadhaar",
+  "question": "Which cover approves version 3.0 and directs stronger due diligence against identity theft?",
+  "as_of": "2024-07-31",
+  "expected": [
+   {
+    "doc": "jd-2024-07-31",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_WSU_01082024-1.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd10",
+  "group": "member_profile_aadhaar",
+  "question": "Where does version 3 list spouse name and nationality profile parameters?",
+  "as_of": "2024-07-31",
+  "expected": [
+   {
+    "doc": "jd-2024-07-31",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_WSU_01082024-1.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd11",
+  "group": "member_profile_aadhaar",
+  "question": "Which circular expressly supersedes directions in SOP Version 3.0 issued on 31 July 2024?",
+  "as_of": "2025-01-16",
+  "expected": [
+   {
+    "doc": "jd-2025-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SimplificationOfJointDeclarationProcess_WSUCircular-10.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd12",
+  "group": "member_profile_aadhaar",
+  "question": "What classification distinguishes UAN generated before and after October 2017?",
+  "as_of": "2025-01-16",
+  "expected": [
+   {
+    "doc": "jd-2025-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SimplificationOfJointDeclarationProcess_WSUCircular-10.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd13",
+  "group": "member_profile_aadhaar",
+  "question": "What did January 2025 say about Digilocker documents and uploading a single PDF?",
+  "as_of": "2025-01-16",
+  "expected": [
+   {
+    "doc": "jd-2025-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SimplificationOfJointDeclarationProcess_WSUCircular-10.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd14",
+  "group": "member_profile_aadhaar",
+  "question": "How can closed establishments submit physical Joint Declarations through the PRO?",
+  "as_of": "2025-01-16",
+  "expected": [
+   {
+    "doc": "jd-2025-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SimplificationOfJointDeclarationProcess_WSUCircular-10.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd15",
+  "group": "member_profile_aadhaar",
+  "question": "Who can sign the physical Joint Declaration for deceased members?",
+  "as_of": "2025-01-16",
+  "expected": [
+   {
+    "doc": "jd-2025-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SimplificationOfJointDeclarationProcess_WSUCircular-10.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd16",
+  "group": "member_profile_aadhaar",
+  "question": "Which January direction says matching Aadhaar data is not required for deceased members?",
+  "as_of": "2025-01-16",
+  "expected": [
+   {
+    "doc": "jd-2025-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SimplificationOfJointDeclarationProcess_WSUCircular-10.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd17",
+  "group": "member_profile_aadhaar",
+  "question": "Who can seed Aadhaar when name gender and date of birth match exactly?",
+  "as_of": "2025-08-13",
+  "expected": [
+   {
+    "doc": "jd-2025-08-13",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Seeding_Correcting-AadhaarIn_UAN-2.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd18",
+  "group": "member_profile_aadhaar",
+  "question": "What happens when wrong Aadhaar has erroneously been linked with the UAN?",
+  "as_of": "2025-08-13",
+  "expected": [
+   {
+    "doc": "jd-2025-08-13",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Seeding_Correcting-AadhaarIn_UAN-2.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd19",
+  "group": "member_profile_aadhaar",
+  "question": "What approval level is required for seeding or correcting Aadhaar requests?",
+  "as_of": "2025-08-13",
+  "expected": [
+   {
+    "doc": "jd-2025-08-13",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Seeding_Correcting-AadhaarIn_UAN-2.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd20",
+  "group": "member_profile_aadhaar",
+  "question": "Where should a physical JD go if the employer is unavailable or establishment closed?",
+  "as_of": "2025-08-13",
+  "expected": [
+   {
+    "doc": "jd-2025-08-13",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Seeding_Correcting-AadhaarIn_UAN-2.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "joint_declaration/jd31",
+  "group": "member_profile_aadhaar",
+  "question": "when was major and minor categories introduced in joint declaration member profile update process?",
+  "as_of": "2026-12-18",
+  "expected": [
+   {
+    "doc": "jd-2021-02-12",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/WSU_KYC_Correction_2874-5.pdf",
+    "page": 1
+   },
+   {
+    "doc": "jd-2023-08-22",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SOP_JointDeclarations_29082023-7.pdf",
+    "page": 6
+   }
+  ]
+ },
+ {
+  "id": "legal_case_handling/legal_case_handling-2014-05-16",
+  "group": "legal_case_handling",
+  "question": "nProper handling of legal cases in field offices",
+  "as_of": "2014-05-16",
+  "expected": [
+   {
+    "doc": "legal_case_handling-2014-05-16-773aa3",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2014-2015/LC_ProperHandling_LegalCases_3865.pdf",
+    "page": 5
+   }
+  ]
+ },
+ {
+  "id": "legal_case_handling/legal_case_handling-2015-05-05",
+  "group": "legal_case_handling",
+  "question": "Data entry in legal dashboard",
+  "as_of": "2015-05-05",
+  "expected": [
+   {
+    "doc": "legal_case_handling-2015-05-05-3dcb8c",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/LC_LegalDashboard_4211.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "legal_case_handling/legal_case_handling-2015-06-22",
+  "group": "legal_case_handling",
+  "question": "Deletion of the name of Cabinet Secretary from the array of respondents in Litigation/Court Cases",
+  "as_of": "2015-06-22",
+  "expected": [
+   {
+    "doc": "legal_case_handling-2015-06-22-285d81",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/LC_Circular_13065.pdf",
+    "page": 4
+   }
+  ]
+ },
+ {
+  "id": "legal_case_handling/legal_case_handling-2015-12-16",
+  "group": "legal_case_handling",
+  "question": "Monitoring progress of data entry in the Legal Dashboard",
+  "as_of": "2015-12-16",
+  "expected": [
+   {
+    "doc": "legal_case_handling-2015-12-16-2a1ea7",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/ACCHQ_LegalDashboard_DatEntry_16122015.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "legal_case_handling/legal_case_handling-2016-01-15",
+  "group": "legal_case_handling",
+  "question": "Avoiding duplicate entry in Legal Dashboard",
+  "as_of": "2016-01-15",
+  "expected": [
+   {
+    "doc": "legal_case_handling-2016-01-15-8b29b1",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/LC_DuplicateEntry_LDB_36545.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "legal_case_handling/legal_case_handling-2025-11-20",
+  "group": "legal_case_handling",
+  "question": "Circular regarding Strengthening Litigation Management - Mandatory Compliance in Handling of Court Cases",
+  "as_of": "2025-11-20",
+  "expected": [
+   {
+    "doc": "legal_case_handling-2025-11-20-ac1896",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/Circular_StrengtheningLitigationManagement_CourtCases.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "legal_panel/lf-2026-fee",
+  "group": "legal_panel",
+  "question": "Revision of fee payable to panel advocates of the Central Board/EPFO",
+  "as_of": "2026-07-08",
+  "expected": [
+   {
+    "doc": "lf-2026-07-08",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2026-2027/Circular_RevisionOfAdvocateFee_08072026.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "legal_panel/lf-2026-applicable",
+  "group": "legal_panel",
+  "question": "From when do the revised rates of fee for panel advocates apply?",
+  "as_of": "2026-07-08",
+  "expected": [
+   {
+    "doc": "lf-2026-07-08",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2026-2027/Circular_RevisionOfAdvocateFee_08072026.pdf",
+    "page": 9
+   }
+  ]
+ },
+ {
+  "id": "legal_panel/lf-2017-eligibility",
+  "group": "legal_panel",
+  "question": "Eligibility for empanelment of advocates revised to ten years",
+  "as_of": "2017-05-03",
+  "expected": [
+   {
+    "doc": "lf-2017-05-03",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/LC_PanelAdvocate_1264.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "legal_panel/lf-cgit",
+  "group": "legal_panel",
+  "question": "Empanelment of advocates for Central Government Industrial Tribunals after EPFAT merger",
+  "as_of": "2017-09-07",
+  "expected": [
+   {
+    "doc": "lf-2017-09-07",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/LC_EmpanelmentAdvocate_CGIT_12019.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "legal_panel/lf-2012-fee",
+  "group": "legal_panel",
+  "question": "Revision of legal fee payable to panel advocates of High Courts CAT benches",
+  "as_of": "2012-01-24",
+  "expected": [
+   {
+    "doc": "lf-2012-01-24",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/LC_FeeRevision_45104.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a01",
+  "group": "member_profile_aadhaar",
+  "question": "What Aadhaar seeding completion target was set by the Ministry in the 2016 UAN campaign?",
+  "as_of": "2016-11-21",
+  "expected": [
+   {
+    "doc": "aadhaar-2016-11-21",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/CAIU_AadhaarSeeding_UAN_13466-2.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a02",
+  "group": "member_profile_aadhaar",
+  "question": "How frequently was Aadhaar seeding to be monitored by Head Office in the 2016 instruction?",
+  "as_of": "2016-12-01",
+  "expected": [
+   {
+    "doc": "aadhaar-2016-11-21",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/CAIU_AadhaarSeeding_UAN_13466-2.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a03",
+  "group": "member_profile_aadhaar",
+  "question": "Which instruction removes Aadhaar as acceptable proof for date of birth correction?",
+  "as_of": "2024-01-16",
+  "expected": [
+   {
+    "doc": "jd-2024-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_WSU_16012024.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a04",
+  "group": "member_profile_aadhaar",
+  "question": "Which Annexure I table was changed regarding Aadhaar as birth proof?",
+  "as_of": "2024-02-01",
+  "expected": [
+   {
+    "doc": "jd-2024-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_WSU_16012024.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a05",
+  "group": "member_profile_aadhaar",
+  "question": "Which SOP control page identifies member profile correction version 2.0?",
+  "as_of": "2024-03-26",
+  "expected": [
+   {
+    "doc": "jd-2024-03-26",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SOP_WSU_new-1.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a06",
+  "group": "member_profile_aadhaar",
+  "question": "Which SOP control page identifies member profile correction version 3.0?",
+  "as_of": "2024-07-31",
+  "expected": [
+   {
+    "doc": "jd-2024-07-31",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_WSU_01082024-1.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a07",
+  "group": "member_profile_aadhaar",
+  "question": "What did January 2025 say about Aadhaar validated member categories?",
+  "as_of": "2025-01-16",
+  "expected": [
+   {
+    "doc": "jd-2025-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SimplificationOfJointDeclarationProcess_WSUCircular-10.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a08",
+  "group": "member_profile_aadhaar",
+  "question": "What documents must an employee upload when he can carry out the change himself?",
+  "as_of": "2025-01-16",
+  "expected": [
+   {
+    "doc": "jd-2025-01-16",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SimplificationOfJointDeclarationProcess_WSUCircular-10.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a09",
+  "group": "member_profile_aadhaar",
+  "question": "Can an employer seed Aadhaar when name gender and birth date match exactly?",
+  "as_of": "2025-08-13",
+  "expected": [
+   {
+    "doc": "jd-2025-08-13",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Seeding_Correcting-AadhaarIn_UAN-2.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a10",
+  "group": "member_profile_aadhaar",
+  "question": "How is a wrong Aadhaar erroneously linked with UAN corrected?",
+  "as_of": "2025-08-13",
+  "expected": [
+   {
+    "doc": "jd-2025-08-13",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Seeding_Correcting-AadhaarIn_UAN-2.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a11",
+  "group": "member_profile_aadhaar",
+  "question": "Who approves requests involving seeding or correcting Aadhaar?",
+  "as_of": "2025-08-13",
+  "expected": [
+   {
+    "doc": "jd-2025-08-13",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Seeding_Correcting-AadhaarIn_UAN-2.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "member_profile_aadhaar/a12",
+  "group": "member_profile_aadhaar",
+  "question": "How can a member act if the employer is unavailable or the establishment closed?",
+  "as_of": "2025-08-13",
+  "expected": [
+   {
+    "doc": "jd-2025-08-13",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Seeding_Correcting-AadhaarIn_UAN-2.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "mid_delinking/mid_delinking-0",
+  "group": "mid_delinking",
+  "question": "How to delink a wrongly linked MID through the member interface?",
+  "as_of": "2025-01-17",
+  "expected": [
+   {
+    "doc": "mid-2025-01-17",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/Circular_ErroneouslyLinkedMemberIDsfromUAN-6.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "mid_delinking/mid_delinking-1",
+  "group": "mid_delinking",
+  "question": "What happens if the employer refuses or does not act for two weeks?",
+  "as_of": "2026-04-13",
+  "expected": [
+   {
+    "doc": "mid-2026-04-13",
+    "url": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/04/WSUCircular_DelinkingOfMIDs_13042026.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "mid_delinking/mid_delinking-2",
+  "group": "mid_delinking",
+  "question": "Which claims and contribution counts block de-linking?",
+  "as_of": "2026-04-13",
+  "expected": [
+   {
+    "doc": "mid-2026-04-13",
+    "url": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/04/WSUCircular_DelinkingOfMIDs_13042026.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "official_language/official_language-2010-06-14",
+  "group": "official_language",
+  "question": "Uploading of material in Bilingual form on Website",
+  "as_of": "2010-06-14",
+  "expected": [
+   {
+    "doc": "official_language-2010-06-14-99fee6",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2010-2011/WebsiteBilingual.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "official_language/official_language-2011-04-21",
+  "group": "official_language",
+  "question": "Compliance of Annual Hindi Programme- Year 2011-12",
+  "as_of": "2011-04-21",
+  "expected": [
+   {
+    "doc": "official_language-2011-04-21-8e5550",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/Hindi_AnnProg_1139.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "official_language/official_language-2012-02-02",
+  "group": "official_language",
+  "question": "Organizing meetings of O.L.I.C regularly",
+  "as_of": "2012-02-02",
+  "expected": [
+   {
+    "doc": "official_language-2012-02-02-25d71f",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/HinSec_MeetingOLIC_18429.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "official_language/official_language-2012-04-19",
+  "group": "official_language",
+  "question": "Issuance of check points in compliance with Official Language Policy of the Union",
+  "as_of": "2012-04-19",
+  "expected": [
+   {
+    "doc": "official_language-2012-04-19-fd0c10",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HindiSection_827.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "official_language/official_language-2012-11-06",
+  "group": "official_language",
+  "question": "Inspection regarding Official Language of various offices of the organisation",
+  "as_of": "2012-11-06",
+  "expected": [
+   {
+    "doc": "official_language-2012-11-06-5c53b1",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HindiSec_11877.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "official_language/official_language-2019-05-22",
+  "group": "official_language",
+  "question": "r\\nIssuance of Check-Points for implementation of Official Language Policy of the Union",
+  "as_of": "2019-05-22",
+  "expected": [
+   {
+    "doc": "official_language-2019-05-22-ac259e",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2019-2020/OL_CheckPoint_org_1162.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "pension_member_rules/pension_member_rules-2006-03-29",
+  "group": "pension_member_rules",
+  "question": "Calculation of Pension for new entrants governed by Para 12(2) of Employees Pension Scheme '95",
+  "as_of": "2006-03-29",
+  "expected": [
+   {
+    "doc": "pension_member_rules-2006-03-29-4f237a",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/YOld Circulars/Para12_NewEnt.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "pension_member_rules/pension_member_rules-2013-11-08",
+  "group": "pension_member_rules",
+  "question": "nContribution on salary exceeding the statutory limit under Para 11(3) of the EPS' 95",
+  "as_of": "2013-11-08",
+  "expected": [
+   {
+    "doc": "pension_member_rules-2013-11-08-2e7edc",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/Pension_Para11(3)EPS_528.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "pension_member_rules/pension_member_rules-2016-07-22",
+  "group": "pension_member_rules",
+  "question": "Benefit of two years weightage of service to the members with 20 or more years of Pensionable Service under Employees' Pension Scheme, 1995",
+  "as_of": "2016-07-22",
+  "expected": [
+   {
+    "doc": "pension_member_rules-2016-07-22-9a4423",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/Pension_Benefit_2Years_7915.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "pension_member_rules/pension_member_rules-2017-03-03",
+  "group": "pension_member_rules",
+  "question": "Introduction of Pension Claim Form (Aadhaar)",
+  "as_of": "2017-03-03",
+  "expected": [
+   {
+    "doc": "pension_member_rules-2017-03-03-9b9fbc",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/Pension_PenClaimForm(Aadhar)_32614.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "pension_member_rules/pension_member_rules-2024-06-24",
+  "group": "pension_member_rules",
+  "question": "Modification in Table B under EPS’95 for the purpose of calculation of past service benefit under Para 12(3)(i)(b) of the scheme",
+  "as_of": "2024-06-24",
+  "expected": [
+   {
+    "doc": "pension_member_rules-2024-06-24-f1ce9d",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/Circular_Pension_TableB_24062024.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "quality_complaints/quality_complaints-2012-07-10",
+  "group": "quality_complaints",
+  "question": "Circular regarding the procedure to be complied while filing the complaints under Public Interest Disclosures and Protection of Informers (PIDPI) Reso",
+  "as_of": "2012-07-10",
+  "expected": [
+   {
+    "doc": "quality_complaints-2012-07-10-54ff02",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/Vig_CVCCorr_2459.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "quality_complaints/quality_complaints-2012-11-09",
+  "group": "quality_complaints",
+  "question": "Implementation of ISO 9001 Certification for field offices of EPFO",
+  "as_of": "2012-11-09",
+  "expected": [
+   {
+    "doc": "quality_complaints-2012-11-09-b3586d",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/MIS_ISO9001_24686.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "quality_complaints/quality_complaints-2013-03-28",
+  "group": "quality_complaints",
+  "question": "Implementation of ISO 9001 Certification for filed offices of EPFO",
+  "as_of": "2013-03-28",
+  "expected": [
+   {
+    "doc": "quality_complaints-2013-03-28-71fa7e",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/MIS_ISO_Reminder2.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "recruitment_promotion/mts-2017",
+  "group": "recruitment_promotion",
+  "question": "Multi-Tasking Staff recruitment rules in supersession of the 2011 rules",
+  "as_of": "2017-12-31",
+  "expected": [
+   {
+    "doc": "rec-2017-12-07-88dea7",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRD_RR_MTS_1448.pdf",
+    "page": 6
+   }
+  ]
+ },
+ {
+  "id": "recruitment_promotion/ss-2019",
+  "group": "recruitment_promotion",
+  "question": "recruitment rules Section Supervisor in supersession of 2017 regulations",
+  "as_of": "2019-12-31",
+  "expected": [
+   {
+    "doc": "rec-2019-02-04-cfd729",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD_RRPublication_1652.pdf",
+    "page": 4
+   }
+  ]
+ },
+ {
+  "id": "recruitment_promotion/macp-consolidated",
+  "group": "recruitment_promotion",
+  "question": "consolidated guidelines Modified Assured Career Progression Scheme",
+  "as_of": "2019-12-31",
+  "expected": [
+   {
+    "doc": "rec-2019-11-18-706dc1",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2019-2020/HRD_MAPS_18112019.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "recruitment_promotion/dpc-calendar-2023",
+  "group": "recruitment_promotion",
+  "question": "model calendar for Departmental Promotion Committee adhere to timelines",
+  "as_of": "2023-12-01",
+  "expected": [
+   {
+    "doc": "rec-2023-12-01-3d7e41",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/ModelCalendar_DPC_HRD_04122023.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "recruitment_promotion/refusal-promotion",
+  "group": "recruitment_promotion",
+  "question": "guidelines for refusal of promotion in group B and C cadre",
+  "as_of": "2023-12-31",
+  "expected": [
+   {
+    "doc": "rec-2023-12-21-ea3f1f",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/Circular_HRM_21-12-2023.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "spf_interest/spf_interest-2012-04-26",
+  "group": "spf_interest",
+  "question": "Revised rate if interest - with regard to Staff Provident Fund in EPFO",
+  "as_of": "2012-04-26",
+  "expected": [
+   {
+    "doc": "spf_interest-2012-04-26-25d2a5",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HRD_SPF_1872.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "spf_interest/spf_interest-2017-02-17",
+  "group": "spf_interest",
+  "question": "Revised Rate of Interest - with regard to Staff Provident Fund in EPFO",
+  "as_of": "2017-02-17",
+  "expected": [
+   {
+    "doc": "spf_interest-2017-02-17-1d705f",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/RevisedROI_SPF_55.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "spf_interest/spf_interest-2021-07-22",
+  "group": "spf_interest",
+  "question": "Revised rate of interest - with regard to Staff Provident Fund in EPFO",
+  "as_of": "2021-07-22",
+  "expected": [
+   {
+    "doc": "spf_interest-2021-07-22-134abf",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/HRD_ROI_SPF_470.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "spf_interest/spf_interest-2026-05-05",
+  "group": "spf_interest",
+  "question": "Revised rate of interest of Q1 for financial year 2026-2027 with regard to Staff Provident Fund in EPFO-regarding",
+  "as_of": "2026-05-05",
+  "expected": [
+   {
+    "doc": "spf_interest-2026-05-05-af24d9",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2026-2027/Revised_SPFInterestRate_Q1Of2026_2027.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "staff_transfer/tp-cc-competent-authority",
+  "group": "staff_transfer",
+  "question": "Who is the competent authority for transfers in the Commissioners cadre and how is the CTC constituted?",
+  "as_of": "2022-05-30",
+  "expected": [
+   {
+    "doc": "tp-comm-2022-05-30",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2022-2023/HRD_TransferPolicy_Commissioner_616.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "staff_transfer/tp-cc-promotion",
+  "group": "staff_transfer",
+  "question": "Who makes transfers on promotion under the Commissioners cadre transfer policy?",
+  "as_of": "2024-01-25",
+  "expected": [
+   {
+    "doc": "tp-comm-2024-01-25",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/Circular_HRD_25012024.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "staff_transfer/tp-gb-intrastate",
+  "group": "staff_transfer",
+  "question": "Group B transfer policy intra state tenure amendment for EO/AO and Section Supervisor",
+  "as_of": "2022-12-23",
+  "expected": [
+   {
+    "doc": "tp-gb-2022-12-23",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2022-2023/Revision_TP_23122022.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "staff_transfer/tp-gb-gbtc",
+  "group": "staff_transfer",
+  "question": "Composition of the GB-TC in multi Zone States",
+  "as_of": "2023-01-31",
+  "expected": [
+   {
+    "doc": "tp-gb-2023-01-31",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2022-2023/TP_GB_Clarification_0102202.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "staff_transfer/tp-ssa-stay",
+  "group": "staff_transfer",
+  "question": "Has the SSA transfer policy been stayed by the CAT?",
+  "as_of": "2024-01-29",
+  "expected": [
+   {
+    "doc": "tp-gc-2024-01-29",
+    "url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/Transfer_Policy_SSA_29.01.2024.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "transfers/transfers-0",
+  "group": "transfer_claims",
+  "question": "Does destination office need three level processing approval of Form 13?",
+  "as_of": "2025-04-25",
+  "expected": [
+   {
+    "doc": "transfer-2025-04-25",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/26.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "transfers/transfers-1",
+  "group": "transfer_claims",
+  "question": "What does Annexure K show about taxable and non-taxable details?",
+  "as_of": "2025-04-25",
+  "expected": [
+   {
+    "doc": "transfer-2025-04-25",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/26.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "transfers/transfers-2",
+  "group": "transfer_claims",
+  "question": "Can overlapping service cause rejection of transfer claims?",
+  "as_of": "2025-05-20",
+  "expected": [
+   {
+    "doc": "transfer-2025-05-20",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/41.pdf",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "transfers/transfers-3",
+  "group": "transfer_claims",
+  "question": "How to download Annexure K through Track Claim Status?",
+  "as_of": "2025-09-18",
+  "expected": [
+   {
+    "doc": "transfer-2025-09-18",
+    "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/125.pdf",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_9",
+  "question": "Where does EPF Scheme 2026 paragraph 9 address membership of the fund?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 68,
+    "alternative_pages": [
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_9",
+  "question": "ईपीएफ योजना 2026 के पैरा 9 में सदस्यता का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 68,
+    "alternative_pages": [
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_12",
+  "question": "Where does EPF Scheme 2026 paragraph 12 address exemption of employee or class of employees?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 70
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_18",
+  "question": "Where does EPF Scheme 2026 paragraph 18 address contributions?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 75,
+    "alternative_pages": [
+     12
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_18",
+  "question": "ईपीएफ योजना 2026 के पैरा 18 में अंशदान का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 75,
+    "alternative_pages": [
+     12
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_23",
+  "question": "Where does EPF Scheme 2026 paragraph 23 address levy and recovery of damages for default?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 77,
+    "alternative_pages": [
+     14
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_23",
+  "question": "ईपीएफ योजना 2026 के पैरा 23 में हर्जाना का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 77,
+    "alternative_pages": [
+     14
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_24",
+  "question": "Where does EPF Scheme 2026 paragraph 24 address duties of employers?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 78,
+    "alternative_pages": [
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_24",
+  "question": "ईपीएफ योजना 2026 के पैरा 24 में नियोक्ता के कर्तव्य का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 78,
+    "alternative_pages": [
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_25",
+  "question": "Where does EPF Scheme 2026 paragraph 25 address duties of employee?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 80
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_28",
+  "question": "Where does EPF Scheme 2026 paragraph 28 address payment of contributions etc?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 81
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_30",
+  "question": "Where does EPF Scheme 2026 paragraph 30 address annual statement of member's account and e-pass book?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 82,
+    "alternative_pages": [
+     18
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_30",
+  "question": "ईपीएफ योजना 2026 के पैरा 30 में वार्षिक विवरण का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 82,
+    "alternative_pages": [
+     18
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_41",
+  "question": "Where does EPF Scheme 2026 paragraph 41 address accounts of members?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 84
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_42",
+  "question": "Where does EPF Scheme 2026 paragraph 42 address interest?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 84,
+    "alternative_pages": [
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_42",
+  "question": "ईपीएफ योजना 2026 के पैरा 42 में ब्याज का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 84,
+    "alternative_pages": [
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_43",
+  "question": "Where does EPF Scheme 2026 paragraph 43 address transfer of membership?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 85
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_44",
+  "question": "Where does EPF Scheme 2026 paragraph 44 address nomination?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 86,
+    "alternative_pages": [
+     22
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_44",
+  "question": "ईपीएफ योजना 2026 के पैरा 44 में नामांकन का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 86,
+    "alternative_pages": [
+     22
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_46",
+  "question": "Where does EPF Scheme 2026 paragraph 46 address partial withdrawals from fund?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 87,
+    "alternative_pages": [
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_46",
+  "question": "ईपीएफ योजना 2026 के पैरा 46 में आंशिक निकासी का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 87,
+    "alternative_pages": [
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_48",
+  "question": "Where does EPF Scheme 2026 paragraph 48 address payment of partial withdrawal?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 89
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_49",
+  "question": "Where does EPF Scheme 2026 paragraph 49 address circumstances in which accumulations in fund are payable to member?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 89,
+    "alternative_pages": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_49",
+  "question": "ईपीएफ योजना 2026 के पैरा 49 में अंतिम भुगतान का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 89,
+    "alternative_pages": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_50",
+  "question": "Where does EPF Scheme 2026 paragraph 50 address accumulations of deceased member to whom payable?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 91,
+    "alternative_pages": [
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_50",
+  "question": "ईपीएफ योजना 2026 के पैरा 50 में मृत सदस्य का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 91,
+    "alternative_pages": [
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_51",
+  "question": "Where does EPF Scheme 2026 paragraph 51 address payment of accumulations of funds of international workers?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 91
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_53",
+  "question": "Where does EPF Scheme 2026 paragraph 53 address payment of provident fund?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 92,
+    "alternative_pages": [
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_53",
+  "question": "ईपीएफ योजना 2026 के पैरा 53 में भुगतान का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 92,
+    "alternative_pages": [
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/epf_scheme_2026__para_54",
+  "question": "Where does EPF Scheme 2026 paragraph 54 address filing of claims?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 94,
+    "alternative_pages": [
+     28
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/epf_scheme_2026__para_54",
+  "question": "ईपीएफ योजना 2026 के पैरा 54 में दावा दाखिल करने का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "epf_scheme_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+    "page": 94,
+    "alternative_pages": [
+     28
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/eps_2026__para_4",
+  "question": "Where does EPS 2026 paragraph 4 address pension fund?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 45
+   }
+  ]
+ },
+ {
+  "id": "statute/eps_2026__para_7",
+  "question": "Where does EPS 2026 paragraph 7 address membership of employees’ pension scheme?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 46
+   }
+  ]
+ },
+ {
+  "id": "statute/eps_2026__para_11",
+  "question": "Where does EPS 2026 paragraph 11 address determination of pensionable wages?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 47,
+    "alternative_pages": [
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/eps_2026__para_11",
+  "question": "ईपीएस 2026 के पैरा 11 में पेंशन योग्य वेतन का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 47,
+    "alternative_pages": [
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/eps_2026__para_12",
+  "question": "Where does EPS 2026 paragraph 12 address monthly pension?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 48,
+    "alternative_pages": [
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/eps_2026__para_12",
+  "question": "ईपीएस 2026 के पैरा 12 में मासिक पेंशन का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 48,
+    "alternative_pages": [
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/eps_2026__para_13",
+  "question": "Where does EPS 2026 paragraph 13 address benefits on leaving service before being eligible for pension?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 52
+   }
+  ]
+ },
+ {
+  "id": "statute/eps_2026__para_15",
+  "question": "Where does EPS 2026 paragraph 15 address benefits on death of member?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 53,
+    "alternative_pages": [
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/eps_2026__para_15",
+  "question": "ईपीएस 2026 के पैरा 15 में मृत्यु पर लाभ का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 53,
+    "alternative_pages": [
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/eps_2026__para_18",
+  "question": "Where does EPS 2026 paragraph 18 address duties of employer?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 56
+   }
+  ]
+ },
+ {
+  "id": "statute/eps_2026__para_29",
+  "question": "Where does EPS 2026 paragraph 29 address application of employees' provident funds scheme, 2026?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 58
+   }
+  ]
+ },
+ {
+  "id": "statute/eps_2026__para_30",
+  "question": "Where does EPS 2026 paragraph 30 address exemption from operation of scheme?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 58
+   }
+  ]
+ },
+ {
+  "id": "statute/eps_2026__para_32",
+  "question": "Where does EPS 2026 paragraph 32 address transfer value?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 59
+   }
+  ]
+ },
+ {
+  "id": "statute/eps_2026__para_36",
+  "question": "Where does EPS 2026 paragraph 36 address special provisions in respect of international workers?",
+  "as_of": "2026-12-18",
+  "group": "eps_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+    "page": 60
+   }
+  ]
+ },
+ {
+  "id": "statute/edli_2026__para_21",
+  "question": "Where does EDLI Scheme 2026 paragraph 21 address scales of assurance benefit and minimum average balance maintained by employee?",
+  "as_of": "2026-12-18",
+  "group": "edli_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273942.pdf",
+    "page": 16,
+    "alternative_pages": [
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/edli_2026__para_21",
+  "question": "ईडीएलआई योजना 2026 के पैरा 21 में बीमा लाभ का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "edli_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273942.pdf",
+    "page": 16,
+    "alternative_pages": [
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/edli_2026__para_27",
+  "question": "Where does EDLI Scheme 2026 paragraph 27 address terms and conditions for grant of exemption?",
+  "as_of": "2026-12-18",
+  "group": "edli_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273942.pdf",
+    "page": 19,
+    "alternative_pages": [
+     8
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/edli_2026__para_27",
+  "question": "ईडीएलआई योजना 2026 के पैरा 27 में छूट का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "edli_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273942.pdf",
+    "page": 19,
+    "alternative_pages": [
+     8
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/edli_2026__para_28",
+  "question": "Where does EDLI Scheme 2026 paragraph 28 address renewal of exemption?",
+  "as_of": "2026-12-18",
+  "group": "edli_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273942.pdf",
+    "page": 20,
+    "alternative_pages": [
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hindi/edli_2026__para_28",
+  "question": "ईडीएलआई योजना 2026 के पैरा 28 में छूट के नवीनीकरण का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "edli_2026",
+  "expected": [
+   {
+    "url": "https://egazette.gov.in/WriteReadData/2026/273942.pdf",
+    "page": 20,
+    "alternative_pages": [
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_4",
+  "question": "Where does Code on Social Security 2020 section 4 address constitution of board of trustees of employees’ provident fund?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 19
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_8",
+  "question": "Where does Code on Social Security 2020 section 8 address disqualification and removal of a member of any social security organisation?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 24
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_9",
+  "question": "Where does Code on Social Security 2020 section 9 address procedure for transaction of business of social security organisation, etc?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 25
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_15",
+  "question": "Where does Code on Social Security 2020 section 15 address schemes?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 28
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_16",
+  "question": "Where does Code on Social Security 2020 section 16 address funds?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 29
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_17",
+  "question": "Where does Code on Social Security 2020 section 17 address contribution in respect of employees and contractors?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 29
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_23",
+  "question": "Where does Code on Social Security 2020 section 23 address appeal to tribunal?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 31
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_114",
+  "question": "Where does Code on Social Security 2020 section 114 address schemes for gig works and platform workers?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 70
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_122",
+  "question": "Where does Code on Social Security 2020 section 122 address appointment of inspector-cum- facilitators and their powers?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 73
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_125",
+  "question": "Where does Code on Social Security 2020 section 125 address assessment and determination of dues from employer?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 75
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_127",
+  "question": "Where does Code on Social Security 2020 section 127 address interest on amount due?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 76
+   }
+  ]
+ },
+ {
+  "id": "hindi/coss_2020__sec_127",
+  "question": "सामाजिक सुरक्षा संहिता 2020 के धारा 127 में ब्याज का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 76
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_128",
+  "question": "Where does Code on Social Security 2020 section 128 address power to recover damages?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 77
+   }
+  ]
+ },
+ {
+  "id": "hindi/coss_2020__sec_128",
+  "question": "सामाजिक सुरक्षा संहिता 2020 के धारा 128 में हर्जाना का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 77
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_129",
+  "question": "Where does Code on Social Security 2020 section 129 address recovery of amount due?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 77
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_130",
+  "question": "Where does Code on Social Security 2020 section 130 address validity of certificate and amendment thereof?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 78
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_131",
+  "question": "Where does Code on Social Security 2020 section 131 address other modes of recovery?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 78
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_133",
+  "question": "Where does Code on Social Security 2020 section 133 address penalty for failure to pay contributions, etc?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 80
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_134",
+  "question": "Where does Code on Social Security 2020 section 134 address enhanced punishment in certain cases after previous conviction?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 81
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_135",
+  "question": "Where does Code on Social Security 2020 section 135 address offences by companies?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 81
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_143",
+  "question": "Where does Code on Social Security 2020 section 143 address power to exempt establishment?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 85
+   }
+  ]
+ },
+ {
+  "id": "hindi/coss_2020__sec_143",
+  "question": "सामाजिक सुरक्षा संहिता 2020 के धारा 143 में छूट का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 85
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_149",
+  "question": "Where does Code on Social Security 2020 section 149 address power of central government to give directions to state government and social security organisations?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 87
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_150",
+  "question": "Where does Code on Social Security 2020 section 150 address power to frame schemes?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 88
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_152",
+  "question": "Where does Code on Social Security 2020 section 152 address power to amend schedule?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 88
+   }
+  ]
+ },
+ {
+  "id": "statute/coss_2020__sec_164",
+  "question": "Where does Code on Social Security 2020 section 164 address repeal and savings?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 96
+   }
+  ]
+ },
+ {
+  "id": "hindi/coss_2020__sec_164",
+  "question": "सामाजिक सुरक्षा संहिता 2020 के धारा 164 में निरसन का प्रावधान कहाँ है?",
+  "as_of": "2026-12-18",
+  "group": "coss_2020",
+  "expected": [
+   {
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/16823/1/aA2020-36.pdf",
+    "page": 96
+   }
+  ]
+ },
+ {
+  "id": "legacy/EPF Act 1952/7A",
+  "question": "What does EPF Act 1952 say in section 7A determination of dues?",
+  "as_of": "2026-12-18",
+  "group": "legacy",
+  "expected": [
+   {
+    "file": "EPF_and_MP_Act_1952.pdf"
+   }
+  ]
+ },
+ {
+  "id": "legacy/EPF Act 1952/14B",
+  "question": "What does EPF Act 1952 say in section 14B damages?",
+  "as_of": "2026-12-18",
+  "group": "legacy",
+  "expected": [
+   {
+    "file": "EPF_and_MP_Act_1952.pdf"
+   }
+  ]
+ },
+ {
+  "id": "legacy/EDLI Scheme 1976/22",
+  "question": "What does EDLI Scheme 1976 say in paragraph 22 assurance benefit?",
+  "as_of": "2026-12-18",
+  "group": "legacy",
+  "expected": [
+   {
+    "file": "Employees_Deposit_Linked_Insurance_Scheme_1976.pdf"
+   }
+  ]
+ },
+ {
+  "id": "legacy/EDLI Scheme 1976/28",
+  "question": "What does EDLI Scheme 1976 say in paragraph 28 exemption?",
+  "as_of": "2026-12-18",
+  "group": "legacy",
+  "expected": [
+   {
+    "file": "Employees_Deposit_Linked_Insurance_Scheme_1976.pdf"
+   }
+  ]
+ },
+ {
+  "id": "legacy/EPS 1995/11",
+  "question": "What does EPS 1995 say in paragraph 11 pensionable salary?",
+  "as_of": "2026-12-18",
+  "group": "legacy",
+  "expected": [
+   {
+    "file": "Employees_Pension_Scheme_1995.pdf"
+   }
+  ]
+ },
+ {
+  "id": "legacy/EPS 1995/16",
+  "question": "What does EPS 1995 say in paragraph 16 family pension?",
+  "as_of": "2026-12-18",
+  "group": "legacy",
+  "expected": [
+   {
+    "file": "Employees_Pension_Scheme_1995.pdf"
+   }
+  ]
+ },
+ {
+  "id": "legacy/EPF Scheme 1952/68J",
+  "question": "What does EPF Scheme 1952 say in paragraph 68J illness?",
+  "as_of": "2026-12-18",
+  "group": "legacy",
+  "expected": [
+   {
+    "file": "EPF_Scheme_1952.pdf"
+   }
+  ]
+ },
+ {
+  "id": "legacy/EPF Scheme 1952/61",
+  "question": "What does EPF Scheme 1952 say in paragraph 61 nomination?",
+  "as_of": "2026-12-18",
+  "group": "legacy",
+  "expected": [
+   {
+    "file": "EPF_Scheme_1952.pdf"
+   }
+  ]
+ },
+ {
+  "id": "legacy/EPF Scheme 1952/72",
+  "question": "What does EPF Scheme 1952 say in paragraph 72 payment of provident fund?",
+  "as_of": "2026-12-18",
+  "group": "legacy",
+  "expected": [
+   {
+    "file": "EPF_Scheme_1952.pdf"
+   }
+  ]
+ },
+ {
+  "id": "unsupported/0",
+  "question": "What does paragraph 999 of EPF Scheme 2026 provide?",
+  "as_of": "2026-12-18",
+  "group": "unsupported",
+  "expected": []
+ },
+ {
+  "id": "unsupported/1",
+  "question": "EPS 2026 paragraph 999 on a travel allowance",
+  "as_of": "2026-12-18",
+  "group": "unsupported",
+  "expected": []
+ },
+ {
+  "id": "unsupported/2",
+  "question": "EDLI 2026 paragraph 900 on housing claims",
+  "as_of": "2026-12-18",
+  "group": "unsupported",
+  "expected": []
+ },
+ {
+  "id": "unsupported/3",
+  "question": "Code on Social Security 2020 section 999 text",
+  "as_of": "2026-12-18",
+  "group": "unsupported",
+  "expected": []
+ },
+ {
+  "id": "unsupported/4",
+  "question": "ईपीएफ योजना 2026 के पैरा 999 में क्या है?",
+  "as_of": "2026-12-18",
+  "group": "unsupported",
+  "expected": []
+ },
+ {
+  "id": "unsupported/5",
+  "question": "सामाजिक सुरक्षा संहिता 2020 की धारा 999 बताइए",
+  "as_of": "2026-12-18",
+  "group": "unsupported",
+  "expected": []
+ }
+]

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-19",
+  "limitations": [
+    "Source-stated scheme lineage with express savings. No automatic migration or case-specific applicability is inferred."
+  ],
+  "transitions": [
+    {
+      "source_document": "edli-scheme-2026-06-29",
+      "type": "supersedes",
+      "target_instruments": [
+        "edli_1976"
+      ],
+      "verification": "source_statement_checked; historical originals not verified in this batch",
+      "scope": "Named predecessor schemes, subject to the express savings for things done or omitted before supersession. Not a case-specific retrospective applicability conclusion.",
+      "evidence": {
+        "document_id": "edli-scheme-2026-06-29",
+        "page_number": 12,
+        "quote": "and in supersession of the Employees’ Deposit-Linked Insurance Scheme, 1976, \nexcept as respects things done or omitted to be done before such supersession, the Central Government hereby makes \nthe following Scheme, namely: -  \n \n1. \nShort title, commencement and application. -(1)  This scheme may b"
+      }
+    },
+    {
+      "source_document": "eps-scheme-2026-06-29",
+      "type": "supersedes",
+      "target_instruments": [
+        "fps_1971",
+        "eps_1995"
+      ],
+      "verification": "source_statement_checked; historical originals not verified in this batch",
+      "scope": "Named predecessor schemes, subject to the express savings for things done or omitted before supersession. Not a case-specific retrospective applicability conclusion.",
+      "evidence": {
+        "document_id": "eps-scheme-2026-06-29",
+        "page_number": 43,
+        "quote": "and in supersession of the Employees’ Family Pension Scheme, \n1971 and the Employees’ Pension Scheme, 1995, except as respects things done or omitted to be done before \nsuch supersession, the Central Government hereby makes the following Scheme, namely:— \n1. \nShort title, commencement and applicatio"
+      }
+    }
+  ]
+}

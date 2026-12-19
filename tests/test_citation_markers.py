@@ -69,6 +69,9 @@ def test_stream_does_not_hold_ordinary_text_back():
             'staff_transfer',
         ),
         ('Can a member remove a member ID that was wrongly linked to their UAN?', 'mid_delinking'),
+        ("Who revises the existing PPO for a PoHW case?", "cpps"),
+        ("How is average monthly pay determined at pension commencement?", "higher_pension"),
+        ("Which Aadhaar-validated member groups are covered?", "aadhaar"),
         # Wordings that must keep their earlier route.
         ('delegation of power to authorise claims out of inoperative accounts Account Officer', 'claim_authority'),
         ('two years weightage of service pension', 'pension_member_rules'),

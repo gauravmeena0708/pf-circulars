@@ -2,6 +2,33 @@
   "schema_version": 1,
   "policies": [
     {
+      "id": "edli_benefits",
+      "label": "EDLI assurance and death benefits",
+      "scope": "EDLI member assurance claims, calculation evidence, continuous service and death-claim procedure. Initial historical coverage; not EDLI exemption or current-applicability certification.",
+      "path": "edli_benefits/policy.json",
+      "include": "\\bedli\\b|deposit[- ]linked insurance|ईडीएलआई",
+      "exclude": "exempt|in lieu|budget|investment|administrative charges|contribution rate",
+      "route": "edli_benefits_policy"
+    },
+    {
+      "id": "eps_withdrawal",
+      "label": "EPS withdrawal benefit and scheme certificates (Form 10C)",
+      "scope": "EPS withdrawal benefit, Table D and scheme-certificate service history. Initial historical coverage, with 2026 transition and complete eligibility rules still incomplete.",
+      "path": "eps_withdrawal/policy.json",
+      "include": "\\b10\\s*c\\b|withdrawal benefit|\\btable\\s*[–-]?\\s*d\\b|scheme certificate|पेंशन निकासी|योजना प्रमाणपत्र|\\beps\\b.{0,15}\\b2026\\b.{0,30}(?:corrigend|amendment)",
+      "exclude": "higher[ -]?pension|joint option|staff pension|CCS",
+      "route": "eps_withdrawal_policy"
+    },
+    {
+      "id": "nomination_death_claims",
+      "label": "Member nomination and death-claim procedure",
+      "scope": "Member e-nomination, death-claim procedure, minor bank accounts and guardianship evidence. EPF, EPS and EDLI eligibility remain distinct. Not staff nominations or complete succession guidance.",
+      "path": "nomination_death_claims/policy.json",
+      "include": "e[- ]?nomination|nominee|legal heir|death claims?|deceased member|guardianship|ई[- ]?नामांकन|मृत्यु दाव",
+      "exclude": "training|course|seminar|workshop|liaison|staff|employee benefits|EPFO employee",
+      "route": "nomination_death_claims_policy"
+    },
+    {
       "id": "international_workers",
       "label": "International workers, Certificates of Coverage and Social Security Agreements",
       "scope": "Pension Division and International Workers Unit circulars on special provisions for international workers (EPF Scheme para 83), compliance and settlement of claims, Certificates of Coverage and the Social Security Agreements India has implemented, and payment to overseas bank accounts; not training or general MIS returns",
@@ -222,8 +249,8 @@
       "label": "Higher pension / PoHW",
       "scope": "EPS pension on higher wages and related joint options; excludes JD profile correction and general EPF enrolment",
       "path": "higher_pension/policy.json",
-      "include": "higher[ -]?(?:pension|wage)|pension\\s+on\\s+higher|\\bpohw\\b|joint\\s+option|उच्च\\s*पेंशन",
-      "exclude": "",
+      "include": "higher[ -]?(?:pension|wage)|pension\\s+on\\s+higher|\\bpohw\\b|joint\\s+option|उच्च\\s*पेंशन|average monthly pay.*pension commenc|pension commenc.*average monthly pay",
+      "exclude": "\\brevis\\w*\\b.{0,35}\\bppo\\b|\\bppo\\b.{0,35}\\brevis\\w*\\b",
       "route": "higher_pension_policy"
     },
     {
@@ -231,7 +258,7 @@
       "label": "Pension payment / CPPS",
       "scope": "EPS pension payment routing, PPO office, interim scroll schedules and DLC; excludes pension entitlement and staff pensions",
       "path": "pension_payment/policy.json",
-      "include": "\\bcpps\\b|centrali[sz]ed\\s+pension|pension.*(?:payment|disburs|bank|scroll)|\\bppo\\b.*(?:transfer|revis)|digital life certificate|\\bdlc\\b",
+      "include": "\\bcpps\\b|centrali[sz]ed\\s+pension|pension.*(?:payment|disburs|bank|scroll)|\\bppo\\b.*(?:transfer|revis)|digital life certificate|\\bdlc\\b|\\brevis\\w*\\b.{0,35}\\bppo\\b|\\bppo\\b.{0,35}\\brevis\\w*\\b",
       "exclude": "staff pension|CCS|CPPC",
       "route": "cpps_policy"
     },
@@ -258,8 +285,9 @@
       "label": "Member profile / Aadhaar",
       "scope": "EPFO member-profile correction, Aadhaar seeding and correcting Aadhaar linked to UAN; not changing the Aadhaar database itself or ECR deadlines",
       "path": "member_profile_aadhaar/policy.json",
-      "include": "(?:aadhaar|aadhar|आधार).*(?:seed|correct|mismatch|profile|uan|dob|birth|जोड़|सुधार)|(?:seed|correct|mismatch|profile|uan|dob|birth).*(?:aadhaar|aadhar)|member\\s+profile\\s+correction",
+      "include": "(?:aadhaar|aadhar|आधार).*(?:seed|correct|mismatch|profile|uan|dob|birth|जोड़|सुधार)|(?:seed|correct|mismatch|profile|uan|dob|birth).*(?:aadhaar|aadhar)|member\\s+profile\\s+correction|aadha?ar[ -]validated member",
       "exclude": "higher[ -]?pension|joint option|26\\s*\\(6\\)|ईसीआर|\\becr\\b|UIDAI.*(?:address|mobile).*update|update.*(?:address|mobile).*UIDAI|(?:aadhaar|aadhar).*(?:address|mobile).*(?:update|correct|change)|(?:update|correct|change).*(?:aadhaar|aadhar).*(?:address|mobile)",
+      "suggest": "\\bemployer\\b.{0,25}(?:unavailable|not available).{0,30}(?:establishment.{0,12}closed|closed establishment)",
       "route": "aadhaar_policy"
     },
     {
@@ -269,6 +297,7 @@
       "path": "joint_declaration/policy.json",
       "include": "joint\\s*declaration|\\bjd\\b|member\\s+profile|संयुक्त घोषणा|जॉइंट डिक्लेरेशन",
       "exclude": "higher[ -]?pension|joint option|26\\s*\\(6\\)|उच्च पेंशन|(?:aadhaar|aadhar).*(?:address|mobile).*(?:update|correct|change)|(?:update|correct|change).*(?:aadhaar|aadhar).*(?:address|mobile)",
+      "suggest": "\\bsop\\b.{0,50}\\b(?:version\\s*\\d|document control)\\b|\\bversion\\s*\\d.*(?:\\bsop\\b|effective date|profile parameters)",
       "route": "jd_policy"
     },
     {

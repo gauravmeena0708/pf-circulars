@@ -56,6 +56,8 @@ COLLECTIONS = [
 
 # Verified histories built from the issuer's circulars table, linked by the row's topic text (first two cells).
 ROW_LINKS = [
+    (r'^Gazette notifications amending EPS and EDLI', 'edli_benefits'),
+    (r'^Gazette notifications amending EPS and EDLI', 'eps_withdrawal'),
     (r'^Issue Tracker', 'is_security_systems'),
     (r'^Authentication and cyber security', 'is_security_systems'),
     (
