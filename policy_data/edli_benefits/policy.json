@@ -228,6 +228,35 @@
       "topics": [
         "scheme_2026"
       ]
+    },
+    {
+      "id": "edli-gsr-2024-11-18",
+      "title": "EDLI Second Amendment Scheme 2024 — paragraph 22(3)",
+      "circular_no": "G.S.R. 715(E)",
+      "issued_on": "2024-11-18",
+      "publication_date": "2024-11-19",
+      "authority": "Ministry of Labour and Employment gazette notification",
+      "source_url": "https://egazette.gov.in/WriteReadData/2024/258753.pdf",
+      "source_file": "sources/edli-gsr-2024-11-18.json",
+      "local_pdf": "pdfs/edli-gsr-2024-11-18.pdf",
+      "verification": "source_checked",
+      "effective_from": "2024-04-28",
+      "effective_date_evidence": {
+        "document_id": "edli-gsr-2024-11-18",
+        "page_number": 2,
+        "quote": "It shall come be deemed to come into force on the 28th of April 2024. \n2.   In the Employees’ Deposit - Linked"
+      },
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "edli-gsr-2024-11-18",
+        "page_number": 2,
+        "quote": "G.S.R. 715(E).—In exercise of the powers conferred by section 6C read with sub-section (1) of section 7 of \nEmployees' Provident Funds and Miscellaneous Provisions Act, 1952 (19 of 1952), the Central Government"
+      },
+      "topics": [
+        "legacy"
+      ],
+      "notes": "PDF retrieved from a published mirror after official download timeouts. Gazette number, dates and text checked against the official web-readable PDF and the rendered copy. Byte identity with the official server is unverified. Publication is 19 November; notification is dated 18 November; commencement is retrospective."
     }
   ],
   "relationships": [
@@ -260,6 +289,21 @@
       },
       "effective_from": null,
       "effective_date_evidence": null
+    },
+    {
+      "id": "edli-2025-references-2024",
+      "source": "edli-gsr-2025-07-18",
+      "target": "edli-gsr-2024-11-18",
+      "type": "references",
+      "scope": "The July 2025 gazette notes the November 2024 notification as the preceding amendment. This reference alone does not establish a complete intervening history.",
+      "verification": "source_checked",
+      "evidence": {
+        "document_id": "edli-gsr-2025-07-18",
+        "page_number": 3,
+        "quote": "Note: The Employees' Deposit Linked Insurance Scheme, 1976 was published in the Gazette of India, Extraordinary, \nPart II, Section 3, Sub-section (i), vide number G.S.R. 488(E), dated the 28th July, 1976 and was last amendmed \nvide notification no. G.S.R. 715(E), dated the 18th November, 2024.  \n  \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nUploaded by Dte. of Printing at Government of India Press, Rin"
+      },
+      "effective_from": null,
+      "effective_date_evidence": null
     }
   ],
   "limitations": [
@@ -271,7 +315,7 @@
     "EDLI exemptions and private insurance products are outside scope.",
     "Principal 2026 gazettes, August corrigenda and recorded EPS amendments are included. Historical originals, all intervening amendments and case-specific savings remain incomplete.",
     "Commencement evidence is recorded only where the source states it. Retrospective amendments remain unavailable before their issue date under the current search cutoff.",
-    "The 2024 GSR 715(E) original remains unrecovered. No complete EDLI benefit continuity conclusion is established."
+    "The November 2024 gazette was recovered from a mirror and checked against official readable text. Its byte-for-byte identity with the official-host download is unverified."
   ],
   "topics": [
     {

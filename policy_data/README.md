@@ -186,14 +186,14 @@ English-titled circulars and the Hindi-titled ones are not yet included. Shared 
 
 ## Shared benefit source register
 
-benefit_source_register.json records 30 source editions and operational originals
+benefit_source_register.json records 31 source editions and operational originals
 for the first benefit expansion. Local file digests are checked against the
 archive inventory. Unknown public URLs and issue/commencement dates remain null.
 It is an inventory, with no inferred legal transitions. 4 source URLs remain
 unresolved. The nomination_death_claims/inventory.json lists shared originals and
 the remaining family/nomination evidence gaps.
 
-Sixteen distinct original PDFs provide 96 extracted physical pages across the three
+Seventeen distinct original PDFs provide 99 extracted physical pages across the three
 new collections. The principal 2026 schemes retain their English physical pages.
 The EDLI history reuses death-claim source JSON. PDFs are held in ignored pdfs
 folders and downloaded on demand by hash. The July 2025 EDLI amendment was
@@ -206,3 +206,11 @@ Its 113 factors are not an entitlement calculator.
 
 Run the offline retrieval checks with
 python -m pytest -q tests/test_benefit_histories.py.
+
+
+The November 2024 EDLI gazette was recovered from a published mirror after official
+download timeouts. Its issuer URL is retained, with retrieved_from and an explicit
+official_pdf_bytes_verified=false. Notification, publication and retrospective
+commencement remain distinct. The 2026 Table-IV passed automated bilingual and
+PDF row-alignment checks for all 113 factors, which agree with the 2024 Table D.
+Identical factors do not establish identical entitlement conditions.

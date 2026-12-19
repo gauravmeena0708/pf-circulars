@@ -93,3 +93,33 @@ def test_table_d_has_bilingual_physical_pages():
             page = next(p for p in broken["pages"] if p["page_number"] == 7)
             page["text"] = page["text"].replace("0.08", "0.09")
             verify(broken, path)
+
+
+def test_2026_table_iv_is_separate_and_matches_its_original():
+    from scripts.verify_eps_table_d import verify_2026
+
+    actual = json.loads((ROOT / "policy_data/eps_withdrawal/table_iv_2026.json").read_bytes())
+    assert actual["document_id"] == "eps-scheme-2026-06-29"
+    assert actual["table"] == "2026 Table-IV"
+    assert len(actual["rows"]) == 113
+    assert actual["comparison_2024"]["factors_identical"]
+    assert {r["english_page"] for r in actual["rows"]} == {75, 76, 77, 78, 79}
+    assert {r["hindi_page"] for r in actual["rows"]} == {33, 34, 35, 36, 37, 38}
+    path = ROOT / "policy_data/eps_withdrawal/pdfs/eps-scheme-2026-06-29.pdf"
+    if path.exists():
+        assert verify_2026(path) == actual
+
+
+def test_edli_2024_dates_and_mirror_provenance():
+    h = PolicyHistory(ROOT / "policy_data/edli_benefits/policy.json")
+    doc = h.documents["edli-gsr-2024-11-18"]
+    assert (doc["issued_on"], doc["publication_date"], doc["effective_from"]) == (
+        "2024-11-18",
+        "2024-11-19",
+        "2024-04-28",
+    )
+    assert doc["id"] not in {d["id"] for d in h.snapshot("2024-11-17")["documents"]}
+    source = json.loads((ROOT / "policy_data/edli_benefits" / doc["source_file"]).read_bytes())
+    assert source["official_pdf_bytes_verified"] is False
+    assert source["retrieved_from"].startswith("https://www.datocms-assets.com/")
+    assert source["source_url"].startswith("https://egazette.gov.in/")

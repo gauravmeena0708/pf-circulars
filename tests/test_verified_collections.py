@@ -17,9 +17,9 @@ BASE = Path(__file__).parents[1] / 'policy_data'
 COLLECTIONS = [
     dict(
         id='edli_benefits',
-        docs=9,
-        rels=2,
-        effective={'2025-07-18': '2025-07-18', '2026-06-29': '2026-06-29'},
+        docs=10,
+        rels=3,
+        effective={'2024-11-18': '2024-04-28', '2025-07-18': '2025-07-18', '2026-06-29': '2026-06-29'},
         route=['EDLI assurance benefit for continuous service', 'ईडीएलआई लाभ'],
         not_route=['EDLI exemption application', 'EDLI investment budget'],
     ),

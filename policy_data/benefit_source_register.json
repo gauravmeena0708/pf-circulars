@@ -610,6 +610,28 @@
       "curated_document_ids": [
         "edli-gsr-2025-07-18"
       ]
+    },
+    {
+      "id": "edli-gsr-2024-11-18",
+      "title": "EDLI Second Amendment Scheme 2024 — paragraph 22(3)",
+      "source_url": "https://egazette.gov.in/WriteReadData/2024/258753.pdf",
+      "retrieved_from": "https://www.datocms-assets.com/40521/1733201479-employees-deposit-linked-insurance-second-amendment-scheme-2024.pdf",
+      "official_pdf_bytes_verified": false,
+      "sha256": "60c66a46f77ab2de48f27bc9e21b30410666d70dd7b29a65c04a4aeffa2348ed",
+      "issued_on": "2024-11-18",
+      "publication_date": "2024-11-19",
+      "effective_from": "2024-04-28",
+      "effective_date_evidence": {
+        "document_id": "edli-gsr-2024-11-18",
+        "page_number": 2,
+        "quote": "It shall come be deemed to come into force on the 28th of April 2024. \n2.   In the Employees’ Deposit - Linked"
+      },
+      "role": "gazette_notification",
+      "verification": "identity_dates_and_text_checked; official_bytes_unverified",
+      "source_file": "policy_data/edli_benefits/sources/edli-gsr-2024-11-18.json",
+      "collections": [
+        "edli_benefits"
+      ]
     }
   ]
 }
