@@ -13,6 +13,7 @@ from datetime import datetime
 from pathlib import Path
 
 from scripts.archive_topics import run_classification
+from scripts.build_policy_catalogue import build as build_policy_catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
 SEARCH_INDEX_VERSION = 2
@@ -234,7 +235,7 @@ def build():
     target = ROOT / '_site'
     target.mkdir(exist_ok=True)
     with chdir(target):
-        for pattern in ('*.html', '*.js'):
+        for pattern in ('*.html', '*.js', '*.css'):
             for path in source.glob(pattern):
                 shutil.copy(path, '.')
         shutil.copytree(source / 'data', 'data', dirs_exist_ok=True)
@@ -261,6 +262,7 @@ def build():
             {'years': sorted(years, key=lambda y: '' if y == 'Unknown' else y, reverse=True)}, 'data/metadata.json'
         )
         build_static_search_index()
+        build_policy_catalogue(Path("data/policies"))
 
 
 if __name__ == '__main__':

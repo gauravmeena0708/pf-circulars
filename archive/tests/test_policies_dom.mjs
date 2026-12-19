@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {JSDOM} from '../../frontend/node_modules/jsdom/lib/api.js';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const html = fs.readFileSync('policies.html', 'utf8');
+const expected = JSON.parse(fs.readFileSync('data/policies/index.json','utf8')).policies.length;
+const dom = new JSDOM(html,{url:'https://example.org/pf-circulars/policies.html#jd',runScripts:'outside-only',pretendToBeVisual:true});
+const w = dom.window, d = w.document;
+let copied = '';
+w.HTMLElement.prototype.scrollIntoView = () => {};
+Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text => {copied=text;}}});
+w.fetch = async name => {
+  const json = JSON.parse(fs.readFileSync(path.join(process.cwd(),name),'utf8'));
+  if (name.endsWith('/employee_benefits.json')) json.documents[0].notes = ['<img src=x onerror=alert(1)>'];
+  return {ok:true,json:async () => json};
+};
+for (const file of ['policies-data.js','policies.js']) w.eval(fs.readFileSync(path.join(here,'..',file),'utf8'));
+async function until(test) {
+  for (let i=0;i<100;i++) {
+    if (test()) return;
+    await new Promise(resolve => setTimeout(resolve,10));
+  }
+  throw new Error('UI condition was not reached');
+}
+const title = () => d.querySelector('#policy-detail h2')?.textContent || '';
+const change = (id,value,event='input') => {d.getElementById(id).value=value;d.getElementById(id).dispatchEvent(new w.Event(event,{bubbles:true}));};
+await until(() => title().includes('JD'));
+assert.equal(d.querySelectorAll('.policy-card').length,expected);
+assert.ok(d.querySelector('#doc-jd-2024-03-26').textContent.includes('Version 2.0'));
+assert.ok(d.querySelector('#doc-jd-2024-07-31').textContent.includes('Version 3.0'));
+d.querySelector('[data-policy="employee_benefits"]').click();
+await until(() => title().includes('employee benefits'));
+assert.ok(d.querySelector('#policy-detail').textContent.includes('Original page text missing'));
+assert.ok(d.querySelector('#policy-detail').textContent.includes('<img src=x onerror=alert(1)>'));
+assert.equal(d.querySelector('#policy-detail img'),null);
+change('query','10C');
+await until(() => title().includes('Form 10C'));
+change('as-of','2026-09-17','change');
+await until(() => !d.querySelector('#doc-eps-amend-2026-09-25') && d.querySelector('#doc-eps-scheme-2026-06-29'));
+change('as-of','2026-09-25','change');
+await until(() => d.querySelector('#doc-eps-amend-2026-09-25'));
+change('history-order','oldest','change');
+const times = [...d.querySelectorAll('.entry time')].map(n => n.getAttribute('datetime'));
+assert.deepEqual(times,[...times].sort());
+d.querySelector('[data-document="eps-amend-2026-09-25"]').click();
+await until(() => copied.endsWith('#eps_withdrawal/eps-amend-2026-09-25'));
+assert.ok(copied.includes('as_of=2026-09-25'));
+change('query','this-source-does-not-exist');
+await until(() => d.querySelector('#policy-detail').textContent.includes('No matching policy'));
+d.getElementById('filters').reset();
+await until(() => d.querySelectorAll('.policy-card').length===expected && title());
+change('mobile-policy','edli_benefits','change');
+await until(() => title().includes('EDLI'));
+assert.equal(d.querySelector('[data-policy="edli_benefits"]').getAttribute('aria-pressed'),'true');
+dom.window.close();
+console.log('Policy UI navigation, versions, dates, copy links, empty states and safe rendering passed.');

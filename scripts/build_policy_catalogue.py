@@ -1,0 +1,94 @@
+"""Export public policy metadata for GitHub Pages without PDFs or source page bodies."""
+
+import json
+from pathlib import Path
+
+from epfo.policy_history import PolicyHistory
+from epfo.policy_registry import registered_policies
+
+DOCUMENT_FIELDS = (
+    "id",
+    "title",
+    "circular_no",
+    "issued_on",
+    "publication_date",
+    "authority",
+    "version_label",
+    "effective_from",
+    "verification",
+    "source_host_kind",
+    "original_source_url",
+    "source_url",
+    "document_role",
+    "compiled_copy",
+    "notes",
+    "subject_evidence",
+    "effective_date_evidence",
+    "topics",
+)
+RELATION_FIELDS = (
+    "id",
+    "source",
+    "target",
+    "type",
+    "scope",
+    "verification",
+    "evidence",
+    "effective_from",
+    "effective_date_evidence",
+)
+
+
+def export_policy(policy):
+    history = PolicyHistory(policy.path)
+    documents = []
+    for document in history.documents.values():
+        exported = {k: document[k] for k in DOCUMENT_FIELDS if k in document}
+        exported["has_page_text"] = document["id"] in history.pages
+        exported["evidence_pages"] = sorted(p["page_number"] for p in history.pages.get(document["id"], []))
+        documents.append(exported)
+    documents.sort(key=lambda d: (d["issued_on"], d["id"]), reverse=True)
+    return dict(
+        id=policy.id,
+        label=policy.label,
+        scope=policy.scope,
+        reviewed_on=history.policy.get("reviewed_on"),
+        documents=documents,
+        relationships=[{k: r[k] for k in RELATION_FIELDS if k in r} for r in history.relationships],
+        limitations=history.policy.get("limitations", []),
+        topics=history.policy.get("topics", []),
+    )
+
+
+def build(output):
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    index = dict(schema_version=1, policies=[])
+    for policy in registered_policies():
+        payload = export_policy(policy)
+        (output / f"{policy.id}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf8"
+        )
+        documents = [
+            {k: d.get(k) for k in ("id", "title", "circular_no", "issued_on", "has_page_text")}
+            for d in payload["documents"]
+        ]
+        index["policies"].append(
+            dict(
+                id=policy.id,
+                label=policy.label,
+                scope=policy.scope,
+                reviewed_on=payload["reviewed_on"],
+                documents=documents,
+            )
+        )
+    index["policies"].sort(key=lambda p: p["label"].casefold())
+    (output / "index.json").write_text(
+        json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf8"
+    )
+    return index
+
+
+if __name__ == "__main__":
+    result = build(Path("_site/data/policies"))
+    print(f"Exported {len(result['policies'])} policy collections")

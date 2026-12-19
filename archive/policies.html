@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Browse EPFO policy histories, recorded versions, issue dates, amendments and source evidence.">
+  <title>Policies &amp; versions · EPFO Research Library</title>
+  <link rel="stylesheet" href="policies.css">
+  <script src="policies-data.js" defer></script>
+  <script src="policies.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#policy-detail">Skip to policy history</a>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">PF</span><span><strong>EPFO Research Library</strong><small>Independent public-source collection</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="./">Circulars</a><a href="policies.html" aria-current="page">Policies &amp; versions</a><a href="map.html">Manuals</a><a href="https://huggingface.co/spaces/gauravmeena0708/epfo-circulars" target="_blank" rel="noopener noreferrer">Research assistant ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">POLICY LIBRARY</p>
+      <h1 id="page-title">Policies &amp; versions</h1>
+      <p class="intro">Explore policy histories, follow recorded changes and open the evidence behind each instruction.</p>
+      <div class="stats" id="stats" aria-live="polite"><span>Loading the catalogue…</span></div>
+    </section>
+    <form class="toolbar" id="filters" role="search">
+      <div class="search-field"><label for="query">Find a policy or circular</label><input type="search" id="query" placeholder="Try EDLI, Form 10C, laptop or joint declaration" autocomplete="off"></div>
+      <div><label for="as-of">Evidence issued by</label><input type="date" id="as-of" aria-describedby="date-help"></div>
+      <button type="reset" class="quiet">Clear filters</button>
+      <p id="date-help">The date filters issue dates. Later instructions with retrospective effect stay hidden.</p>
+    </form>
+    <div id="load-error" role="alert" hidden></div>
+    <div class="workspace">
+      <aside aria-label="Policy collections">
+        <div class="list-heading"><h2>Collections</h2><span id="result-count" role="status"></span></div>
+        <div id="policy-list" class="policy-list"></div>
+        <div class="mobile-picker"><label for="mobile-policy">Choose a collection</label><select id="mobile-policy"></select></div>
+      </aside>
+      <section id="policy-detail" class="detail" tabindex="-1" aria-label="Selected policy history">
+        <div class="welcome"><span class="eyebrow">SOURCE-BASED RESEARCH</span><h2>Your policy history will appear here</h2><p>Select a collection to see its circulars and recorded changes.</p></div>
+      </section>
+    </div>
+    <noscript><p class="notice">Enable JavaScript to browse the interactive catalogue. The <a href="data/policies/index.json">public catalogue data</a> is also available directly.</p></noscript>
+    <footer>Independent research aid. Source availability and checked relationships do not establish complete legal applicability. <a href="https://www.epfo.gov.in/circulars/" target="_blank" rel="noopener noreferrer">Official EPFO circulars ↗</a></footer>
+  </main>
+</body>
+</html>

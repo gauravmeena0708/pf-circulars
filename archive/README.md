@@ -39,3 +39,30 @@ Keep issuer fetching local until access from GitHub-hosted runners has been veri
 Use the manual **Check EPFO access** workflow to test a hosted runner without modifying
 the catalogue. Its output identifies the host, listing count and first PDF response.
 A successful run only verifies that runner at that time.
+
+
+## Policies and versions
+
+The static catalogue is published at policies.html. It exports the registered
+policy histories as public metadata through scripts/build_policy_catalogue.py.
+The existing archive build creates data/policies/index.json and one JSON file
+per collection. No source page bodies, local PDF paths or original PDFs are
+published by this exporter.
+
+The page includes policy/circular search, an issue-date filter, chronological
+documents, recorded version labels, effective-date evidence, checked and
+unverified relationships, source links, coverage notes and shareable document
+links. Compiled copies are labelled and do not receive original-PDF page links.
+Later issue dates never imply supersession. The issue-date cutoff also hides
+later-issued retrospective instructions.
+
+The Pages workflow rebuilds when policy_data or the registry/history code changes.
+Browser rendering uses local JavaScript and CSS with no chatbot API or model call.
+
+After building, run these from _site.
+
+node ../archive/tests/test_policies.js
+node ../archive/tests/test_policies_dom.mjs
+
+The DOM test uses the existing frontend jsdom dependency. Install frontend
+development dependencies first with npm --prefix frontend ci.

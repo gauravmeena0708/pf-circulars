@@ -5,8 +5,14 @@ on:
     paths:
       - archive/**
       - mcp/**
+      - frontend/package.json
+      - frontend/package-lock.json
       - scripts/build_archive.py
       - scripts/archive_topics.py
+      - scripts/build_policy_catalogue.py
+      - policy_data/**
+      - epfo/policy_history.py
+      - epfo/policy_registry.py
       - circular-data.json
       - ocr_updates/**
       - .github/workflows/archive.yaml
@@ -28,10 +34,13 @@ jobs:
         with:
           node-version: '24'
       - run: python -m scripts.build_archive
+      - run: npm --prefix frontend ci
       - run: |
           cd _site
           node ../archive/tests/test_explorer.js
           node ../archive/tests/test_map_page.js
+          node ../archive/tests/test_policies.js
+          node ../archive/tests/test_policies_dom.mjs
       - run: npm --prefix mcp ci
       - run: npm --prefix mcp run type-check
       - run: npm --prefix mcp test
