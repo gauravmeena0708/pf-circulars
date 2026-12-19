@@ -23,6 +23,7 @@
       if (!value) return '';
       if (document.compiled_copy || !Number.isInteger(page) || page < 1 || !document.evidence_pages.includes(page)) return value;
       const url = new URL(value);
+      if (!url.pathname.toLowerCase().endsWith('.pdf')) return value;
       url.hash = 'page=' + page;
       return url.href;
     },

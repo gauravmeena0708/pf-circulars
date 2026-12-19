@@ -29,3 +29,11 @@ def test_export_preserves_dates_and_unverified_evidence():
     jd = export_policy(registry["jd"])
     assert any(r["verification"] != "source_checked" for r in jd["relationships"])
     assert jd["limitations"]
+
+
+def test_legacy_compilation_is_not_presented_as_an_original():
+    policy = next(p for p in registered_policies() if p.id == "foreign_visit")
+    exported = export_policy(policy)
+    doc = next(d for d in exported["documents"] if d["id"] == "delegation-foreign-2016-05-02")
+    assert doc["source_host_kind"] == "compiled_copy"
+    assert doc["compiled_copy"] is True

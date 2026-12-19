@@ -44,6 +44,9 @@ def export_policy(policy):
     documents = []
     for document in history.documents.values():
         exported = {k: document[k] for k in DOCUMENT_FIELDS if k in document}
+        exported["compiled_copy"] = bool(
+            document.get("compiled_copy") or document.get("source_host_kind") == "compiled_copy"
+        )
         exported["has_page_text"] = document["id"] in history.pages
         exported["evidence_pages"] = sorted(p["page_number"] for p in history.pages.get(document["id"], []))
         documents.append(exported)
