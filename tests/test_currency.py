@@ -115,13 +115,21 @@ def test_general_search_returns_currency_and_curated_search_does_not(monkeypatch
     assert client.get('/api/catalog').json()['corpus_as_of'] >= '2026-01-01'
 
 
-def test_old_site_links_are_shown_on_the_current_official_site():
-    from epfo.official_links import official_links, official_url
+def test_old_site_links_are_shown_on_the_current_official_site(monkeypatch):
+    from epfo import official_links as links
+    from epfo.official_links import download_url, official_links, official_url
 
-    assert (
-        official_url('https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/a.pdf')
-        == 'https://www.epfo.gov.in/site_docs/PDFs/Circulars/Y2024-2025/a.pdf'
-    )
+    cdn = 'https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/'
+    monkeypatch.setattr(links, '_links', lambda: (cdn, {'Y2024-2025/moved.pdf': '2025/09/moved-1.pdf'}))
+    # Retired circular addresses open the matched EPFO CDN file, on either old host.
+    for host in ('https://www.epfindia.gov.in', 'https://www.epfo.gov.in'):
+        url = host + '/site_docs/PDFs/Circulars/Y2024-2025/moved.pdf'
+        assert official_url(url) == cdn + '2025/09/moved-1.pdf' == download_url(url)
+    # Without a match, the Internet Archive copy of the original address; downloads ask for the raw bytes.
+    gone = 'https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/DEO_13.pdf'
+    assert official_url(gone) == 'https://web.archive.org/web/' + gone
+    assert download_url(gone) == 'https://web.archive.org/web/2024id_/' + gone
+    assert links.is_archive_copy(official_url(gone)) and not links.is_archive_copy(cdn)
     assert official_url('http://epfindia.gov.in/x?y=1') == 'https://www.epfo.gov.in/x?y=1'
     assert official_url('https://www.epfindia.nic.in/a.pdf') == 'https://www.epfo.gov.in/a.pdf'
     # Other hosts, including the working file CDN, are untouched.
@@ -149,3 +157,13 @@ def test_search_results_carry_links_on_the_current_site(monkeypatch):
     )
     result = client.post('/api/search', json={'question': 'Allowance for training travel?', 'policy': 'hybrid'}).json()
     assert result['sources'][0]['metadata']['english_pdf_link'] == 'https://www.epfo.gov.in/A/1.pdf'
+
+
+def test_the_shipped_link_map_points_only_at_cdn_upload_paths():
+    import json
+
+    from epfo.official_links import LINKS_FILE
+
+    data = json.loads(LINKS_FILE.read_bytes())
+    assert data['new_prefix'] == 'https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/'
+    assert all(v.endswith('.pdf') and v[:4].isdigit() for v in data['links'].values())

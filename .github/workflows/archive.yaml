@@ -10,6 +10,7 @@ on:
       - scripts/build_archive.py
       - scripts/archive_topics.py
       - scripts/build_policy_catalogue.py
+      - epfo/pdf_links.json
       - policy_data/**
       - epfo/policy_history.py
       - epfo/policy_registry.py

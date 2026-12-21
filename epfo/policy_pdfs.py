@@ -15,7 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from epfo.official_links import official_url
+from epfo.official_links import download_url
 
 MAX_BYTES = 60 * 1024 * 1024
 TIMEOUT = 45
@@ -110,4 +110,4 @@ def ensure_original(policy_dir, document):
     existing = cached_path(document.get('id'), sha256)
     if existing:
         return existing
-    return download(official_url(url), sha256, cache_dir() / f'{sha256}.pdf')
+    return download(download_url(url), sha256, cache_dir() / f'{sha256}.pdf')

@@ -88,8 +88,9 @@ that mark to the SOPs link.
 The catalogue keeps each circular's original address, because pages use it as the key for
 reproduced text and Manual references. The retired site's addresses
 (`www.epfindia.gov.in/site_docs/PDFs/Circulars/...`) now return 404, so `pdf-links.js` chooses
-where a PDF button opens: the current site's file when `pdf-links-data.js` records one, else
-the Internet Archive copy, marked "archive". `pdf-links-data.js` is written by
+where a PDF button opens: the current EPFO CDN file when the link map records one, else
+the Internet Archive copy, marked "archive". The map is `epfo/pdf_links.json`, shared with the
+chatbot (`epfo/official_links.py`); the build writes it into `pdf-links-data.js`. It is written by
 `python scripts/resolve_pdf_links.py --cache <file outside the repo>`, which accepts a
 current-site file only when its size equals the local mirror copy of the old file. Run it
 locally (the issuer refuses GitHub runners, and its CDN answers 429 to bursts, so the script

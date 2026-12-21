@@ -241,6 +241,14 @@ def build():
         shutil.copytree(source / 'data', 'data', dirs_exist_ok=True)
         records = json.loads((ROOT / 'circular-data.json').read_bytes())
         save_compact_json_file({'available': None}, 'data/source-status.json')
+        # The chatbot and these pages share one link map; pdf-links.js reads it as a global.
+        links = (ROOT / 'epfo/pdf_links.json').read_text(encoding='utf-8')
+        Path('pdf-links-data.js').write_text(
+            '// Generated from epfo/pdf_links.json by scripts/build_archive.py.\nwindow.PDF_LINKS = '
+            + links.strip()
+            + ';\n',
+            encoding='utf-8',
+        )
         texts = {}
         for folder in (source / 'data', ROOT / 'ocr_updates'):
             for path in sorted(folder.glob('index-*.json')):

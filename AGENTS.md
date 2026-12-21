@@ -134,7 +134,7 @@ The Space cannot hold the index (1 GB repo limit), so the Docker build downloads
 2. `scripts/index_new_circulars.py` takes records with a new-site PDF link that have no text record in `ocr_updates/index-*.json`, downloads and reads them page by page (native text, Tesseract fallback), writes the text records and runs `scripts/import_pf_circular_index.py`. It then checks that earlier passages are unchanged and the three files are aligned, restoring them otherwise. Failed downloads are not recorded, so they are retried next run.
 3. The index commit is pushed, then `deploy/runtime-assets.json` is pinned to it and pushed.
 
-The retired site's PDF addresses (`www.epfindia.gov.in/site_docs/...`) return 404. Records keep them, because they are keys elsewhere; the Pages views open the current-site file recorded in `archive/pdf-links-data.js` (written by `scripts/resolve_pdf_links.py`, which matches by size against the local mirror) or else the Internet Archive copy. The curated policy collections' `source_url` values point at the retired site too.
+The retired site's PDF addresses (`www.epfindia.gov.in/site_docs/...`) return 404. Records keep them, because they are keys elsewhere; `epfo/official_links.py` (chatbot links and original-PDF downloads) and the Pages views (`archive/pdf-links.js`) open the current EPFO CDN file recorded in `epfo/pdf_links.json` (written by `scripts/resolve_pdf_links.py`, which matches by size against the local mirror; it also covers the curated histories' `source_url`s) or else the Internet Archive copy; downloads still check the recorded SHA-256.
 
 The importer compares new-site links in full: that site reuses file names such as `161.pdf` across upload folders, whereas a file name identified a circular on the retired site.
 

@@ -222,6 +222,7 @@ export const hindi = {
   "Original PDF source": "मूल PDF स्रोत",
   "Applicability unverified": "लागू स्थिति सत्यापित नहीं है",
   "Open document": "दस्तावेज़ खोलें",
+  "Open archived copy": "संग्रहित प्रति खोलें",
   "Choose a numbered source to inspect the evidence.":
     "स्रोत देखने के लिए उसकी संख्या चुनें।",
   "Missing sources and limitations": "अनुपलब्ध स्रोत और सीमाएँ",

@@ -117,7 +117,9 @@ export default function SourceDrawer({ source, open, onClose }) {
             </span>
             {url && (
               <a href={url} target="_blank" rel="noreferrer">
-                {tr("Open document")}
+                {url.startsWith("https://web.archive.org/")
+                  ? tr("Open archived copy")
+                  : tr("Open document")}
                 <ArrowUpRight size={14} />
               </a>
             )}
