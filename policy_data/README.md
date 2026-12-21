@@ -117,8 +117,8 @@ The recovery/ingestion totals are in `staff_ingestion_report.json`.
 
 The 15 October 2024 briefcase original was recovered from EPFO's origin host after
 its CDN copy failed. Its two explicit supersession links and revised table are
-checked. Medical originals and the reported August 2026 publicity revision remain
-unverified. No allowance or financial ceiling is certified merely from chronology.
+checked. The reported August 2026 publicity revision remains unverified. Medical
+originals were checked later (see below). No allowance or financial ceiling is certified merely from chronology.
 
 ## EPF interest rate
 
@@ -234,3 +234,17 @@ The full 2026 simplified exemption SOP remains a missing original. Official
 approval and the July implementation letter are linked with that limitation.
 EPFiGMS is an undated user manual despite the catalogue's SOP label. Pending
 sources stay outside dated chatbot evidence. See tests/test_sop_histories.py.
+
+
+## Staff medical benefits (21 December 2026)
+
+The employee-benefits collection now has separate **Medical**, **FMA** and **Health
+check-up** matters built from 38 checked originals (2009-2025): CS(MA) and CGHS
+reimbursement for serving and retired staff, cashless treatment through empanelled
+hospitals, delegation for retirees' indoor treatment, the 2021 emergency medical
+advance, fixed medical allowance rates and spouse rules, and the staff health
+check-up and Group A annual medical examination. Data requests on proposals (CGHS
+extension, medical insurance) are labelled as establishing no entitlement. See
+[employee benefits](employee_benefits/README.md) for dates, relationships and gaps.
+These pages are not yet in the search index; `scripts/index_policy_evidence.py`
+adds them.

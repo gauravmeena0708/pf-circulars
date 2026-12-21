@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "employee_benefits",
-  "reviewed_on": "2026-10-29",
+  "reviewed_on": "2026-12-21",
   "topics": [
     {
       "id": "briefcase",
@@ -25,8 +25,18 @@
     },
     {
       "id": "medical",
-      "label": "Medical / CGHS / CS(MA) / FMA",
-      "include": "medical|CGHS|CS\\s*\\(?MA|\\bFMA\\b"
+      "label": "Medical reimbursement / CS(MA) / CGHS / cashless treatment",
+      "include": "medical(?!\\s*(?:health\\s*)?check|\\s*exam|\\s*allowance)|CGHS|CS\\s*\\(?MA|hospital|cashless"
+    },
+    {
+      "id": "fma",
+      "label": "Fixed medical allowance (FMA)",
+      "include": "fixed\\s*medical|\\bFMA\\b|medical\\s*allowance"
+    },
+    {
+      "id": "health_checkup",
+      "label": "Health check-up / annual medical examination",
+      "include": "health\\s*check|medical\\s*(?:health\\s*)?check|medical\\s*exam"
     }
   ],
   "documents": [
@@ -49,6 +59,26 @@
       "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
     },
     {
+      "id": "employee_benefits-2009-02-05-62a81d",
+      "title": "Extending of medical facilities by private hospitals to retired employees and their families",
+      "circular_no": "No. HRM-V/12(17)2007/Vol-III/84932",
+      "issued_on": "2009-02-05",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/YOld Circulars/Medical norms.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/YOld Circulars/Medical norms.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Extending of medical facilities by private hospitals to retired employees and their families",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Norms for empanelling private, ESIC and Government hospitals and diagnostic centres to give retired EPFO employees and their families cashless treatment at CGHS rates (64th EC, 10 December 2008), with the draft MoU. The mirror copy leaves the date blank; the issue date comes from the issuer listing and later letters citing No. 84932 dated 05.02.2009. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2009-02-05-62a81d.json",
+      "local_pdf": "pdfs/employee_benefits-2009-02-05-62a81d.pdf"
+    },
+    {
       "id": "employee_benefits-2009-05-08-ca3171",
       "title": "Delegation of power in respect of Reimbursement of Medical Expenses in relaxation of CS (MA) Rules-1994 HO",
       "circular_no": "HO No. HRM-V/9(46)2005/M.Reimb.Policy/5992",
@@ -59,30 +89,79 @@
       "topics": [
         "medical"
       ],
-      "verification": "original_unverified",
+      "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
       "version_label": "Delegation of power in respect of Reimbursement of Medical Expenses in relaxation of CS (MA) Rules-1994 HO",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "No typed date; the receipt stamp reads 8 May 2009. Redelegates the power to allow medical reimbursement in relaxation of the CS(MA) Rules by office and staff group. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2009-05-08-ca3171.json",
+      "local_pdf": "pdfs/employee_benefits-2009-05-08-ca3171.pdf"
     },
     {
       "id": "employee_benefits-2009-08-17-443935",
       "title": "Delegation of Financial/Administrative powers in case of indoor medical treatment taken by the retired employees of EPFO etc HO",
       "circular_no": "HO No. HRM-V/12(2)2004/35849",
-      "issued_on": "2009-08-17",
+      "issued_on": "2009-08-13",
       "authority": "EPFO administrative circular",
       "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/DeleFAPFMTRetiree.pdf",
       "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/DeleFAPFMTRetiree.pdf",
       "topics": [
         "medical"
       ],
-      "verification": "original_unverified",
-      "effective_from": null,
-      "effective_date_evidence": null,
+      "verification": "source_checked",
+      "effective_from": "2009-08-13",
+      "effective_date_evidence": {
+        "document_id": "employee_benefits-2009-08-17-443935",
+        "page_number": 1,
+        "quote": "The above arrangement would be in place with immediate effect"
+      },
       "version_label": "Delegation of Financial/Administrative powers in case of indoor medical treatment taken by the retired employees of EPFO etc HO",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "Executive Committee (66th meeting, 3 July 2009) delegation of financial/administrative powers for indoor treatment of retired employees and their dependants under CS(MA) Rules, 1944, by office. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2009-08-17-443935.json",
+      "local_pdf": "pdfs/employee_benefits-2009-08-17-443935.pdf",
+      "date_note": "The circular is typed 'Date:- 13.08.2009' (stamp 17 August 2009); the issuer listing shows 17 August 2009."
+    },
+    {
+      "id": "employee_benefits-2009-08-26-394cc6",
+      "title": "Extending of cashless medical facilities by the private hospitals/ diagnostic centers to retired employees and their families",
+      "circular_no": "No. HRM-V/12(17)2007/PTI/Vol.III/38230",
+      "issued_on": "2009-08-26",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/CashlessMedFac.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/CashlessMedFac.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Extending of cashless medical facilities by the private hospitals/ diagnostic centers to retired employees and their families",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Reminder asking zonal Additional CPFCs for an action-taken report on MoUs with hospitals under the 5 February 2009 letter. The typed day is overwritten (25 or 26 August 2009); the stamp reads 26 August 2009. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2009-08-26-394cc6.json",
+      "local_pdf": "pdfs/employee_benefits-2009-08-26-394cc6.pdf"
+    },
+    {
+      "id": "employee_benefits-2009-11-11-66948c",
+      "title": "Information received from Ministry of Health & Family Welfare regarding empanelment of Hospitals & Diagnostic Centres",
+      "circular_no": "No. HRD/4(1)2009/Misc./Circular/7415",
+      "issued_on": "2009-11-11",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/EmpanelHospDC.PDF",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/EmpanelHospDC.PDF",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Information received from Ministry of Health & Family Welfare regarding empanelment of Hospitals & Diagnostic Centres",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Forwards Ministry of Health and Family Welfare information on empanelment of hospitals and diagnostic centres (CGHS). Hindi covering letter with English enclosures. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2009-11-11-66948c.json",
+      "local_pdf": "pdfs/employee_benefits-2009-11-11-66948c.pdf"
     },
     {
       "id": "employee_benefits-2010-01-11-3c5a92",
@@ -93,14 +172,61 @@
       "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/FMA1200.PDF",
       "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/FMA1200.PDF",
       "topics": [
-        "medical"
+        "fma"
       ],
-      "verification": "original_unverified",
-      "effective_from": null,
-      "effective_date_evidence": null,
+      "verification": "source_checked",
+      "effective_from": "2009-01-01",
+      "effective_date_evidence": {
+        "document_id": "employee_benefits-2010-01-11-3c5a92",
+        "page_number": 1,
+        "quote": "This enhancement will be effective from 1 st January, 2009"
+      },
       "version_label": "Enhancement in the rate of FMA payable to serving and retired employees of EPFO for outdoor medical treatment HO",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "FMA raised from Rs. 600 to Rs. 1,200 a month from 1 January 2009 (67th EC, 4 December 2009), with eligibility conditions. Typed date blank; stamp 11 January 2010. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2010-01-11-3c5a92.json",
+      "local_pdf": "pdfs/employee_benefits-2010-01-11-3c5a92.pdf"
+    },
+    {
+      "id": "employee_benefits-2011-04-28-a77bb4",
+      "title": "Proposal regarding reimbursement of medical expenses incurred for out patient treatment for special Diseases under CS (MA) Rules, 1944 in lieu of Fixed Medical Allowance",
+      "circular_no": "No. HRM-8/V/12(8)2007/Hyd./AP/3840",
+      "issued_on": "2011-04-28",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/HRM8_Med_3840.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/HRM8_Med_3840.pdf",
+      "topics": [
+        "medical",
+        "fma"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Proposal regarding reimbursement of medical expenses incurred for out patient treatment for special Diseases under CS (MA) Rules, 1944 in lieu of Fixed Medical Allowance",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Asks regions for data on requests to reimburse outpatient treatment of special diseases in lieu of FMA. A data request on a proposal: it does not establish any entitlement. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2011-04-28-a77bb4.json",
+      "local_pdf": "pdfs/employee_benefits-2011-04-28-a77bb4.pdf"
+    },
+    {
+      "id": "employee_benefits-2011-07-14-4f90d8",
+      "title": "Stay granted by Hon'ble High Court of AP in W.P. No. 24713/07 on the implementation of revised CGHS rates",
+      "circular_no": "No. HRM-8.V/9/16/2005/Misc./16057",
+      "issued_on": "2011-07-14",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/HRM8_Misc_16057.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/HRM8_Misc_16057.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Stay granted by Hon'ble High Court of AP in W.P. No. 24713/07 on the implementation of revised CGHS rates",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Informs that the Andhra Pradesh High Court stay on revised CGHS rates (W.P. No. 24713/07) remains in force, at CGHS Hyderabad/Secunderabad only. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2011-07-14-4f90d8.json",
+      "local_pdf": "pdfs/employee_benefits-2011-07-14-4f90d8.pdf"
     },
     {
       "id": "employee_benefits-2011-11-09-23b5fd",
@@ -121,6 +247,68 @@
       "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
     },
     {
+      "id": "employee_benefits-2011-12-01-a45a70",
+      "title": "Proposal regarding reimbursement of medical expenses incurred for outpatient treatment for special disease under CS (MA) Rules- 1944 in lieu of FMA -",
+      "circular_no": "No. HRM-8/V/12(8)2007/ HYD/AP/37587",
+      "issued_on": "2011-12-01",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/HRM8_MedReimburse_HydAP_37587.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2011-2012/HRM8_MedReimburse_HydAP_37587.pdf",
+      "topics": [
+        "medical",
+        "fma"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Proposal regarding reimbursement of medical expenses incurred for outpatient treatment for special disease under CS (MA) Rules- 1944 in lieu of FMA -",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Reminder to named regions for the data requested on 28 April 2011. A data request; it does not establish any entitlement. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2011-12-01-a45a70.json",
+      "local_pdf": "pdfs/employee_benefits-2011-12-01-a45a70.pdf"
+    },
+    {
+      "id": "employee_benefits-2012-09-21-f0ec08",
+      "title": "Extending of medical facilities by private hospitals to retired employees and their families -",
+      "circular_no": "No. HRM-8/V/12(03)07/ Medical Scheme/Pensioners/19338",
+      "issued_on": "2012-09-21",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HRM8_MedSchPensioner_19338.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HRM8_MedSchPensioner_19338.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Extending of medical facilities by private hospitals to retired employees and their families -",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Executive Committee (75th meeting, 6 August 2012) revision of the performance bank guarantee and earnest money in the hospital MoU of 5 February 2009; other terms unchanged. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2012-09-21-f0ec08.json",
+      "local_pdf": "pdfs/employee_benefits-2012-09-21-f0ec08.pdf"
+    },
+    {
+      "id": "employee_benefits-2012-11-22-7f8760",
+      "title": "(1) Permission for treatment/ investigations in respect of CGHS beneficiaries availing treatment for Diabetes, Hypertension & other Cardiac Diseases, Dialysis and Cancer. (2) Recognition of Centre for Knee Surgery, Vadodara (Gujarat) for treatment of C",
+      "circular_no": "No. HRD/Misc.Circular2011/Pt-I/13002",
+      "issued_on": "2012-11-22",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HRD_MedTreatCGHS_13002.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HRD_MedTreatCGHS_13002.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "(1) Permission for treatment/ investigations in respect of CGHS beneficiaries availing treatment for Diabetes, Hypertension & other Cardiac Diseases, Dialysis and Cancer. (2) Recognition of Centre for Knee Surgery, Vadodara (Gujarat) for treatment of C",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Forwards MoHFW orders on CGHS permission for treatment of diabetes, hypertension, cardiac diseases, dialysis and cancer, and recognition of a Vadodara knee-surgery centre under CS(MA) Rules. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2012-11-22-7f8760.json",
+      "local_pdf": "pdfs/employee_benefits-2012-11-22-7f8760.pdf",
+      "date_note": "The circular is typed 'दिनांक: 22.11.2012' (stamp 14 December 2012); the issuer listing shows 14 December 2012."
+    },
+    {
       "id": "employee_benefits-2013-01-07-0b0d68",
       "title": "Instructions for providing briefcase/handbag to officers/ officials of EPFO HO",
       "circular_no": "HO No. HRM-8/V/44/3/2001/Misc./28737",
@@ -139,6 +327,46 @@
       "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
     },
     {
+      "id": "employee_benefits-2013-03-21-b76e03",
+      "title": "Guidelines & Ceiling Rates for Liver transplant Surgery in repsect CGHS/ CS(MA) beneficiaries",
+      "circular_no": "No. HRD/misc./2011/Pt-I/15647",
+      "issued_on": "2013-03-21",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HRD_CGHS_15647.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HRD_CGHS_15647.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Guidelines & Ceiling Rates for Liver transplant Surgery in repsect CGHS/ CS(MA) beneficiaries",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Forwards MoHFW guidelines and ceiling rates for liver transplant surgery for CGHS/CS(MA) beneficiaries. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2013-03-21-b76e03.json",
+      "local_pdf": "pdfs/employee_benefits-2013-03-21-b76e03.pdf"
+    },
+    {
+      "id": "employee_benefits-2013-05-03-ba0abc",
+      "title": "Test/ Investigations at private hospital/ diagnostic laboratories/ imaging centers empanelled under CGHS",
+      "circular_no": "No. HRD/misc./ 2011/ Pt-1/1282",
+      "issued_on": "2013-05-03",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/HRD_Misc_1282.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/HRD_Misc_1282.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Test/ Investigations at private hospital/ diagnostic laboratories/ imaging centers empanelled under CGHS",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Forwards MoHFW instructions on tests and investigations at private hospitals, laboratories and imaging centres empanelled under CGHS. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2013-05-03-ba0abc.json",
+      "local_pdf": "pdfs/employee_benefits-2013-05-03-ba0abc.pdf"
+    },
+    {
       "id": "employee_benefits-2013-06-13-6a3b13",
       "title": "आउट डोर मेडिकल चिकित्सा हेतु क.भ.नि.सं. के सेवारत एवं सेवानिवृत्त कर्मचारियों के लिए देय नियत मेडिकल/चिकित्सा भत्ता के दर में दिनांक 01.03.2013 से रू. 1200/- से 2000/- तक की वृद्धि के संबंध में\nEnhancement in the rate of Fixed Medical Allowance from Rs.1200/- to Rs.2000/- p.m. w.e.f. 01.03.2013, payable to the serving as well as retired employees of the EPFO for outdoor medical treatment HO",
       "circular_no": "HO No. HRM-8/V/12/1/2003/FMA/Vol-II/6160",
@@ -147,14 +375,20 @@
       "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/HRM8_FMA_6160.pdf",
       "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/HRM8_FMA_6160.pdf",
       "topics": [
-        "medical"
+        "fma"
       ],
-      "verification": "original_unverified",
-      "effective_from": null,
-      "effective_date_evidence": null,
+      "verification": "source_checked",
+      "effective_from": "2013-03-01",
+      "effective_date_evidence": {
+        "document_id": "employee_benefits-2013-06-13-6a3b13",
+        "page_number": 1,
+        "quote": "Rs. 2000/- p.m w.e.f 1st March, 2013"
+      },
       "version_label": "आउट डोर मेडिकल चिकित्सा हेतु क.भ.नि.सं. के सेवारत एवं सेवानिवृत्त कर्मचारियों के लिए देय नियत मेडिकल/चिकित्सा भत्ता के दर में दिनांक 01.03.2013 से रू. 1200/- से 2000/- तक की वृद्धि के संबंध में\nEnhancement in the rate of Fixed Medical Allowance from Rs.1200/- to Rs.2000/- p.m. w.e.f. 01.03.2013, payable to the serving as well as retired employees of the EPFO for outdoor medical treatment HO",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "FMA raised from Rs. 1,200 to Rs. 2,000 a month from 1 March 2013 (76th EC, 25 February 2013, and the Labour Minister), with the same eligibility conditions. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2013-06-13-6a3b13.json",
+      "local_pdf": "pdfs/employee_benefits-2013-06-13-6a3b13.pdf"
     },
     {
       "id": "employee_benefits-2013-08-14-917712",
@@ -167,12 +401,54 @@
       "topics": [
         "medical"
       ],
-      "verification": "original_unverified",
+      "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
       "version_label": "Revision of rates for reimbursement of medical expenses incurred in emergency conditions under CS(MA) Rules, 1944 HO",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "Forwards the MoHFW OM of 9 July 2013 revising reimbursement rates for emergency treatment under CS(MA) Rules, 1944. The enclosed OM supersedes earlier Government orders on that subject; that is not an EPFO relationship. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2013-08-14-917712.json",
+      "local_pdf": "pdfs/employee_benefits-2013-08-14-917712.pdf"
+    },
+    {
+      "id": "employee_benefits-2013-11-25-44926f",
+      "title": "कर्मचारी भविष्य निधि संगठन के कर्मचारियों तथा उनके 40 वर्ष तथा उससे अधिक आयु के पति/पत्नी के लिए वार्षिक चिकित्सा जांच आरंभ करने के प्रस्ताव - के संबंध में Proposal for introduction of Annual Medical Examination for Employees of EPFO and their spouse of age 40 Years and above",
+      "circular_no": "No. WF/Health Check up/2013/15254",
+      "issued_on": "2013-11-25",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/WF_HealthCheckUp_15254.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/WF_HealthCheckUp_15254.pdf",
+      "topics": [
+        "health_checkup"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "कर्मचारी भविष्य निधि संगठन के कर्मचारियों तथा उनके 40 वर्ष तथा उससे अधिक आयु के पति/पत्नी के लिए वार्षिक चिकित्सा जांच आरंभ करने के प्रस्ताव - के संबंध में Proposal for introduction of Annual Medical Examination for Employees of EPFO and their spouse of age 40 Years and above",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Asks regions for annual expenditure on the staff welfare health check-up for employees and spouses aged 50 and above, for a proposal to introduce an annual medical examination from age 40. A data request; it does not establish any entitlement. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2013-11-25-44926f.json",
+      "local_pdf": "pdfs/employee_benefits-2013-11-25-44926f.pdf"
+    },
+    {
+      "id": "employee_benefits-2014-02-24-01d2d1",
+      "title": "मेडिक हेल्थ चैक-अप सुविधा Medical Health Checkup Facility",
+      "circular_no": "No. Welfare/24th Annual Meeting/CSWC/2013",
+      "issued_on": "2014-02-24",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/Welfare_HealthCheckup.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/Welfare_HealthCheckup.pdf",
+      "topics": [
+        "health_checkup"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "मेडिक हेल्थ चैक-अप सुविधा Medical Health Checkup Facility",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Central Staff Welfare Committee (24th meeting, 16 January 2014) raises the health check-up ceiling from Rs. 1,500 to Rs. 2,000 (men, and spouses of women employees) and Rs. 2,200 (women, and spouses of men employees): twice between 50 and 55 and every year from 56 to 60. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2014-02-24-01d2d1.json",
+      "local_pdf": "pdfs/employee_benefits-2014-02-24-01d2d1.pdf"
     },
     {
       "id": "employee_benefits-2014-03-14-62c45e",
@@ -183,14 +459,56 @@
       "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/HRM8_FMA_26632.pdf",
       "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/HRM8_FMA_26632.pdf",
       "topics": [
-        "medical"
+        "fma"
       ],
-      "verification": "original_unverified",
+      "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
       "version_label": "बाह्नय रोगी चिकित्सा हेतु क.भ.नि.सं. के सेवानिवृृत्त एवं सेवारत कर्मचारियों को देय नियत चिकित्सा भत्ता - स्पष्टीकरण \nFixed Medical allowance payable to the serving as well as retired employees of the EPFO for outdoor treatment HO",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "Clarifies when only one spouse may draw FMA (both serving or retired in EPFO at the same station, or one serving and one a pensioner at the same station, or one spouse elsewhere in Government or another organisation), and that working non-dependent family members are separate. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2014-03-14-62c45e.json",
+      "local_pdf": "pdfs/employee_benefits-2014-03-14-62c45e.pdf"
+    },
+    {
+      "id": "employee_benefits-2014-04-23-286d91",
+      "title": "Details of Hospitals empannelled under Cashless Medical Scheme for EPFO Pensioners",
+      "circular_no": "No. GIS&Pension/6(19)2009/1986",
+      "issued_on": "2014-04-23",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2014-2015/GIS_Hospitals_Cashless_1986.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2014-2015/GIS_Hospitals_Cashless_1986.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Details of Hospitals empannelled under Cashless Medical Scheme for EPFO Pensioners",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Lists private hospitals in Delhi under the Cashless Medical Scheme for pensioners of EPFO Head Office, with agreement dates. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2014-04-23-286d91.json",
+      "local_pdf": "pdfs/employee_benefits-2014-04-23-286d91.pdf"
+    },
+    {
+      "id": "employee_benefits-2014-06-16-298240",
+      "title": "क.भ.नि.सं. के 40 वर्ष अथवा अधिक आयु वाले गु्रप ‘ए’ अधिकारियों की चिकित्सा जांच के संबंध में Annual Medical Examination for Group 'A' officers of EPFO of age 40 years and above",
+      "circular_no": "No. HRM-8/V/9(46)2005/M. Reimbursement/6623",
+      "issued_on": "2014-06-16",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2014-2015/HRM8_AnnualMedExam_6623.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2014-2015/HRM8_AnnualMedExam_6623.pdf",
+      "topics": [
+        "health_checkup"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "क.भ.नि.सं. के 40 वर्ष अथवा अधिक आयु वाले गु्रप ‘ए’ अधिकारियों की चिकित्सा जांच के संबंध में Annual Medical Examination for Group 'A' officers of EPFO of age 40 years and above",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Executive Committee (78th meeting, 5 March 2014) approves an annual medical examination for Group A officers aged 40 and above on the DoPT OM of 1 February 2012, forming part of the APAR from 2014-15, capped at Rs. 2,000 (men) and Rs. 2,200 (women) a year. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2014-06-16-298240.json",
+      "local_pdf": "pdfs/employee_benefits-2014-06-16-298240.pdf"
     },
     {
       "id": "employee_benefits-2014-06-16-cab37b",
@@ -203,12 +521,14 @@
       "topics": [
         "medical"
       ],
-      "verification": "original_unverified",
+      "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
       "version_label": "क.भ.नि.सं. के सेवानिवृत्त कर्मचारियों को चिकित्सा की पूरी राशि की प्रतिपूर्ति के संबंध में \nMedical Reimbursement of full amount to retired EPFO employees HO",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "After court cases, the 78th EC (5 March 2014) decided reimbursement for retired employees follows Government of India instructions; para 3 of circular 52960 dated 18.10.2006 is to be read as limiting claims to CS(MA)/CGHS rates or actual cost, whichever is lower, with atypical cases regulated on court rulings. Encloses a compendium of court judgments (pages 4 to 68), which is not extracted here. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2014-06-16-cab37b.json",
+      "local_pdf": "pdfs/employee_benefits-2014-06-16-cab37b.pdf"
     },
     {
       "id": "employee_benefits-2014-08-28-f95e35",
@@ -229,6 +549,27 @@
       "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
     },
     {
+      "id": "employee_benefits-2015-11-27-908acb",
+      "title": "सेवानिवृत्त कर्मचारियों एवं उनके परिवारों को निजी अस्पतालों द्वारा चिकित्सा सुविधा उपलब्ध कराने के सम्बन्ध में Extending of medical facilities by private hospitals to retired employees and their families",
+      "circular_no": "No. HRM-8/V/12(7)2007/Mumbai/31810",
+      "issued_on": "2015-11-27",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/HRM8_MedicalFacility_Retired_31810.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/HRM8_MedicalFacility_Retired_31810.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "सेवानिवृत्त कर्मचारियों एवं उनके परिवारों को निजी अस्पतालों द्वारा चिकित्सा सुविधा उपलब्ध कराने के सम्बन्ध में Extending of medical facilities by private hospitals to retired employees and their families",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Asks zonal Additional CPFCs for the list of hospitals empanelled under the 5 February 2009 letter. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2015-11-27-908acb.json",
+      "local_pdf": "pdfs/employee_benefits-2015-11-27-908acb.pdf",
+      "date_note": "The circular is typed 'Dated:- 27.11.2015' (stamp 3 December 2015); the issuer listing and the 24 February 2016 letter cite it as 03.12.2015."
+    },
+    {
       "id": "employee_benefits-2016-02-22-7c9993",
       "title": "Delegation of Financial / Administrative Powers in case of indoor medical treatment taken by the retired employees of EPFO and / or their spouse / dependents under CS (MA) Rules, 1944 HO",
       "circular_no": "HO No. HRM-8/9(25)2015/CAT/40374",
@@ -239,30 +580,56 @@
       "topics": [
         "medical"
       ],
-      "verification": "original_unverified",
+      "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
       "version_label": "Delegation of Financial / Administrative Powers in case of indoor medical treatment taken by the retired employees of EPFO and / or their spouse / dependents under CS (MA) Rules, 1944 HO",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "Reminds offices that the delegated powers for indoor treatment of retired employees (clarified on 1 October 2009, enclosed) are meant for cases needing relaxation of CS(MA) Rules. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2016-02-22-7c9993.json",
+      "local_pdf": "pdfs/employee_benefits-2016-02-22-7c9993.pdf"
     },
     {
-      "id": "employee_benefits-2016-02-25-24626f",
-      "title": "Empanelment of Hospital and Diagnostic Centers for medical treatment to the retired employees of EPFO and their family HO",
-      "circular_no": "HO No. HRM-8/12(7)2007/Mumbai/Vol.I/40764",
-      "issued_on": "2016-02-25",
+      "id": "employee_benefits-2016-02-24-24626f",
+      "title": "Empanelment of Hospital and Diagnostic Centers for medical treatment to the retired employees of EPFO and their family",
+      "circular_no": "No. HRM-8/12(7)2007/Mumbai/Vol.I/40764",
+      "issued_on": "2016-02-24",
       "authority": "EPFO administrative circular",
       "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/HRM8_Empanel_Hospital_40764.pdf",
       "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/HRM8_Empanel_Hospital_40764.pdf",
       "topics": [
         "medical"
       ],
-      "verification": "original_unverified",
+      "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
-      "version_label": "Empanelment of Hospital and Diagnostic Centers for medical treatment to the retired employees of EPFO and their family HO",
+      "version_label": "Empanelment of Hospital and Diagnostic Centers for medical treatment to the retired employees of EPFO and their family",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "Records that private hospitals are not accepting the 2009 MoU terms (bank guarantee, earnest money, discount) and asks for suggestions by 4 March 2016 to revise them. Consultation on terms; no revision is made by this letter. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2016-02-24-24626f.json",
+      "local_pdf": "pdfs/employee_benefits-2016-02-24-24626f.pdf",
+      "date_note": "The circular is typed 'Dated:- 24.02.2016' (stamp 25 February 2016); the issuer listing shows 25 February 2016."
+    },
+    {
+      "id": "employee_benefits-2016-07-12-77cbeb",
+      "title": "List of Hospitals empanelled under the Cashless Medical Scheme for retired EPFO employees",
+      "circular_no": "No. GIS & Pension/Misc./2010/Pensioners\\' Meeting/7286",
+      "issued_on": "2016-07-12",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/GIS_EmpanelHospital_Pensioners_7286.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/GIS_EmpanelHospital_Pensioners_7286.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "List of Hospitals empanelled under the Cashless Medical Scheme for retired EPFO employees",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Forwards to the EPF Pensioners' Association the renewed list of private hospitals under the Cashless Medical Scheme for EPFO pensioners. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2016-07-12-77cbeb.json",
+      "local_pdf": "pdfs/employee_benefits-2016-07-12-77cbeb.pdf",
+      "date_note": "The letter is typed 'Dated: 12.07.2016' (stamp 15 July 2016); the issuer listing shows 15 July 2016."
     },
     {
       "id": "employee_benefits-2016-08-09-94f2d7",
@@ -273,14 +640,37 @@
       "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/HRM8_FMA_11990.pdf",
       "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/HRM8_FMA_11990.pdf",
       "topics": [
-        "medical"
+        "fma"
       ],
-      "verification": "original_unverified",
+      "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
       "version_label": "Fixed Medical Allowance payable to the serving as well as retired employees of the EPFO for outdoor treatment HO",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "Asks offices to review cases where family pensioners and compassionate appointees in one family, or widows/widowers in CGHS-covered offices, draw FMA contrary to the 14 March 2014 clarification. Part of the page is illegible in the scan. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2016-08-09-94f2d7.json",
+      "local_pdf": "pdfs/employee_benefits-2016-08-09-94f2d7.pdf"
+    },
+    {
+      "id": "employee_benefits-2016-10-13-1350ba",
+      "title": "Extension of CGHS facilities to the serving and retired employees of EPF",
+      "circular_no": "No. HRM-8/V/12(03)07/pen. Asso/Vol. IV/18904",
+      "issued_on": "2016-10-13",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/HRM8_CGHS_Facility_18904.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/HRM8_CGHS_Facility_18904.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Extension of CGHS facilities to the serving and retired employees of EPF",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Asks zones for city-wise numbers of serving and retired employees where CGHS operates, so Head Office can propose extending CGHS to EPFO. A data request on a proposal: it does not extend CGHS. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2016-10-13-1350ba.json",
+      "local_pdf": "pdfs/employee_benefits-2016-10-13-1350ba.pdf",
+      "date_note": "The circular is typed 'Dated:- 13.10.2016' (stamp 14 October 2016); the issuer listing shows 14 October 2016."
     },
     {
       "id": "employee_benefits-2018-04-17-544683",
@@ -341,6 +731,46 @@
       "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
     },
     {
+      "id": "employee_benefits-2018-05-16-525d2a",
+      "title": "Revision of ceiling rates for Knee and Hip Implants under CGHS and CS (MA) Rules",
+      "circular_no": "No. HRD/1/2018/GOI/Circulars/39",
+      "issued_on": "2018-05-16",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD_RevisedRate_Implants_39.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD_RevisedRate_Implants_39.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Revision of ceiling rates for Knee and Hip Implants under CGHS and CS (MA) Rules",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Forwards the MoHFW OM of 26 September 2017 revising ceiling rates for knee and hip implants under CGHS and CS(MA) Rules. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2018-05-16-525d2a.json",
+      "local_pdf": "pdfs/employee_benefits-2018-05-16-525d2a.pdf"
+    },
+    {
+      "id": "employee_benefits-2018-05-28-2b33de",
+      "title": "Eligibility of Permanently Disabled Unmarried Son of a CGHS Beneficiary to avail CGHS facility",
+      "circular_no": "No. HRD/1/2018/GOI/Circulars/41",
+      "issued_on": "2018-05-28",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD_CGHS_Eligibility_41.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD_CGHS_Eligibility_41.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Eligibility of Permanently Disabled Unmarried Son of a CGHS Beneficiary to avail CGHS facility",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Forwards the MoHFW OM of 7 May 2018: a permanently disabled unmarried son of a CGHS beneficiary remains eligible after 25 years of age. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2018-05-28-2b33de.json",
+      "local_pdf": "pdfs/employee_benefits-2018-05-28-2b33de.pdf"
+    },
+    {
       "id": "employee_benefits-2018-05-28-b55f93",
       "title": "Prescription of Timelines under CGHS for settlement of Medical Claims of Pensioner CGHS beneficiaries HO",
       "circular_no": "HO No. HRD/1/2018/GOI/Circulars/42",
@@ -351,12 +781,14 @@
       "topics": [
         "medical"
       ],
-      "verification": "original_unverified",
+      "verification": "source_checked",
       "effective_from": null,
       "effective_date_evidence": null,
       "version_label": "Prescription of Timelines under CGHS for settlement of Medical Claims of Pensioner CGHS beneficiaries HO",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "Forwards the MoHFW OM of 14 May 2018 prescribing timelines for settling medical claims of pensioner CGHS beneficiaries (after Shiva Kant Jha v. UOI); the OM supersedes earlier Government guidelines. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2018-05-28-b55f93.json",
+      "local_pdf": "pdfs/employee_benefits-2018-05-28-b55f93.pdf"
     },
     {
       "id": "employee_benefits-2019-01-16-0788ad",
@@ -379,6 +811,87 @@
       "local_pdf": "pdfs/employee_benefits-2019-01-16-0788ad.pdf"
     },
     {
+      "id": "employee_benefits-2019-07-24-bf6ec6",
+      "title": "List of hospitals under the Cashless Medical Facility Scheme for EPFO pensioners (Hindi)",
+      "circular_no": "मु.का.सं. सं.जी. आई.एस एवं.पेंरान/6(19)2009/3038",
+      "issued_on": "2019-07-24",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2019-2020/GIS_Pension_HospitalList_3038.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2019-2020/GIS_Pension_HospitalList_3038.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "List of hospitals under the Cashless Medical Facility Scheme for EPFO pensioners (Hindi)",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Hindi letter forwarding to the EPF Pensioners' Association the list of hospitals under the Cashless Medical Facility Scheme for EPFO pensioners. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2019-07-24-bf6ec6.json",
+      "local_pdf": "pdfs/employee_benefits-2019-07-24-bf6ec6.pdf"
+    },
+    {
+      "id": "employee_benefits-2019-09-25-cfc51d",
+      "title": "Comprehensive Medical Insurance Scheme for EPFO employees (both serving and retired) and their family members",
+      "circular_no": "No. Welfare Fund/3(136)/2019/Policy Matter/7364",
+      "issued_on": "2019-09-25",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2019-2020/WelfareFund_PolicyMatter_7364.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2019-2020/WelfareFund_PolicyMatter_7364.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Comprehensive Medical Insurance Scheme for EPFO employees (both serving and retired) and their family members",
+      "source_host_kind": "issuer_hosted",
+      "notes": "A comprehensive medical insurance scheme for serving and retired employees is 'contemplated'; asks for five years of welfare-fund medical assistance and death relief data. It does not introduce a scheme. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2019-09-25-cfc51d.json",
+      "local_pdf": "pdfs/employee_benefits-2019-09-25-cfc51d.pdf"
+    },
+    {
+      "id": "employee_benefits-2020-06-05-3d81ea",
+      "title": "Extension of timeline for submission of summary of Medical Report in respect of Group \\\"A\\\" Officers for the year 2019-2020",
+      "circular_no": "No. APAR-12/2015-16/SPARROW/Part File IV/3",
+      "issued_on": "2020-06-05",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/APAR_ExtnMedicalReport_3.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/APAR_ExtnMedicalReport_3.pdf",
+      "topics": [
+        "health_checkup"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Extension of timeline for submission of summary of Medical Report in respect of Group \\\"A\\\" Officers for the year 2019-2020",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Following DoPT OM of 22 May 2020, delinks the summary medical report of Group A officers from the 2019-20 APAR and extends the annual medical examination to 31 December 2020. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2020-06-05-3d81ea.json",
+      "local_pdf": "pdfs/employee_benefits-2020-06-05-3d81ea.pdf"
+    },
+    {
+      "id": "employee_benefits-2021-05-31-ebb98f",
+      "title": "Medical Advance without documentation in cases of emergency hospitalization on account of serious life threatening illnesses including Covid",
+      "circular_no": "No. HRM-8/V/12(18)2007/UP/Vol-I/470",
+      "issued_on": "2021-05-31",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/HRM8_MedicalAdvance_470.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/HRM8_MedicalAdvance_470.pdf",
+      "topics": [
+        "medical"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Medical Advance without documentation in cases of emergency hospitalization on account of serious life threatening illnesses including Covid",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Lump-sum medical advance up to Rs. 1 lakh without a hospital estimate for emergency hospitalisation in serious life-threatening illness including Covid, paid by the next working day; bills within 45 days of discharge. Applies to staff under CS(MA) Rules and CGHS. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2021-05-31-ebb98f.json",
+      "local_pdf": "pdfs/employee_benefits-2021-05-31-ebb98f.pdf",
+      "date_note": "The circular is typed 'Dated:31.05.2021' (stamp 1 June 2021); the issuer listing shows both 31 May 2021 (no file) and 1 June 2021."
+    },
+    {
       "id": "employee_benefits-2022-01-28-f39ddd",
       "title": "Delegation of Financial / administrative powers in case of retired employees of EPFO and / or their spouse /dependents HO",
       "circular_no": "HO No. HRM-V/12(2)2004/3877",
@@ -389,12 +902,18 @@
       "topics": [
         "medical"
       ],
-      "verification": "original_unverified",
-      "effective_from": null,
-      "effective_date_evidence": null,
+      "verification": "source_checked",
+      "effective_from": "2022-01-28",
+      "effective_date_evidence": {
+        "document_id": "employee_benefits-2022-01-28-f39ddd",
+        "page_number": 1,
+        "quote": "The above arrangement would be in place with immediate effect"
+      },
       "version_label": "Delegation of Financial / administrative powers in case of retired employees of EPFO and / or their spouse /dependents HO",
       "source_host_kind": "issuer_hosted",
-      "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+      "notes": "Executive Committee (100th meeting, 18 November 2021) delegation of financial/administrative powers for indoor treatment of retired employees and dependants under CS(MA) Rules, by jurisdiction (ASD for Head Office, NATRSS/PDNASS, ZTI/SZTI). The letter does not say whether it replaces the 2009 delegation. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2022-01-28-f39ddd.json",
+      "local_pdf": "pdfs/employee_benefits-2022-01-28-f39ddd.pdf"
     },
     {
       "id": "employee_benefits-2022-12-09-28cc3c",
@@ -413,6 +932,26 @@
       "version_label": "Instruction for providing briefcase / handbag to officers/officials of EPFO HO",
       "source_host_kind": "issuer_hosted",
       "notes": "Issue date and operative text require the original; this entry is catalogue metadata only."
+    },
+    {
+      "id": "employee_benefits-2023-12-19-b6360c",
+      "title": "Medical Health Checkup Facility",
+      "circular_no": "No. HRD-II/31/2023/MEDICAL-CHECKUP/930",
+      "issued_on": "2023-12-19",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/Medical_Health_19122023.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/Medical_Health_19122023.pdf",
+      "topics": [
+        "health_checkup"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Medical Health Checkup Facility",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Health check-up extended to every employee and spouse aged 40 and above, every year from 40 to 60, at Rs. 2,000 (men, and spouses of women employees) and Rs. 2,200 (women, and spouses of men employees); recalls the 2017 decision making it mandatory from 50 and optional from 45. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2023-12-19-b6360c.json",
+      "local_pdf": "pdfs/employee_benefits-2023-12-19-b6360c.pdf"
     },
     {
       "id": "employee_benefits-2024-10-01-7c189e",
@@ -463,6 +1002,26 @@
       "local_pdf": "pdfs/employee_benefits-2024-10-15-f63845.pdf"
     },
     {
+      "id": "employee_benefits-2024-10-25-6fa9d4",
+      "title": "Medical Health Checkup-Facility-reg",
+      "circular_no": "No. HRD-11/31/2023/MEDICAL-CHECKUP/1130",
+      "issued_on": "2024-10-25",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/MedicalCheckup_Circular_25102024.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/MedicalCheckup_Circular_25102024.pdf",
+      "topics": [
+        "health_checkup"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Medical Health Checkup-Facility-reg",
+      "source_host_kind": "issuer_hosted",
+      "notes": "Central Staff Welfare Committee (29th meeting, 2 August 2024) also allows a yearly health check-up for employees and spouses under 40, at Rs. 1,000 (men, and spouses of women employees) and Rs. 1,100 (women, and spouses of men employees). Table amounts transcribed visually. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2024-10-25-6fa9d4.json",
+      "local_pdf": "pdfs/employee_benefits-2024-10-25-6fa9d4.pdf"
+    },
+    {
       "id": "employee_benefits-2024-12-18-992efd",
       "title": "Web Upload- Revised Instructions for the purchase of laptops/notebooks and similar devices for eligible officers in Regional Offices, District Offices and Special State Offices –revised guidelines.",
       "circular_no": "(E-55917) HRD/98/2022/LaptopEntitlement/1161",
@@ -481,6 +1040,26 @@
       "notes": "Physical pages extracted from the issuer-hosted scan; current applicability is not certified.",
       "source_file": "sources/employee_benefits-2024-12-18-992efd.json",
       "local_pdf": "pdfs/employee_benefits-2024-12-18-992efd.pdf"
+    },
+    {
+      "id": "employee_benefits-2025-02-25-1baa42",
+      "title": "Admissibility of FMA to one of the spouses if both are EPFO Staff pensioners – regarding",
+      "circular_no": "A-45011/64/2023-HRM-VII/1290",
+      "issued_on": "2025-02-25",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/Circular_FMAToOneSpouse.pdf",
+      "original_source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/Circular_FMAToOneSpouse.pdf",
+      "topics": [
+        "fma"
+      ],
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Admissibility of FMA to one of the spouses if both are EPFO Staff pensioners – regarding",
+      "source_host_kind": "issuer_hosted",
+      "notes": "FMA (Rs. 2,000 a month) is admissible to only one spouse when both are EPFO staff pensioners. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "source_file": "sources/employee_benefits-2025-02-25-1baa42.json",
+      "local_pdf": "pdfs/employee_benefits-2025-02-25-1baa42.pdf"
     }
   ],
   "relationships": [
@@ -551,13 +1130,181 @@
         "quote": "In supersession of order no. HRD/1(71)2020/Misc. /1104 dated 01.10.2024 and A-\n45012/5/2022-HRM-VIII/14789 dated 09.12.2022"
       },
       "scope": "Express supersession limited to the EPFO briefcase/office bag/ladies purse instructions. The revised 15 October table includes specified equivalents in Levels 6 and 7; no general pay-level entitlement is inferred."
+    },
+    {
+      "id": "employee_benefits-2014-03-14-62c45e-clarifies-employee_benefits-2013-06-13-6a3b13",
+      "source": "employee_benefits-2014-03-14-62c45e",
+      "target": "employee_benefits-2013-06-13-6a3b13",
+      "type": "clarifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "employee_benefits-2014-03-14-62c45e",
+        "page_number": 1,
+        "quote": "Reference: HRM-8/V/12(1)2003/FMA/Vol.-II/6160 dated 13.06.2013"
+      },
+      "scope": "Clarifies the one-spouse and family-member conditions of the 13 June 2013 FMA circular; the rate is unchanged."
+    },
+    {
+      "id": "employee_benefits-2016-08-09-94f2d7-references-employee_benefits-2014-03-14-62c45e",
+      "source": "employee_benefits-2016-08-09-94f2d7",
+      "target": "employee_benefits-2014-03-14-62c45e",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "employee_benefits-2016-08-09-94f2d7",
+        "page_number": 1,
+        "quote": "Please refer to Head office circular No. HRM- 8/V/12/ 1/2003/FMA/Vol.II/26632 dated 14,03.2014"
+      },
+      "scope": "Asks offices to review FMA cases against the 14 March 2014 clarification; adds no new condition."
+    },
+    {
+      "id": "employee_benefits-2025-02-25-1baa42-references-employee_benefits-2014-03-14-62c45e",
+      "source": "employee_benefits-2025-02-25-1baa42",
+      "target": "employee_benefits-2014-03-14-62c45e",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "employee_benefits-2025-02-25-1baa42",
+        "page_number": 1,
+        "quote": "Reference: HRM-8/V/12/1/2003/FMA/V"
+      },
+      "scope": "Cites the 2014 clarification and decides that only one spouse may draw FMA when both are EPFO staff pensioners. It does not say whether the 2014 exception for spouses living at different stations still applies to two pensioners."
+    },
+    {
+      "id": "employee_benefits-2023-12-19-b6360c-partially_modifies-employee_benefits-2014-02-24-01d2d1",
+      "source": "employee_benefits-2023-12-19-b6360c",
+      "target": "employee_benefits-2014-02-24-01d2d1",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "employee_benefits-2023-12-19-b6360c",
+        "page_number": 1,
+        "quote": "(i) No. Welfare/24th Annual Meeting/CSWC/2013 dated 24/02/2014"
+      },
+      "scope": "Keeps the 2014 ceilings (Rs. 2,000 / Rs. 2,200) but makes the check-up yearly for every employee and spouse aged 40 to 60, instead of twice between 50 and 55 and yearly from 56 to 60."
+    },
+    {
+      "id": "employee_benefits-2024-10-25-6fa9d4-partially_modifies-employee_benefits-2023-12-19-b6360c",
+      "source": "employee_benefits-2024-10-25-6fa9d4",
+      "target": "employee_benefits-2023-12-19-b6360c",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "employee_benefits-2024-10-25-6fa9d4",
+        "page_number": 1,
+        "quote": "Earlier as per the HO letter no. HRD- 1I/31/2023/MEDICAL-CHECKUP/930 dated 19.12.2023"
+      },
+      "scope": "Adds a yearly check-up for employees and spouses under 40 (Rs. 1,000 / Rs. 1,100); the provision for those aged 40 and above is not changed."
+    },
+    {
+      "id": "employee_benefits-2012-09-21-f0ec08-partially_modifies-employee_benefits-2009-02-05-62a81d",
+      "source": "employee_benefits-2012-09-21-f0ec08",
+      "target": "employee_benefits-2009-02-05-62a81d",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "employee_benefits-2012-09-21-f0ec08",
+        "page_number": 1,
+        "quote": "Please refer to Head Office, Circular No. HRM-V/12(17)2007/Vol-III/84932 dated 05.02.09 whereby it was informed that 64\" meeting of Executive Committee, CBT was held on 10.12.2008 for extending medical facilities to retired Employees’ Provident Fund Organisation employees and ‘their families. . Executive Committee, CBT, in its 75\" meeting held on 06.08.12 has approved the proposal to revise the Performance Bank Guarantee & Earnest money in our MoU, which is as follows :- > Empanelled Hospitals Rs. 100,000 > Eye Centre Rs. 50,000 > Dental Clinics Rs. 50,000 > Empanelled Diagnostic Laboratories & Imaging Centers Rs. 50,000 > Earnest Money Rs. 25,000 All other terms and conditions remain same"
+      },
+      "scope": "Revises only the performance bank guarantee and earnest money amounts in the 2009 hospital MoU."
+    },
+    {
+      "id": "employee_benefits-2009-08-26-394cc6-references-employee_benefits-2009-02-05-62a81d",
+      "source": "employee_benefits-2009-08-26-394cc6",
+      "target": "employee_benefits-2009-02-05-62a81d",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "employee_benefits-2009-08-26-394cc6",
+        "page_number": 1,
+        "quote": "Please refer to this office letter No.- HRM-V/12(17)2007/Voi.Ili /84932 daicu 05.02.2009"
+      },
+      "scope": "Reminder asking for an action-taken report on MoUs under the 2009 norms."
+    },
+    {
+      "id": "employee_benefits-2015-11-27-908acb-references-employee_benefits-2009-02-05-62a81d",
+      "source": "employee_benefits-2015-11-27-908acb",
+      "target": "employee_benefits-2009-02-05-62a81d",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "employee_benefits-2015-11-27-908acb",
+        "page_number": 1,
+        "quote": "Kind attention is invited to this office letter no. HRM-V/12(17)2007/ Vol.111/84932 dated 05.02.2009"
+      },
+      "scope": "Asks for the list of hospitals empanelled under the 2009 norms."
+    },
+    {
+      "id": "employee_benefits-2016-02-24-24626f-references-employee_benefits-2009-02-05-62a81d",
+      "source": "employee_benefits-2016-02-24-24626f",
+      "target": "employee_benefits-2009-02-05-62a81d",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "employee_benefits-2016-02-24-24626f",
+        "page_number": 1,
+        "quote": "I am directed to invite a reference to Head Office letter dated 05.02.2009"
+      },
+      "scope": "Seeks suggestions to revise the 2009 empanelment terms; makes no revision itself."
+    },
+    {
+      "id": "employee_benefits-2016-02-24-24626f-references-employee_benefits-2015-11-27-908acb",
+      "source": "employee_benefits-2016-02-24-24626f",
+      "target": "employee_benefits-2015-11-27-908acb",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "employee_benefits-2016-02-24-24626f",
+        "page_number": 1,
+        "quote": "Ref:- HRM-VIII/V/12(7)2007/Mumbai/31810 dated 03.12.2015"
+      },
+      "scope": "Follows up the November/December 2015 request for lists of empanelled hospitals."
+    },
+    {
+      "id": "employee_benefits-2011-12-01-a45a70-references-employee_benefits-2011-04-28-a77bb4",
+      "source": "employee_benefits-2011-12-01-a45a70",
+      "target": "employee_benefits-2011-04-28-a77bb4",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "employee_benefits-2011-12-01-a45a70",
+        "page_number": 1,
+        "quote": "Please refer to this office letter of even no. dated 28.04.2011"
+      },
+      "scope": "Reminder for the data requested on 28 April 2011."
     }
   ],
   "limitations": [
     "This is an incomplete collection of EPFO employee/staff benefits, not EPF member benefits. Pay level, cadre, posting, eligibility and approving authority must be checked separately.",
     "A central-government OM enclosed with an EPFO letter is not assumed to establish EPFO adoption from the OM date. Issue-date filtering does not resolve retrospective applicability.",
-    "Medical reimbursement, CS(MA), CGHS and fixed medical allowance are distinct regimes. Medical originals remain unverified in this first collection; legacy hybrid results do not certify eligibility, amounts or sanction authority.",
     "The original 15 October 2024 order expressly supersedes the 1 October 2024 and 9 December 2022 orders. Its complete conditions and any later revisions must still be checked; chronological comparison alone is not used as a supersession rule.",
-    "OCR can lose table cells. The 1 October 2024 briefcase table was visually transcribed; the original scan remains available. No employee is assigned an allowance solely from a matching pay level."
+    "OCR can lose table cells. The 1 October 2024 briefcase table was visually transcribed; the original scan remains available. No employee is assigned an allowance solely from a matching pay level.",
+    "Medical reimbursement (CS(MA) Rules and CGHS), fixed medical allowance and the staff health check-up are separate matters. The medical originals in the issuer table and mirror are now checked (38 circulars), but Government of India OMs that EPFO only forwards are not EPFO adoption decisions, and several letters are data requests on proposals (CGHS extension 2016, medical insurance 2019, outpatient treatment in lieu of FMA 2011, annual medical examination 2013): they establish no entitlement.",
+    "Known gaps: the 18 October 2006 circular adopting CS(MA) Rules for retired employees, the 6 August and 1 October 2009 delegation letters, the 2017 Staff Welfare Committee decision on mandatory check-ups and any EPFO adoption of later CGHS rates are not in the collection. Rates and ceilings change with Government orders; none is certified as current.",
+    "Medical reimbursement (CS(MA) Rules and CGHS), fixed medical allowance and the staff health check-up are separate matters. The medical originals in the issuer table and mirror are now checked (38 circulars), but Government of India OMs that EPFO only forwards are not EPFO adoption decisions, and several letters are data requests on proposals (CGHS extension 2016, medical insurance 2019, outpatient treatment in lieu of FMA 2011, annual medical examination 2013): they establish no entitlement.",
+    "Known gaps: the 18 October 2006 circular adopting CS(MA) Rules for retired employees, the 6 August and 1 October 2009 delegation letters, the 2017 Staff Welfare Committee decision on mandatory check-ups and any EPFO adoption of later CGHS rates are not in the collection. Rates and ceilings change with Government orders; none is certified as current."
   ]
 }
