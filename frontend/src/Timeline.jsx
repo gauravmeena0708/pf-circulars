@@ -11,7 +11,12 @@ export function Status({ children, kind = "neutral" }) {
   );
 }
 
-export default function Timeline({ documents, relationships, onDocument, available }) {
+export default function Timeline({
+  documents,
+  relationships,
+  onDocument,
+  available,
+}) {
   const { t: tr } = useI18n();
   return (
     <div className="timeline">
@@ -23,6 +28,8 @@ export default function Timeline({ documents, relationships, onDocument, availab
           return (
             <article
               key={d.id}
+              id={"timeline-" + d.id}
+              tabIndex={-1}
               className={"timeline-item " + (!checked ? "unverified" : "")}
             >
               <div className="timeline-dot">

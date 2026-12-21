@@ -1,6 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import AnswerFeedback from "../src/AnswerFeedback.jsx";
+import ChainDiagram from "../src/ChainDiagram.jsx";
 import HistoryPage from "../src/HistoryPage.jsx";
 import { PageHeading, Sidebar, Topbar } from "../src/Layout.jsx";
 import LibraryPage from "../src/LibraryPage.jsx";
@@ -382,5 +383,54 @@ describe("policy pages", () => {
     fireEvent.click(screen.getByRole("button", { name: "A to Z" }));
     expect(props.setLibrarySort).toHaveBeenCalledWith("az");
     await waitFor(() => expect(fetch).toHaveBeenCalled());
+  });
+});
+
+describe("visual evidence", () => {
+  test("source chips follow citation order and flag a later recorded change", () => {
+    const sources = [
+      { ...RESULT.sources[1], id: 1, metadata: { ...RESULT.sources[1].metadata, evidence_status: "supplementary hybrid source; amendment and applicability unverified" } },
+      { ...RESULT.sources[0], id: 2, document_id: "bank-2024", metadata: { ...RESULT.sources[0].metadata, date: "2024-05-28", evidence_status: "curated source page; applicability not certified" } },
+    ];
+    const props = results({
+      result: { ...RESULT, sources, currency: { newer_related: [{ title: "Newer", date: "2026-01-01" }], level: "warning", notice: "Check." } },
+    });
+    const strip = screen.getByRole("group", { name: "Sources at a glance" });
+    const chips = within(strip).getAllByRole("button");
+    expect(chips.map((c) => c.textContent.slice(0, 3))).toEqual(["[1]", "[2]"]);
+    expect(chips[0].textContent).toContain("Outside the collection, unverified");
+    expect(chips[1].textContent).toContain("Checked collection");
+    // bank-2025 partly modifies bank-2024 (checked), so the 2024 source carries the flag.
+    expect(chips[1].textContent).toContain("Later circular states a partial change");
+    expect(chips[0].textContent).not.toMatch("Later circular");
+    expect(strip.textContent).toContain("1 newer related circulars found; not checked for supersession");
+    fireEvent.click(chips[1]);
+    expect(props.selectSource).toHaveBeenCalledWith(2);
+  });
+
+  test("the history tab draws the chain and a stop opens its timeline entry", () => {
+    results({ resultTab: "history" });
+    expect(screen.getByRole("heading", { name: "How these circulars connect" })).toBeTruthy();
+    const stop = screen.getByRole("button", { name: /Conditional relaxation\. Later circular states a partial change/ });
+    expect(screen.getByRole("button", { name: /Employer approval removed\. No later change recorded/ })).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/latest word/i);
+    fireEvent.click(stop);
+    expect(document.getElementById("timeline-bank-2024").classList.contains("flash")).toBe(true);
+  });
+
+  test("an unresolved relationship never marks the earlier circular as changed", () => {
+    show(
+      <ChainDiagram
+        documents={DOCUMENTS}
+        relationships={[{ ...RELATIONSHIPS[0], verification: "unresolved" }]}
+      />,
+    );
+    expect(screen.getByRole("button", { name: /Conditional relaxation\. No later change recorded/ })).toBeTruthy();
+    expect(screen.getByText("Relationships as text")).toBeTruthy();
+  });
+
+  test("a collection without relationships draws nothing", () => {
+    show(<ChainDiagram documents={DOCUMENTS} relationships={[]} />);
+    expect(screen.queryByText("How these circulars connect")).toBeNull();
   });
 });

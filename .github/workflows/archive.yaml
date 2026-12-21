@@ -41,6 +41,7 @@ jobs:
           node ../archive/tests/test_explorer.js
           node ../archive/tests/test_map_page.js
           node ../archive/tests/test_pdf_links.js
+          node ../archive/tests/test_chains.js
           node ../archive/tests/test_policies.js
           node ../archive/tests/test_policies_dom.mjs
       - run: npm --prefix mcp ci

@@ -11,12 +11,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import AnswerFeedback from "./AnswerFeedback.jsx";
+import ChainDiagram from "./ChainDiagram.jsx";
 import DownloadMenu from "./DownloadMenu.jsx";
+import EvidenceStrip from "./EvidenceStrip.jsx";
 import Markdown from "./Markdown";
 import SourceDrawer from "./SourceDrawer.jsx";
 import Timeline, { Status } from "./Timeline.jsx";
 import { useI18n } from "./UiLanguage.jsx";
-import { dateText, linkCitations } from "./lib";
+import { dateText, linkCitations, showTimelineEntry } from "./lib";
 
 // The result of one search: evidence notices, the answer, its sources and the policy history.
 export default function ResearchResults({
@@ -83,9 +85,7 @@ export default function ResearchResults({
                   {" "}
                   {tr("Subtopics:")}{" "}
                   {context.topics
-                    .filter((t) =>
-                      context.selected_topics.includes(t.id),
-                    )
+                    .filter((t) => context.selected_topics.includes(t.id))
                     .map((t) => t.label)
                     .join(", ")}
                   .{" "}
@@ -100,9 +100,7 @@ export default function ResearchResults({
           ) : (
             <>
               {result.selection_mode === "auto"
-                ? tr(
-                    "No policy topic matched; all documents were searched. ",
-                  )
+                ? tr("No policy topic matched; all documents were searched. ")
                 : tr("Searching the full collection. ")}
               {tr("The date limit was not applied.")}
               {!result.currency &&
@@ -116,22 +114,17 @@ export default function ResearchResults({
       {result.currency && (
         <div
           className={`currency-notice ${result.currency.level}`}
+          id="currency-notice"
           role="note"
         >
-          <strong>
-            {tr("Check whether this is still current.")}
-          </strong>{" "}
+          <strong>{tr("Check whether this is still current.")}</strong>{" "}
           {result.currency.notice}
           {result.currency.newer_related.length > 0 && (
             <ul>
               {result.currency.newer_related.map((c) => (
                 <li key={c.date + (c.circular_no || c.title)}>
                   {c.url ? (
-                    <a
-                      href={c.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
+                    <a href={c.url} target="_blank" rel="noreferrer">
                       {c.title}
                     </a>
                   ) : (
@@ -179,6 +172,12 @@ export default function ResearchResults({
                   })}
                 </button>
               </div>
+              <EvidenceStrip
+                sources={result.sources}
+                context={context}
+                currency={result.currency}
+                onSource={selectSource}
+              />
               {answer ? (
                 <div className="markdown">
                   <Markdown components={answerComponents}>
@@ -213,9 +212,7 @@ export default function ResearchResults({
                   <button
                     className="primary"
                     disabled={
-                      !result.sources.length ||
-                      generating ||
-                      !canGenerate
+                      !result.sources.length || generating || !canGenerate
                     }
                     onClick={() => generate()}
                   >
@@ -253,17 +250,11 @@ export default function ResearchResults({
                         setCopied(true);
                         setTimeout(() => setCopied(false), 2000);
                       } catch {
-                        setError(
-                          "Clipboard is unavailable. Use Download.",
-                        );
+                        setError("Clipboard is unavailable. Use Download.");
                       }
                     }}
                   >
-                    {copied ? (
-                      <Check size={14} />
-                    ) : (
-                      <Copy size={14} />
-                    )}{" "}
+                    {copied ? <Check size={14} /> : <Copy size={14} />}{" "}
                     {copied ? tr("Copied") : tr("Copy answer")}
                   </button>
                   <button
@@ -273,10 +264,10 @@ export default function ResearchResults({
                   >
                     {tr("Regenerate")}
                   </button>
-                              <AnswerFeedback
-                                packetId={result.packet_id}
-                                disabled={generating}
-                              />
+                  <AnswerFeedback
+                    packetId={result.packet_id}
+                    disabled={generating}
+                  />
                 </div>
               )}
             </div>
@@ -291,13 +282,10 @@ export default function ResearchResults({
                 >
                   <span className="source-num">{s.id}</span>
                   <div>
-                    <strong>
-                      {s.metadata.title || tr("EPFO document")}
-                    </strong>
+                    <strong>{s.metadata.title || tr("EPFO document")}</strong>
                     <small>
                       {s.metadata.date || tr("Date unavailable")} ·{" "}
-                      {s.metadata.page_provenance ===
-                      "physical_pdf_page"
+                      {s.metadata.page_provenance === "physical_pdf_page"
                         ? tr("PDF page {value0}", {
                             value0: s.metadata.page_number,
                           })
@@ -312,21 +300,27 @@ export default function ResearchResults({
           {resultTab === "history" && (
             <div className="inline-history">
               {context ? (
-                <Timeline
-                  documents={context.documents}
-                  relationships={context.relationships}
-                  available={(d) =>
-                    result.sources.some(
-                      (s) => s.document_id === d.id,
-                    )
-                  }
-                  onDocument={(d) => {
-                    const s = result.sources.find(
-                      (s) => s.document_id === d.id,
-                    );
-                    if (s) selectSource(s.id);
-                  }}
-                />
+                <>
+                  <ChainDiagram
+                    idPrefix="result-chain"
+                    documents={context.documents}
+                    relationships={context.relationships}
+                    onStop={showTimelineEntry}
+                  />
+                  <Timeline
+                    documents={context.documents}
+                    relationships={context.relationships}
+                    available={(d) =>
+                      result.sources.some((s) => s.document_id === d.id)
+                    }
+                    onDocument={(d) => {
+                      const s = result.sources.find(
+                        (s) => s.document_id === d.id,
+                      );
+                      if (s) selectSource(s.id);
+                    }}
+                  />
+                </>
               ) : (
                 <p>
                   {tr(

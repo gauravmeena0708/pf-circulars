@@ -1014,3 +1014,41 @@ main {
     padding: 9px 12px;
   }
 }
+
+/* Chains of linked circulars (kept in step with archive/policies.css; teal for this app) */
+.chains{margin:4px 0 20px;border:1px solid #dfe5ee;border-radius:10px;background:#fbfcfe;padding:16px 18px}
+.chains-head h3{font-size:13px;margin:0 0 4px}.chains-head p{margin:0;color:#657287;font-size:11px;max-width:860px}
+.chain-legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:12px 0 4px;font-size:10px;color:#4f6076}
+.chain-legend li{display:flex;align-items:center;gap:6px}.arc-key i{display:inline-block;width:22px;border-top:2px solid}
+.arc-key.supersedes i{border-color:#1f2a3d}.arc-key.partially_modifies i{border-color:#a85d00}.arc-key.clarifies i{border-top-style:dashed;border-color:#217b7c}.arc-key.references i{border-top-style:dotted;border-color:#7d899b}.arc-key.unresolved i{border-color:#9aa6b8;opacity:.5}
+.stop-key i,.stop-dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid #217b7c;background:#217b7c}
+.stop-key.modified i,.stop.modified .stop-dot{border-color:#a85d00;background:#f2c46d}.stop-key.superseded i,.stop.superseded .stop-dot{border-color:#7d899b;background:#fff}
+.lane{border-top:1px solid #e7ecf3;padding-top:12px;margin-top:12px}.lane-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:11px;color:#657287}.lane-head strong{color:#3c506e}
+.lane-more{border:1px solid #dfe5ee;background:#fff;border-radius:6px;font-size:10px;padding:3px 9px;color:#1f6f70}
+.lane-scroll{overflow-x:auto;padding-bottom:6px}.lane-track{position:relative}.rail-svg{display:block;overflow:visible}
+.rail-line{stroke:#c9d5e6;stroke-width:2}.arc path{fill:none;stroke-width:2}.arc rect{fill:#fff;stroke:#d5deea}.arc text{font-size:10px;fill:#33475f;font-family:inherit}
+.arc.supersedes path{stroke:#1f2a3d}.arc.partially_modifies path{stroke:#a85d00}.arc.clarifies path{stroke:#217b7c;stroke-dasharray:6 4}.arc.references path{stroke:#7d899b;stroke-width:1.5;stroke-dasharray:2 4}.arc.unresolved{opacity:.45}
+.arrow{fill:#7d899b}.arrow.supersedes{fill:#1f2a3d}.arrow.partially_modifies{fill:#a85d00}.arrow.clarifies{fill:#217b7c}
+.lane-stops{list-style:none;margin:-17px 0 0;padding:0;display:grid}.stop{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;border:0;background:none;padding:2px 8px 6px;text-align:center;color:#253952;border-radius:8px}
+.stop:hover{background:#e7f4f4}.stop-dot{position:relative;z-index:1;box-shadow:0 0 0 3px #fbfcfe}.stop time{font-size:10px;font-weight:650;color:#41536c;margin-top:3px}
+.stop-title{font-size:10.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.stop-state{font-size:9px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;color:#217b7c}
+.stop.modified .stop-state{color:#8a4d00}.stop.superseded .stop-state{color:#66758a}.stop-chip{font-size:9px;border:1px solid #eadcba;background:#fdf8eb;color:#826129;border-radius:4px;padding:0 5px}
+.chain-text{margin-top:12px;font-size:11px;color:#4f6076}.chain-text summary{cursor:pointer;font-weight:600}.chain-text ol{padding-left:18px}.chain-text ul{padding-left:16px}.chain-text li{margin:4px 0}
+@media(max-width:640px){.chains{padding:14px}.lanes,.chain-legend{display:none}.chain-text{margin-top:6px}}
+
+.timeline-item.flash{animation:chain-flash 1.6s ease-out}@keyframes chain-flash{0%{background:#fff3cf}100%{background:transparent}}.timeline-item:focus{outline:none}
+@media(prefers-reduced-motion:reduce){.timeline-item.flash{animation:none;outline:2px solid #e9c46a}}
+/* Sources at a glance, under each answer: citation order, never date order */
+.evidence-strip{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.evidence-chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:150px;max-width:230px;padding:7px 10px;border-radius:8px;border:1.5px solid #9cc9c9;background:#f3fafa;text-align:left;cursor:pointer;font:inherit;color:#1d3046}
+.evidence-chip:hover{background:#e7f4f4}.evidence-chip:focus-visible{outline:3px solid #769cf0;outline-offset:2px}
+.evidence-chip.supplementary,.evidence-chip.named{border-style:dashed;border-color:#c9a45c;background:#fffaf0}
+.evidence-chip.general{border-style:dashed;border-color:#b6c0cf;background:#f7f9fc}
+.chip-num{font-weight:700;font-size:12px}.chip-date{font-size:11px;color:#4f6076}
+.chip-kind{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#1f6f70}
+.evidence-chip.supplementary .chip-kind,.evidence-chip.named .chip-kind{color:#7a5a1d}.evidence-chip.general .chip-kind{color:#56657a}
+.chip-later{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#8a4d00;font-weight:600}
+.evidence-newer{align-self:center;font-size:11.5px;color:#8a4d00;border:1px solid #e9d9ae;background:#fff8e9;border-radius:999px;padding:4px 10px;text-decoration:none}
+.evidence-newer:hover{text-decoration:underline}
+/* Citations of sources outside the checked collection */
+.citation.supplementary,.citation.named{outline:1.5px dashed #c9a45c;outline-offset:1px}
