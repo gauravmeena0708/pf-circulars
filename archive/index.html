@@ -1373,7 +1373,7 @@
 
     <main class="results">
         <div class="wrap">
-            <p class="trust-note">Document links open the original PDFs on <strong>epfindia.gov.in</strong> — always verify against the official source. Use the <strong>Reproduced</strong> button to view archived circular text.</p>
+            <p class="trust-note">Document links open the PDF on the current EPFO site where it was found there; older circulars the site no longer carries open the Internet Archive copy, marked “archive”. Always verify against the official source. Use the <strong>Reproduced</strong> button to view archived circular text.</p>
             <div class="results-head">
                 <p class="results-count" id="resultsCount" role="status" aria-live="polite"></p>
                 <button type="button" id="downloadCombinedBtn" class="combined-download-btn" style="display:none;" title="Download the reproduced text of every circular in the current results as one file">
@@ -1518,6 +1518,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
     <script src="map-data.js"></script>
+    <script src="pdf-links-data.js"></script>
+    <script src="pdf-links.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JHNCW79FZT"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -1944,13 +1946,17 @@
 
         function documentPill(url, code, label) {
             if (!url) return "";
-            const isBroken = brokenLinkUrls.has(url);
-            const cls = isBroken ? 'doc doc-broken' : 'doc';
+            const target = officialPdf(url);
+            const isBroken = brokenLinkUrls.has(url) && target.href === url;
+            const archived = target.kind === 'archived';
+            const cls = isBroken || archived ? 'doc doc-broken' : 'doc';
             const title = isBroken
-                ? `Official ${label} PDF — a recent automated check found this link unreachable. Try the Reproduced text button, or search epfindia.gov.in directly.`
-                : `Official ${label} PDF (external epfindia/epfo link - may be intermittently unavailable)`;
-            const warn = isBroken ? ' ⚠' : '';
-            return `<a class="${cls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(title)}">${escapeHtml(code)}${warn}<span class="doc-arrow" aria-hidden="true">↗</span></a>`;
+                ? `Official ${label} PDF — a recent automated check found this link unreachable. Try the Reproduced text button, or search epfo.gov.in directly.`
+                : archived
+                    ? `${label} PDF: ${target.note} The Reproduced button shows the archived text.`
+                    : `${label}: ${target.note}`;
+            const warn = isBroken ? ' ⚠' : archived ? ' (archive)' : '';
+            return `<a class="${cls}" href="${escapeHtml(target.href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(title)}">${escapeHtml(code)}${warn}<span class="doc-arrow" aria-hidden="true">↗</span></a>`;
         }
 
         function renderRow(item) {

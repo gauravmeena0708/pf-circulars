@@ -392,7 +392,7 @@
             const provision = escapeHtml(link.to_provision);
             const description = outgoing && provision ? `${provision} in ${otherLink}` : otherLink;
             const sameEvidencePage = link.source_page === source.evidence.page;
-            const sourceUrl = new URL(sameEvidencePage ? source.evidence.reading_url : source.evidence.official_pdf);
+            const sourceUrl = new URL(sameEvidencePage ? source.evidence.reading_url : officialPdf(source.evidence.official_pdf).href);
             if (!sameEvidencePage) sourceUrl.hash = `page=${link.source_page}`;
             return `<li>
                 <strong>${label}</strong> ${description}
@@ -409,7 +409,7 @@
             ${relationshipRows ? `<h4>Document relationships</h4><ul>${relationshipRows}</ul>` : ''}
             <h4>Source evidence</h4>
             <ul>
-                <li><a href="${escapeHtml(evidence.official_pdf)}">${officialLabel}</a>
+                <li><a href="${escapeHtml(officialPdf(evidence.official_pdf).href)}">${officialLabel}</a>
                     <small>${escapeHtml(evidence.provision)}</small>
                 </li>
                 <li><a href="${escapeHtml(evidence.reading_url)}">Read the available copy</a>
@@ -1162,8 +1162,8 @@
                             📄 Read Paper View
                         </a>
                     ` : ''}
-                    ${englishLink ? `<a href="${escapeHtml(englishLink)}" target="_blank" rel="noopener noreferrer" class="card-pdf-link">PDF (EN) ↗</a>` : ''}
-                    ${hindiLink ? `<a href="${escapeHtml(hindiLink)}" target="_blank" rel="noopener noreferrer" class="card-pdf-link">PDF (HI) ↗</a>` : ''}
+                    ${englishLink ? `<a href="${escapeHtml(officialPdf(englishLink).href)}" target="_blank" rel="noopener noreferrer" class="card-pdf-link">PDF (EN) ↗</a>` : ''}
+                    ${hindiLink ? `<a href="${escapeHtml(officialPdf(hindiLink).href)}" target="_blank" rel="noopener noreferrer" class="card-pdf-link">PDF (HI) ↗</a>` : ''}
                     ${addlLink ? `<a href="${escapeHtml(addlLink)}" target="_blank" rel="noopener noreferrer" class="card-pdf-link" title="${escapeHtml(addlTitle)}">📎 ${escapeHtml(addlTitle.length > 22 ? addlTitle.slice(0, 20) + '…' : addlTitle)}</a>` : ''}
                 </div>
             `;

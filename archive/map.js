@@ -56,7 +56,7 @@
         const pdf = c.english_pdf_link || c.hindi_pdf_link;
         const docs = [
             archive ? `<a href="${esc(archive)}">In archive</a>` : '',
-            pdf ? `<a href="${esc(pdf)}" target="_blank" rel="noopener noreferrer">Official PDF ↗</a>` : '',
+            pdf ? `<a href="${esc(officialPdf(pdf).href)}" target="_blank" rel="noopener noreferrer" title="${esc(officialPdf(pdf).note)}">${officialPdf(pdf).kind === 'archived' ? 'Archived PDF' : 'Official PDF'} ↗</a>` : '',
             !c.in_archive ? '<span class="muted">Not in the archive catalogue</span>' : '',
         ].filter(Boolean).join(' · ');
         const what = link.change || link.note;

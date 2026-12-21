@@ -82,3 +82,15 @@ font and the `pf-header` used on all pages; a page's own stylesheet keeps only i
 layout and components. Copy the header from any page when adding a new one and
 mark its own link with `aria-current="page"`. In the SOP view `policies.js` moves
 that mark to the SOPs link.
+
+## Official PDF links
+
+The catalogue keeps each circular's original address, because pages use it as the key for
+reproduced text and Manual references. The retired site's addresses
+(`www.epfindia.gov.in/site_docs/PDFs/Circulars/...`) now return 404, so `pdf-links.js` chooses
+where a PDF button opens: the current site's file when `pdf-links-data.js` records one, else
+the Internet Archive copy, marked "archive". `pdf-links-data.js` is written by
+`python scripts/resolve_pdf_links.py --cache <file outside the repo>`, which accepts a
+current-site file only when its size equals the local mirror copy of the old file. Run it
+locally (the issuer refuses GitHub runners, and its CDN answers 429 to bursts, so the script
+waits one second between requests); with a cache, a rerun only checks what is new.
