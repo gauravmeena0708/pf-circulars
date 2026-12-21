@@ -61,4 +61,5 @@ assert.equal(d.getElementById('empty').hidden, false);
 set('query', '');
 const history = d.querySelector('#rows .links-cell a');
 assert.ok(history && /^policies\.html#[a-z0-9_]+$/.test(history.getAttribute('href')));
+assert.ok(d.querySelector('.pf-disclaimer').textContent.includes('may be incomplete'));
 console.log('Division register: dates, ordering, filters, expansion and links passed.');

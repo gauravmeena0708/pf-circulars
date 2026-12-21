@@ -160,3 +160,7 @@ body {
     .pf-brand small { display: none; }
     .pf-nav a { padding: 6px 8px; font-size: 12px; }
 }
+
+/* Formal notice that a page may be incomplete (divisions.html, framework.html). */
+.pf-disclaimer{display:block;max-width:820px;margin:14px 0 0;padding:9px 13px;font-size:12.5px;line-height:1.55;color:#6b5313;background:#fdf8ea;border:1px solid #f0e2b8;border-radius:8px}
+.pf-disclaimer strong{color:#5a440c}
