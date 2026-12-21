@@ -57,6 +57,9 @@ RTI = re.compile(r'(?<![a-z])rti(?![a-z])|right\s+to\s+information|सूचन�
 COPY_LIST = re.compile(r'^\W*(?:\d+\W+)?(?:प्रतिलिपि|copy\s*(?:to\b|forwarded))', re.I | re.M)
 # Native tables (jurisdictions, rates) are useful, but a long list must not swamp the index.
 MAX_TABLE_CHUNKS = 20
+# scripts/index_old_notifications.py indexes these: it reads past their broken text layer and keeps only the
+# provident fund notices of each Gazette issue. Comparing their raw pages here would re-add what it left out.
+OLD_NOTIFICATIONS = 'circulars/oldcirculars_notifications/'
 SITE_PATH = re.compile(r'/site_docs/PDFs/(Circulars/.+\.pdf)$', re.I)
 COPIED = (
     'source_pdf',
@@ -144,7 +147,9 @@ def missing_passages(offline_db, circulars, reread=None):
     with sqlite3.connect(f'file:{Path(offline_db).as_posix()}?mode=ro', uri=True) as db:
         documents = {}
         for number, path, total in db.execute("select id, rel_path, total_pages from documents where lang = 'en'"):
-            if path.casefold() in circulars:
+            if path.casefold().startswith(OLD_NOTIFICATIONS):
+                counts['documents_left_to_old_notifications'] += 1
+            elif path.casefold() in circulars:
                 documents[number] = (path.casefold(), total)
             else:
                 counts['documents_not_in_index'] += 1
