@@ -17,7 +17,8 @@ let d = await page(JSON.parse(fs.readFileSync('data/framework.json', 'utf8')).co
 const layers = [...d.querySelectorAll('.layer')].map(l => l.id);
 assert.deepEqual(layers, ['preamble', 'directives', 'competence', 'landscape', 'law', 'schemes', 'amendments', 'manuals', 'circulars']);
 assert.deepEqual([...d.querySelectorAll('.strip a')].map(a => a.getAttribute('href').slice(1)), layers);
-assert.ok(d.querySelector('.notice').textContent.includes('not legal advice'));
+assert.ok(d.querySelector('.pf-disclaimer').textContent.includes('not legal advice'));
+assert.ok(d.querySelector('.pf-disclaimer').textContent.includes('may be incomplete'));
 assert.match(d.querySelector('#circulars [data-count="circulars"]').textContent, /^\d[\d,]*$/);
 
 // Every link shown points at a page the site has; links to views not built yet are hidden.
