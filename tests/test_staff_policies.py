@@ -198,3 +198,25 @@ def test_typed_dates_and_data_requests_are_recorded_honestly():
     for key in ('1350ba', 'cfc51d', 'a77bb4'):
         assert 'establish' in docs[key]['notes'] or 'does not' in docs[key]['notes']
     assert all(d['verification'] == 'source_checked' for d in h.documents.values() if 'medical' in d['topics'])
+
+
+@pytest.mark.parametrize(
+    'question',
+    [
+        '68J advance for heart surgery of spouse',
+        'medical advance under 68J',
+        'Form 31 advance for illness',
+        'पैरा 68J के तहत बीमारी के लिए अग्रिम',
+        'EPFO subscriber medical advance under para 68J',
+        'medical advance for EPFO members hospitalisation',
+        'health checkup for EPFO members',
+    ],
+)
+def test_member_advances_under_para_68j_never_reach_staff_medical_benefits(question):
+    policy = select_policy(question)
+    assert policy is None or policy.id == 'advances'
+
+
+def test_bare_para_68j_questions_reach_member_advances():
+    assert select_policy('68J advance').id == 'advances'
+    assert select_policy('68th meeting of executive committee') is None
