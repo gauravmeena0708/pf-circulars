@@ -47,6 +47,7 @@ jobs:
           node ../archive/tests/test_policies.js
           node ../archive/tests/test_policies_dom.mjs
           node ../archive/tests/test_divisions_dom.mjs
+          node ../archive/tests/test_provisions_dom.mjs
       - run: npm --prefix mcp ci
       - run: npm --prefix mcp run type-check
       - run: npm --prefix mcp test

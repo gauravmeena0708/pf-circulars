@@ -31,6 +31,7 @@
     // DOM References
     const elements = {
         tabs: {
+            provisions: document.getElementById('tabProvisions'),
             atlas: document.getElementById('tabAtlas'),
             network: document.getElementById('tabNetwork'),
             milestones: document.getElementById('tabMilestones'),
@@ -38,6 +39,7 @@
             changes: document.getElementById('tabChanges'),
         },
         panels: {
+            provisions: document.getElementById('panelProvisions'),
             atlas: document.getElementById('panelAtlas'),
             network: document.getElementById('panelNetwork'),
             milestones: document.getElementById('panelMilestones'),
@@ -124,7 +126,7 @@
             // Setup event listeners
             setupEventListeners();
 
-            if (state.activeView !== 'changes') renderActiveView();
+            if (state.activeView !== 'changes' && state.activeView !== 'provisions') renderActiveView();
             updateMetrics();
         } catch (err) {
             console.error('Failed to initialize Policy Intelligence Hub:', err);
@@ -288,12 +290,14 @@
 
     function updateViewFromHash() {
         const [viewName, circularId] = window.location.hash.slice(1).toLowerCase().split('/');
-        switchView(Object.hasOwn(elements.tabs, viewName) ? viewName : 'atlas', circularId);
+        // The provision lookup is the landing view; the hash keeps its case-insensitive provision id.
+        switchView(Object.hasOwn(elements.tabs, viewName) ? viewName : 'provisions', circularId);
     }
 
     function switchView(viewName, circularId) {
         state.activeView = viewName;
-        elements.controls.classList.toggle('policy-changes-active', viewName === 'changes');
+        // The archive filters (tier, year, division, type) do not apply to these two views.
+        elements.controls.classList.toggle('policy-changes-active', viewName === 'changes' || viewName === 'provisions');
 
         Object.entries(elements.tabs).forEach(([name, btn]) => {
             const isActive = name === viewName;
@@ -309,6 +313,10 @@
     }
 
     function renderActiveView(circularId) {
+        if (state.activeView === 'provisions') {
+            window.ProvisionLookup?.render(elements.panels.provisions, circularId);
+            return;
+        }
         if (!state.archiveReady && state.activeView !== 'changes') return;
         switch (state.activeView) {
             case 'atlas':
@@ -616,6 +624,9 @@
             .filter(n => activeNodeIds.has(n.id) || n.id === state.networkFocus)
             .map(n => ({ ...n }));
 
+        // Node selection and its sidebar use these same links, so they follow the filters and the threshold.
+        state.networkVisibleLinks = visibleLinks;
+
         if (visibleNodes.length === 0 || visibleLinks.length === 0) {
             container.innerHTML = '<div class="sidebar-placeholder">No relationships meet this connection threshold. Try lowering the minimum shared circulars slider.</div>';
             return;
@@ -638,7 +649,8 @@
         // Scales
         const maxVal = d3.max(visibleLinks, d => d.value) || 1;
         const linkWidthScale = d3.scaleSqrt().domain([threshold, maxVal]).range([1.5, 7]);
-        const nodeRadius = d => d.is_hub ? 16 : 22;
+        // Statutory hubs (UAN/KYC, the Act and Schemes) join many topics: draw them larger, not smaller.
+        const nodeRadius = d => d.is_hub ? 24 : 17;
 
         // Links
         const linkGroup = zoomLayer.append('g').attr('class', 'links');
@@ -757,7 +769,7 @@
 
         // Find connected links and neighbors
         const neighborIds = new Set([nodeId]);
-        const connectedLinks = state.network.links.filter(l => {
+        const connectedLinks = (state.networkVisibleLinks || []).filter(l => {
             const sId = typeof l.source === 'object' ? l.source.id : l.source;
             const tId = typeof l.target === 'object' ? l.target.id : l.target;
             if (sId === nodeId) { neighborIds.add(tId); return true; }
@@ -878,7 +890,7 @@
 
         document.getElementById('btnOpenLinkDrawer').addEventListener('click', () => {
             openDrawer({
-                ids: link.example_ids || [],
+                ids: link.document_ids || link.example_ids || [],
                 title: `${sName} ↔ ${tName}`
             });
         });
