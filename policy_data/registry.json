@@ -268,7 +268,7 @@
       "scope": "EPFO staff benefits: briefcase, devices, communications, newspapers, medical reimbursement, fixed medical allowance and health check-ups; not EPF member entitlements",
       "path": "employee_benefits/policy.json",
       "include": "briefcase|hand.?bag|office bag|ladies purse|laptop|notebook|newspaper|news paper|telephone.*(?:reimburs|benefit)|(?:reimburs|benefit).*telephone|mobile.*(?:reimburs|bill)|(?:reimburs|bill).*mobile|medical.*(?:reimburs|allowance)|(?:reimburs|fixed).*medical|staff.*benefit|EPFO.*employee.*benefit|\\bCGHS\\b|CS\\s*\\(MA\\)|\\bFMA\\b|health\\s*check|medical\\s*(?:health\\s*)?check|annual\\s*medical\\s*exam|cashless\\s*medical|medical\\s*advance.*(?:staff|officer|official|EPFO)|(?:staff|officer|official|EPFO).*medical\\s*advance",
-      "exclude": "EPF member|EPS pension|insured person|Aadhaar|UAN",
+      "exclude": "EPF member|EPS pension|insured person|Aadhaar|UAN|\\b68\\s*-?\\s*J\\b|form\\s*-?\\s*31\\b|(?:EPF|EPFO|PF)\\s+(?:members?|subscribers?)\\b|\\bsubscribers?\\b",
       "route": "employee_benefits_policy"
     },
     {
@@ -330,7 +330,7 @@
       "label": "Advances / auto-settlement",
       "scope": "Member EPF advances, auto-processing and withdrawal-reform announcements; excludes staff advances, bonus and settlement of employer dues",
       "path": "advances/policy.json",
-      "include": "auto[ -]?(?:settle|mode|claim)|(?:EPF|PF|illness|housing|marriage|education|covid).*advance|para(?:graph)?\\s*68|partial\\s+withdraw|withdrawal.*(?:rule|reform)",
+      "include": "auto[ -]?(?:settle|mode|claim)|(?:EPF|PF|illness|housing|marriage|education|covid).*advance|para(?:graph)?\\s*68|\\b68\\s*-?\\s*(?:J|B[B-E]?|K|L|M|NN?)\\b|form\\s*-?\\s*31\\b|partial\\s+withdraw|withdrawal.*(?:rule|reform)",
       "exclude": "bonus|\\bPLB\\b|staff advance|LTC|productivity|penal damage",
       "route": "advances_policy"
     },
