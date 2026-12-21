@@ -4,6 +4,16 @@ Reviewed on 19 December 2026 against the current registry, employee-benefits sou
 
 The repository has 31 registered collections. Employee benefits already provides five matters covering devices, communications, newspaper, briefcase and medical. Its 24 documents include six with original physical-page text. Hardware specifications and staff transfer policy are separate collections. New collections should have distinct evidence histories and explicit exclusions.
 
+## Status on 21 December 2026
+
+Done (initial histories, gaps listed in each README): EDLI benefits, EPS withdrawal / Form 10C,
+nomination and death claims, inoperative accounts, the SOP collections, and staff medical
+benefits (Medical, FMA and Health check-up matters in employee benefits).
+
+Not started: the other employee-benefit matters (newspaper, telephone, laptop, briefcase older
+originals), LTC, tour TA/DA, transfer and retirement travel, leased accommodation, children
+education, further staff allowances, and the second list below.
+
 ## Proposed scopes
 
 | Proposed group | Scope | Current position |
@@ -18,7 +28,7 @@ The repository has 31 registered collections. Employee benefits already provides
 | Telephone, mobile and connectivity | Recurring bills, internet, eligible categories, certification and ceilings | Existing matter. Separate device purchase from recurring service charges |
 | Laptop and personal devices | Eligibility, purchase/reimbursement, retention, replacement, repair, buyback and handover where documented | Existing matter. Keep procurement specifications in hardware norms |
 | Briefcase and official bag | Eligible cadres, replacement cycle, purchase ceiling and documents | Existing matter with checked 2024 orders |
-| Medical and pensioner health benefits | CGHS, CS(MA), reimbursement, FMA, dependants, referral and sanction powers | Existing matter with substantial original-source gaps. A dedicated collection is justified after recovery |
+| Medical and pensioner health benefits | CGHS, CS(MA), reimbursement, FMA, dependants, referral and sanction powers | Done 21 Dec 2026 as Medical, FMA and Health check-up matters in employee benefits (38 checked originals); gaps listed in its README |
 | Children education and hostel subsidy | Eligibility, certificates, academic period, disability provisions and revisions | New collection |
 
 Further candidates include leave and leave encashment, transport allowance, dress/uniform allowance, overtime, honorarium, disability-related allowances, staff advances and staff retirement benefits. Assess each for enough original source material before registration.

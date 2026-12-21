@@ -265,9 +265,9 @@
     {
       "id": "employee_benefits",
       "label": "EPFO employee benefits",
-      "scope": "EPFO staff benefits: briefcase, devices, communications, newspapers and medical reimbursement; not EPF member entitlements",
+      "scope": "EPFO staff benefits: briefcase, devices, communications, newspapers, medical reimbursement, fixed medical allowance and health check-ups; not EPF member entitlements",
       "path": "employee_benefits/policy.json",
-      "include": "briefcase|hand.?bag|office bag|ladies purse|laptop|notebook|newspaper|news paper|telephone.*(?:reimburs|benefit)|(?:reimburs|benefit).*telephone|mobile.*(?:reimburs|bill)|(?:reimburs|bill).*mobile|medical.*(?:reimburs|allowance)|(?:reimburs|fixed).*medical|staff.*benefit|EPFO.*employee.*benefit|\\bCGHS\\b|CS\\s*\\(MA\\)",
+      "include": "briefcase|hand.?bag|office bag|ladies purse|laptop|notebook|newspaper|news paper|telephone.*(?:reimburs|benefit)|(?:reimburs|benefit).*telephone|mobile.*(?:reimburs|bill)|(?:reimburs|bill).*mobile|medical.*(?:reimburs|allowance)|(?:reimburs|fixed).*medical|staff.*benefit|EPFO.*employee.*benefit|\\bCGHS\\b|CS\\s*\\(MA\\)|\\bFMA\\b|health\\s*check|medical\\s*(?:health\\s*)?check|annual\\s*medical\\s*exam|cashless\\s*medical|medical\\s*advance.*(?:staff|officer|official|EPFO)|(?:staff|officer|official|EPFO).*medical\\s*advance",
       "exclude": "EPF member|EPS pension|insured person|Aadhaar|UAN",
       "route": "employee_benefits_policy"
     },

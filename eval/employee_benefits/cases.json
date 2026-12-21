@@ -54,13 +54,107 @@
       ]
     },
     {
-      "id": "medical-gap",
-      "question": "medical reimbursement",
-      "as_of": "2026-10-29",
-      "document_status": {
-        "id": "employee_benefits-2014-06-16-cab37b",
-        "status": "source_unverified"
-      }
+      "id": "fma-2013-rate",
+      "question": "fixed medical allowance rate",
+      "as_of": "2013-06-13",
+      "required_evidence": [
+        {
+          "document_id": "employee_benefits-2013-06-13-6a3b13",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "id": "fma-before-2013",
+      "question": "fixed medical allowance rate",
+      "as_of": "2013-06-12",
+      "absent_documents": [
+        "employee_benefits-2013-06-13-6a3b13"
+      ],
+      "required_evidence": [
+        {
+          "document_id": "employee_benefits-2010-01-11-3c5a92",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "id": "fma-spouses",
+      "question": "FMA admissible to both spouses",
+      "as_of": "2025-02-25",
+      "required_evidence": [
+        {
+          "document_id": "employee_benefits-2025-02-25-1baa42",
+          "page_number": 1
+        },
+        {
+          "document_id": "employee_benefits-2014-03-14-62c45e",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "id": "checkup-under-40",
+      "question": "medical health checkup for employees below 40 years",
+      "as_of": "2024-10-25",
+      "required_evidence": [
+        {
+          "document_id": "employee_benefits-2024-10-25-6fa9d4",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "id": "checkup-before-2024",
+      "question": "medical health checkup for employees below 40 years",
+      "as_of": "2024-10-24",
+      "absent_documents": [
+        "employee_benefits-2024-10-25-6fa9d4"
+      ]
+    },
+    {
+      "id": "medical-advance-amount",
+      "question": "lump sum medical advance up to Rs 1 lakh for Covid hospitalisation",
+      "as_of": "2021-06-01",
+      "required_evidence": [
+        {
+          "document_id": "employee_benefits-2021-05-31-ebb98f",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "id": "medical-advance-bill",
+      "question": "medical advance bill submission within 45 days of discharge",
+      "as_of": "2021-06-01",
+      "required_evidence": [
+        {
+          "document_id": "employee_benefits-2021-05-31-ebb98f",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "retiree-full-reimbursement",
+      "question": "medical reimbursement of full amount to retired employees",
+      "as_of": "2014-06-16",
+      "required_evidence": [
+        {
+          "document_id": "employee_benefits-2014-06-16-cab37b",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "retiree-delegation-2022",
+      "question": "delegation of powers indoor medical treatment retired employees",
+      "as_of": "2022-01-28",
+      "required_evidence": [
+        {
+          "document_id": "employee_benefits-2022-01-28-f39ddd",
+          "page_number": 1
+        }
+      ]
     }
   ]
 }

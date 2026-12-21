@@ -25,6 +25,11 @@ def history(id):
         ('Newspaper reimbursement', 'employee_benefits'),
         ('Reimbursement of mobile phone bills', 'employee_benefits'),
         ('Medical reimbursement for retired EPFO staff', 'employee_benefits'),
+        ('Fixed medical allowance to both spouses', 'employee_benefits'),
+        ('Health check-up facility for EPFO employees under 40', 'employee_benefits'),
+        ('Annual medical examination for Group A officers', 'employee_benefits'),
+        ('Medical advance for emergency hospitalisation of EPFO staff', 'employee_benefits'),
+        ('Cashless medical scheme for retired EPFO employees', 'employee_benefits'),
     ],
 )
 def test_collection_routing(question, policy):
@@ -33,6 +38,7 @@ def test_collection_routing(question, policy):
 
 def test_member_entitlements_do_not_become_staff_benefits():
     assert select_policy('EPF member illness advance').id == 'advances'
+    assert select_policy('advance for medical treatment of member under para 68J').id == 'advances'
     assert select_policy('EPS pension medical reimbursement') is None
 
 
@@ -88,10 +94,10 @@ def test_medical_gaps_are_honest_and_supplementary_sources_stay_in_matter():
     )
     context = report['policy_context']
     assert context['selected_topics'] == ['medical']
-    assert context['coverage']['documents_without_page_text']
+    assert not context['coverage']['documents_without_page_text']
     assert context['conclusion'] == 'complete_applicability_not_established'
-    assert len(report['chunks']) == 1
-    assert report['chunks'][0]['metadata']['page_provenance'] == 'document_only'
+    supplementary = [c for c in report['chunks'] if c['metadata']['page_provenance'] == 'document_only']
+    assert [c['text'] for c in supplementary] == ['Medical reimbursement for EPFO employees']
 
 
 def test_multiple_matters_keep_both_and_skip_unrelated_medical_records():
@@ -156,3 +162,39 @@ def test_new_archive_hashes_and_physical_page_maps_match_extracted_sources():
             source = json.loads((policy.path.parent / doc['source_file']).read_text(encoding='utf-8'))
             assert len(source['pdf_sha256']) == 64 and doc['source_url'].startswith('https://')
             assert all(1 <= p['page_number'] <= source['total_pdf_pages'] for p in source['pages'])
+
+
+def test_medical_matters_are_separate_and_keep_dates_and_amounts():
+    h = history('employee_benefits')
+    assert {'medical', 'fma', 'health_checkup'} <= {t['id'] for t in h.policy['topics']}
+    fma = h.search('fixed medical allowance for both spouses', '2026-12-21')
+    assert fma['selected_topics'] == ['fma']
+    assert all('fma' in d['topics'] for d in fma['documents'])
+    rates = {d['issued_on']: d for d in fma['documents']}
+    assert rates['2010-01-11']['effective_from'] == '2009-01-01'
+    assert rates['2013-06-13']['effective_from'] == '2013-03-01'
+    assert not any(d['issued_on'] == '2025-02-25' for d in h.search('FMA', '2025-02-24')['documents'])
+    clarifies = [r for r in fma['relationships'] if r['type'] == 'clarifies']
+    assert [r['target'] for r in clarifies] == [rates['2013-06-13']['id']]
+
+
+def test_health_checkup_extensions_are_scoped_and_table_was_transcribed():
+    h = history('employee_benefits')
+    report = h.search('health checkup for employees under 40', '2024-10-25')
+    assert report['selected_topics'] == ['health_checkup']
+    latest = next(d for d in report['documents'] if d['issued_on'] == '2024-10-25')
+    rel = next(r for r in report['relationships'] if r['source'] == latest['id'])
+    assert rel['type'] == 'partially_modifies' and 'under 40' in rel['scope']
+    page = h.pages[latest['id']][0]
+    assert 'Rs. 1,000/-' in page['text'] and 'visually' in page['extraction_method']
+    assert not any(d['issued_on'] == '2024-10-25' for d in h.search('health checkup', '2024-10-24')['documents'])
+
+
+def test_typed_dates_and_data_requests_are_recorded_honestly():
+    h = history('employee_benefits')
+    docs = {d['id'][-6:]: d for d in h.documents.values()}
+    assert docs['908acb']['issued_on'] == '2015-11-27' and '03.12.2015' in docs['908acb']['date_note']
+    assert docs['443935']['issued_on'] == '2009-08-13'
+    for key in ('1350ba', 'cfc51d', 'a77bb4'):
+        assert 'establish' in docs[key]['notes'] or 'does not' in docs[key]['notes']
+    assert all(d['verification'] == 'source_checked' for d in h.documents.values() if 'medical' in d['topics'])
