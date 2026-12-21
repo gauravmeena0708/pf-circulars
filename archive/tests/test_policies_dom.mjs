@@ -17,7 +17,8 @@ w.fetch = async name => {
   if (name.endsWith('/employee_benefits.json')) json.documents[0].notes = ['<img src=x onerror=alert(1)>'];
   return {ok:true,json:async () => json};
 };
-for (const file of ['policies-data.js','policies.js']) w.eval(fs.readFileSync(path.join(here,'..',file),'utf8'));
+w.matchMedia = () => ({matches:false});
+for (const file of ['policies-data.js','chains.js','policies.js']) w.eval(fs.readFileSync(path.join(here,'..',file),'utf8'));
 async function until(test) {
   for (let i=0;i<100;i++) {
     if (test()) return;
@@ -31,6 +32,13 @@ await until(() => title().includes('JD'));
 assert.equal(d.querySelectorAll('.policy-card').length,expected);
 assert.ok(d.querySelector('#doc-jd-2024-03-26').textContent.includes('Version 2.0'));
 assert.ok(d.querySelector('#doc-jd-2024-07-31').textContent.includes('Version 3.0'));
+// The chain diagram: one lane for the JD collection, stops as buttons that open their entry.
+const stops = [...d.querySelectorAll('.lane .stop')];
+assert.ok(stops.length >= 5 && d.querySelector('.chains-head').textContent.includes('not that the instruction is in force'));
+assert.ok(!d.querySelector('.chains').textContent.includes('latest word'));
+assert.ok(d.querySelector('.chain-text').textContent.includes('quote checked'));
+stops[0].click();
+assert.ok(d.getElementById('doc-' + stops[0].dataset.goto).classList.contains('flash'));
 d.querySelector('[data-policy="employee_benefits"]').click();
 await until(() => title().includes('employee benefits'));
 assert.ok(d.querySelector('#policy-detail').textContent.includes('Original page text missing'));

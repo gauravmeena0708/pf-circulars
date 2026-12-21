@@ -18,6 +18,7 @@ import LibraryPage from "./LibraryPage.jsx";
 import ResearchComposer from "./ResearchComposer.jsx";
 import ResearchResults from "./ResearchResults.jsx";
 import { headers, request as fetchWorkspace, saveResponse } from "./client";
+import { KIND_LABELS, sourceKind } from "./evidence.js";
 import { api, download, post } from "./lib";
 
 // App holds the state shared between pages; each page's markup lives in its own file.
@@ -224,21 +225,34 @@ function App() {
   // focus restoration returns to the link that was selected.
   const answerComponents = useMemo(
     () => ({
-      a: ({ href, children }) =>
-        href?.startsWith("#source-") ? (
+      a: ({ href, children }) => {
+        if (!href?.startsWith("#source-"))
+          return (
+            <a href={href} target="_blank" rel="noreferrer">
+              {children}
+            </a>
+          );
+        // Citations of sources outside the checked collection carry a visible flag.
+        const cited = result?.sources.find(
+          (s) => String(s.id) === href.slice(8),
+        );
+        const kind = cited ? sourceKind(cited) : "general";
+        return (
           <button
-            className="citation"
+            className={"citation " + kind}
+            title={tr(KIND_LABELS[kind])}
+            aria-label={tr("Source {value0}: {value1}", {
+              value0: href.slice(8),
+              value1: tr(KIND_LABELS[kind]),
+            })}
             onClick={() => selectSource(href.slice(8))}
           >
             {children}
           </button>
-        ) : (
-          <a href={href} target="_blank" rel="noreferrer">
-            {children}
-          </a>
-        ),
+        );
+      },
     }),
-    [selectSource],
+    [selectSource, result, tr],
   );
   const context = result?.policy_context,
     policies = catalog?.policies || [],

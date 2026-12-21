@@ -50,6 +50,16 @@
         return `<span class="rel rel-${esc(relation)}">${esc(RELATION_LABEL[relation] || relation)}</span>`;
     }
 
+    // A checked later circular in a curated history changes this circular: say so, without judging the paragraph.
+    function laterNote(id) {
+        const later = (state.later || {})[id];
+        if (!later || !later.length) return '';
+        const verb = { supersedes: 'states it supersedes', partially_modifies: 'states it partly modifies' };
+        return `<div class="later-change" role="note"><strong>⚠ A later circular records a change to this one; check both.</strong>
+            <ul>${later.map(l => `<li><span class="mono">${showDate(l.issued_on, l.issued_on)}</span> ${esc(l.title)} ${verb[l.type] || esc(l.type)} it (quote checked)${l.scope ? `. Scope: ${esc(l.scope)}` : ''}.
+                <a href="policies.html#${encodeURIComponent(l.policy)}/${encodeURIComponent(l.document)}">Policy history</a></li>`).join('')}</ul></div>`;
+    }
+
     function linkRow(link) {
         const c = state.links.circulars[link.circular] || {};
         const archive = archiveLink(c);
@@ -68,6 +78,7 @@
                 </div>
                 <div class="link-meta">${c.ref_no ? `<span class="mono">${esc(c.ref_no)}</span> · ` : ''}${docs}</div>
                 ${what ? `<p class="link-what">${esc(what)}</p>` : ''}
+                ${laterNote(link.circular)}
                 <details class="quote"><summary>Circular's words</summary><blockquote>${prose(link.circular_quote)}</blockquote></details>
                 <div class="link-meta muted">Confidence ${esc(link.confidence)} · read by ${esc(link.read_by)}, checked by ${esc(link.checked_by)}</div>
             </li>`;
@@ -274,6 +285,8 @@
         try {
             state.manifest = await getJson('data/map/manifest.json');
             state.links = await getJson(`data/map/links.json?build=${state.manifest.files['links.json'] || state.manifest.build_id}`);
+            // Written by the archive build from the curated histories; the page works without it.
+            state.later = await getJson(`data/map/later-changes.json?build=${state.manifest.build_id}`).catch(() => ({}));
             state.byPara = D.indexLinks(state.links);
         } catch (error) {
             $('content').innerHTML = `<div class="state"><strong>Could not load the Manual</strong><p>${esc(error.message)}</p></div>`;

@@ -14,6 +14,7 @@ from pathlib import Path
 
 from scripts.archive_topics import run_classification
 from scripts.build_policy_catalogue import build as build_policy_catalogue
+from scripts.manual_changes import build as build_manual_changes
 
 ROOT = Path(__file__).resolve().parents[1]
 SEARCH_INDEX_VERSION = 2
@@ -271,6 +272,7 @@ def build():
         )
         build_static_search_index()
         build_policy_catalogue(Path("data/policies"))
+        build_manual_changes(Path('data/map/later-changes.json'))
 
 
 if __name__ == '__main__':

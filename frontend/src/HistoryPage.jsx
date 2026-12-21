@@ -1,7 +1,8 @@
 import { ArrowRight, Download, GitBranch, LoaderCircle } from "lucide-react";
+import ChainDiagram from "./ChainDiagram.jsx";
 import Timeline, { Status } from "./Timeline.jsx";
 import { useI18n } from "./UiLanguage.jsx";
-import { download } from "./lib";
+import { download, showTimelineEntry } from "./lib";
 
 // One policy's documents and relationships through time, up to the chosen date.
 export default function HistoryPage({
@@ -23,10 +24,8 @@ export default function HistoryPage({
   return (
     <>
       <div className="history-controls">
-        {(
-          catalog?.policies.find((p) => p.id === selectedHistory)
-            ?.topics || []
-        ).length > 0 && (
+        {(catalog?.policies.find((p) => p.id === selectedHistory)?.topics || [])
+          .length > 0 && (
           <label>
             {tr("Subtopic")}
             <select
@@ -92,16 +91,18 @@ export default function HistoryPage({
           <section className="timeline-card">
             <div className="section-kicker">{history.label}</div>
             <p className="scope">{history.scope}</p>
+            <ChainDiagram
+              idPrefix="history-chain"
+              documents={history.documents}
+              relationships={history.relationships}
+              onStop={showTimelineEntry}
+            />
             <Timeline
               documents={history.documents}
               relationships={history.relationships}
               onDocument={(d) => {
                 if (d.pdf_url)
-                  window.open(
-                    d.pdf_url,
-                    "_blank",
-                    "noopener,noreferrer",
-                  );
+                  window.open(d.pdf_url, "_blank", "noopener,noreferrer");
               }}
             />
           </section>

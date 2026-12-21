@@ -95,3 +95,13 @@ chatbot (`epfo/official_links.py`); the build writes it into `pdf-links-data.js`
 current-site file only when its size equals the local mirror copy of the old file. Run it
 locally (the issuer refuses GitHub runners, and its CDN answers 429 to bursts, so the script
 waits one second between requests); with a cache, a rerun only checks what is new.
+
+## Chains and manual notes
+
+`policies.html` draws each collection's chains of circulars joined by recorded relationships
+(`chains.js`, shared rules with `frontend/src/chains.js`). Stops are in issue order, not to scale;
+only a checked supersession or partial modification marks an earlier circular, and the newest stop
+reads "no later change recorded", never "in force". The build also writes
+`data/map/later-changes.json` (`scripts/manual_changes.py`): accounting-manual circulars that a
+later curated circular states it supersedes or partly modifies, matched by issue date and reference
+number; `map.html` shows them as "a later circular records a change; check both".

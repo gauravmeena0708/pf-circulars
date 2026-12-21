@@ -30,3 +30,18 @@ export function download(name, text, type = "text/markdown") {
 // link, such as [1](#source-1) in a table, is left alone.
 export const linkCitations = (answer) =>
   (answer || "").replace(/\[(\d+)\](?!\()/g, "[$1](#source-$1)");
+
+// Bring a policy-history card into view and mark it briefly (from the chain diagram).
+export function showTimelineEntry(id) {
+  const card = document.getElementById("timeline-" + id);
+  if (!card) return;
+  const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  card.classList.remove("flash");
+  void card.offsetWidth;
+  card.classList.add("flash");
+  card.scrollIntoView?.({
+    block: "center",
+    behavior: still ? "auto" : "smooth",
+  });
+  card.focus({ preventScroll: true });
+}

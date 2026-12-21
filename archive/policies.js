@@ -94,6 +94,82 @@
       relationNodes(policy,doc,relations),
       notes.length ? details('Source notes',notes.map(n => el('p',{},n))) : null);
   }
+
+  // Chains of linked circulars, drawn above the card list. Stops are evenly spaced (order, not a time scale).
+  const CHAIN_TYPES = {supersedes:['✕','supersedes'],partially_modifies:['△','partly modifies'],clarifies:['?','clarifies'],references:['↗','refers to']};
+  const CHAIN_STATE = {superseded:'Later circular states supersession',modified:'Later circular states a partial change',none:'No later change recorded'};
+  const SVG = 'http://www.w3.org/2000/svg', STOP = 150, LIMIT = 8;
+  const expanded = new Set();
+  function svg(tag, attrs = {}, ...children) {
+    const node = document.createElementNS(SVG, tag);
+    Object.entries(attrs).forEach(([k,v]) => node.setAttribute(k, String(v)));
+    children.forEach(c => node.append(c));
+    return node;
+  }
+  function laneRail(arcs, count, key) {
+    const lift = span => Math.min(96, 24 + 16 * (span - 1));
+    const height = Math.max(36, ...arcs.map(a => lift(Math.abs(a.from - a.to)))) + 26, y = height - 10;
+    const x = i => STOP / 2 + i * STOP;
+    const marks = Object.keys(CHAIN_TYPES).map(t => svg('marker',{id:`ah-${key}-${t}`,viewBox:'0 0 8 8',refX:4,refY:4,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},
+      svg('path',{d:'M0,0 L8,4 L0,8 z',class:'arrow ' + t})));
+    const root = svg('svg',{width:count * STOP,height,class:'rail-svg','aria-hidden':'true',focusable:'false'},svg('defs',{},...marks),
+      svg('line',{x1:x(0),x2:x(count - 1),y1:y,y2:y,class:'rail-line'}));
+    for (const a of arcs) {
+      const h = lift(Math.abs(a.from - a.to)), x1 = x(a.from), x2 = x(a.to), unresolved = a.verification !== 'source_checked';
+      const [glyph, word] = CHAIN_TYPES[a.type];
+      const label = glyph + ' ' + word + (unresolved ? ' (unresolved)' : '');
+      const g = svg('g',{class:'arc ' + a.type + (unresolved ? ' unresolved' : '')},
+        svg('path',{d:`M${x1},${y - 6} C${x1},${y - h * 1.33} ${x2},${y - h * 1.33} ${x2},${y - 6}`,'marker-end':`url(#ah-${key}-${a.type})`}),
+        svg('rect',{x:(x1 + x2) / 2 - label.length * 3.1 - 6,y:y - h - 9,width:label.length * 6.2 + 12,height:17,rx:8}),
+        svg('text',{x:(x1 + x2) / 2,y:y - h + 3,'text-anchor':'middle'},label));
+      root.append(g);
+    }
+    return root;
+  }
+  function chainLane(lane, n, policyId) {
+    const key = policyId + ':' + lane.nodes[lane.nodes.length - 1].doc.id;
+    const shown = PolicyChains.visible(lane, expanded.has(key) ? Infinity : LIMIT);
+    const stops = shown.nodes.map(({doc,change}) => el('li',{},
+      el('button',{type:'button',class:'stop ' + change,'data-goto':doc.id,'aria-label':D.date(doc.issued_on) + ', ' + doc.title + '. ' + CHAIN_STATE[change] + '. Open its entry.'},
+        el('span',{class:'stop-dot','aria-hidden':'true'}),
+        el('time',{datetime:doc.issued_on},D.date(doc.issued_on)),
+        el('span',{class:'stop-title'},doc.title),
+        el('span',{class:'stop-state'},CHAIN_STATE[change]),
+        !doc.has_page_text ? el('span',{class:'stop-chip'},'text missing') : null,
+        doc.document_role === 'consultation' ? el('span',{class:'stop-chip'},'consultation draft') : null)));
+    return el('div',{class:'lane'},
+      el('div',{class:'lane-head'},el('strong',{},'Chain ' + n),el('span',{},lane.nodes.length + ' circulars, ' + lane.arcs.length + ' recorded link' + (lane.arcs.length === 1 ? '' : 's')),
+        lane.nodes.length > LIMIT ? el('button',{type:'button',class:'lane-more','data-lane':key},
+          shown.hidden ? 'Show all ' + lane.nodes.length + ' (' + shown.hidden + ' earlier hidden)' : 'Show the newest ' + LIMIT) : null),
+      el('div',{class:'lane-scroll'},el('div',{class:'lane-track',style:'width:' + shown.nodes.length * STOP + 'px'},
+        laneRail(shown.arcs, shown.nodes.length, key.replace(/[^a-z0-9_-]/gi,'-')),
+        el('ol',{class:'lane-stops',style:'grid-template-columns:repeat(' + shown.nodes.length + ',' + STOP + 'px)'},stops))));
+  }
+  function chainText(chains, open) {
+    const verbs = {supersedes:'supersedes',partially_modifies:'partly modifies',clarifies:'clarifies',references:'refers to'};
+    return el('details',{class:'chain-text',open:open ? '' : null},el('summary',{},'Relationships as text'),
+      el('ol',{},chains.lanes.map((lane,i) => el('li',{},el('strong',{},'Chain ' + (i + 1)),
+        el('ul',{},[...lane.arcs].sort((a,b) => b.from - a.from).map(a => {
+          const s = lane.nodes[a.from].doc, t = lane.nodes[a.to].doc;
+          return el('li',{},D.date(s.issued_on) + ' ' + s.title + ' — ' + verbs[a.type] + ' (' + (a.verification === 'source_checked' ? 'quote checked' : 'unresolved') + ') — '
+            + D.date(t.issued_on) + ' ' + t.title + (a.scope ? '. Scope: ' + a.scope : '') + (a.evidence?.page_number ? '. PDF page ' + a.evidence.page_number : ''));
+        }))))));
+  }
+  function chainSection(policy, docs, relationships) {
+    const chains = PolicyChains.buildChains(docs, relationships);
+    if (!chains.lanes.length) return null;
+    const narrow = window.matchMedia?.('(max-width: 640px)').matches;
+    return el('section',{class:'chains','aria-labelledby':'chains-title'},
+      el('div',{class:'chains-head'},el('h3',{id:'chains-title'},'How these circulars connect'),
+        el('p',{},chains.linked + ' of ' + docs.length + ' entries are joined by recorded relationships, in ' + chains.lanes.length + ' chain' + (chains.lanes.length === 1 ? '' : 's')
+          + '. ' + (chains.unlinked ? chains.unlinked + ' with no recorded relationship appear only in the list below. ' : '')
+          + 'Arcs run from a later circular back to the one it acts on; stops are in issue order, not to scale. "No later change recorded" means none is recorded here, not that the instruction is in force.')),
+      el('ul',{class:'chain-legend'},Object.entries(CHAIN_TYPES).map(([t,[g,w]]) => el('li',{class:'arc-key ' + t},el('i',{'aria-hidden':'true'}),g + ' ' + w)),
+        el('li',{class:'arc-key unresolved'},el('i',{'aria-hidden':'true'}),'faint: relationship unresolved'),
+        Object.entries(CHAIN_STATE).map(([k,v]) => el('li',{class:'stop-key ' + k},el('i',{'aria-hidden':'true'}),v))),
+      el('div',{class:'lanes'},chains.lanes.map((lane,i) => chainLane(lane,i + 1,policy.id))),
+      chainText(chains, narrow));
+  }
   function renderDetail(policy) {
     const cutoff = $('as-of').value;
     const docs = D.documentsAsOf(policy,cutoff,view).sort((a,b) => (newest ? -1 : 1) * (a.issued_on.localeCompare(b.issued_on) || a.id.localeCompare(b.id)));
@@ -112,8 +188,11 @@
         el('ul',{},policy.limitations.map(l => el('li',{},l)))),
       el('div',{class:'history-heading'},el('h3',{},'Document history'),order),
       el('p',{class:'history-note'},'Dates show when instructions were issued. A later issue does not itself supersede an earlier one. Version numbers appear only when recorded.'),
+      chainSection(policy,docs,relationships),
       docs.length ? el('div',{class:'timeline'},docs.map(d => entry(policy,d,relationships)))
         : el('p',{class:'empty'},'No source documents were issued by this date in the collection. Try a later date or clear the filter.'));
+    // Wide chains open at their newest stops.
+    document.querySelectorAll('.lane-scroll').forEach(s => { s.scrollLeft = s.scrollWidth; });
     if (requestedDocument) {
       const target = document.getElementById('doc-' + requestedDocument);
       if (target) target.scrollIntoView({block:'center',behavior:'auto'});
@@ -147,6 +226,30 @@
   $('query').addEventListener('input',() => { requestedDocument = ''; renderList(); showSelected(); });
   $('as-of').addEventListener('change',() => { requestedDocument = ''; renderList(); showSelected(); });
   $('filters').addEventListener('reset',() => { setTimeout(() => { $('query').value = ''; $('as-of').value = ''; requestedDocument = ''; renderList(); showSelected(); },0); });
+  $('policy-detail').addEventListener('click',e => {
+    const more = e.target.closest('[data-lane]');
+    if (more) {
+      const key = more.dataset.lane;
+      if (expanded.has(key)) expanded.delete(key); else expanded.add(key);
+      renderDetail(cache.get(selected));
+      document.querySelector('[data-lane="' + CSS.escape(key) + '"]')?.focus();
+      return;
+    }
+    const stop = e.target.closest('[data-goto]');
+    const card = stop && document.getElementById('doc-' + stop.dataset.goto);
+    if (!card) return;
+    card.setAttribute('tabindex','-1');
+    card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+    card.scrollIntoView({block:'center',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    card.focus({preventScroll:true});
+  });
+  // Left and right arrows move between the stops of one chain.
+  $('policy-detail').addEventListener('keydown',e => {
+    const stop = e.target.closest?.('.stop');
+    if (!stop || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    const li = stop.parentElement[e.key === 'ArrowLeft' ? 'previousElementSibling' : 'nextElementSibling'];
+    if (li) { e.preventDefault(); li.querySelector('.stop').focus(); }
+  });
   $('policy-detail').addEventListener('click',async e => {
     const button = e.target.closest('[data-document]');
     if (!button) return;
