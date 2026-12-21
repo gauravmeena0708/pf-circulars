@@ -105,6 +105,18 @@ def test_circulars_that_are_not_indexed_are_reported_not_added(tmp_path):
     assert added == [] and report['documents_not_in_index'] == 1
 
 
+def test_old_gazette_notifications_are_left_to_their_own_indexer(tmp_path):
+    link = 'https://www.epfindia.gov.in/site_docs/PDFs/Circulars/OldCirculars_Notifications/GSR1_01011970.pdf'
+    path = 'Circulars/OldCirculars_Notifications/GSR1_01011970.pdf'
+    added, report = _missing(
+        tmp_path,
+        [(FIRST, _meta(english_pdf_link=link))],
+        [(FIRST, 'text', None), (SECOND, 'text', None)],
+        path=path,
+    )
+    assert added == [] and report['documents_left_to_old_notifications'] == 1
+
+
 def test_hindi_text_counts_as_prose():
     assert tool.is_prose('सदस्य के नाम में परिवर्तन के लिए अधिकारी की स्वीकृति आवश्यक है')
     assert not tool.is_prose('RAHUL KUMAR DELHI NORTH OBC VENUE SCHOOL RAJESH SINGH ROHTAK')
