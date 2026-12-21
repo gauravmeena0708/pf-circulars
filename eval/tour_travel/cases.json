@@ -1,0 +1,151 @@
+{
+  "dataset_status": "Development source/page checks; not a held-out legal accuracy benchmark",
+  "cases": [
+    {
+      "id": "air-india-2010",
+      "question": "air travel on official account only by Air India",
+      "as_of": "2010-12-31",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2010-05-14-a7c882",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "id": "epfo-exemption-2011",
+      "question": "EPFO exemption from Air India only instructions for official air travel",
+      "as_of": "2011-06-30",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2011-01-03-b175a5",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "id": "ta-6cpc",
+      "question": "daily allowance hotel reimbursement on tour grade pay 5400",
+      "as_of": "2012-12-31",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2012-10-26-65ee25",
+          "page_number": 10
+        }
+      ]
+    },
+    {
+      "id": "ta-7cpc-da",
+      "question": "daily allowance on tour hotel taxi food level 9 to 11",
+      "as_of": "2017-12-31",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2017-07-18-760372",
+          "page_number": 5
+        }
+      ]
+    },
+    {
+      "id": "ta-7cpc-before",
+      "question": "daily allowance on tour hotel taxi food",
+      "as_of": "2016-12-31",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2012-10-26-65ee25",
+          "page_number": 10
+        }
+      ],
+      "absent_documents": [
+        "tour_travel-2017-07-18-760372"
+      ]
+    },
+    {
+      "id": "free-boarding",
+      "question": "daily allowance on tour with free boarding and lodging",
+      "as_of": "2018-03-31",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2018-02-26-676b95",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "ta-claim-60-days",
+      "question": "time limit for submission of TA claim sixty days",
+      "as_of": "2018-06-30",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2018-03-28-7f5d21",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "hotel-gst",
+      "question": "GST on hotel accommodation on tour over and above entitlement",
+      "as_of": "2019-03-31",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2018-10-05-93b71d",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "da-abroad",
+      "question": "daily allowance on official tours abroad grade pay categories",
+      "as_of": "2013-06-30",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2012-10-12-b2596e",
+          "page_number": 3
+        }
+      ]
+    },
+    {
+      "id": "booking-2022",
+      "question": "booking air tickets on Government account after Air India disinvestment",
+      "as_of": "2022-12-31",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2022-07-01-e186c2",
+          "page_number": 3
+        }
+      ]
+    },
+    {
+      "id": "private-airlines-2022",
+      "question": "private airlines for official air travel on Government account",
+      "as_of": "2022-03-31",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2022-02-17-3a5162",
+          "page_number": 3
+        }
+      ]
+    },
+    {
+      "id": "disciplinary-ta",
+      "question": "travelling allowance to witnesses and suspended employees in disciplinary proceedings",
+      "as_of": "2022-12-31",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2022-10-19-9d30b8",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "id": "autonomous-bodies",
+      "question": "travelling entitlements of autonomous bodies not higher than Department of Expenditure",
+      "as_of": "2024-06-30",
+      "required_evidence": [
+        {
+          "document_id": "tour_travel-2024-02-16-d6afcd",
+          "page_number": 2
+        }
+      ]
+    }
+  ]
+}

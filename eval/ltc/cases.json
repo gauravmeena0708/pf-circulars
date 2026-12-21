@@ -1,0 +1,206 @@
+{
+  "dataset_status": "Development source/page checks; not a held-out legal accuracy benchmark",
+  "cases": [
+    {
+      "id": "ner-2008",
+      "question": "LTC air travel to North Eastern Region for Group C employees",
+      "as_of": "2008-12-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2008-06-04-1ab4de",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "ner-2012-extension",
+      "question": "extension of NER air travel relaxation beyond May 2012",
+      "as_of": "2012-12-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2012-05-18-2b4100",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "id": "jk-private-airlines-2014",
+      "question": "private airlines to Jammu and Kashmir on LTC",
+      "as_of": "2015-12-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2015-07-30-dedb52",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "jk-gap-period",
+      "question": "LTC claims for private airlines to J&K during the gap period 28.11.2015 to 31.05.2016",
+      "as_of": "2017-06-30",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2017-01-19-55d51a",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "special-scheme-2020-ladakh",
+      "question": "air travel to Ladakh on LTC extension beyond 25.09.2020",
+      "as_of": "2021-06-30",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2020-10-22-2e71db",
+          "page_number": 3
+        }
+      ]
+    },
+    {
+      "id": "special-scheme-2024",
+      "question": "LTC air travel to NER J&K Ladakh A&N extension beyond 25.09.2024",
+      "as_of": "2026-01-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2025-10-30-df74f7",
+          "page_number": 3
+        }
+      ]
+    },
+    {
+      "id": "special-scheme-before-2024",
+      "question": "LTC air travel to NER J&K Ladakh A&N extension",
+      "as_of": "2025-06-30",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2022-10-13-406ba9",
+          "page_number": 3
+        }
+      ],
+      "absent_documents": [
+        "ltc-2025-10-30-df74f7"
+      ]
+    },
+    {
+      "id": "direct-flight-non-entitled",
+      "question": "non-entitled employee direct flight from headquarters to NER reimbursement on LTC",
+      "as_of": "2019-12-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2019-06-21-b544ab",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "entitlement-7cpc",
+      "question": "LTC travel entitlement after Seventh CPC level 6 to 8 air travel",
+      "as_of": "2017-12-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2017-09-27-83a939",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "business-class",
+      "question": "business class air travel on LTC for level 14",
+      "as_of": "2018-06-30",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2018-01-24-c7dc23",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "premium-trains-2025",
+      "question": "Tejas Vande Bharat Humsafar Express on LTC",
+      "as_of": "2025-03-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2025-01-30-2bf0f7",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "child-under-5",
+      "question": "air fare for child below 5 years on LTC non-entitled",
+      "as_of": "2018-12-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2018-05-31-31fee1",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "family-to-hq",
+      "question": "LTC journey of dependent family members to headquarters",
+      "as_of": "2017-12-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2017-11-10-8d5565",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "advance-125-days",
+      "question": "time limit for drawing LTC advance for train journey",
+      "as_of": "2016-12-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2016-06-07-ff23bf",
+          "page_number": 16
+        }
+      ]
+    },
+    {
+      "id": "cash-package",
+      "question": "special cash package in lieu of LTC deemed fare",
+      "as_of": "2020-10-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2020-10-16-e3510e",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "cash-package-invoice-spouse",
+      "question": "LTC cash package invoice in the name of spouse and advance settlement",
+      "as_of": "2020-12-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2020-11-25-e02020",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "block-extension",
+      "question": "LTC block 2018-21 extended to 31 March 2023",
+      "as_of": "2023-01-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2022-12-30-9fa79b",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "id": "booking-authorised-agents-2022",
+      "question": "booking of air tickets on LTC through authorised travel agents best available fare",
+      "as_of": "2022-12-31",
+      "required_evidence": [
+        {
+          "document_id": "ltc-2022-10-13-406ba9",
+          "page_number": 6
+        }
+      ]
+    }
+  ]
+}
