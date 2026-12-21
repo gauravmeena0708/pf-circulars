@@ -200,6 +200,24 @@
       "route": "recruitment_promotion_policy"
     },
     {
+      "id": "ltc",
+      "label": "Leave travel concession (LTC)",
+      "scope": "EPFO staff leave travel concession under the CCS(LTC) Rules as circulated by EPFO: special air travel to NER, J&K, Ladakh and A&N, travel entitlement, booking, advances, the 2020-21 cash package and block extensions; not official tours, transfer TA or EPF members",
+      "path": "ltc/policy.json",
+      "include": "\\bLTC\\b|leave\\s+travel\\s+concession|अवकाश\\s+यात्रा|एलटीसी|home\\s*town\\s+(?:LTC|concession)|cash\\s+voucher\\s+scheme|special\\s+cash\\s+package|LTC[\\s-]*80",
+      "exclude": "long[\\s-]*term\\s+care|\\bISSA\\b|EPF\\s+members?|(?:EPF|EPFO|PF)\\s+subscribers?|delegat\\w*",
+      "route": "ltc_policy"
+    },
+    {
+      "id": "tour_travel",
+      "label": "Official tour TA/DA and air travel",
+      "scope": "EPFO staff travelling allowance and daily allowance on official tour and training, air travel and booking on Government account, DA abroad and TA claim deadlines; not LTC, transfer or retirement TA, transport allowance or trustee travel",
+      "path": "tour_travel/policy.json",
+      "include": "travell?ing\\s+allowance|\\bTA\\s*/\\s*DA\\b|\\bTA\\s*(?:&|and)\\s*DA\\b|\\bT\\.\\s*A\\.|\\bTA\\s+(?:rules|claims?|bills?|entitlements?|advance)|\\bTA\\b.{0,30}(?:disciplinary|inquiry|enquiry|witness|suspen\\w*|defence\\s+assistant)|daily\\s+allowance\\s+(?:on|for|during|while)\\s+(?:an?\\s+)?(?:official\\s+)?tours?|\\b(?:official|on)\\s+tours?\\b|tour\\s+(?:expenses|claims?|bills?|DA)|hotel\\s+(?:accommodation|charges|entitlement|ceiling|bills?)|taxi\\s+charges|food\\s+bills?|air\\s+(?:travel|tickets?|passage)\\s+(?:on|for)\\s+(?:official|government)|(?:official|government)\\s+(?:account\\s+)?air\\s+(?:travel|tickets?)|authori[sz]ed\\s+travel\\s+agents?|balmer\\s+lawrie|ashok\\s+travels|travel\\s+entitlements?|दौरा|यात्रा\\s+भत्ता",
+      "exclude": "\\bLTC\\b|leave\\s+travel|on\\s+transfer|transfer\\s+(?:TA|grant)|composite\\s+transfer|retire|transport\\s+allowance|conveyance\\s+allowance|trustee|\\bCBT\\b|EPF\\s+members?|internal\\s+audit|tour\\s+programme|delegat\\w*",
+      "route": "tour_travel_policy"
+    },
+    {
       "id": "claim_authority",
       "label": "Claim settlement authority",
       "scope": "Who may settle or authorise EPF claims and where claim work is processed: delegated limits, inoperative accounts, multi-location (MLC/CRO) and SSO settlement, name-correction powers; not how to file a claim",

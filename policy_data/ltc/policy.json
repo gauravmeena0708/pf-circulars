@@ -1,0 +1,1098 @@
+{
+  "schema_version": 1,
+  "id": "ltc",
+  "reviewed_on": "2026-12-21",
+  "topics": [
+    {
+      "id": "special_regions",
+      "label": "Air travel to NER, J&K, Ladakh and A&N (special dispensation)",
+      "include": "\\bNER\\b|north[\\s-]*east|J\\s*&\\s*K|jammu|kashmir|ladakh|andaman|A\\s*&\\s*N\\b|port\\s*blair|special\\s+dispensation"
+    },
+    {
+      "id": "entitlement",
+      "label": "Travel entitlement, trains, fares and family journeys",
+      "include": "entitle|class|train|rajdhani|shatabdi|duronto|tejas|vande|humsafar|flexi|premium|child|family|headquarters"
+    },
+    {
+      "id": "booking",
+      "label": "Booking of tickets, advances and cancellations",
+      "include": "book|ticket|agent|balmer|ashok|IRCTC|advance|cancel|credit\\s*shell|relaxation"
+    },
+    {
+      "id": "cash_package",
+      "label": "Special Cash Package (LTC cash voucher) 2020-21",
+      "include": "cash\\s*(?:package|voucher)|in\\s+lieu\\s+of\\s+(?:LTC|leave\\s+travel)|GST"
+    },
+    {
+      "id": "block",
+      "label": "Block years and extension",
+      "include": "block|carry\\s*forward|rule\\s*10|extension\\s+of\\s+(?:the\\s+)?LTC"
+    }
+  ],
+  "documents": [
+    {
+      "id": "ltc-2008-06-04-1ab4de",
+      "title": "CCS (LTC) Rules, 1988 - Relaxation for Travel by Air to visit NER Circular",
+      "circular_no": "Ho.No.HRD/4(1)2008/Misc./Circular/8351",
+      "issued_on": "2008-06-04",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/YOld Circulars/LTC_NER.pdf",
+      "source_file": "sources/ltc-2008-06-04-1ab4de.json",
+      "local_pdf": "pdfs/ltc-2008-06-04-1ab4de.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "CCS (LTC) Rules, 1988 - Relaxation for Travel by Air to visit NER Circular",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2008-06-04-1ab4de",
+        "page_number": 2,
+        "quote": "Relaxation for travel by air to visit NER"
+      },
+      "notes": "Forwards the DoPT OM of 2 May 2008 allowing air travel to the North Eastern Region on LTC for two years (Group A and B from the place of posting; others from Guwahati or Kolkata; one home-town block convertible), with the DoPT clarifications of 14 May 2008 (Sikkim included, economy class only). Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2012-05-18-2b4100",
+      "title": "CCS (LTC) Rules, 1988- Relaxation for travel by air to visit NER",
+      "circular_no": "HO No. HRD/12(5) 2011/LTC/2366",
+      "issued_on": "2012-05-18",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HRD_LTCRules_2366.pdf",
+      "source_file": "sources/ltc-2012-05-18-2b4100.json",
+      "local_pdf": "pdfs/ltc-2012-05-18-2b4100.pdf",
+      "verification": "source_checked",
+      "effective_from": "2012-05-02",
+      "effective_date_evidence": {
+        "document_id": "ltc-2012-05-18-2b4100",
+        "page_number": 2,
+        "quote": "is extended further for two more years beyond 1st May, 2012"
+      },
+      "version_label": "CCS (LTC) Rules, 1988- Relaxation for travel by air to visit NER",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2012-05-18-2b4100",
+        "page_number": 1,
+        "quote": "Relaxation for travel by air to visit NER"
+      },
+      "notes": "Forwards the DoPT OM extending the 2 May 2008 NER air-travel relaxation for two more years beyond 1 May 2012. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2015-06-26-115194",
+      "title": "Central Civil Services (Leave Travel Concession) Rules, 1988 Relaxation to traval by air to visit NER and A&N",
+      "circular_no": "HO No. HRD/12(5)2011/LTC/2389",
+      "issued_on": "2015-06-26",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/HRD_LTCRules_2389.pdf",
+      "source_file": "sources/ltc-2015-06-26-115194.json",
+      "local_pdf": "pdfs/ltc-2015-06-26-115194.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Central Civil Services (Leave Travel Concession) Rules, 1988 Relaxation to traval by air to visit NER and A&N",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2015-06-26-115194",
+        "page_number": 1,
+        "quote": "Central Civil Services (Leave Travel Concession) Rules,"
+      },
+      "notes": "Forwards the DoPT OM of 26 September 2014: for two years, LTC by air to NER, J&K and A&N against conversion of one home-town LTC; non-entitled staff fly economy on named sectors (Kolkata/Guwahati-NER, Kolkata/Chennai/Bhubaneswar-Port Blair, Delhi/Amritsar-J&K); Air India only at LTC-80 fare or less; tickets only from airlines or the authorised agents. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2015-07-30-dedb52",
+      "title": "(1) Central Civil Services (Leave Travel Concession) Rules, 1988 Relaxation to travel by private airlines to visit J&K, (2) Central Civil Services (Leave Travel Concession) Rules, 1988 Relaxation to travel by air to visit NER, J&K and A&N",
+      "circular_no": "HO No. HRD/12(5)2011/LTC/3290",
+      "issued_on": "2015-07-30",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions",
+        "booking"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2015-2016/HRD_LTC_Rule_3290.pdf",
+      "source_file": "sources/ltc-2015-07-30-dedb52.json",
+      "local_pdf": "pdfs/ltc-2015-07-30-dedb52.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "(1) Central Civil Services (Leave Travel Concession) Rules, 1988 Relaxation to travel by private airlines to visit J&K, (2) Central Civil Services (Leave Travel Concession) Rules, 1988 Relaxation to travel by air to visit NER, J&K and A&N",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2015-07-30-dedb52",
+        "page_number": 1,
+        "quote": "Relaxation to travel by air to visit NER, J&K and A&N"
+      },
+      "notes": "Forwards the DoPT OMs of 28 November 2014 (private airlines allowed for J&K under the special scheme for one year, economy at or below the Air India LTC-80 fare, tickets from airlines or Balmer Lawrie, Ashok Travels or IRCTC) and 26 September 2014 (the NER, J&K and A&N scheme). Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2016-06-07-ce1ed8",
+      "title": "Circulation of DoPT OMs (7 June 2016): LTC rail fare for children of 5 to 12 years and catering charges on LTC",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./1143",
+      "issued_on": "2016-06-07",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "entitlement"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/HRD_DoPT_OM_1143.pdf",
+      "source_file": "sources/ltc-2016-06-07-ce1ed8.json",
+      "local_pdf": "pdfs/ltc-2016-06-07-ce1ed8.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Circulation of DoPT OMs (7 June 2016): LTC rail fare for children of 5 to 12 years and catering charges on LTC",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2016-06-07-ce1ed8",
+        "page_number": 10,
+        "quote": "Reimbursement of rail fare on LTC in respect of children of 5-12 yrs age group"
+      },
+      "notes": "Compilation of DoPT OMs forwarded on 7 June 2016. Only the LTC pages are extracted: actual rail fare reimbursed for children of 5 to 12 years when a full berth is booked (29 April 2016), and catering charges included in Rajdhani/Shatabdi/Duronto fares reimbursable (12 May 2016). Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2016-06-07-ff23bf",
+      "title": "Circulation of OMs (7 June 2016): time limit for drawing LTC advance for train journeys",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./942",
+      "issued_on": "2016-06-07",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "booking"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/HRD_CirculationOM_942.pdf",
+      "source_file": "sources/ltc-2016-06-07-ff23bf.json",
+      "local_pdf": "pdfs/ltc-2016-06-07-ff23bf.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Circulation of OMs (7 June 2016): time limit for drawing LTC advance for train journeys",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2016-06-07-ff23bf",
+        "page_number": 16,
+        "quote": "Revision of time limit for drawal of advance for the purpose of LTC journey by train"
+      },
+      "notes": "Compilation of OMs forwarded on 7 June 2016. Only the LTC page is extracted: the DoPT OM of 13 May 2016 raising the time limit for drawing LTC advance for train journeys from 65 to 125 days (other modes stay at 65 days) and requiring outward tickets to be produced within ten days of drawing the advance. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2016-06-14-221ed4",
+      "title": "Central Civil Services (Leave Travel Concession) Rules, 1998 - Relaxation to travel by private airlines to visit Jammu & Kashmir - Extension",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./342",
+      "issued_on": "2016-06-14",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/HRD_CSSRule1988_342.pdf",
+      "source_file": "sources/ltc-2016-06-14-221ed4.json",
+      "local_pdf": "pdfs/ltc-2016-06-14-221ed4.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Central Civil Services (Leave Travel Concession) Rules, 1998 - Relaxation to travel by private airlines to visit Jammu & Kashmir - Extension",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2016-06-14-221ed4",
+        "page_number": 1,
+        "quote": "- Relaxation to travel by private airlines to visit Jammu & Kashmir"
+      },
+      "notes": "Forwards the DoPT OM of 1 June 2016 reviving travel by private airlines to J&K under the special scheme (which had expired on 27 November 2015) until the scheme's expiry on 25 September 2016, on the terms of the 28 November 2014 OM. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2016-09-14-15b13e",
+      "title": "केन्द्रीय सिविल सेवा (अवकाश यात्रा छूट) नियम, 1988 - एनईआर, जम्मू-कश्मीर और अंडमान एवं निकोबार की यात्रा करने के लिए हवाई यात्रा की छूट Central Civil Services (Leave Travel Concession)Rules, 1988 - Relaxation to travel by air to visit NER, J&K and A&N",
+      "circular_no": "HO No. HRD/1(71)2014/Misc/454",
+      "issued_on": "2016-09-14",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/HRD_CCS_LTC_454.pdf",
+      "source_file": "sources/ltc-2016-09-14-15b13e.json",
+      "local_pdf": "pdfs/ltc-2016-09-14-15b13e.pdf",
+      "verification": "source_checked",
+      "effective_from": "2016-09-26",
+      "effective_date_evidence": {
+        "document_id": "ltc-2016-09-14-15b13e",
+        "page_number": 2,
+        "quote": "is extended for a further period of two years w.e.f. 26"
+      },
+      "version_label": "केन्द्रीय सिविल सेवा (अवकाश यात्रा छूट) नियम, 1988 - एनईआर, जम्मू-कश्मीर और अंडमान एवं निकोबार की यात्रा करने के लिए हवाई यात्रा की छूट Central Civil Services (Leave Travel Concession)Rules, 1988 - Relaxation to travel by air to visit NER, J&K and A&N",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2016-09-14-15b13e",
+        "page_number": 1,
+        "quote": "- Relaxation to travel by air to visit NER, J&K and A&N"
+      },
+      "notes": "Forwards the DoPT OM extending the NER, J&K and A&N air-travel relaxation for two years from 26 September 2016: Air India economy at LTC-80 fare or less, any airline for J&K at or below that fare, tickets only through airlines or the authorised agents. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2017-01-19-55d51a",
+      "title": "Central Civil Services (Leave Travel Concession) Rules, 1988 - Relaxation to travel by private airlines to visit Jammu & Kashmir",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./7",
+      "issued_on": "2017-01-19",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/HRD_CCS(LTC)Rules_Relaxation_7.pdf",
+      "source_file": "sources/ltc-2017-01-19-55d51a.json",
+      "local_pdf": "pdfs/ltc-2017-01-19-55d51a.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Central Civil Services (Leave Travel Concession) Rules, 1988 - Relaxation to travel by private airlines to visit Jammu & Kashmir",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2017-01-19-55d51a",
+        "page_number": 1,
+        "quote": "- Relaxation to travel by private airlines to visit Jammu & Kashmir"
+      },
+      "notes": "Forwards the DoPT OM of 13 January 2017 allowing, in relaxation, LTC claims of staff who flew private airlines to J&K in the gap period 28 November 2015 to 31 May 2016, if booked through authorised modes at LTC-80 fare or less. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2017-04-19-8b9129",
+      "title": "Clarification regarding admissibility of flexi-fare in Shatabdi / Rajdhani / Duronto trains while availing LTC",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./04",
+      "issued_on": "2017-04-19",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "entitlement"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRD_Clarification_Flexifare_4.pdf",
+      "source_file": "sources/ltc-2017-04-19-8b9129.json",
+      "local_pdf": "pdfs/ltc-2017-04-19-8b9129.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Clarification regarding admissibility of flexi-fare in Shatabdi / Rajdhani / Duronto trains while availing LTC",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2017-04-19-8b9129",
+        "page_number": 1,
+        "quote": "Clarification regarding admissibility of flexi-fare in Shatabdi / Rajdhani / Duronto trains"
+      },
+      "notes": "Forwards the DoPT clarification that the flexi (dynamic) fare of Rajdhani/Shatabdi/Duronto trains is admissible on LTC, but not where a non-entitled employee flies and claims the entitled train fare. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2017-08-25-5893d8",
+      "title": "Procedure for booking of air-tickets on LTC",
+      "circular_no": "HO No. HRD/1(8)2014/Misc./101",
+      "issued_on": "2017-08-25",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "booking"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRD_LTC_AirTicket_101.pdf",
+      "source_file": "sources/ltc-2017-08-25-5893d8.json",
+      "local_pdf": "pdfs/ltc-2017-08-25-5893d8.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Procedure for booking of air-tickets on LTC",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2017-08-25-5893d8",
+        "page_number": 1,
+        "quote": "Procedure for booking of air-tickets on LTC"
+      },
+      "notes": "Forwards the DoPT OM of 21 August 2017: when a non-entitled employee flies on LTC and claims only the entitled rail fare, booking through the authorised agents need not be insisted on; in all other cases authorised modes continue. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2017-09-27-83a939",
+      "title": "Travel entitlements of Government employees for the purpose of LTC post Seventh Central Pay Commission - clarification",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./07",
+      "issued_on": "2017-09-27",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "entitlement"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRD_7CPC_RulesLTC_07.pdf",
+      "source_file": "sources/ltc-2017-09-27-83a939.json",
+      "local_pdf": "pdfs/ltc-2017-09-27-83a939.pdf",
+      "verification": "source_checked",
+      "effective_from": "2017-07-01",
+      "effective_date_evidence": {
+        "document_id": "ltc-2017-09-27-83a939",
+        "page_number": 3,
+        "quote": "This O.M. will take effect from July 1, 2017"
+      },
+      "version_label": "Travel entitlements of Government employees for the purpose of LTC post Seventh Central Pay Commission - clarification",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2017-09-27-83a939",
+        "page_number": 1,
+        "quote": "of Government employees for the purpose of LTC post Seventh Central Pay"
+      },
+      "notes": "Forwards the DoPT OM of 19 September 2017: LTC travel entitlements follow the 7th CPC TA entitlements of 13 July 2017, except that air travel for Levels 6 to 8 is for TA only; no DA, incidentals or local journeys on LTC; premium/tatkal trains and flexi fares allowed; effective 1 July 2017. Encloses the 13 July 2017 TA OM. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2017-11-10-8d5565",
+      "title": "Journey to Headquarters on LTC in respect of Dependent Family Members of the Government Servant-Clarification-reg.",
+      "circular_no": "HO No. HRD/1(34)2014/7th CPC/Vol.II/16",
+      "issued_on": "2017-11-10",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "entitlement"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRD_LTChq_Dependents_16.pdf",
+      "source_file": "sources/ltc-2017-11-10-8d5565.json",
+      "local_pdf": "pdfs/ltc-2017-11-10-8d5565.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Journey to Headquarters on LTC in respect of Dependent Family Members of the Government Servant-Clarification-reg.",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2017-11-10-8d5565",
+        "page_number": 1,
+        "quote": "Journey to Headquarters on LTC in respect of dependent family members of"
+      },
+      "notes": "Forwards the DoPT OM of 31 October 2017: family members' LTC journeys from any place in India to the employee's headquarters and back are reimbursed in full (counted as home-town LTC from the home town, otherwise as any-place-in-India LTC), prospectively. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2018-01-24-c7dc23",
+      "title": "Travel entitlements of Government employees for the purpose of LTC post Seventh Central Pay Commission - Clarification",
+      "circular_no": "HO No. HRD/1/2018/GOI/Circulars/24",
+      "issued_on": "2018-01-24",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "entitlement"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRD_LTC_7CPC_24.pdf",
+      "source_file": "sources/ltc-2018-01-24-c7dc23.json",
+      "local_pdf": "pdfs/ltc-2018-01-24-c7dc23.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Travel entitlements of Government employees for the purpose of LTC post Seventh Central Pay Commission - Clarification",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2018-01-24-c7dc23",
+        "page_number": 1,
+        "quote": "Travel entitlements of Government employees for the purpose of LTC post Seventh"
+      },
+      "notes": "Forwards the DoPT clarification that employees at pay Level 14 and above may travel by Business/Club class on LTC, subject to the LTC-80 fare ceiling and authorised booking. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2018-05-31-31fee1",
+      "title": "Admissibility of air fare for children below the age of 5 years of the Government servants non-entitled to travel by air on LTC - Clarification",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./44",
+      "issued_on": "2018-05-31",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "entitlement"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD_ChildAirFare_LTC_44.pdf",
+      "source_file": "sources/ltc-2018-05-31-31fee1.json",
+      "local_pdf": "pdfs/ltc-2018-05-31-31fee1.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Admissibility of air fare for children below the age of 5 years of the Government servants non-entitled to travel by air on LTC - Clarification",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2018-05-31-31fee1",
+        "page_number": 1,
+        "quote": "Admissibility of air fare for children below the age of 5 years"
+      },
+      "notes": "Forwards the DoPT clarification that no reimbursement is made for air journeys of children under 5 of employees not entitled to air travel (rail charges nothing for them), except on sectors allowed under the special dispensation scheme. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2018-09-25-feb62f",
+      "title": "Central Civil Services (Leave Travel Concession) Rules, 1988 - Relaxation to travel by air to visit North East Region, Jammu & Kashmir and Andaman & Nicobar - extension beyond 25.09.2018",
+      "circular_no": "HO No. HRD/1(34)2014/7th CPC/58",
+      "issued_on": "2018-09-25",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD1_LTC_NEJKAN_58.pdf",
+      "source_file": "sources/ltc-2018-09-25-feb62f.json",
+      "local_pdf": "pdfs/ltc-2018-09-25-feb62f.pdf",
+      "verification": "source_checked",
+      "effective_from": "2018-09-26",
+      "effective_date_evidence": {
+        "document_id": "ltc-2018-09-25-feb62f",
+        "page_number": 2,
+        "quote": "is extended for a further period of two years, w.e.f. 26"
+      },
+      "version_label": "Central Civil Services (Leave Travel Concession) Rules, 1988 - Relaxation to travel by air to visit North East Region, Jammu & Kashmir and Andaman & Nicobar - extension beyond 25.09.2018",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2018-09-25-feb62f",
+        "page_number": 2,
+        "quote": "Relaxation to travel by air to visit North East Region, Jammu &"
+      },
+      "notes": "Forwards the DoPT OM of 20 September 2018 extending the NER, J&K and A&N scheme from 26 September 2018 to 25 September 2020 with any airline at or below the LTC-80 fare; no conversion where home town and headquarters are the same; air travel allowed against either home-town or any-place-in-India LTC. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2019-01-16-c91166",
+      "title": "Travel entitlements of Government employee for the purpose of LTC post Seventh Central Pay Commission - Clarification",
+      "circular_no": "HO No. HRD/1(34)2014/7th CPC/Vol. II/Pt.I/80",
+      "issued_on": "2019-01-16",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "entitlement"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD_7CPC_LTC_80.pdf",
+      "source_file": "sources/ltc-2019-01-16-c91166.json",
+      "local_pdf": "pdfs/ltc-2019-01-16-c91166.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Travel entitlements of Government employee for the purpose of LTC post Seventh Central Pay Commission - Clarification",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2019-01-16-c91166",
+        "page_number": 1,
+        "quote": "for the purpose of LTC post Seventh Central Pay Commission - clarification"
+      },
+      "notes": "Forwards the DoPT OM of 18 October 2018 allowing, in relaxation, LTC claims of Level 6 to 8 employees who flew between 13 July and 19 September 2017 believing the revised TA rules applied. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2019-01-16-d93c94",
+      "title": "Procedure for booking of air-tickets on LTC - compliance of instructions",
+      "circular_no": "HO No. HRD/1(34)2014/7th CPC/Vol. II/Pt.I/75",
+      "issued_on": "2019-01-16",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "booking"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD_LTC_AirTickets_75.pdf",
+      "source_file": "sources/ltc-2019-01-16-d93c94.json",
+      "local_pdf": "pdfs/ltc-2019-01-16-d93c94.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Procedure for booking of air-tickets on LTC - compliance of instructions",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2019-01-16-d93c94",
+        "page_number": 1,
+        "quote": "Procedure for booking of air-tickets on LTC - compliance of instructions"
+      },
+      "notes": "Forwards the DoPT OM of 10 December 2018 insisting on booking LTC air tickets only through airlines or the three authorised agents; relaxation only for bona fide mistakes with undue hardship, sent in the enclosed proforma. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2019-06-21-b544ab",
+      "title": "Central Civil Services (Leave Travel Concession) Rules, 1988 - Relaxation to travel by air to visit North East Region, Jammu & Kashmir and Andaman & Nicobar - clarification",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./Pt.II/84",
+      "issued_on": "2019-06-21",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2019-2020/HRD_LTC1988_84.pdf",
+      "source_file": "sources/ltc-2019-06-21-b544ab.json",
+      "local_pdf": "pdfs/ltc-2019-06-21-b544ab.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Central Civil Services (Leave Travel Concession) Rules, 1988 - Relaxation to travel by air to visit North East Region, Jammu & Kashmir and Andaman & Nicobar - clarification",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2019-06-21-b544ab",
+        "page_number": 1,
+        "quote": "- Relaxation to travel by air to visit North East Region, Jammu"
+      },
+      "notes": "Forwards the DoPT OM of 20 June 2019: a non-entitled employee flying directly from headquarters to NER/J&K/A&N is reimbursed entitled-class rail fare to the nearest relevant railhead plus the LTC-80 economy fare from that railhead. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "date_note": "The covering letter is typed 'दिनांक : 21.06.2019' (stamp 1 July 2019); the issuer listing shows 1 July 2019."
+    },
+    {
+      "id": "ltc-2020-03-11-dfad21",
+      "title": "Clarification regarding relaxation of purchase of air tickets from authorised Travel Agents for the purpose of LTC",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./Pt.II/396",
+      "issued_on": "2020-03-11",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "booking"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2019-2020/HRD_LTC_396.pdf",
+      "source_file": "sources/ltc-2020-03-11-dfad21.json",
+      "local_pdf": "pdfs/ltc-2020-03-11-dfad21.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Clarification regarding relaxation of purchase of air tickets from authorised Travel Agents for the purpose of LTC",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2020-03-11-dfad21",
+        "page_number": 1,
+        "quote": "Clarification regarding relaxation of purchase of air tickets from authorised Travel Agents"
+      },
+      "notes": "Forwards the DoPT OM of February 2020 granting one-time relaxation for LTC air travel to J&K and NER between January 2010 and June 2014 booked through unauthorised agents; future relaxation only where the department certifies a bona fide mistake. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2020-10-16-e3510e",
+      "title": "Special cash package equivalent in lieu of Leave Travel Concession Fare for Central Government Employees during the Block 2018-21",
+      "circular_no": "HO No. HRD/1(71)2020/Misc./Pt./426",
+      "issued_on": "2020-10-16",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "cash_package"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/HRD_LTC_426.pdf",
+      "source_file": "sources/ltc-2020-10-16-e3510e.json",
+      "local_pdf": "pdfs/ltc-2020-10-16-e3510e.pdf",
+      "verification": "source_checked",
+      "effective_from": "2020-10-12",
+      "effective_date_evidence": {
+        "document_id": "ltc-2020-10-16-e3510e",
+        "page_number": 3,
+        "quote": "These orders will take effect from the date of issuance of this Office Memorandum"
+      },
+      "version_label": "Special cash package equivalent in lieu of Leave Travel Concession Fare for Central Government Employees during the Block 2018-21",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2020-10-16-e3510e",
+        "page_number": 1,
+        "quote": "Special cash package equivalent in lieu of Leave Travel Concession Fare for"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 12 October 2020: the Special Cash Package in lieu of one LTC of the 2018-21 block, with deemed round-trip fares of Rs. 36,000 (business class), Rs. 20,000 (economy) and Rs. 6,000 (rail), spending three times the deemed fare plus the leave encashment on goods and services taxed at 12% GST or more, by digital payment, until 31 March 2021. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2020-10-22-2e71db",
+      "title": "Central Civil Services (Leave Travel Concession) Rules, 1988 - Relaxation to travel by air to visit North East Region, Union Territory of Jammu & Kashmir, Union Territory of Ladakh and Andaman & Nicobar Islands - extension beyond 25.09.2020",
+      "circular_no": "HO No. HRD/1(71)2020/Misc./429",
+      "issued_on": "2020-10-22",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/HRD_CCS_LTC_429.pdf",
+      "source_file": "sources/ltc-2020-10-22-2e71db.json",
+      "local_pdf": "pdfs/ltc-2020-10-22-2e71db.pdf",
+      "verification": "source_checked",
+      "effective_from": "2020-09-26",
+      "effective_date_evidence": {
+        "document_id": "ltc-2020-10-22-2e71db",
+        "page_number": 3,
+        "quote": "w.e.f. 26th September, 2020 till 25th September, 2022"
+      },
+      "version_label": "Central Civil Services (Leave Travel Concession) Rules, 1988 - Relaxation to travel by air to visit North East Region, Union Territory of Jammu & Kashmir, Union Territory of Ladakh and Andaman & Nicobar Islands - extension beyond 25.09.2020",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2020-10-22-2e71db",
+        "page_number": 1,
+        "quote": "Relaxation to travel by air to visit North East Region, Union Territory"
+      },
+      "notes": "Forwards the DoPT OM of 8 October 2020 extending the scheme, now for NER, UT of J&K, UT of Ladakh and A&N, from 26 September 2020 to 25 September 2022; fresh recruits get one extra home-town conversion for J&K/Ladakh. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2020-11-12-e437a0",
+      "title": "Clarification regarding queries being received in respect of special cash package equivalent in lieu of Leave Travel Concession Fare for Central Government Employees during the block 2018-21-regarding",
+      "circular_no": "HO No. HRD/1(71) 2020/Misc./pt./",
+      "issued_on": "2020-11-12",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "cash_package"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/HRD_LTC_Queries_Clarification.pdf",
+      "source_file": "sources/ltc-2020-11-12-e437a0.json",
+      "local_pdf": "pdfs/ltc-2020-11-12-e437a0.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Clarification regarding queries being received in respect of special cash package equivalent in lieu of Leave Travel Concession Fare for Central Government Employees during the block 2018-21-regarding",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2020-11-12-e437a0",
+        "page_number": 1,
+        "quote": "Clarification regarding queries being received in respect of Special Cash package equivalent"
+      },
+      "notes": "Forwards the Department of Expenditure FAQ of 20 October 2020 on the LTC Cash Voucher Scheme (no leave or travel needed; partial family use; multiple bills; invoice in the employee's name; GST of 12% and above). Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2020-11-25-e02020",
+      "title": "Special Cash Package equivalent in lieu of Leave Travel Concession Fare for Central Government Employees during the block 2018-21 - clarification",
+      "circular_no": "HO No. HRD/1(71)2020/Misc./Pt./438",
+      "issued_on": "2020-11-25",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "cash_package"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/HRD_SCP_LTC_438.pdf",
+      "source_file": "sources/ltc-2020-11-25-e02020.json",
+      "local_pdf": "pdfs/ltc-2020-11-25-e02020.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Special Cash Package equivalent in lieu of Leave Travel Concession Fare for Central Government Employees during the block 2018-21 - clarification",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2020-11-25-e02020",
+        "page_number": 1,
+        "quote": "Special Cash Package equivalent in lieu of Leave Travel Concession Fare for"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 4 November 2020: advances under the Special Cash Package are settled by 31 March 2021 (the 30-day LTC advance rule does not apply), and invoices may be in the name of the spouse or an LTC-eligible family member. The FAQ of 20 October 2020 had said the invoice should be in the employee's name. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2020-11-25-ff77a9",
+      "title": "Clarification regarding queries being received in respect of Special Cash Package equivalent in lieu of Leave Travel Concession Fare for Central Government Employees during the block year 2018-21 (FAQ No. 2)",
+      "circular_no": "HO No. HRD/1(71)2020/Misc./Pt./439",
+      "issued_on": "2020-11-25",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "cash_package"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/HRD_SCP_LTC_Clari_439.pdf",
+      "source_file": "sources/ltc-2020-11-25-ff77a9.json",
+      "local_pdf": "pdfs/ltc-2020-11-25-ff77a9.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Clarification regarding queries being received in respect of Special Cash Package equivalent in lieu of Leave Travel Concession Fare for Central Government Employees during the block year 2018-21 (FAQ No. 2)",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2020-11-25-ff77a9",
+        "page_number": 1,
+        "quote": "Clarification regarding queries being received in respect of Special Cash Package equivalent"
+      },
+      "notes": "Forwards the second set of Department of Expenditure FAQs on the Special Cash Package (LTC Cash Voucher Scheme). Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2021-01-20-fe987a",
+      "title": "Reimbursement of cancellation / reschedule charges for air/train tickets booked for the purpose of LTC and relaxation of LTC advance due to COVID-19 pandemic relaxation",
+      "circular_no": "HO No. HRD/1(71)2020/Misc./Pt./448",
+      "issued_on": "2021-01-20",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "booking",
+        "cash_package"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2020-2021/HRD_LTC_Covid19_448.pdf",
+      "source_file": "sources/ltc-2021-01-20-fe987a.json",
+      "local_pdf": "pdfs/ltc-2021-01-20-fe987a.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Reimbursement of cancellation / reschedule charges for air/train tickets booked for the purpose of LTC and relaxation of LTC advance due to COVID-19 pandemic relaxation",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2021-01-20-fe987a",
+        "page_number": 1,
+        "quote": "reschedule charges for air/train tickets booked for the purpose of LTC and"
+      },
+      "notes": "Forwards the DoPT OM of January 2021: one-time reimbursement of cancellation/reschedule charges for LTC tickets for journeys in the 24 March to 31 May 2020 lockdown; where fares are held as credit shell, repayment of LTC advance extended to 28 February 2021 without penal interest; unsettled LTC advances may be adjusted under the Special Cash Package. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2022-10-13-406ba9",
+      "title": "Central Civil Services (Leave Travel Concession)Rules, 1988 – Relaxation to travel by air to visit North East Region, Jammu & Kashmir, Ladakh and Andaman & Nicobar – extension beyond 25-09-2022",
+      "circular_no": "HO.No.HRD/1(71)2020/Misc/688",
+      "issued_on": "2022-10-13",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions",
+        "booking"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2022-2023/LTC_NER_14102022.pdf",
+      "source_file": "sources/ltc-2022-10-13-406ba9.json",
+      "local_pdf": "pdfs/ltc-2022-10-13-406ba9.pdf",
+      "verification": "source_checked",
+      "effective_from": "2022-09-26",
+      "effective_date_evidence": {
+        "document_id": "ltc-2022-10-13-406ba9",
+        "page_number": 3,
+        "quote": "w.e.f. 26h September, 2022 till 25h September, 2024"
+      },
+      "version_label": "Central Civil Services (Leave Travel Concession)Rules, 1988 – Relaxation to travel by air to visit North East Region, Jammu & Kashmir, Ladakh and Andaman & Nicobar – extension beyond 25-09-2022",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2022-10-13-406ba9",
+        "page_number": 3,
+        "quote": "Relaxation to travel by air to visit North East Region, Jammu &"
+      },
+      "notes": "Forwards the DoPT OM of 11 October 2022 extending the scheme for NER, J&K, Ladakh and A&N from 26 September 2022 to 25 September 2024 (home town in one region allows visits to the other three), and the DoPT OM of 29 August 2022 on booking LTC air tickets only through Balmer Lawrie, Ashok Travels or IRCTC at the best available fare in a 3-hour slot, advances, cancellations and reimbursement. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2022-12-30-9fa79b",
+      "title": "Extension of LTC block year 2018-21 (Extended) for a period of Three months",
+      "circular_no": "HO No. HRD/1(71)2020/Misc/725",
+      "issued_on": "2022-12-30",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "block"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2022-2023/HRD1-71-2020Misc-725.pdf",
+      "source_file": "sources/ltc-2022-12-30-9fa79b.json",
+      "local_pdf": "pdfs/ltc-2022-12-30-9fa79b.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Extension of LTC block year 2018-21 (Extended) for a period of Three months",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2022-12-30-9fa79b",
+        "page_number": 2,
+        "quote": "LTC block year 2018-21 (extended) for a period of three months"
+      },
+      "notes": "Forwards the DoPT OM of 27 December 2022: the 2018-21 LTC block, deemed extended to 31 December 2022 under rule 10 of the CCS(LTC) Rules, is extended in relaxation by three months, to 31 March 2023. The end of the extension was transcribed visually. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2025-01-30-2bf0f7",
+      "title": "Admissibility to travel by Tejas Express, Bande Bharat Express & Humsafar Express trains under Leave Travel Concession (LTC)-regarding",
+      "circular_no": "No. (E-984501)HRD-I/16/2025/Circulars/1224",
+      "issued_on": "2025-01-30",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "entitlement"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/HRD_CircularNo_1224.pdf",
+      "source_file": "sources/ltc-2025-01-30-2bf0f7.json",
+      "local_pdf": "pdfs/ltc-2025-01-30-2bf0f7.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Admissibility to travel by Tejas Express, Bande Bharat Express & Humsafar Express trains under Leave Travel Concession (LTC)-regarding",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2025-01-30-2bf0f7",
+        "page_number": 1,
+        "quote": "Admissibility to travel by Tejas Express, Bande Bharat Express & Humsafar Express"
+      },
+      "notes": "Forwards the DoPT OM of 14 January 2025 allowing Tejas, Vande Bharat and Humsafar Express on LTC: Level 12 and above Executive Class / AC 1st, Levels 6 to 11 Chair Car / AC 2nd, Level 5 and below Chair Car / AC 3rd. Table transcribed visually. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "ltc-2025-10-30-df74f7",
+      "title": "Central Civil Services (Leave Travel Concession) rules, 1988- Relaxation to travel by air to visit North East Region, Union Territory of Jammu & Kashmir and Ladakh and Andaman &Nicobar – extension beyond 25.09.2024- Regarding",
+      "circular_no": "Ne. HRD/I(71)2020/Misc./1453",
+      "issued_on": "2025-10-30",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "special_regions"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2025-2026/Circular_dated30102025_ForLTCExtension.pdf",
+      "source_file": "sources/ltc-2025-10-30-df74f7.json",
+      "local_pdf": "pdfs/ltc-2025-10-30-df74f7.pdf",
+      "verification": "source_checked",
+      "effective_from": "2024-09-26",
+      "effective_date_evidence": {
+        "document_id": "ltc-2025-10-30-df74f7",
+        "page_number": 3,
+        "quote": "w.e.f. 26th September, 2024 till 25th September, 2026"
+      },
+      "version_label": "Central Civil Services (Leave Travel Concession) rules, 1988- Relaxation to travel by air to visit North East Region, Union Territory of Jammu & Kashmir and Ladakh and Andaman &Nicobar – extension beyond 25.09.2024- Regarding",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "ltc-2025-10-30-df74f7",
+        "page_number": 1,
+        "quote": "Relaxation to travel by air to visit North East Region, Union Territory"
+      },
+      "notes": "Forwards the DoPT OM of 17 September 2024 extending the scheme for NER, J&K, Ladakh and A&N from 26 September 2024 to 25 September 2026, on the booking terms of the DoPT OMs of 29 August 2022 and 20 October 2023 (the enclosures are not in this copy). Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "ltc-2012-05-18-2b4100-partially_modifies-ltc-2008-06-04-1ab4de",
+      "source": "ltc-2012-05-18-2b4100",
+      "target": "ltc-2008-06-04-1ab4de",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2012-05-18-2b4100",
+        "page_number": 2,
+        "quote": "the relaxation for LTe travel to visit North Eastern Region under CCS (LTC) Rules, 1988 contained in the O.M. dated 02.5.2008 is extended further for two more years beyond 1st May, 2012"
+      },
+      "scope": "Extends the 2008 NER air-travel relaxation for two more years beyond 1 May 2012; the terms are unchanged."
+    },
+    {
+      "id": "ltc-2015-07-30-dedb52-partially_modifies-ltc-2015-06-26-115194",
+      "source": "ltc-2015-07-30-dedb52",
+      "target": "ltc-2015-06-26-115194",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2015-07-30-dedb52",
+        "page_number": 2,
+        "quote": "It has been decided that the Government servants while availing Leave Travel Concession (LTC) to Jammu and Kashmir (J&K) under the special dispensation scheme allowed by the aforesaid O.M. may also travel by private airlines"
+      },
+      "scope": "Adds travel by private airlines for J&K under the 26 September 2014 scheme, for one year; NER and A&N stay on Air India."
+    },
+    {
+      "id": "ltc-2016-06-14-221ed4-partially_modifies-ltc-2015-07-30-dedb52",
+      "source": "ltc-2016-06-14-221ed4",
+      "target": "ltc-2015-07-30-dedb52",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2016-06-14-221ed4",
+        "page_number": 2,
+        "quote": "Later vide DoPT’s O.M. of even no. dated 28.11.2014, the Government decided to allow travel by private airlines to visit Jammu & Kashmir under this special dispensation scheme subject to certain conditions. The scheme was valid for a period of one year from the date of issue of the O.M. and expired on 27.11.2015"
+      },
+      "scope": "Revives the private-airline facility for J&K, which had lapsed on 27 November 2015, until the scheme expired on 25 September 2016."
+    },
+    {
+      "id": "ltc-2016-09-14-15b13e-partially_modifies-ltc-2015-06-26-115194",
+      "source": "ltc-2016-09-14-15b13e",
+      "target": "ltc-2015-06-26-115194",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2016-09-14-15b13e",
+        "page_number": 2,
+        "quote": "refer to this Department's O.M. of even No. dated 26.09.2014 on the subject noted above and to say that relaxation of CCS (LTC) Rules, 1988, to allow Government servants to travel by air to North East Region (NER), Jammu and Kashmir (J&K) and Andaman & Nicobar Islands (A&N) is extended for a further period of two years"
+      },
+      "scope": "Extends the NER, J&K and A&N scheme for two years from 26 September 2016 and allows any airline for J&K at or below the Air India LTC-80 fare."
+    },
+    {
+      "id": "ltc-2017-01-19-55d51a-partially_modifies-ltc-2015-07-30-dedb52",
+      "source": "ltc-2017-01-19-55d51a",
+      "target": "ltc-2015-07-30-dedb52",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2017-01-19-55d51a",
+        "page_number": 2,
+        "quote": "In relaxation to this Department's O.M. of even no. dated 28.11.2014, it has been decided to allow the claims of those Government employees who had travelled by private airlines to Jammu & Kashmir on LTC during the gap period of 28.11.2015"
+      },
+      "scope": "Allows, in relaxation, claims for private-airline travel to J&K in the gap period 28 November 2015 to 31 May 2016."
+    },
+    {
+      "id": "ltc-2018-09-25-feb62f-partially_modifies-ltc-2016-09-14-15b13e",
+      "source": "ltc-2018-09-25-feb62f",
+      "target": "ltc-2016-09-14-15b13e",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2018-09-25-feb62f",
+        "page_number": 2,
+        "quote": "refer to this Department's O.M. No. 31011/3/2014- Estt.A-IV dated 19.09.2016"
+      },
+      "scope": "Extends the scheme from 26 September 2018 to 25 September 2020 and allows any airline for all three regions at or below the LTC-80 fare."
+    },
+    {
+      "id": "ltc-2019-06-21-b544ab-clarifies-ltc-2018-09-25-feb62f",
+      "source": "ltc-2019-06-21-b544ab",
+      "target": "ltc-2018-09-25-feb62f",
+      "type": "clarifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2019-06-21-b544ab",
+        "page_number": 2,
+        "quote": "refer to this Department's O.M. of even no. dated 20.09.2018"
+      },
+      "scope": "Explains how a direct flight from headquarters by a non-entitled employee is reimbursed; the scheme is unchanged."
+    },
+    {
+      "id": "ltc-2020-10-22-2e71db-partially_modifies-ltc-2018-09-25-feb62f",
+      "source": "ltc-2020-10-22-2e71db",
+      "target": "ltc-2018-09-25-feb62f",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2020-10-22-2e71db",
+        "page_number": 3,
+        "quote": "refer to this Department's O.M. No. 31011/3/2018- Estt.A-IV dated 20.09.2018"
+      },
+      "scope": "Extends the scheme from 26 September 2020 to 25 September 2022 and adds the UT of Ladakh."
+    },
+    {
+      "id": "ltc-2020-10-22-2e71db-references-ltc-2019-06-21-b544ab",
+      "source": "ltc-2020-10-22-2e71db",
+      "target": "ltc-2019-06-21-b544ab",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2020-10-22-2e71db",
+        "page_number": 4,
+        "quote": "the clarification issued vide DoPT's O.M. No. 31011!3!2018- Estt.A-IV dated 20.06.2019"
+      },
+      "scope": "Refers settlement of direct flights by non-entitled employees to the June 2019 clarification."
+    },
+    {
+      "id": "ltc-2022-10-13-406ba9-partially_modifies-ltc-2020-10-22-2e71db",
+      "source": "ltc-2022-10-13-406ba9",
+      "target": "ltc-2020-10-22-2e71db",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2022-10-13-406ba9",
+        "page_number": 3,
+        "quote": "refer to this Department's OM No.31011/3/2018-Estt.A-IV dated 08.10.2020"
+      },
+      "scope": "Extends the scheme from 26 September 2022 to 25 September 2024, lets employees whose home town is in one region visit the others, and applies the 29 August 2022 booking rules."
+    },
+    {
+      "id": "ltc-2025-10-30-df74f7-partially_modifies-ltc-2022-10-13-406ba9",
+      "source": "ltc-2025-10-30-df74f7",
+      "target": "ltc-2022-10-13-406ba9",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2025-10-30-df74f7",
+        "page_number": 3,
+        "quote": "refer to this Department's OM No. 31011/15/2022-Estt.A-IV dated 11.10.2022"
+      },
+      "scope": "Extends the scheme from 26 September 2024 to 25 September 2026 on the same terms, adding the DoPT OM of 20 October 2023 (not in the collection) to the booking conditions."
+    },
+    {
+      "id": "ltc-2019-01-16-d93c94-references-ltc-2017-08-25-5893d8",
+      "source": "ltc-2019-01-16-d93c94",
+      "target": "ltc-2017-08-25-5893d8",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2019-01-16-d93c94",
+        "page_number": 2,
+        "quote": "refer to this Department's O.M. No. 31011/5/2014- Estt.A-IV dated 24.09.2014, 23.09.2015 and 21.08.2017"
+      },
+      "scope": "Restates the booking rules, including the August 2017 clarification, and limits relaxation to bona fide mistakes."
+    },
+    {
+      "id": "ltc-2020-03-11-dfad21-references-ltc-2019-01-16-d93c94",
+      "source": "ltc-2020-03-11-dfad21",
+      "target": "ltc-2019-01-16-d93c94",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2020-03-11-dfad21",
+        "page_number": 3,
+        "quote": "O.M. No. 31011/2/2018-Estt.A-IV dated 10.12.2018"
+      },
+      "scope": "Asks departments to circulate the December 2018 instructions again; future relaxations only on certified bona fide mistakes."
+    },
+    {
+      "id": "ltc-2018-01-24-c7dc23-clarifies-ltc-2017-09-27-83a939",
+      "source": "ltc-2018-01-24-c7dc23",
+      "target": "ltc-2017-09-27-83a939",
+      "type": "clarifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2018-01-24-c7dc23",
+        "page_number": 2,
+        "quote": "refer to this Department's O.M.of even no. dated 19.09.2017"
+      },
+      "scope": "Clarifies that Level 14 and above may fly Business/Club class on LTC; the LTC-80 ceiling and booking rules remain."
+    },
+    {
+      "id": "ltc-2019-01-16-c91166-partially_modifies-ltc-2017-09-27-83a939",
+      "source": "ltc-2019-01-16-c91166",
+      "target": "ltc-2017-09-27-83a939",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2019-01-16-c91166",
+        "page_number": 2,
+        "quote": "In relaxation to this Department's O.M. of even no. dated 19.09.2017"
+      },
+      "scope": "Allows, in relaxation, air travel claims of Levels 6 to 8 for LTC journeys between 13 July and 19 September 2017."
+    },
+    {
+      "id": "ltc-2025-01-30-2bf0f7-partially_modifies-ltc-2017-09-27-83a939",
+      "source": "ltc-2025-01-30-2bf0f7",
+      "target": "ltc-2017-09-27-83a939",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2025-01-30-2bf0f7",
+        "page_number": 2,
+        "quote": "The other terms and conditions of O.M. No. 31011/8/2017-Estt.A-IV"
+      },
+      "scope": "Adds Tejas, Vande Bharat and Humsafar Express trains to the LTC entitlements; other terms of the 2017 OM are unchanged."
+    },
+    {
+      "id": "ltc-2020-11-12-e437a0-clarifies-ltc-2020-10-16-e3510e",
+      "source": "ltc-2020-11-12-e437a0",
+      "target": "ltc-2020-10-16-e3510e",
+      "type": "clarifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2020-11-12-e437a0",
+        "page_number": 2,
+        "quote": "refer to this Department’s O.M of even no. dated 12\" October, 2020 and to say that this Department has been receiving queries"
+      },
+      "scope": "Answers questions on the Special Cash Package of 12 October 2020."
+    },
+    {
+      "id": "ltc-2020-11-25-e02020-clarifies-ltc-2020-10-16-e3510e",
+      "source": "ltc-2020-11-25-e02020",
+      "target": "ltc-2020-10-16-e3510e",
+      "type": "clarifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2020-11-25-e02020",
+        "page_number": 2,
+        "quote": "Para 4 of O.M dated 12.10.2020 provides for advance to Government employees in lieu of LTC fare and Leave encashment. As this is a Special Cash Package, the rules relating to advance taken under LTC are not applicable in the present Scheme. Accordingly it is clarified that; (i) the advance taken under the scheme shall be settled on or before 31st March, 2021"
+      },
+      "scope": "Advances under the package are settled by 31 March 2021, and invoices may be in the name of the spouse or an eligible family member."
+    },
+    {
+      "id": "ltc-2020-11-25-ff77a9-references-ltc-2020-11-12-e437a0",
+      "source": "ltc-2020-11-25-ff77a9",
+      "target": "ltc-2020-11-12-e437a0",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2020-11-25-ff77a9",
+        "page_number": 2,
+        "quote": "A set of frequently asked questions have already been clarified vide this Department"
+      },
+      "scope": "A second set of FAQs, following those of 20 October 2020."
+    },
+    {
+      "id": "ltc-2021-01-20-fe987a-references-ltc-2020-10-16-e3510e",
+      "source": "ltc-2021-01-20-fe987a",
+      "target": "ltc-2020-10-16-e3510e",
+      "type": "references",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "ltc-2021-01-20-fe987a",
+        "page_number": 3,
+        "quote": "OM No. 12(2)/2020-E.II(A) dated 12.10.2020"
+      },
+      "scope": "Lets employees with unsettled LTC advances from the lockdown period adjust them under the Special Cash Package."
+    }
+  ],
+  "limitations": [
+    "These are EPFO circulars forwarding Government of India orders on the CCS(LTC) Rules, 1988. The collection does not hold the Rules themselves or the EPFO staff regulation that applies them, and it does not certify which order is in force today.",
+    "The special dispensation scheme for NER, J&K, Ladakh and A&N runs in two-year terms; the latest order here extends it to 25 September 2026. Nothing in the collection says what applies after that date, and the 2014 scheme is not recorded as replacing the 2008 NER relaxation because no order says so.",
+    "Known gaps: the DoPT OMs of 20 April 2010 (NER extension), 23 September 2015 (booking procedure) and 20 October 2023 (booking conditions, cited in 2024); the 8 July 2014 clarification on buying air tickets from authorised agents and the 14 September 2022 circular have no original in the mirror (the 29 August 2022 OM it carried is inside the 13 October 2022 circular).",
+    "The Special Cash Package (LTC Cash Voucher Scheme) applied only to the 2018-21 block and ended on 31 March 2021. The 7 June 2016 compilations are extracted only for their LTC pages."
+  ]
+}

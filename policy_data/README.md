@@ -248,3 +248,25 @@ extension, medical insurance) are labelled as establishing no entitlement. See
 [employee benefits](employee_benefits/README.md) for dates, relationships and gaps.
 These pages are not yet in the search index; `scripts/index_policy_evidence.py`
 adds them.
+
+## LTC and official tour TA/DA (21 December 2026)
+
+Two new staff collections, both from checked originals in the issuer table and mirror:
+[LTC](ltc/README.md), 30 circulars from 2008 to 2025, and
+[official tour TA/DA and air travel](tour_travel/README.md), 19 circulars from 2010 to 2024.
+
+- **LTC** covers:
+  - the NER, J&K, Ladakh and A&N air-travel scheme and its two-year extensions, to 25 September 2026
+  - the 7th CPC travel entitlement and train clarifications
+  - booking through authorised agents and advances
+  - the 2020-21 Special Cash Package
+  - the extension of the 2018-21 block
+- **Tour** covers:
+  - the 6th and 7th CPC TA rules, the 2017 rules superseding the 2008 ones
+  - daily allowance and hotel ceilings
+  - Air India and authorised-agent booking rules up to the June 2022 OM
+  - the sixty-day TA claim deadline and DA abroad
+
+Both collections come before `claim_authority` in the registry. Questions about delegation of
+powers still go to `delegation`, and transfer TA, internal-audit tour programmes and long-term
+care ("LTC" in ISSA webinars) stay out. The pages are not yet in the search index.

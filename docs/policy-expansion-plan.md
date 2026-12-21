@@ -8,10 +8,11 @@ The repository has 31 registered collections. Employee benefits already provides
 
 Done (initial histories, gaps listed in each README): EDLI benefits, EPS withdrawal / Form 10C,
 nomination and death claims, inoperative accounts, the SOP collections, and staff medical
-benefits (Medical, FMA and Health check-up matters in employee benefits).
+benefits (Medical, FMA and Health check-up matters in employee benefits), LTC (`ltc`, 30 circulars)
+and official tour TA/DA and air travel (`tour_travel`, 19 circulars).
 
 Not started: the other employee-benefit matters (newspaper, telephone, laptop, briefcase older
-originals), LTC, tour TA/DA, transfer and retirement travel, leased accommodation, children
+originals), transfer and retirement travel, leased accommodation, children
 education, further staff allowances, and the second list below.
 
 ## Proposed scopes
@@ -20,8 +21,8 @@ education, further staff allowances, and the second list below.
 | --- | --- | --- |
 | EDLI death and assurance benefits | Claim eligibility, nomination, eligible recipients, calculation, service continuity, claim documents and processing | New collection. Exclude EDLI exemption, budgets and investment |
 | EPS withdrawal benefit and scheme certificate | Form 10C, contributory service, Table D, withdrawal versus scheme certificate, service history, EPS 1971 transition where relevant | New collection. Keep monthly pension, CPPS and contribution correction histories separate |
-| LTC | Home town and all-India blocks, carry forward, eligible family, booking, special travel relaxations, advances, settlement and associated leave encashment | New collection |
-| Official tour and training expenses | Travel entitlement, daily allowance, hotel, food, local travel, evidence and submission deadlines | New collection. Exclude recurring transport allowance and non-official trustee travel |
+| LTC | Home town and all-India blocks, carry forward, eligible family, booking, special travel relaxations, advances, settlement and associated leave encashment | Done: `ltc` (30 circulars) |
+| Official tour and training expenses | Travel entitlement, daily allowance, hotel, food, local travel, evidence and submission deadlines | Done: `tour_travel` (19 circulars). Excludes transport allowance, transfer TA and trustee travel |
 | Transfer and retirement journey expenses | Transfer TA, composite transfer grant, family travel, baggage, joining time and retirement relocation | New collection or distinct matter within travel. Staff posting orders alone do not establish entitlement |
 | Leased residential accommodation | Eligibility, city and cadre ceilings, hiring, rent revisions, deposits and relevant HRA interaction | New collection. Exclude office building leases and procurement |
 | Newspaper | Residence newspaper reimbursement, eligibility, certification and claim period | Existing employee-benefits matter. Strengthen source history |

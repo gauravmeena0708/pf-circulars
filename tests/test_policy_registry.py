@@ -80,6 +80,8 @@ def test_registered_paths_and_explicit_followups():
         "international_workers",
         "legal_case_handling",
         "quality_complaints",
+        "ltc",
+        "tour_travel",
     }
     for policy in policies:
         assert policy.path.is_file()

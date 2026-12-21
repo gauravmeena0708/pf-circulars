@@ -233,6 +233,53 @@ COLLECTIONS = [
         not_route=['EPF claim settlement'],
         effective={'2014-12-24': '2014-12-24'},
     ),
+    dict(
+        id='ltc',
+        docs=30,
+        rels=20,
+        route=[
+            'LTC to North East by air',
+            'special cash package in lieu of LTC',
+            'Is Vande Bharat allowed under LTC?',
+            'एलटीसी पर हवाई यात्रा',
+        ],
+        not_route=['long-term care LTC ISSA webinar', 'LTC for EPF members', 'delegation of powers for LTC advance'],
+        effective={
+            '2012-05-18': '2012-05-02',
+            '2016-09-14': '2016-09-26',
+            '2017-09-27': '2017-07-01',
+            '2018-09-25': '2018-09-26',
+            '2020-10-16': '2020-10-12',
+            '2020-10-22': '2020-09-26',
+            '2022-10-13': '2022-09-26',
+            '2025-10-30': '2024-09-26',
+        },
+    ),
+    dict(
+        id='tour_travel',
+        docs=19,
+        rels=8,
+        route=[
+            'daily allowance on official tour',
+            'time limit for TA claim',
+            'hotel accommodation entitlement on tour for level 10',
+            'air ticket booking on official tour from authorised agents',
+            'TA to witness in disciplinary inquiry',
+        ],
+        not_route=[
+            'TA on transfer',
+            'Tejas express on LTC',
+            'internal audit tour programme 2019',
+            'dearness allowance from January 2026',
+            'delegation of powers to sanction TA advance',
+        ],
+        effective={
+            '2012-10-26': '2008-09-01',
+            '2017-07-18': '2017-07-01',
+            '2018-03-28': '2018-03-13',
+            '2022-01-21': '2022-01-01',
+        },
+    ),
 ]
 
 

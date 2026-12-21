@@ -1,0 +1,636 @@
+{
+  "schema_version": 1,
+  "id": "tour_travel",
+  "reviewed_on": "2026-12-21",
+  "topics": [
+    {
+      "id": "ta_rules",
+      "label": "TA rules, travel classes and daily allowance on tour",
+      "include": "TA\\s*rules|travell?ing\\s+allowance\\s+rules|entitle|daily\\s+allowance|\\bDA\\b|hotel|taxi|food|mileage|CPC|pay\\s+level|grade\\s+pay|GST|boarding"
+    },
+    {
+      "id": "air_travel",
+      "label": "Air travel and booking of air tickets on official account",
+      "include": "\\bair\\b|flight|ticket|air\\s*india|agent|balmer|ashok|IRCTC|airline"
+    },
+    {
+      "id": "claims",
+      "label": "Submission of TA claims",
+      "include": "time[\\s-]*limit|sixty\\s+days|60\\s+days|forfeit|submi\\w+\\s+(?:of\\s+)?(?:TA\\s+)?claim"
+    },
+    {
+      "id": "foreign_da",
+      "label": "Daily allowance on official tours abroad",
+      "include": "abroad|foreign\\s+tour|overseas|international\\s+tour"
+    },
+    {
+      "id": "other",
+      "label": "Disciplinary proceedings and autonomous-body entitlements",
+      "include": "disciplinary|inquiry|enquiry|witness|suspension|autonomous"
+    }
+  ],
+  "documents": [
+    {
+      "id": "tour_travel-2010-05-14-a7c882",
+      "title": "Instructions for following the Government directives on air travel on offcial account for both domestic and international -",
+      "circular_no": "Ho No. Fin./1(1)Misc./09/AirT/8088/287",
+      "issued_on": "2010-05-14",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "air_travel"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2010-2011/InstAirTravel.PDF",
+      "source_file": "sources/tour_travel-2010-05-14-a7c882.json",
+      "local_pdf": "pdfs/tour_travel-2010-05-14-a7c882.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Instructions for following the Government directives on air travel on offcial account for both domestic and international -",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2010-05-14-a7c882",
+        "page_number": 1,
+        "quote": "Instructions for following the Government directives on Air Travel on"
+      },
+      "notes": "EPFO letter restating the Department of Expenditure OM of 13 July 2009: where Government bears the air fare, travel by Air India only (other airlines only beyond the Air India hub for unconnected stations); private-airline payments after 13 July 2009 to be recovered. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2011-01-03-b175a5",
+      "title": "Instruction on Air Travel on official account - both domestic and international - exemption to EPFO -",
+      "circular_no": "HO No. Fin/1(1)/ Misc./09/Air Travel/59797",
+      "issued_on": "2011-01-03",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "air_travel"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2010-2011/Fin_AirTravel_59797.pdf",
+      "source_file": "sources/tour_travel-2011-01-03-b175a5.json",
+      "local_pdf": "pdfs/tour_travel-2011-01-03-b175a5.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Instruction on Air Travel on official account - both domestic and international - exemption to EPFO -",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2011-01-03-b175a5",
+        "page_number": 1,
+        "quote": "Instruction on Air Travel on official account"
+      },
+      "notes": "After EPFO's request (CPFC letter of 16 November 2010, enclosed), the Department of Expenditure exempted EPFO from the 13 July 2009 Air India-only rule: other airlines for stations not connected by Air India/Indian Airlines; Air India where a flight exists without long detours or overnight halts. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2012-10-12-b2596e",
+      "title": "Categorization of government officers for entitlement of daily Allowance on official tours abroad",
+      "circular_no": "HRD/4(3)2012/Misc.Circular/1337",
+      "issued_on": "2012-10-12",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "foreign_da"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HRD_Cir_1337.pdf",
+      "source_file": "sources/tour_travel-2012-10-12-b2596e.json",
+      "local_pdf": "pdfs/tour_travel-2012-10-12-b2596e.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Categorization of government officers for entitlement of daily Allowance on official tours abroad",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2012-10-12-b2596e",
+        "page_number": 1,
+        "quote": "Categorization of government officers for entitlement of daily Allowance on official tours"
+      },
+      "notes": "Forwards the Ministry of External Affairs addendum of 28 August 2012: DA on official tours abroad is 100% for grade pay Rs. 5,400 and above (including fixed-pay senior officers), 75% below Rs. 5,400 and above Rs. 1,800, and 33% at Rs. 1,800 and below. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "date_note": "The covering letter is typed 'दिनांक: 12.10.2012' (stamp 12 December 2012); the issuer listing shows 12 December 2012."
+    },
+    {
+      "id": "tour_travel-2012-10-26-65ee25",
+      "title": "Travelling Allowance Rules - Implementation of the Sixth Central Pay Commission - dated 26/10/2012",
+      "circular_no": "HO No. HRD/12(7)2011/Allowances/8128",
+      "issued_on": "2012-10-26",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "ta_rules"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/HRD_TARules_8128.pdf",
+      "source_file": "sources/tour_travel-2012-10-26-65ee25.json",
+      "local_pdf": "pdfs/tour_travel-2012-10-26-65ee25.pdf",
+      "verification": "source_checked",
+      "effective_from": "2008-09-01",
+      "effective_date_evidence": {
+        "document_id": "tour_travel-2012-10-26-65ee25",
+        "page_number": 7,
+        "quote": "the following provisions will be applicable with effect from 1.9.2008"
+      },
+      "version_label": "Travelling Allowance Rules - Implementation of the Sixth Central Pay Commission - dated 26/10/2012",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2012-10-26-65ee25",
+        "page_number": 1,
+        "quote": "Implementation of the Sixth Central Pay Commission"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 23 September 2008 on TA Rules after the 6th CPC (effective 1 September 2008): travel classes by grade pay, road mileage, daily allowance as reimbursement of hotel, taxi and food bills, and transfer/retirement components. The conveyance-allowance OM forwarded with it (page 4) is not extracted. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2016-06-07-ff23bf",
+      "title": "Circulation of OMs (7 June 2016): proforma for relaxation to travel by airlines other than Air India",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./942",
+      "issued_on": "2016-06-07",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "air_travel"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/HRD_CirculationOM_942.pdf",
+      "source_file": "sources/tour_travel-2016-06-07-ff23bf.json",
+      "local_pdf": "pdfs/tour_travel-2016-06-07-ff23bf.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Circulation of OMs (7 June 2016): proforma for relaxation to travel by airlines other than Air India",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2016-06-07-ff23bf",
+        "page_number": 17,
+        "quote": "Delegation of Powers to Financial Advisors (FAs) of the Ministries to grant permission to travel by airlines other than Air India"
+      },
+      "notes": "Ministry of Labour and Employment OM of 19 May 2016 (forwarded in the 7 June 2016 compilation) with the revised proforma for seeking relaxation to travel by airlines other than Air India. Only these pages of the compilation are extracted. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2017-07-18-760372",
+      "title": "Travelling Allowance Rules - implementation of the Seventh Central Pay Commission",
+      "circular_no": "HO No. HRD/1(34)2014/7th CPC/Vol.II/2316",
+      "issued_on": "2017-07-18",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "ta_rules"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRD_7CPC_RulesTA_2316.pdf",
+      "source_file": "sources/tour_travel-2017-07-18-760372.json",
+      "local_pdf": "pdfs/tour_travel-2017-07-18-760372.pdf",
+      "verification": "source_checked",
+      "effective_from": "2017-07-01",
+      "effective_date_evidence": {
+        "document_id": "tour_travel-2017-07-18-760372",
+        "page_number": 2,
+        "quote": "These orders shall take effect from 01st July, 2017"
+      },
+      "version_label": "Travelling Allowance Rules - implementation of the Seventh Central Pay Commission",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2017-07-18-760372",
+        "page_number": 1,
+        "quote": "implementation of the Seventh Central Pay Commission"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 13 July 2017 on TA Rules after the 7th CPC, effective 1 July 2017, in supersession of the 23 September 2008 OM: travel classes by pay level, premium trains, daily allowance as hotel, taxi and food reimbursement by level, self-certified claims up to Level 8, and transfer/retirement components. Tables on pages 3 and 5 transcribed visually. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2017-07-24-525e5c",
+      "title": "Guidelines on Air Travel on Official Tours - Purchase of air ticket from authorized agent",
+      "circular_no": "HO No. HRD/1(8)2014/Misc./2358",
+      "issued_on": "2017-07-24",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "air_travel"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRD_AirTravel_2358.pdf",
+      "source_file": "sources/tour_travel-2017-07-24-525e5c.json",
+      "local_pdf": "pdfs/tour_travel-2017-07-24-525e5c.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Guidelines on Air Travel on Official Tours - Purchase of air ticket from authorized agent",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2017-07-24-525e5c",
+        "page_number": 1,
+        "quote": "Guidelines on Air Travel on Official Tours"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 19 July 2017: air tickets on Government account only from airlines or Balmer Lawrie, Ashok Travels or IRCTC; ignorance of the guidelines is no ground for relaxation. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified.",
+      "date_note": "The covering letter is typed 'दिनांक : 24.07.2017' (stamp 27 July 2017); the issuer listing shows 27 July 2017."
+    },
+    {
+      "id": "tour_travel-2018-02-26-676b95",
+      "title": "Travelling Allowance Rule - Implementation of the Recommendations of the Seventh Pay Commission",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./28",
+      "issued_on": "2018-02-26",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "ta_rules"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRD_RulesTA_7CPC_28.pdf",
+      "source_file": "sources/tour_travel-2018-02-26-676b95.json",
+      "local_pdf": "pdfs/tour_travel-2018-02-26-676b95.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Travelling Allowance Rule - Implementation of the Recommendations of the Seventh Pay Commission",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2018-02-26-676b95",
+        "page_number": 1,
+        "quote": "- Implementation of the Recommendations of the Seventh Pay Commission"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 1 February 2018: with free boarding and lodging no DA is paid beyond local travel actually incurred; the earlier 25% DA and the option of 5th CPC DA rates are discontinued. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2018-03-06-f0af9e",
+      "title": "Guidelines on Air Travel on Official Tours - Purchase of air ticket from authorized agent",
+      "circular_no": "HO No. HRD/1/71(2014/Misc./29",
+      "issued_on": "2018-03-06",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "air_travel"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRD_Guidelines_AirTravel_29.pdf",
+      "source_file": "sources/tour_travel-2018-03-06-f0af9e.json",
+      "local_pdf": "pdfs/tour_travel-2018-03-06-f0af9e.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Guidelines on Air Travel on Official Tours - Purchase of air ticket from authorized agent",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2018-03-06-f0af9e",
+        "page_number": 2,
+        "quote": "Guidelines on Air Travel on Official Tours - Purchase of air ticket"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 27 February 2018: requests to relax the authorised-agent rule for tickets bought after 19 July 2017 need the approval of the Secretary of the administrative Ministry before reaching the Department. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2018-03-28-7f5d21",
+      "title": "Time-limit for submission of claims for Travelling Allowances-regarding",
+      "circular_no": "HO No. HRD/1/71/2014/Misc/32",
+      "issued_on": "2018-03-28",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "claims"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2017-2018/HRD_TAclaims_Timelimit_32.pdf",
+      "source_file": "sources/tour_travel-2018-03-28-7f5d21.json",
+      "local_pdf": "pdfs/tour_travel-2018-03-28-7f5d21.pdf",
+      "verification": "source_checked",
+      "effective_from": "2018-03-13",
+      "effective_date_evidence": {
+        "document_id": "tour_travel-2018-03-28-7f5d21",
+        "page_number": 3,
+        "quote": "These orders shall be effective from the date of issue of this O.M."
+      },
+      "version_label": "Time-limit for submission of claims for Travelling Allowances-regarding",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2018-03-28-7f5d21",
+        "page_number": 1,
+        "quote": "Time-limit for submission of claims for Travelling"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 13 March 2018: TA/DA claims for tour, transfer, training and retirement journeys are forfeited unless submitted within sixty days of completing the journey (previously one year), following GFR 2017 rule 290; not applicable to LTC. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2018-08-20-dc0f23",
+      "title": "Travelling Allowance Rules - Implementation of the Recommendations of the Seventh Pay Commission",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./Pt.II/48",
+      "issued_on": "2018-08-20",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "ta_rules"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD_TARules_7CPC_48.pdf",
+      "source_file": "sources/tour_travel-2018-08-20-dc0f23.json",
+      "local_pdf": "pdfs/tour_travel-2018-08-20-dc0f23.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Travelling Allowance Rules - Implementation of the Recommendations of the Seventh Pay Commission",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2018-08-20-dc0f23",
+        "page_number": 2,
+        "quote": "Travelling Allowance Rules - Implementation of the Recommendations of the Seventh Pay"
+      },
+      "notes": "Forwards again the Department of Expenditure OM of 1 February 2018 on DA with free boarding and lodging (the same OM as the 26 February 2018 circular). Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2018-10-05-93b71d",
+      "title": "Reimbursement of Taxes / GST on the prescribed entitlement of Hotel accommodation / Guest House to Central Govt. Employees",
+      "circular_no": "HO No. HRD/1(34)2014/7th CPC/VOL.II/Pt.I/62",
+      "issued_on": "2018-10-05",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "ta_rules"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD_Tax_GH_62.pdf",
+      "source_file": "sources/tour_travel-2018-10-05-93b71d.json",
+      "local_pdf": "pdfs/tour_travel-2018-10-05-93b71d.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Reimbursement of Taxes / GST on the prescribed entitlement of Hotel accommodation / Guest House to Central Govt. Employees",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2018-10-05-93b71d",
+        "page_number": 1,
+        "quote": "GST on the prescribed entitlement of Hotel accommodation / Guest House to"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 29 June 2018: hotel/guest house ceilings in para 2E(i) of the 13 July 2017 TA rules exclude taxes; GST is reimbursed over and above the ceiling, calculated on the actual charges within the entitlement. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2019-02-20-cdd477",
+      "title": "Air travel on official tour where the cost of air passage is not borne by the Government of India – clarification reg.",
+      "circular_no": "HO No. HRD/1(71)2014/Misc./Pt.II/333",
+      "issued_on": "2019-02-20",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "air_travel"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2018-2019/HRD1(71)2014Misc._Pt.II_333.pdf",
+      "source_file": "sources/tour_travel-2019-02-20-cdd477.json",
+      "local_pdf": "pdfs/tour_travel-2019-02-20-cdd477.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Air travel on official tour where the cost of air passage is not borne by the Government of India – clarification reg.",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2019-02-20-cdd477",
+        "page_number": 1,
+        "quote": "Air travel on official tour where the cost of air passage is"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 31 December 2018: where Government of India does not bear the air fare, no relaxation from the Financial Adviser is needed for travel by airlines other than Air India. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2021-06-23-46bb32",
+      "title": "Corrupt practices adopted by private travel agencies by claiming inflated amount from the government organisations",
+      "circular_no": "HO NO. Vig/Coord/CVC-Correspondence/Part-File/2020",
+      "issued_on": "2021-06-23",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "air_travel"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/Vig_PvtTrvAgencies_23062021.pdf",
+      "source_file": "sources/tour_travel-2021-06-23-46bb32.json",
+      "local_pdf": "pdfs/tour_travel-2021-06-23-46bb32.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Corrupt practices adopted by private travel agencies by claiming inflated amount from the government organisations",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2021-06-23-46bb32",
+        "page_number": 1,
+        "quote": "Corrupt practices adopted by private travel agencies by claiming inflated amount from"
+      },
+      "notes": "Forwards the CVC circular of 3 March 2021 on inflated bills by private travel agencies and asks offices to apply its checks when scrutinising travel agents' bills. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2022-01-21-73401a",
+      "title": "Modifications of instructions regarding Booking of Air Tickets on Government Account",
+      "circular_no": "HO No. HRD/1(71)2020/Misc/540",
+      "issued_on": "2022-01-21",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "air_travel"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/HRD_AirTicket_540.pdf",
+      "source_file": "sources/tour_travel-2022-01-21-73401a.json",
+      "local_pdf": "pdfs/tour_travel-2022-01-21-73401a.pdf",
+      "verification": "source_checked",
+      "effective_from": "2022-01-01",
+      "effective_date_evidence": {
+        "document_id": "tour_travel-2022-01-21-73401a",
+        "page_number": 4,
+        "quote": "These orders shall be effective from 01.01.2022"
+      },
+      "version_label": "Modifications of instructions regarding Booking of Air Tickets on Government Account",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2022-01-21-73401a",
+        "page_number": 1,
+        "quote": "of instructions regarding Booking of Air Tickets on Government account"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 31 December 2021, effective 1 January 2022: after the disinvestment of Air India, tickets on Government account only from Balmer Lawrie, Ashok Travels or IRCTC at the best available fare, no agency charges, mileage points for official use, and a self-declaration of journey. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2022-02-17-3a5162",
+      "title": "Modification of instructions regarding Air Travel on Government account",
+      "circular_no": "HO No. HRD/1(71)2020/Misc./562",
+      "issued_on": "2022-02-17",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "air_travel"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2021-2022/HRD_AirTravel_562.pdf",
+      "source_file": "sources/tour_travel-2022-02-17-3a5162.json",
+      "local_pdf": "pdfs/tour_travel-2022-02-17-3a5162.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Modification of instructions regarding Air Travel on Government account",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2022-02-17-3a5162",
+        "page_number": 1,
+        "quote": "Modification of instructions regarding Air Travel on Government account"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 16 February 2022: domestic (including LTC) and international air travel on Government account may be by private airlines, with tickets only through the three authorised agents. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2022-07-01-e186c2",
+      "title": "Modification of instructions regarding Booking of Air Tickets on Government account",
+      "circular_no": "HO No. HRD/1(71)2020/Misc.Part(1)/634",
+      "issued_on": "2022-07-01",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "air_travel"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2022-2023/HRD_1_71_2020_634_01072022.pdf",
+      "source_file": "sources/tour_travel-2022-07-01-e186c2.json",
+      "local_pdf": "pdfs/tour_travel-2022-07-01-e186c2.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Modification of instructions regarding Booking of Air Tickets on Government account",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2022-07-01-e186c2",
+        "page_number": 1,
+        "quote": "Modification of instructions regarding Booking of Air Tickets on Government account"
+      },
+      "notes": "Forwards the Department of Expenditure OM of 16 June 2022, issued in supersession of all existing instructions on booking air tickets on Government account: three authorised agents, best available fare in a 3-hour slot (10% band), booking 21 days ahead encouraged, justification for bookings within 72 hours and cancellations within 24 hours, journey certificate within 72 hours, relaxation by Financial Advisers or Heads of Department. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2022-10-19-9d30b8",
+      "title": "Clarification regarding grant of Travelling Allowance, etc. to various persons during disciplinary proceedings",
+      "circular_no": "No.LC-4(Legalopinion)2019/Vol-III/E-FileNo.12943/11574",
+      "issued_on": "2022-10-19",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "other"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2022-2023/Circular_TA_19102022.pdf",
+      "source_file": "sources/tour_travel-2022-10-19-9d30b8.json",
+      "local_pdf": "pdfs/tour_travel-2022-10-19-9d30b8.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Clarification regarding grant of Travelling Allowance, etc. to various persons during disciplinary proceedings",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2022-10-19-9d30b8",
+        "page_number": 1,
+        "quote": "Clarification regarding grant of Travelling Allowance, etc."
+      },
+      "notes": "EPFO Legal Division clarification applying (through rule 28 of the EPF staff CCA rules) the Government orders in chapter 15 of Swamy's CCS(CCA) compilation on TA/DA to persons in disciplinary proceedings: suspended employees, witnesses, defence assistants and retired inquiry officers. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    },
+    {
+      "id": "tour_travel-2024-02-16-d6afcd",
+      "title": "Travelling Entitlements for the employees of the Autonomous Bodies working under the Ministry of Labour and Employment.",
+      "circular_no": "No.HRD-I/8/2024/Misc.Circulars/965",
+      "issued_on": "2024-02-16",
+      "authority": "EPFO administrative circular",
+      "topics": [
+        "other"
+      ],
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/Circular_HRD_1_16022024.pdf",
+      "source_file": "sources/tour_travel-2024-02-16-d6afcd.json",
+      "local_pdf": "pdfs/tour_travel-2024-02-16-d6afcd.pdf",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": "Travelling Entitlements for the employees of the Autonomous Bodies working under the Ministry of Labour and Employment.",
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "tour_travel-2024-02-16-d6afcd",
+        "page_number": 1,
+        "quote": "Travelling Entitlements for the employees of the Autonomous Bodies working under the"
+      },
+      "notes": "Forwards a Ministry of Labour and Employment letter asking autonomous bodies under the Ministry, including EPFO, to keep their travel entitlements no higher than those prescribed by the Department of Expenditure for similarly placed Central Government employees, with a compliance report. Pages extracted from the issuer-hosted original in the local mirror; current applicability is not certified."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "tour_travel-2011-01-03-b175a5-partially_modifies-tour_travel-2010-05-14-a7c882",
+      "source": "tour_travel-2011-01-03-b175a5",
+      "target": "tour_travel-2010-05-14-a7c882",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "tour_travel-2011-01-03-b175a5",
+        "page_number": 2,
+        "quote": "The instructions issued vide this office letter of even number dated 14.05.2010 stands modified"
+      },
+      "scope": "EPFO staff may use other airlines for stations not connected by Air India/Indian Airlines; Air India remains the rule where a flight exists without long detours or overnight halts."
+    },
+    {
+      "id": "tour_travel-2017-07-18-760372-supersedes-tour_travel-2012-10-26-65ee25",
+      "source": "tour_travel-2017-07-18-760372",
+      "target": "tour_travel-2012-10-26-65ee25",
+      "type": "supersedes",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "tour_travel-2017-07-18-760372",
+        "page_number": 3,
+        "quote": "In supersession of Department of Expenditure's O.M. No. 19030/3/2008-E.IV dated 23.09.2008"
+      },
+      "scope": "The 7th CPC TA rules replace the 6th CPC TA rules for journeys from 1 July 2017; earlier journeys stay under the 2008 orders."
+    },
+    {
+      "id": "tour_travel-2018-02-26-676b95-clarifies-tour_travel-2017-07-18-760372",
+      "source": "tour_travel-2018-02-26-676b95",
+      "target": "tour_travel-2017-07-18-760372",
+      "type": "clarifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "tour_travel-2018-02-26-676b95",
+        "page_number": 2,
+        "quote": "of even number dated 13.07.2017 regarding implementation of recommendations"
+      },
+      "scope": "Clarifies DA when free boarding and lodging is provided."
+    },
+    {
+      "id": "tour_travel-2018-08-20-dc0f23-clarifies-tour_travel-2017-07-18-760372",
+      "source": "tour_travel-2018-08-20-dc0f23",
+      "target": "tour_travel-2017-07-18-760372",
+      "type": "clarifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "tour_travel-2018-08-20-dc0f23",
+        "page_number": 2,
+        "quote": "of even number dated 13.07.2017 regarding implementation of recommendations"
+      },
+      "scope": "The same clarification on DA with free boarding and lodging, circulated again."
+    },
+    {
+      "id": "tour_travel-2018-10-05-93b71d-clarifies-tour_travel-2017-07-18-760372",
+      "source": "tour_travel-2018-10-05-93b71d",
+      "target": "tour_travel-2017-07-18-760372",
+      "type": "clarifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "tour_travel-2018-10-05-93b71d",
+        "page_number": 2,
+        "quote": "Para 2E(i) of the annexure to this Department's OM No. 19030/1/2017-E.IV dated 13.07.2017"
+      },
+      "scope": "Hotel ceilings exclude taxes; GST is reimbursed in addition."
+    },
+    {
+      "id": "tour_travel-2018-03-06-f0af9e-partially_modifies-tour_travel-2017-07-24-525e5c",
+      "source": "tour_travel-2018-03-06-f0af9e",
+      "target": "tour_travel-2017-07-24-525e5c",
+      "type": "partially_modifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "tour_travel-2018-03-06-f0af9e",
+        "page_number": 2,
+        "quote": "refer to this Departments' O.M. No. 19024/22/2017-E.IV dated 19.07.2017"
+      },
+      "scope": "Adds the requirement of the administrative Secretary's approval before relaxation requests reach the Department of Expenditure."
+    },
+    {
+      "id": "tour_travel-2022-02-17-3a5162-clarifies-tour_travel-2022-01-21-73401a",
+      "source": "tour_travel-2022-02-17-3a5162",
+      "target": "tour_travel-2022-01-21-73401a",
+      "type": "clarifies",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "tour_travel-2022-02-17-3a5162",
+        "page_number": 3,
+        "quote": "refer to this Department's O.M. dated 31.12.2021"
+      },
+      "scope": "Clarifies that private airlines may be used for domestic (including LTC) and international travel, booked through the three agents."
+    },
+    {
+      "id": "tour_travel-2022-07-01-e186c2-supersedes-tour_travel-2022-01-21-73401a",
+      "source": "tour_travel-2022-07-01-e186c2",
+      "target": "tour_travel-2022-01-21-73401a",
+      "type": "supersedes",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "evidence": {
+        "document_id": "tour_travel-2022-07-01-e186c2",
+        "page_number": 4,
+        "quote": "This O.M. is issued in supersession of all existing instructions on the subject"
+      },
+      "scope": "The June 2022 OM supersedes all existing instructions on booking air tickets on Government account, which include the 31 December 2021 OM on the same subject and file. It does not name the earlier OMs individually."
+    }
+  ],
+  "limitations": [
+    "These are mostly EPFO circulars forwarding Department of Expenditure and other Government orders on travelling allowance. Amounts are as printed; the TA rules raise several ceilings by 25% whenever dearness allowance rises by 50%, so no amount here is certified as current.",
+    "TA on transfer and retirement appears inside the 2008 and 2017 TA rules but is outside this collection; leave travel concession is a separate collection (ltc).",
+    "The June 2022 booking OM supersedes \"all existing instructions on the subject\". Only the 31 December 2021 OM, on the same file and subject, is linked; whether parts of the 2017 and 2018 authorised-agent guidelines survive is not decided here.",
+    "Known gaps: the Department of Expenditure OMs of 13 July 2009 (quoted in 2010), 7 June and 26 July 2016 (relaxation by Financial Advisers) and the Ministry of External Affairs order of 17 July 2012 on DA abroad; the 9 July 2014 instructions for visits abroad and the 9 December 2014 clarification on international travel have no original in the mirror. The 20 August 2018 circular repeats the OM of the 26 February 2018 circular."
+  ]
+}

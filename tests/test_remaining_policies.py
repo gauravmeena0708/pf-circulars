@@ -25,11 +25,13 @@ def test_policy_scope_routes(query, policy):
     assert select_policy(query).id == policy
 
 
-@pytest.mark.parametrize(
-    'query', ['staff transfer', 'staff pension CPPC', 'payment of advance against PLB bonus', 'LTC staff advance']
-)
+@pytest.mark.parametrize('query', ['staff transfer', 'staff pension CPPC', 'payment of advance against PLB bonus'])
 def test_member_policy_routes_exclude_staff_matters(query):
     assert select_policy(query) is None
+
+
+def test_staff_ltc_advance_reaches_the_staff_ltc_collection_not_member_advances():
+    assert select_policy('LTC staff advance').id == 'ltc'
 
 
 def test_transfer_clarification_has_checked_target_without_whole_document_supersession():
