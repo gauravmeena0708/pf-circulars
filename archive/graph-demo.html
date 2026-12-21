@@ -63,13 +63,7 @@
         .hub-banner a:hover {
             background: #1d4ed8;
         }
-    </style>
-</head>
-<body>
-    <div class="hub-banner">
-        <span>🚀 <strong>New:</strong> The complete <strong>EPFO Policy Intelligence Hub</strong> is live with real data, Policy Atlas, Milestone Timeline & Division Matrix!</span>
-        <a href="explore.html#network">Open Unified Hub →</a>
-    </div>
+        .site-nav {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -317,18 +311,30 @@
             *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
         }
     </style>
+    <link rel="stylesheet" href="site.css">
 </head>
 <body>
-    <header class="site-nav">
-        <div class="brand">
-            <div class="seal" aria-hidden="true">EPFO</div>
-            <div>
-                <h1>Circular Archive · Relationship Graph</h1>
-                <p>Concept preview for topic connections and document discovery</p>
-            </div>
+    <header class="pf-header">
+        <div class="pf-header-inner">
+            <a class="pf-brand" href="./">
+                <span class="pf-seal" aria-hidden="true">PF</span>
+                <span><strong>EPFO Circular Archive <span class="pf-badge">Unofficial</span></strong><small>Independent index of public EPFO documents</small></span>
+            </a>
+            <nav class="pf-nav" aria-label="Main navigation">
+                <a href="index.html">Circulars</a>
+                <a href="policies.html">Policies &amp; versions</a>
+                <a href="policies.html?view=sops">SOPs</a>
+                <a href="explore.html">Policy hub</a>
+                <a href="map.html">Accounting manual</a>
+                <a href="https://huggingface.co/spaces/gauravmeena0708/epfo-circulars" class="pf-external" target="_blank" rel="noopener noreferrer">Research assistant ↗</a>
+                <a href="https://www.epfo.gov.in/circulars/" class="pf-external" target="_blank" rel="noopener noreferrer">Official source ↗</a>
+            </nav>
         </div>
-        <span class="demo-badge">DEMO DATA</span>
     </header>
+    <div class="hub-banner">
+        <span><strong>Concept preview with demo data.</strong> The Policy hub shows the same topic network built from the real catalogue.</span>
+        <a href="explore.html#network">Open the Policy hub →</a>
+    </div>
 
     <section class="hero">
         <div>

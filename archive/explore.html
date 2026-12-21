@@ -1186,35 +1186,28 @@
             .chart-header { flex-direction: column; align-items: flex-start; }
         }
     </style>
+    <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-    <!-- Site Header -->
-    <header class="site-nav">
-        <a class="site-brand" href="explore.html">
-            <div class="brand-seal">EPFO</div>
-            <div class="brand-text">
-                <h1>Circular Archive · Policy Intelligence Hub</h1>
-                <p>Policy Evolution, Cross-Domain Network & 18-Year Milestones (2009–2027)</p>
-            </div>
-        </a>
-        <nav class="nav-links">
-            <a href="index.html" class="nav-btn nav-btn-secondary" title="Search all 9,500+ circulars in text ledger">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <span>Search Ledger</span>
+    <header class="pf-header">
+        <div class="pf-header-inner">
+            <a class="pf-brand" href="./">
+                <span class="pf-seal" aria-hidden="true">PF</span>
+                <span><strong>EPFO Circular Archive <span class="pf-badge">Unofficial</span></strong><small>Independent index of public EPFO documents</small></span>
             </a>
-            <a href="policies.html" class="nav-btn nav-btn-secondary">Policies &amp; versions</a><a href="policies.html?view=sops" class="nav-btn nav-btn-secondary">SOPs</a>
-            <a href="map.html" class="nav-btn nav-btn-secondary" title="Manual of Accounting Procedure with linked circulars">
-                <span>Accounting Manual</span>
-            </a>
-            <a href="graph-demo.html" class="nav-btn nav-btn-secondary" title="Dedicated network view">
-                <span>Standalone Graph</span>
-            </a>
-        </nav>
+            <nav class="pf-nav" aria-label="Main navigation">
+                <a href="index.html">Circulars</a>
+                <a href="policies.html">Policies &amp; versions</a>
+                <a href="policies.html?view=sops">SOPs</a>
+                <a href="explore.html" aria-current="page">Policy hub</a>
+                <a href="map.html">Accounting manual</a>
+                <a href="https://huggingface.co/spaces/gauravmeena0708/epfo-circulars" class="pf-external" target="_blank" rel="noopener noreferrer">Research assistant ↗</a>
+                <a href="https://www.epfo.gov.in/circulars/" class="pf-external" target="_blank" rel="noopener noreferrer">Official source ↗</a>
+            </nav>
+        </div>
     </header>
+    <h1 class="pf-visually-hidden">Policy Intelligence Hub</h1>
 
     <!-- Global Controls & Filters Bar -->
     <div class="controls-bar">
