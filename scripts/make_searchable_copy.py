@@ -132,6 +132,11 @@ def _convert(source, target, lang, timeout):
     if done.returncode == 6:
         shutil.copy2(source, target)
         return 'copied_has_text', ''
+    # A digitally signed file (the Gazette's): adding a text layer would invalidate the signature, and
+    # these carry text already. Keep the original.
+    if 'signature' in (done.stderr or '').lower():
+        shutil.copy2(source, target)
+        return 'copied_signed', ''
     return f'error_{done.returncode}', (done.stderr or '').strip().splitlines()[-1:][0] if done.stderr else ''
 
 
@@ -146,9 +151,22 @@ def text_chars(path):
         return None
 
 
+def failed_files(output):
+    """Files whose latest conversion ended in an error or a timeout, from the run log."""
+    latest = {}
+    log = output / LOG
+    if log.exists():
+        for line in log.read_text(encoding='utf-8').splitlines():
+            if line.strip():
+                entry = json.loads(line)
+                latest[entry['file']] = entry['status']
+    return {rel for rel, status in latest.items() if status.startswith('error') or status == 'timeout'}
+
+
 def copy_rest(root, output, db_path):
-    """Copy files that need no OCR, so the copy is a complete mirror."""
-    scanned = {r[0] for r in scanned_documents(db_path, scanned_only=False)}
+    """Copy files that need no OCR, and the originals of files that could not be converted, so the copy is a
+    complete mirror. Files still waiting for conversion are left alone, so this is safe during a run."""
+    scanned = {r[0] for r in scanned_documents(db_path, scanned_only=False)} - failed_files(output)
     copied = 0
     for path in root.rglob('*'):
         rel = path.relative_to(root).as_posix()
@@ -172,7 +190,11 @@ def main(argv=None):
     p.add_argument('--limit', type=int, help='convert at most this many files this run')
     p.add_argument('--workers', type=int, default=4)
     p.add_argument('--timeout', type=int, default=3600, help='seconds per file')
-    p.add_argument('--copy-rest', action='store_true', help='also copy the files that need no OCR')
+    p.add_argument(
+        '--copy-rest',
+        action='store_true',
+        help='copy the files that need no OCR, and the originals of files that failed',
+    )
     p.add_argument('--scanned-only', action='store_true', help='only files with pages lacking a text layer')
     args = p.parse_args(argv)
     if not args.root:

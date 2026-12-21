@@ -49,3 +49,38 @@ def test_hindi_files_always_read_hindi_and_english():
 def test_the_copy_is_never_written_inside_the_mirror(tmp_path):
     with pytest.raises(SystemExit):
         m.main(['--root', str(tmp_path), '--output', str(tmp_path / 'inside')])
+
+
+def test_copy_rest_fills_in_failed_files_but_not_waiting_ones(tmp_path):
+    root, output = tmp_path / 'mirror', tmp_path / 'copy'
+    for name in ('a', 'b', 'c', 'd'):
+        (root / 'Circulars').mkdir(parents=True, exist_ok=True)
+        (root / 'Circulars' / f'{name}.pdf').write_bytes(b'%PDF ' + name.encode())
+    _index(root / 'i.sqlite')
+    output.mkdir()
+    # a failed and stays failed; b failed, then converted on a later run; c waits for the run (every readable
+    # file is converted); d cannot be read, so it is copied as it is.
+    log = ['{"file": "Circulars/a.pdf", "status": "error_2"}', '{"file": "Circulars/b.pdf", "status": "timeout"}']
+    log.append('{"file": "Circulars/b.pdf", "status": "ok"}')
+    (output / m.LOG).write_text('\n'.join(log) + '\n', encoding='utf-8')
+    assert m.failed_files(output) == {'Circulars/a.pdf'}
+    m.copy_rest(root, output, root / 'i.sqlite')
+    assert (output / 'Circulars/a.pdf').read_bytes() == b'%PDF a'  # the original, unchanged
+    assert not (output / 'Circulars/b.pdf').exists()  # left to the conversion run
+    assert not (output / 'Circulars/c.pdf').exists()
+    assert (output / 'Circulars/d.pdf').read_bytes() == b'%PDF d'
+
+
+def test_a_signed_file_is_copied_unchanged(tmp_path, monkeypatch):
+    source, target = tmp_path / 's.pdf', tmp_path / 'out' / 's.pdf'
+    source.write_bytes(b'%PDF signed')
+
+    class Done:
+        returncode, stderr = (
+            2,
+            'DigitalSignatureError: Input PDF has a digital signature. OCR would alter the document,\ninvalidating the signature.',
+        )
+
+    monkeypatch.setattr(m.subprocess, 'run', lambda *a, **k: Done())
+    assert m._convert(source, target, 'eng', 60) == ('copied_signed', '')
+    assert target.read_bytes() == b'%PDF signed'
