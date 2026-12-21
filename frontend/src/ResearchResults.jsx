@@ -14,6 +14,7 @@ import AnswerFeedback from "./AnswerFeedback.jsx";
 import ChainDiagram from "./ChainDiagram.jsx";
 import DownloadMenu from "./DownloadMenu.jsx";
 import EvidenceStrip from "./EvidenceStrip.jsx";
+import { laterChangeFor } from "./evidence.js";
 import Markdown from "./Markdown";
 import SourceDrawer from "./SourceDrawer.jsx";
 import Timeline, { Status } from "./Timeline.jsx";
@@ -333,6 +334,7 @@ export default function ResearchResults({
         </section>
         <SourceDrawer
           source={source}
+          later={laterChangeFor(source, context)}
           open={sourceOpen}
           onClose={() => setSourceOpen(false)}
         />

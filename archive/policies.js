@@ -70,6 +70,23 @@
         r.evidence?.quote ? details('Read the recorded quote',el('blockquote',{},r.evidence.quote)) : null);
     });
   }
+  // On the earlier circular: each later circular that states it supersedes or partly changes it, and what it changes.
+  function changedLater(policy, doc, relations) {
+    const changes = PolicyChains.laterChanges(doc.id, relations, policy.documents);
+    if (!changes.length) return null;
+    const verbs = {supersedes:'Superseded by',partially_modifies:'Partly changed by'};
+    return el('div',{class:'changed-later' + (changes.some(c => c.type === 'supersedes') ? ' superseded' : '')},
+      el('div',{class:'changed-later-head'},changes.length === 1 ? 'A later circular states a change to this one' : changes.length + ' later circulars state changes to this one'),
+      changes.map(c => el('div',{class:'change later ' + c.type},
+        el('div',{class:'change-title'},verbs[c.type] + ' · ',
+          el('button',{type:'button',class:'goto','data-goto':c.by.id,'aria-label':'Go to ' + D.date(c.by.issued_on) + ', ' + c.by.title},D.date(c.by.issued_on) + ' ' + c.by.title)),
+        c.scope ? el('p',{},c.scope) : null,
+        c.evidence?.quote ? details('Read the quote from the later circular',el('blockquote',{},c.evidence.quote)) : null)));
+  }
+  function laterSummary(changes) {
+    const verbs = {supersedes:'superseded by',partially_modifies:'partly changed by'};
+    return changes.map(c => verbs[c.type] + ' ' + D.date(c.by.issued_on) + ' ' + c.by.title + (c.scope ? ': ' + c.scope : '')).join('; ');
+  }
   function entry(policy, doc, relations) {
     const version = D.versionLabel(doc), first = doc.evidence_pages[0];
     const availability = doc.compiled_copy ? 'Compiled copy' : doc.has_page_text ? 'Source page text available' : 'Original page text missing';
@@ -91,6 +108,7 @@
         el('button',{class:'copy-link','data-document':doc.id,'aria-label':'Copy a link to ' + doc.title},'Copy link')),
       doc.has_page_text ? el('div',{class:'evidence'},doc.compiled_copy ? 'Extracted from a compilation. Original page mapping is unavailable.' : doc.evidence_pages.length + ' physical PDF page' + (doc.evidence_pages.length === 1 ? '' : 's') + ' with extracted text') : null,
       doc.version_label && doc.version_label !== doc.title && !version ? details('Recorded edition label',el('p',{},doc.version_label)) : null,
+      changedLater(policy,doc,relations),
       relationNodes(policy,doc,relations),
       notes.length ? details('Source notes',notes.map(n => el('p',{},n))) : null);
   }
@@ -119,6 +137,7 @@
       const [glyph, word] = CHAIN_TYPES[a.type];
       const label = glyph + ' ' + word + (unresolved ? ' (unresolved)' : '');
       const g = svg('g',{class:'arc ' + a.type + (unresolved ? ' unresolved' : '')},
+        svg('title',{},word + (unresolved ? ' (unresolved)' : '') + (a.scope ? ': ' + a.scope : '')),
         svg('path',{d:`M${x1},${y - 6} C${x1},${y - h * 1.33} ${x2},${y - h * 1.33} ${x2},${y - 6}`,'marker-end':`url(#ah-${key}-${a.type})`}),
         svg('rect',{x:(x1 + x2) / 2 - label.length * 3.1 - 6,y:y - h - 9,width:label.length * 6.2 + 12,height:17,rx:8}),
         svg('text',{x:(x1 + x2) / 2,y:y - h + 3,'text-anchor':'middle'},label));
@@ -129,8 +148,9 @@
   function chainLane(lane, n, policyId) {
     const key = policyId + ':' + lane.nodes[lane.nodes.length - 1].doc.id;
     const shown = PolicyChains.visible(lane, expanded.has(key) ? Infinity : LIMIT);
-    const stops = shown.nodes.map(({doc,change}) => el('li',{},
-      el('button',{type:'button',class:'stop ' + change,'data-goto':doc.id,'aria-label':D.date(doc.issued_on) + ', ' + doc.title + '. ' + CHAIN_STATE[change] + '. Open its entry.'},
+    const stops = shown.nodes.map(({doc,change,changes}) => el('li',{},
+      el('button',{type:'button',class:'stop ' + change,'data-goto':doc.id,title:changes.length ? 'This circular was ' + laterSummary(changes) : null,
+        'aria-label':D.date(doc.issued_on) + ', ' + doc.title + '. ' + (changes.length ? 'This circular was ' + laterSummary(changes) : CHAIN_STATE[change]) + '. Open its entry.'},
         el('span',{class:'stop-dot','aria-hidden':'true'}),
         el('time',{datetime:doc.issued_on},D.date(doc.issued_on)),
         el('span',{class:'stop-title'},doc.title),

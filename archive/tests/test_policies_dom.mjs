@@ -39,6 +39,17 @@ assert.ok(!d.querySelector('.chains').textContent.includes('latest word'));
 assert.ok(d.querySelector('.chain-text').textContent.includes('quote checked'));
 stops[0].click();
 assert.ok(d.getElementById('doc-' + stops[0].dataset.goto).classList.contains('flash'));
+// An earlier circular's own entry says which later circular changes it and what it changes, and jumps there.
+const later = d.querySelector('.changed-later');
+assert.ok(later, 'an earlier JD circular shows its later change');
+assert.ok(later.querySelector('.change p').textContent.length > 20);
+const changedStop = stops.find(s => s.title);
+assert.ok(changedStop && /^This circular was (partly changed|superseded) by /.test(changedStop.title));
+assert.ok(changedStop.getAttribute('aria-label').includes(changedStop.title));
+const jump = later.querySelector('.goto');
+jump.click();
+assert.ok(d.getElementById('doc-' + jump.dataset.goto).classList.contains('flash'));
+assert.ok(d.querySelector('.lane .arc title').textContent.length > 5);
 d.querySelector('[data-policy="employee_benefits"]').click();
 await until(() => title().includes('employee benefits'));
 assert.ok(d.querySelector('#policy-detail').textContent.includes('Original page text missing'));

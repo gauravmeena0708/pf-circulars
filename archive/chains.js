@@ -14,6 +14,17 @@
         return 'none';
     }
 
+    // The checked supersessions and partial changes of this circular, oldest first, each with the later circular
+    // that states it. `scope` is the recorded summary of what that circular changes.
+    function laterChanges(id, relationships, documents) {
+        const docs = new Map(documents.map(d => [d.id, d]));
+        return relationships
+            .filter(r => r.target === id && r.verification === 'source_checked' && docs.has(r.source)
+                && (r.type === 'supersedes' || r.type === 'partially_modifies'))
+            .map(r => ({type: r.type, scope: r.scope || '', evidence: r.evidence || null, by: docs.get(r.source)}))
+            .sort((a, b) => a.by.issued_on.localeCompare(b.by.issued_on) || a.by.id.localeCompare(b.by.id));
+    }
+
     function buildChains(documents, relationships) {
         const docs = new Map(documents.map(d => [d.id, d]));
         const rels = relationships.filter(r =>
@@ -40,7 +51,7 @@
                 .map(r => ({ ...r, from: at.get(r.source), to: at.get(r.target) }))
                 .sort((a, b) => Math.abs(a.from - a.to) - Math.abs(b.from - b.to));
             return {
-                nodes: nodes.map(d => ({ doc: d, change: laterChange(d.id, rels) })),
+                nodes: nodes.map(d => ({ doc: d, change: laterChange(d.id, rels), changes: laterChanges(d.id, rels, documents) })),
                 arcs,
                 newest: nodes[nodes.length - 1].issued_on,
             };
@@ -60,7 +71,7 @@
         };
     }
 
-    const api = { TYPES, laterChange, buildChains, visible };
+    const api = { TYPES, laterChange, laterChanges, buildChains, visible };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.PolicyChains = api;
 })(typeof window !== 'undefined' ? window : globalThis);

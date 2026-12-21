@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { buildChains, visible } from "./chains.js";
 import { useI18n } from "./UiLanguage.jsx";
+import { laterText } from "./evidence.js";
 import { dateText } from "./lib";
 
 // Chains of linked circulars in one policy history. Stops are evenly spaced in issue order (not a time
@@ -65,6 +66,11 @@ function Rail({ arcs, count, id, tr }) {
             key={a.id || `${a.source}-${a.target}-${a.type}`}
             className={"arc " + a.type + (unresolved ? " unresolved" : "")}
           >
+            <title>
+              {tr(word) +
+                (unresolved ? " " + tr("(unresolved)") : "") +
+                (a.scope ? ": " + a.scope : "")}
+            </title>
             <path
               d={`M${x1},${y - 6} C${x1},${y - h * 1.33} ${x2},${y - h * 1.33} ${x2},${y - 6}`}
               markerEnd={`url(#ah-${id}-${a.type})`}
@@ -138,14 +144,15 @@ function Lane({ lane, n, id, open, toggle, onStop, tr }) {
               gridTemplateColumns: `repeat(${shown.nodes.length}, ${STOP}px)`,
             }}
           >
-            {shown.nodes.map(({ doc, change }) => (
+            {shown.nodes.map(({ doc, change, changes }) => (
               <li key={doc.id}>
                 <button
                   type="button"
                   className={"stop " + change}
                   onClick={() => onStop?.(doc.id)}
                   onKeyDown={move}
-                  aria-label={`${dateText(doc.issued_on)}, ${doc.title || doc.id}. ${tr(STATES[change])}.`}
+                  title={changes.length ? laterText(changes, tr) : undefined}
+                  aria-label={`${dateText(doc.issued_on)}, ${doc.title || doc.id}. ${changes.length ? laterText(changes, tr) : tr(STATES[change])}.`}
                 >
                   <span className="stop-dot" aria-hidden="true" />
                   <time dateTime={doc.issued_on}>

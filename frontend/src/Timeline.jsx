@@ -1,6 +1,13 @@
-import { ArrowUpRight, Check, CircleHelp, GitBranch } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  Check,
+  CircleHelp,
+  GitBranch,
+} from "lucide-react";
+import { laterChanges } from "./chains.js";
 import { useI18n } from "./UiLanguage.jsx";
-import { dateText } from "./lib";
+import { dateText, showTimelineEntry } from "./lib";
 
 export function Status({ children, kind = "neutral" }) {
   return (
@@ -25,6 +32,7 @@ export default function Timeline({
         .map((d, i) => {
           const checked = d.status !== "source_unverified";
           const relations = relationships.filter((r) => r.source === d.id);
+          const later = laterChanges(d.id, relationships, documents);
           return (
             <article
               key={d.id}
@@ -53,6 +61,53 @@ export default function Timeline({
                     : tr("Commencement unverified")}
                 </span>
               </div>
+              {later.length > 0 && (
+                <div
+                  className={
+                    "changed-later" +
+                    (later.some((c) => c.type === "supersedes")
+                      ? " superseded"
+                      : "")
+                  }
+                >
+                  <strong>
+                    <AlertTriangle size={13} aria-hidden="true" />
+                    {later.length === 1
+                      ? tr("A later circular states a change to this one")
+                      : tr(
+                          "{value0} later circulars state changes to this one",
+                          {
+                            value0: later.length,
+                          },
+                        )}
+                  </strong>
+                  {later.map((c) => (
+                    <div key={c.by.id + c.type} className="changed-later-item">
+                      {tr(
+                        c.type === "supersedes"
+                          ? "Superseding circular:"
+                          : "Circular making a partial change:",
+                      )}{" "}
+                      <button
+                        type="button"
+                        className="text-button"
+                        onClick={() => showTimelineEntry(c.by.id)}
+                      >
+                        {dateText(c.by.issued_on)} {c.by.title || c.by.id}
+                      </button>
+                      {c.scope && <p>{c.scope}</p>}
+                      {c.evidence?.quote && (
+                        <details>
+                          <summary>
+                            {tr("Read the quote from the later circular")}
+                          </summary>
+                          <blockquote>{c.evidence.quote}</blockquote>
+                        </details>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
               {relations.map((r) => (
                 <div className="relationship" key={r.id}>
                   <GitBranch size={14} />
