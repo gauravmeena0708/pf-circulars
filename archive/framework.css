@@ -1,0 +1,72 @@
+/* "How the rules fit together". Shared tokens, header and footer come from site.css, linked after this file. */
+*{box-sizing:border-box}
+body{margin:0;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{max-width:1040px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-10000px}.skip:focus{left:10px;top:10px;background:#fff;padding:10px;z-index:10}
+.hero{padding:40px 0 18px}
+.eyebrow{font-size:10px;font-weight:750;letter-spacing:.15em;color:var(--accent);margin:0 0 10px}
+h1{font-size:34px;letter-spacing:-.03em;line-height:1.2;margin:0 0 12px;font-weight:700}
+.intro{color:var(--ink-2);margin:0 0 14px;max-width:760px;font-size:16px}
+.notice{display:inline-block;margin:0;font-size:12.5px;color:#7a5a12;background:#fdf8ea;border:1px solid #f0e2b8;border-radius:8px;padding:7px 12px}
+/* Strip: the chain at a glance; sticks under the header while reading. */
+.strip{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:18px -24px 26px;padding:10px 24px}
+.strip ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 0;margin:0;padding:0;counter-reset:layer}
+.strip li{display:flex;align-items:center;font-size:12px}
+.strip li+li:before{content:"→";color:var(--line-strong);margin:0 3px}
+.strip a{color:var(--ink-2);text-decoration:none;padding:3px 6px;border-radius:6px;white-space:nowrap}
+.strip a:hover{background:#eef2f7;color:var(--accent)}
+.strip a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+/* Layers: a vertical chain from the Constitution to circulars. */
+.layers{list-style:none;margin:0;padding:0;position:relative}
+.layers:before{content:"";position:absolute;left:19px;top:24px;bottom:24px;width:2px;background:linear-gradient(var(--navy),var(--accent))}
+.layer{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 22px;margin:0 0 18px;scroll-margin-top:64px}
+.layer-label{display:flex;align-items:flex-start;gap:12px;padding-top:14px}
+.layer-no{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface);border:2px solid var(--navy);color:var(--navy);font-weight:700;font-size:15px}
+#law .layer-no,#schemes .layer-no,#amendments .layer-no{border-color:#2b4f9a;color:#2b4f9a}
+#manuals .layer-no,#circulars .layer-no{border-color:var(--accent);color:var(--accent)}
+.layer-kind{font-size:10.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.4;padding-top:5px}
+.layer-body{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.layer-body h2{font-size:19px;letter-spacing:-.015em;margin:0 0 8px;line-height:1.35}
+.layer-body p{margin:0 0 10px;color:var(--ink-2)}
+.layer-body q{quotes:"“" "”" "‘" "’";color:var(--ink)}
+.aside{font-size:13.5px;color:var(--muted)!important;border-left:3px solid var(--line-strong);padding-left:12px}
+.articles{display:grid;grid-template-columns:130px 1fr;gap:8px 16px;margin:4px 0 12px}
+.articles dt{font-weight:650;color:var(--navy);font-size:13.5px;padding-top:1px}
+.articles dd{margin:0;color:var(--ink-2);font-size:14px}
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.branch{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#fafbfd;font-size:13px;color:var(--muted)}
+.branch strong{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+.branch.epfo{grid-column:1/-1;border-color:#bcd0f5;background:var(--accent-soft)}
+.branch.epfo strong{color:var(--accent)}
+.schemes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.schemes div{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.schemes strong{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+.inputs{border:1px dashed var(--line-strong);border-radius:9px;padding:10px 14px;margin:4px 0 12px}
+.inputs h3{font-size:13px;margin:0 0 4px;color:var(--ink)}
+.inputs ul,.rules{margin:0;padding-left:18px;color:var(--ink-2);font-size:14px}
+.inputs li,.rules li{margin:3px 0}
+.rules{margin:0 0 12px}
+.in-archive{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:12px 0 0!important;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+.in-archive>span{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.in-archive a{color:var(--accent);text-decoration:none}.in-archive a:hover{text-decoration:underline}
+.in-archive a[hidden]{display:none}
+.in-archive b{font-weight:650;font-variant-numeric:tabular-nums}
+.reading{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:28px 0 12px}
+.reading h2{font-size:17px;margin:0 0 8px}
+.reading ol{margin:0;padding-left:20px;color:var(--ink-2)}
+.reading li{margin:4px 0}
+.sources{font-size:12px;color:var(--muted);margin:10px 0 30px}
+footer{padding:20px 24px 40px;color:var(--muted);font-size:11px}
+a:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;border-radius:4px}
+@media(max-width:760px){
+  .shell{padding:0 16px}h1{font-size:27px}.intro{font-size:15px}
+  .strip{margin:14px -16px 20px;padding:8px 16px}.strip ol{flex-wrap:nowrap;overflow-x:auto}
+  .layers:before{left:15px}
+  .layer{grid-template-columns:1fr;gap:6px}
+  .layer-label{flex-direction:row;align-items:center;padding-top:0}
+  .layer-no{width:32px;height:32px;font-size:13px}
+  .layer-body{padding:14px 16px;margin-left:44px}
+  .layer-kind{padding-top:7px}
+  .articles{grid-template-columns:1fr;gap:2px}.articles dd{margin-bottom:8px}
+  .branches,.schemes{grid-template-columns:1fr}
+}

@@ -83,6 +83,10 @@ and does not turn announcements into dated operative evidence.
 
 The Policy hub opens on **Provisions**: every circular that cites a section of the EPF Act or the Code, or a paragraph of the EPF, Pension or EDLI Scheme, in issue order, with the cited line, its PDF page and a link to any curated history. `scripts/build_provision_index.py` reads the search index's passages (they need `git lfs pull`) and writes `archive/data/provisions.json`, which is committed because the Pages workflow checks out without LFS; rerun it after the index changes. A citation counts only when the instrument is named next to the number, or the number is one only the EPF law uses (7A, 14B, 68L) and nothing in the passage names another law; generic "the Act" or "the Scheme" is marked "Instrument inferred". A circular's own paragraphs, other schemes (MACP, ELI, ABRY), Right to Information requests and sub-paragraph numbers are left out. Citing a provision is not changing it, and the page says so.
 
+## How the rules fit together
+
+`framework.html` traces the chain from the Preamble and Directive Principles, through the Concurrent List and the Act or Code, the Schemes and Gazette notifications, to manuals, SOPs and circulars, and links each layer to the archive's views. Its live counts come from `data/framework.json`, which `scripts/build_framework.py` writes at the end of the Pages build from the other builders' output; a link whose view is not built is hidden. The constitutional and legal wording is orientation, not legal advice, and should be reviewed by someone who knows the law before it is changed.
+
 ## Shared theme
 
 Every page links `site.css` after its own styles. It holds the colour tokens, the
