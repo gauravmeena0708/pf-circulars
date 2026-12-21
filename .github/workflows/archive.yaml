@@ -10,6 +10,8 @@ on:
       - scripts/build_archive.py
       - scripts/archive_topics.py
       - scripts/build_policy_catalogue.py
+      - scripts/build_division_register.py
+      - scripts/manual_changes.py
       - epfo/pdf_links.json
       - policy_data/**
       - epfo/policy_history.py
@@ -44,6 +46,7 @@ jobs:
           node ../archive/tests/test_chains.js
           node ../archive/tests/test_policies.js
           node ../archive/tests/test_policies_dom.mjs
+          node ../archive/tests/test_divisions_dom.mjs
       - run: npm --prefix mcp ci
       - run: npm --prefix mcp run type-check
       - run: npm --prefix mcp test

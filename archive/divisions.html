@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Which EPFO division keeps each policy, when its first and latest circulars were issued, and which policies have gone longest without a circular.">
+  <title>Divisions · EPFO Circular Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="divisions.css">
+  <script src="divisions.js" defer></script>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#register">Skip to the register</a>
+  <header class="pf-header">
+      <div class="pf-header-inner">
+          <a class="pf-brand" href="./">
+              <span class="pf-seal" aria-hidden="true">PF</span>
+              <span><strong>EPFO Circular Archive <span class="pf-badge">Unofficial</span></strong><small>Independent index of public EPFO documents</small></span>
+          </a>
+          <nav class="pf-nav" aria-label="Main navigation">
+              <a href="index.html">Circulars</a>
+              <a href="policies.html">Policies &amp; versions</a>
+              <a href="policies.html?view=sops">SOPs</a>
+              <a href="divisions.html" aria-current="page">Divisions</a>
+              <a href="explore.html">Policy hub</a>
+              <a href="map.html">Accounting manual</a>
+              <a href="https://huggingface.co/spaces/gauravmeena0708/epfo-circulars" class="pf-external" target="_blank" rel="noopener noreferrer">Research assistant ↗</a>
+              <a href="https://www.epfo.gov.in/circulars/" class="pf-external" target="_blank" rel="noopener noreferrer">Official source ↗</a>
+          </nav>
+      </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">DIVISION REGISTER</p>
+      <h1 id="page-title">Policies by division</h1>
+      <p class="intro">Which division keeps each policy, when its first circular was issued and when the latest one was. Standing rules that have gone longest without a circular come first.</p>
+      <div class="stats" id="stats" aria-live="polite"><span>Loading the register…</span></div>
+    </section>
+
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="section-head">
+        <h2 id="overview-title">By division</h2>
+        <p>Standing rules only. Select a division to filter the register.</p>
+      </div>
+      <div class="table-wrap"><table class="divisions" id="divisions"></table></div>
+    </section>
+
+    <section class="register" id="register" aria-labelledby="register-title" tabindex="-1">
+      <div class="section-head">
+        <h2 id="register-title">Register</h2>
+        <p id="shown" aria-live="polite"></p>
+      </div>
+      <form class="toolbar" id="filters" role="search">
+        <div class="field grow"><label for="query">Find a policy</label><input type="search" id="query" placeholder="Try LTC, laptop, interest, exemption" autocomplete="off"></div>
+        <div class="field"><label for="division">Division</label><select id="division"><option value="">All divisions</option></select></div>
+        <div class="field"><label for="kind">Kind of work</label><select id="kind">
+          <option value="rule">Standing rules</option>
+          <option value="">All kinds</option>
+        </select></div>
+        <div class="field"><label for="status">Status</label><select id="status">
+          <option value="">Any status</option>
+          <option value="active">Active</option>
+          <option value="dormant">No recent circular</option>
+          <option value="ended">Ended, replaced or withdrawn</option>
+          <option value="routine">Routine or operational</option>
+          <option value="other">Not assessed</option>
+        </select></div>
+        <div class="field"><label for="sort">Order</label><select id="sort">
+          <option value="oldest">Longest since latest circular</option>
+          <option value="newest">Most recent circular first</option>
+          <option value="division">Division, then policy</option>
+        </select></div>
+      </form>
+      <div class="legend" aria-label="Time since the latest circular">
+        <span><i class="band fresh"></i>Under 5 years</span>
+        <span><i class="band aging"></i>5 to 10 years</span>
+        <span><i class="band old"></i>10 years or more</span>
+        <span><i class="band ended"></i>Ended or replaced: not counted</span>
+      </div>
+      <div class="table-wrap"><table class="rows" id="rows"></table></div>
+      <p class="empty" id="empty" hidden>No policy matches these filters.</p>
+    </section>
+
+    <section class="caveat" aria-labelledby="caveat-title">
+      <h2 id="caveat-title">How to read this</h2>
+      <ul>
+        <li>Dates are the first and latest circulars named in each division's inventory, built from the issuer's circulars table and the circulars read in full. A year alone means only the year is recorded.</li>
+        <li>Time since the latest circular is not a finding that a rule is wrong or no longer in force. An old rule may still be correct; it is a prompt to check.</li>
+        <li>Status is stated only where a circular says it. "Not assessed" means no circular states it.</li>
+        <li>A division's own inventory may list topics another division issues. Where a curated history exists, "History" opens it with its versions and checked relationships.</li>
+      </ul>
+    </section>
+    <div id="load-error" hidden></div>
+  </main>
+  <footer class="shell">Unofficial. Built from the division inventories in <a href="https://github.com/gauravmeena0708/pf-circulars/tree/main/docs/division_policies" target="_blank" rel="noopener noreferrer">docs/division_policies</a>. Check the official circular before relying on it.</footer>
+</body>
+</html>

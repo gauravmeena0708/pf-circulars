@@ -13,6 +13,7 @@ from datetime import datetime
 from pathlib import Path
 
 from scripts.archive_topics import run_classification
+from scripts.build_division_register import build as build_division_register
 from scripts.build_policy_catalogue import build as build_policy_catalogue
 from scripts.manual_changes import build as build_manual_changes
 
@@ -273,6 +274,7 @@ def build():
         build_static_search_index()
         build_policy_catalogue(Path("data/policies"))
         build_manual_changes(Path('data/map/later-changes.json'))
+        build_division_register(Path('data/divisions.json'))
 
 
 if __name__ == '__main__':

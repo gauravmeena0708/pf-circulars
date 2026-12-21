@@ -75,6 +75,10 @@ FAQs, implementation circulars, clarifications and deployment letters. The
 Sources still under review panel exposes missing/undated sources separately
 and does not turn announcements into dated operative evidence.
 
+## Divisions
+
+`divisions.html` lists every policy in the division inventories (`policy_data/division_catalog.json`, from `docs/division_policies/`) with the division that keeps it, its first and latest circular, and the time since the latest one. `scripts/build_division_register.py` writes `data/divisions.json` during the build. Dates come from the row's own cells and span of years, keeping their precision (day, month or year); a linked collection is not used for dates because it often covers more than the row. Standing rules (`nature: rule`) are shown first, longest since their latest circular; ended or replaced policies are listed but never counted. The page says that age is a prompt to check, not a finding that a rule is out of force.
+
 ## Shared theme
 
 Every page links `site.css` after its own styles. It holds the colour tokens, the
