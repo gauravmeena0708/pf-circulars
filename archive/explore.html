@@ -1186,6 +1186,7 @@
             .chart-header { flex-direction: column; align-items: flex-start; }
         }
     </style>
+    <link rel="stylesheet" href="provisions.css">
     <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -1213,7 +1214,10 @@
     <!-- Global Controls & Filters Bar -->
     <div class="controls-bar">
         <div class="tab-switcher" role="tablist" aria-label="View selection">
-            <button type="button" id="tabAtlas" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelAtlas">
+            <button type="button" id="tabProvisions" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelProvisions">
+                <span>§</span> Provisions
+            </button>
+            <button type="button" id="tabAtlas" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelAtlas">
                 <span>📊</span> Policy Atlas
             </button>
             <button type="button" id="tabNetwork" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelNetwork">
@@ -1272,8 +1276,27 @@
     <!-- Main Workspace -->
     <main class="workspace">
 
+        <!-- VIEW 0: PROVISION LOOKUP (provisions.js) -->
+        <section id="panelProvisions" class="view-panel active" role="tabpanel" aria-labelledby="tabProvisions">
+            <div class="prov-bar">
+                <div class="prov-search">
+                    <label for="provSearch">Section or paragraph</label>
+                    <input type="search" id="provSearch" placeholder="68L, para 26A, section 7A, u/s 14B" autocomplete="off">
+                </div>
+                <div class="prov-filter">
+                    <label for="provInstrument">Act or Scheme</label>
+                    <select id="provInstrument"><option value="">All</option></select>
+                </div>
+                <p id="provCoverage" class="prov-coverage"></p>
+            </div>
+            <div class="prov-layout">
+                <nav class="prov-rail" id="provRail" aria-label="Cited provisions"></nav>
+                <div class="prov-detail" id="provDetail" tabindex="-1" aria-live="polite"></div>
+            </div>
+        </section>
+
         <!-- VIEW 1: POLICY ATLAS (TREEMAP) -->
-        <section id="panelAtlas" class="view-panel active" role="tabpanel" aria-labelledby="tabAtlas">
+        <section id="panelAtlas" class="view-panel" role="tabpanel" aria-labelledby="tabAtlas">
             <nav id="breadcrumbNav" class="breadcrumb-bar" aria-label="Topic hierarchy">
                 <button type="button" class="breadcrumb-item current" data-id="root">All EPFO Circular Topics</button>
             </nav>
@@ -1406,7 +1429,8 @@
     <script src="explorer-data.js"></script>
     <script src="pdf-links-data.js"></script>
     <script src="pdf-links.js"></script>
-    <script src="explore.js?v=policy-changes"></script>
+    <script src="provisions.js"></script>
+    <script src="explore.js?v=provisions"></script>
     <script src="source-status.js"></script>
 </body>
 </html>

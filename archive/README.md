@@ -79,6 +79,10 @@ and does not turn announcements into dated operative evidence.
 
 `divisions.html` lists every policy in the division inventories (`policy_data/division_catalog.json`, from `docs/division_policies/`) with the division that keeps it, its first and latest circular, and the time since the latest one. `scripts/build_division_register.py` writes `data/divisions.json` during the build. Dates come from the row's own cells and span of years, keeping their precision (day, month or year); a linked collection is not used for dates because it often covers more than the row. Standing rules (`nature: rule`) are shown first, longest since their latest circular; ended or replaced policies are listed but never counted. The page says that age is a prompt to check, not a finding that a rule is out of force.
 
+## Provision lookup
+
+The Policy hub opens on **Provisions**: every circular that cites a section of the EPF Act or the Code, or a paragraph of the EPF, Pension or EDLI Scheme, in issue order, with the cited line, its PDF page and a link to any curated history. `scripts/build_provision_index.py` reads the search index's passages (they need `git lfs pull`) and writes `archive/data/provisions.json`, which is committed because the Pages workflow checks out without LFS; rerun it after the index changes. A citation counts only when the instrument is named next to the number, or the number is one only the EPF law uses (7A, 14B, 68L) and nothing in the passage names another law; generic "the Act" or "the Scheme" is marked "Instrument inferred". A circular's own paragraphs, other schemes (MACP, ELI, ABRY), Right to Information requests and sub-paragraph numbers are left out. Citing a provision is not changing it, and the page says so.
+
 ## Shared theme
 
 Every page links `site.css` after its own styles. It holds the colour tokens, the
