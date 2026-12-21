@@ -185,6 +185,11 @@ def remote_size(session, url):
 def locate(url, info, mirror, session, online):
     """(status, mirror path or None) for one used address."""
     sha = info['sha256']
+    # A file this script added on an earlier run sits at its target path.
+    added = target_path(url)
+    if not RETIRED.match(url) and (mirror.root / added).is_file():
+        if not sha or mirror.sha256(added) == sha:
+            return 'present_added_earlier', added
     rel = mirror.by_source.get(url)
     if rel and (not sha or mirror.sha256(rel) == sha):
         return 'present_listed', rel
@@ -197,7 +202,9 @@ def locate(url, info, mirror, session, online):
     name = Path(unquote(urlsplit(url).path)).name.lower()
     candidates = mirror.by_name.get(name, [])
     if sha:
-        for candidate in candidates:
+        # Same name first; then any file in the statutes folder, whose names follow their own scheme.
+        statutes = [r for names in mirror.by_title.values() for r in names]
+        for candidate in [*candidates, *statutes]:
             if mirror.sha256(candidate) == sha:
                 return 'present_same_hash', candidate
     elif candidates and online:
