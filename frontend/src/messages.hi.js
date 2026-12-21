@@ -456,4 +456,11 @@ export const hindi = {
   "{value0} newer related circulars found; not checked for supersession": "{value0} नए संबंधित परिपत्र मिले; प्रतिस्थापन के लिए जाँचे नहीं गए",
   "Source {value0}: {value1}": "स्रोत {value0}: {value1}",
   "{value0} of {value1} entries are joined by recorded relationships, in one chain.": "{value1} में से {value0} प्रविष्टियाँ दर्ज संबंधों से एक शृंखला में जुड़ी हैं।",
+  "Superseded by {value0}": "{value0} द्वारा प्रतिस्थापित",
+  "Partly changed by {value0}": "{value0} द्वारा आंशिक रूप से बदला गया",
+  "A later circular states a change to this one": "बाद का एक परिपत्र इसमें बदलाव बताता है",
+  "{value0} later circulars state changes to this one": "बाद के {value0} परिपत्र इसमें बदलाव बताते हैं",
+  "Read the quote from the later circular": "बाद के परिपत्र का उद्धरण पढ़ें",
+  "Superseding circular:": "प्रतिस्थापित करने वाला परिपत्र:",
+  "Circular making a partial change:": "आंशिक बदलाव करने वाला परिपत्र:",
 };

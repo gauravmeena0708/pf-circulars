@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, BookOpen, X } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, BookOpen, X } from "lucide-react";
+import { laterText } from "./evidence.js";
 import { useI18n } from "./UiLanguage.jsx";
 
-export default function SourceDrawer({ source, open, onClose }) {
+export default function SourceDrawer({ source, later, open, onClose }) {
   const { t: tr } = useI18n();
   const dialog = useRef(null);
   const [tab, setTab] = useState("excerpt");
@@ -64,6 +65,28 @@ export default function SourceDrawer({ source, open, onClose }) {
               {metadata.title || tr("EPFO document")}
             </h2>
             <code>{metadata.circular_no || tr("Identifier unavailable")}</code>
+            {later && (
+              <div
+                className={
+                  "changed-later" +
+                  (later.type === "supersedes" ? " superseded" : "")
+                }
+              >
+                <strong>
+                  <AlertTriangle size={13} aria-hidden="true" />
+                  {laterText([{ ...later, scope: "" }], tr)}
+                </strong>
+                {later.scope && <p>{later.scope}</p>}
+                {later.evidence?.quote && (
+                  <details>
+                    <summary>
+                      {tr("Read the quote from the later circular")}
+                    </summary>
+                    <blockquote>{later.evidence.quote}</blockquote>
+                  </details>
+                )}
+              </div>
+            )}
             <div className="source-facts">
               <span>
                 {tr("Issued")}

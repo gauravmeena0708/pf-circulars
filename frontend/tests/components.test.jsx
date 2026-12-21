@@ -309,6 +309,14 @@ describe("policy pages", () => {
     expect(items[0].className).toContain("unverified");
     expect(items[0].textContent).toContain("partially modifies");
     expect(items[1].textContent).toContain("Commencement unverified");
+    // The earlier circular says which later one changes it, and what it changes; the name jumps there.
+    const later = items[1].querySelector(".changed-later");
+    expect(later.textContent).toContain("A later circular states a change to this one");
+    expect(later.textContent).toContain("Circular making a partial change:");
+    expect(later.textContent).toContain("Upload rule");
+    expect(items[0].querySelector(".changed-later")).toBeNull();
+    fireEvent.click(later.querySelector("button"));
+    expect(items[0].classList.contains("flash")).toBe(true);
     // Only the document with a PDF can be opened.
     expect(screen.getAllByRole("button", { name: /Review source/ }).length).toBe(1);
     fireEvent.click(screen.getByRole("button", { name: /Review source/ }));
@@ -403,6 +411,9 @@ describe("visual evidence", () => {
     // bank-2025 partly modifies bank-2024 (checked), so the 2024 source carries the flag.
     expect(chips[1].textContent).toContain("Later circular states a partial change");
     expect(chips[0].textContent).not.toMatch("Later circular");
+    // The hover text says which circular changed it and what it changes.
+    expect(chips[1].title).toContain("Partly changed by");
+    expect(chips[1].title).toContain("Upload rule");
     expect(strip.textContent).toContain("1 newer related circulars found; not checked for supersession");
     fireEvent.click(chips[1]);
     expect(props.selectSource).toHaveBeenCalledWith(2);
@@ -411,7 +422,10 @@ describe("visual evidence", () => {
   test("the history tab draws the chain and a stop opens its timeline entry", () => {
     results({ resultTab: "history" });
     expect(screen.getByRole("heading", { name: "How these circulars connect" })).toBeTruthy();
-    const stop = screen.getByRole("button", { name: /Conditional relaxation\. Later circular states a partial change/ });
+    const stop = screen.getByRole("button", {
+      name: /Conditional relaxation\. Partly changed by .*Employer approval removed: Upload rule/,
+    });
+    expect(stop.title).toContain("Upload rule");
     expect(screen.getByRole("button", { name: /Employer approval removed\. No later change recorded/ })).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/latest word/i);
     fireEvent.click(stop);

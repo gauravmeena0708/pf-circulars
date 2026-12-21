@@ -4,7 +4,12 @@ import {
   CircleHelp,
   ShieldCheck,
 } from "lucide-react";
-import { KIND_LABELS, laterChangeFor, sourceKind } from "./evidence.js";
+import {
+  KIND_LABELS,
+  laterChangeFor,
+  laterText,
+  sourceKind,
+} from "./evidence.js";
 import { useI18n } from "./UiLanguage.jsx";
 import { dateText } from "./lib";
 
@@ -43,7 +48,10 @@ export default function EvidenceStrip({
             key={s.id}
             className={"evidence-chip " + kind}
             onClick={() => onSource(s.id)}
-            title={s.metadata?.title || ""}
+            title={
+              (s.metadata?.title || "") +
+              (later ? "\n" + laterText([later], tr) : "")
+            }
           >
             <span className="chip-num">[{s.id}]</span>
             <span className="chip-date">

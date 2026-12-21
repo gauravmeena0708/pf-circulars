@@ -40,3 +40,8 @@
 @media(max-width:900px){.chains{margin:0 20px 20px}}
 @media(max-width:640px){.chains{margin:0 18px 20px;padding:14px}.lanes,.chain-legend{display:none}.chain-text{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.entry.flash{animation:none;outline:2px solid #e9c46a}}
+/* On an earlier circular: the later circulars that state they change it. */
+.changed-later{margin-top:12px;border-left:3px solid #d39b2a;padding-left:10px}.changed-later.superseded{border-left-color:#b6463a}
+.changed-later-head{font-size:11px;font-weight:650;color:#7a5410}.changed-later .change{margin-top:8px;background:#fffaf0;border-color:#efdcb3}
+.changed-later .change.supersedes{background:#fdf3f1;border-color:#ecc9c3}
+.change .goto{border:0;background:none;padding:0;font:inherit;color:#2857a3;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
