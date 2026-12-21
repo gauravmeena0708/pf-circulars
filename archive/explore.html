@@ -136,168 +136,9 @@
             flex-wrap: wrap;
         }
 
-        .policy-changes-active > .filter-controls,
-        .policy-changes-active > .stats-pills {
+        .no-archive-filters > .filter-controls,
+        .no-archive-filters > .stats-pills {
             display: none;
-        }
-
-        .policy-changes {
-            --policy-rule: #b5cec3;
-            --policy-ink: #17463b;
-            --policy-paper: #f5faf6;
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: clamp(20px, 4vw, 52px);
-            background: var(--policy-paper);
-            border: 1px solid var(--policy-rule);
-            border-radius: 12px;
-        }
-
-        #policyChangesRetry[hidden] {
-            display: none;
-        }
-
-        #policyChangesRetry {
-            margin-top: 12px;
-        }
-
-        .policy-changes-heading {
-            border-bottom: 1px solid var(--policy-rule);
-            padding-bottom: 22px;
-            margin-bottom: 26px;
-        }
-
-        .policy-changes-heading h2 {
-            color: var(--policy-ink);
-            font: 500 clamp(27px, 4vw, 43px)/1.12 Georgia, serif;
-            letter-spacing: -0.025em;
-        }
-
-        .policy-changes-heading p,
-        .policy-evidence p {
-            margin-top: 10px;
-            color: var(--ink-2);
-            font-size: 14px;
-            line-height: 1.65;
-        }
-
-        .policy-changes-grid:not([hidden]) {
-            display: grid;
-            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-            gap: clamp(16px, 4vw, 40px);
-            align-items: start;
-        }
-
-        .policy-changes-steps {
-            list-style: none;
-            border-left: 1px solid var(--policy-rule);
-            margin-left: 6px;
-            padding-left: 18px;
-        }
-
-        .policy-changes-steps li {
-            position: relative;
-            margin-bottom: 8px;
-        }
-
-        .policy-changes-steps li::before {
-            content: '';
-            position: absolute;
-            left: -24px;
-            top: 22px;
-            width: 9px;
-            height: 9px;
-            border: 1px solid var(--policy-ink);
-            border-radius: 50%;
-            background: var(--policy-paper);
-        }
-
-        .policy-changes-steps li:has([aria-current])::before {
-            background: var(--policy-ink);
-        }
-
-        .policy-changes-steps a {
-            display: grid;
-            gap: 5px;
-            padding: 12px;
-            border: 1px solid transparent;
-            border-radius: 7px;
-            color: var(--ink);
-            text-decoration: none;
-            line-height: 1.4;
-        }
-
-        .policy-changes-steps a:hover,
-        .policy-changes-steps a[aria-current] {
-            background: #e3f0e9;
-            border-color: var(--policy-rule);
-        }
-
-        .policy-changes-steps time,
-        .policy-evidence .policy-reference {
-            font: 500 12px/1.5 var(--mono);
-            color: var(--policy-ink);
-            overflow-wrap: anywhere;
-        }
-
-        .policy-evidence {
-            background: var(--surface);
-            border: 1px solid var(--policy-rule);
-            border-radius: 8px;
-            padding: clamp(16px, 3vw, 30px);
-        }
-
-        .policy-evidence h3 {
-            color: var(--policy-ink);
-            font: 500 25px/1.2 Georgia, serif;
-            margin-top: 6px;
-            scroll-margin-top: 10rem;
-        }
-
-        .policy-evidence h4 {
-            margin: 17px 0 7px;
-            padding-top: 13px;
-            border-top: 1px solid var(--line);
-            font-size: 13px;
-        }
-
-        .policy-evidence ul {
-            display: grid;
-            gap: 10px;
-            list-style: none;
-            font-size: 14px;
-            line-height: 1.45;
-        }
-
-        .policy-evidence a {
-            color: var(--policy-ink);
-            text-underline-offset: 3px;
-        }
-
-        .policy-evidence small {
-            display: block;
-            margin-top: 3px;
-            color: var(--ink-2);
-            line-height: 1.45;
-        }
-
-        @media (max-width: 650px) {
-            .policy-changes-grid:not([hidden]) {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            body:has(.policy-changes-active) .site-nav {
-                flex-wrap: wrap;
-                gap: 10px;
-            }
-
-            body:has(.policy-changes-active) :is(.site-nav, .controls-bar) {
-                position: static;
-            }
-
-            .policy-evidence h3 {
-                scroll-margin-top: 1rem;
-            }
         }
 
         /* Controls & Filter Bar */
@@ -1230,9 +1071,6 @@
             <button type="button" id="tabMatrix" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelMatrix">
                 <span>📅</span> Division Matrix
             </button>
-            <button type="button" id="tabChanges" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelChanges">
-                Policy Changes
-            </button>
         </div>
 
         <!-- Filter Controls -->
@@ -1384,21 +1222,6 @@
                 </div>
                 <div class="matrix-table-wrap" id="matrixContainer">
                     <!-- Table matrix injected by explore.js -->
-                </div>
-            </div>
-        </section>
-
-        <section id="panelChanges" class="view-panel" role="tabpanel" aria-labelledby="tabChanges">
-            <div class="policy-changes">
-                <header class="policy-changes-heading">
-                    <h2 id="policyChangesTitle">Online claim filing and verification</h2>
-                    <p id="policyChangesScope"></p>
-                </header>
-                <p id="policyChangesStatus" role="status">Loading the timeline…</p>
-                <button type="button" id="policyChangesRetry" class="nav-btn nav-btn-secondary" hidden>Retry timeline</button>
-                <div id="policyChangesContent" class="policy-changes-grid" hidden>
-                    <ol id="policyChangesSteps" class="policy-changes-steps" aria-label="Circulars in issue-date order"></ol>
-                    <article id="policyChangesEvidence" class="policy-evidence" aria-labelledby="policyEvidenceTitle"></article>
                 </div>
             </div>
         </section>
