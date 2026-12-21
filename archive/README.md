@@ -74,3 +74,11 @@ view and SOP view preserve their mode in share links. Roles distinguish SOPs,
 FAQs, implementation circulars, clarifications and deployment letters. The
 Sources still under review panel exposes missing/undated sources separately
 and does not turn announcements into dated operative evidence.
+
+## Shared theme
+
+Every page links `site.css` after its own styles. It holds the colour tokens, the
+font and the `pf-header` used on all pages; a page's own stylesheet keeps only its
+layout and components. Copy the header from any page when adding a new one and
+mark its own link with `aria-current="page"`. In the SOP view `policies.js` moves
+that mark to the SOPs link.

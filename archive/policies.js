@@ -159,9 +159,10 @@
   function renderView() {
     const isSop=view==='sops';
     $('page-title').textContent=isSop?'SOPs & procedures':'Policies & versions';
-    document.title=(isSop?'SOPs & procedures':'Policies & versions')+' · EPFO Research Library';
+    document.title=(isSop?'SOPs & procedures':'Policies & versions')+' · EPFO Circular Archive';
     document.querySelector('.intro').textContent=isSop?'Browse SOP originals, recorded versions, amendments, FAQs and deployment instructions.':'Explore policy histories, follow recorded changes and open the evidence behind each instruction.';
     document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+    document.querySelectorAll('.pf-nav a[href^="policies.html"]').forEach(a=>{const sop=a.getAttribute('href').includes('view=sops');if(sop===isSop)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     const docs=index.flatMap(p=>D.documentsAsOf(p,'',view));
     const count=isSop?(inventory.sop_families||[]).length:index.length;
     $('stats').replaceChildren(...[[count,isSop?'SOP families':'policy collections'],[docs.length,'document entries'],[docs.filter(d=>d.has_page_text).length,'entries with page text']]
