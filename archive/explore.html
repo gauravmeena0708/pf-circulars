@@ -14,21 +14,9 @@
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
     <style>
         :root {
-            --sans: 'Inter', system-ui, -apple-system, sans-serif;
-            --mono: 'JetBrains Mono', monospace;
-            --bg: #f8fafc;
-            --surface: #ffffff;
-            --ink: #0f172a;
-            --ink-2: #334155;
-            --muted: #64748b;
-            --line: #e2e8f0;
-            --line-strong: #cbd5e1;
-            --accent: #2563eb;
-            --accent-soft: #eff6ff;
-            --navy: #1e3a5f;
-            --focus-ring: rgba(37, 99, 235, 0.2);
-            --policy-color: #059669;
-            --admin-color: #4f46e5;
+            /* Shared colours and fonts are in site.css. */
+            --policy-color: #047857;
+            --admin-color: #4338ca;
         }
 
         * {
@@ -45,61 +33,6 @@
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
-        }
-
-        /* Top Header */
-        .site-nav {
-            background: #ffffff;
-            border-bottom: 1px solid var(--line);
-            padding: 12px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-        }
-
-        .site-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--ink);
-        }
-
-        .brand-seal {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 2px solid var(--navy);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 11px;
-            color: var(--navy);
-            background: #f1f5f9;
-        }
-
-        .brand-text h1 {
-            font-size: 15px;
-            font-weight: 800;
-            letter-spacing: -0.01em;
-            line-height: 1.2;
-        }
-
-        .brand-text p {
-            font-size: 11px;
-            color: var(--muted);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
 
         .nav-btn {
@@ -152,7 +85,7 @@
             justify-content: space-between;
             gap: 16px;
             position: sticky;
-            top: 61px;
+            top: 0;
             z-index: 30;
         }
 
@@ -261,7 +194,7 @@
             border-radius: 999px;
             background: #f8fafc;
             color: var(--ink-2);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             border: 1px solid var(--line);
             white-space: nowrap;
@@ -319,6 +252,8 @@
             background: #fafcff;
         }
 
+        .chart-header > .filter-controls { flex-shrink: 0; }
+
         .chart-title h2 {
             font-size: 14.5px;
             font-weight: 700;
@@ -326,7 +261,7 @@
         }
 
         .chart-title p {
-            font-size: 11.5px;
+            font-size: 12px;
             color: var(--muted);
             margin-top: 2px;
         }
@@ -404,17 +339,6 @@
             flex-direction: column;
         }
 
-        .network-toolbar {
-            padding: 10px 16px;
-            background: #ffffff;
-            border-bottom: 1px solid var(--line);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
         .network-slider-control {
             display: flex;
             align-items: center;
@@ -462,7 +386,7 @@
         }
 
         .sidebar-section-heading {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -498,7 +422,7 @@
 
         .connection-chip strong {
             font-family: var(--mono);
-            font-size: 11px;
+            font-size: 12px;
         }
 
         /* SVG Network Nodes & Links */
@@ -551,7 +475,7 @@
 
         .network-node text {
             font-family: var(--sans);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             fill: var(--ink);
             pointer-events: none;
@@ -583,7 +507,7 @@
             border: 1px solid var(--line-strong);
             background: #ffffff;
             color: var(--ink-2);
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
@@ -626,7 +550,7 @@
         }
 
         .era-header span {
-            font-size: 11.5px;
+            font-size: 12px;
             color: var(--muted);
         }
 
@@ -650,7 +574,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            font-size: 11px;
+            font-size: 12px;
             color: var(--muted);
         }
 
@@ -660,7 +584,7 @@
             background: var(--accent-soft);
             color: var(--accent);
             font-weight: 700;
-            font-size: 10px;
+            font-size: 12px;
             text-transform: uppercase;
         }
 
@@ -677,7 +601,7 @@
         }
 
         .milestone-desc {
-            font-size: 11.5px;
+            font-size: 12px;
             color: var(--ink-2);
             line-height: 1.55;
         }
@@ -687,7 +611,7 @@
             border-radius: 6px;
             background: #f8fafc;
             border-left: 3px solid var(--accent);
-            font-size: 11px;
+            font-size: 12px;
             color: var(--muted);
             line-height: 1.45;
         }
@@ -703,7 +627,7 @@
             border: 1px solid var(--line-strong);
             background: #ffffff;
             color: var(--ink-2);
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             transition: all 120ms ease;
@@ -726,7 +650,7 @@
             width: 100%;
             border-collapse: separate;
             border-spacing: 2px;
-            font-size: 11.5px;
+            font-size: 12px;
         }
 
         .matrix-table th {
@@ -734,7 +658,7 @@
             font-weight: 700;
             color: var(--muted);
             text-align: center;
-            font-size: 10.5px;
+            font-size: 12px;
             white-space: nowrap;
         }
 
@@ -753,7 +677,7 @@
             border: none;
             border-radius: 4px;
             font-family: var(--mono);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
             transition: transform 100ms ease, outline 100ms ease;
@@ -819,7 +743,7 @@
         }
 
         .drawer-header p {
-            font-size: 11.5px;
+            font-size: 12px;
             color: var(--muted);
             margin-top: 3px;
         }
@@ -897,7 +821,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            font-size: 11px;
+            font-size: 12px;
             color: var(--muted);
         }
 
@@ -924,7 +848,7 @@
         .tag-pill {
             padding: 2px 7px;
             border-radius: 4px;
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -954,15 +878,15 @@
             border: 1px solid var(--accent);
             background: var(--accent);
             color: #ffffff;
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 600;
             text-decoration: none;
             transition: all 120ms ease;
         }
 
         .card-read-btn:hover {
-            background: #1d4ed8;
-            border-color: #1d4ed8;
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
         }
 
         .card-pdf-link {
@@ -974,7 +898,7 @@
             border: 1px solid var(--line-strong);
             background: #f8fafc;
             color: var(--muted);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             text-decoration: none;
         }
@@ -1019,12 +943,12 @@
         }
 
         @media (max-width: 768px) {
-            .site-nav { padding: 10px 16px; }
-            .controls-bar { padding: 10px 16px; flex-direction: column; align-items: stretch; }
+            .controls-bar { position: static; padding: 10px 16px; flex-direction: column; align-items: stretch; }
             .workspace { padding: 12px 14px; }
             .document-drawer { width: 100vw; }
             .milestone-cards-grid { grid-template-columns: 1fr; }
             .chart-header { flex-direction: column; align-items: flex-start; }
+            .chart-header > .filter-controls { flex-shrink: 1; }
         }
     </style>
     <link rel="stylesheet" href="provisions.css">
@@ -1040,9 +964,9 @@
             </a>
             <nav class="pf-nav" aria-label="Main navigation">
                 <a href="index.html">Circulars</a>
-                <a href="policies.html">Policies &amp; versions</a>
+                <a href="policies.html">Policy changes</a>
                 <a href="policies.html?view=sops">SOPs</a>
-                <a href="divisions.html">Divisions</a>
+                <a href="divisions.html">Browse by division</a>
                 <a href="explore.html" aria-current="page">Policy hub</a>
                 <a href="map.html">Accounting manual</a>
                 <a href="framework.html">How it fits</a>
@@ -1057,19 +981,19 @@
     <div class="controls-bar">
         <div class="tab-switcher" role="tablist" aria-label="View selection">
             <button type="button" id="tabProvisions" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelProvisions">
-                <span>§</span> Provisions
+                Provisions
             </button>
             <button type="button" id="tabAtlas" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelAtlas">
-                <span>📊</span> Policy Atlas
+                Policy Atlas
             </button>
             <button type="button" id="tabNetwork" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelNetwork">
-                <span>🕸️</span> Policy Network
+                Policy Network
             </button>
             <button type="button" id="tabMilestones" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelMilestones">
-                <span>🏛️</span> Milestone Chronicle
+                Milestone Chronicle
             </button>
             <button type="button" id="tabMatrix" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelMatrix">
-                <span>📅</span> Division Matrix
+                Division Matrix
             </button>
         </div>
 
@@ -1081,7 +1005,7 @@
                     All (9,534)
                 </button>
                 <button type="button" id="tierPolicy" class="signal-btn active" data-tier="policy" title="Filter to public policy, schemes & member welfare">
-                    ★ Public Policy (~3,600)
+                    Public Policy (~3,600)
                 </button>
                 <button type="button" id="tierAdmin" class="signal-btn" data-tier="admin" title="Filter to internal cadre, transfers & exams">
                     Internal Admin (~5,900)
