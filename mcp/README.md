@@ -32,7 +32,7 @@ archive's published search index on GitHub Pages.
 `get_policy_timeline` returns the historical online claims pilot. It includes
 issue and effective dates, page evidence, and the specific instructions that
 later circulars cited or put on hold. The data is in
-[online-claims.json](../data/policy/online-claims.json).
+[online-claims.json](../archive/data/policy/online-claims.json).
 
 Example arguments
 

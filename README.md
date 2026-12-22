@@ -10,7 +10,7 @@ pinned: false
 
 # EPFO Institutional Knowledge & Policy Research System
 
-An intelligent Retrieval-Augmented Generation (RAG) system for querying **about 8,900 Employees' Provident Fund Organisation (EPFO) circulars (2006–2026)** **16 official statutory manuals, schemes, and acts**, and **the Code on Social Security, 2020 with its 2026 Rules and Schemes**, and **about 210 Gazette notifications and amending Acts of 1951–2005**, and **EPFO's recruitment rules and staff regulations** (131,176 indexed passages, searchable in English and Hindi), with **31 curated, dated policy histories**.
+An intelligent Retrieval-Augmented Generation (RAG) system for querying **about 8,900 Employees' Provident Fund Organisation (EPFO) circulars (2006–2026)** **16 official statutory manuals, schemes, and acts**, and **the Code on Social Security, 2020 with its 2026 Rules and Schemes**, and **about 210 Gazette notifications and amending Acts of 1951–2005**, and **EPFO's recruitment rules and staff regulations** (131,176 indexed passages, searchable in English and Hindi), with **42 curated, dated policy histories**.
 
 ---
 
@@ -25,7 +25,7 @@ for local preview, MCP tests and deployment order.
 ## React research and office workspace
 
 The hosted Hugging Face Space uses React + Vite and a FastAPI backend in one Docker
-Space. The interface provides policy research with source/PDF inspection, 31 dated
+Space. The interface provides policy research with source/PDF inspection, 42 dated
 policy histories, a policies-by-division catalog, PDF/CSV assistance, English/Hindi
 drafting, PDF and Word reports and transcripts, and eight PDF utilities. It retains the existing FAISS/BM25 retrieval
 and GPT-OSS configuration. Missing sources and unverified applicability remain
@@ -63,7 +63,7 @@ Streamlit interface has been removed; it remains in the Git history.
   * Policy library, circular history timelines and a policies-by-division catalog.
   * PDF/CSV file assistant, office noting, eight PDF utilities, and PDF/Word exports.
 * **Curated policy histories (`policy_data/`)**:
-  * 31 registered policies with 684 documents; relationships (supersedes, modifies, clarifies) are recorded only where the circular itself states them.
+  * 42 registered policies with 780 distinct documents; relationships (supersedes, modifies, clarifies) are recorded only where the circular itself states them.
 * **Checks before release**:
   * Python and frontend tests, lint and format checks run on every branch and must pass before anything is uploaded to the Space.
   * An answer evaluation checks generated answers against expected facts, citations and date limits.
@@ -167,7 +167,7 @@ python -m epfo.policy_history --policy-name jd --as-of 2025-01-16 --query "close
 | **Recruitment rules & staff regulations** | 60 cadre recruitment rules and amendments, Staff Regulations 1962/2008/2025, CCA Rules 1971, Seniority Regulations 1989, residence allotment rules, delegation of powers | **1,684** |
 | **Total Knowledge Base** | **Full EPFO Policy & Procedural Corpus** | **131,176** |
 
-Counts as of 16 December 2026, after the missing later pages of 3,629 circulars were added. The circular listing in `circular-data.json` holds 9,478 entries, the latest dated 14 May 2026.
+Counts as of 18 December 2026, after the missing later pages of 3,629 circulars were added. The circular listing in `circular-data.json` held 9,559 entries on 22 December 2026, the latest dated 15 December 2026.
 
 **Statutory sources: known limits and gaps** (checked 18 December 2026):
 
@@ -197,8 +197,8 @@ deploys the Space. A PDF that cannot be downloaded stays queued for the next run
 update adds about 290 MB to Git LFS; `--min-pending N` waits until N circulars are queued.
 
 This runs from a local machine because the issuer's site refuses GitHub's hosted runners (403),
-so there is no scheduled workflow. On 11 November 2026 the page listed 1,884 circulars, the
-latest issued in December 2025, and none that the repository did not already hold.
+so there is no scheduled workflow. On 22 December 2026 the page listed 1,944 circulars, and
+none that the repository did not already hold.
 
 
 ## Answer evaluation
@@ -221,7 +221,7 @@ Results do not show whether a circular was later superseded or withdrawn.
 
 ## Policy version and date histories
 
-Hosted search supports 31 curated policy histories, registered in
+Hosted search supports 42 curated policy histories, registered in
 `policy_data/registry.json`. They cover member matters (joint declaration, Aadhaar,
 transfers, advances, bank KYC, higher pension, pension payment), employer compliance
 (exemption, damages and Section 7A, ECR returns, international workers) and EPFO staff
