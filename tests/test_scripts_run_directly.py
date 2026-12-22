@@ -19,6 +19,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
         'add_missing_pages',
         'reread_poor_scans',
         'rebuild_vectors',
+        'index_hindi_circulars',
     ],
 )
 def test_script_finds_the_epfo_package_when_run_directly(name, tmp_path):

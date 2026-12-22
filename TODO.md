@@ -58,8 +58,9 @@ This document outlines the prioritized improvements for the **EPFO Institutional
 - [x] **Source links on the retired site**:
   - *Current issue*: circular links recorded as `www.epfindia.gov.in/site_docs/...` return 404.
   - *Done*: `epfo/official_links.py` opens the current EPFO file recorded in `epfo/pdf_links.json`, or else the Internet Archive copy.
-- [ ] **Index the listed circulars that are still missing**:
-  - *Current issue*: about 590 entries in `circular-data.json` matched nothing in the index by file name or title on 22 December 2026. Most (538) have only a Hindi PDF; about 25 are not PDFs. 562 of the files are in the local mirror.
+- [x] **Index the listed circulars that are still missing**:
+  - *Current issue*: about 590 entries in `circular-data.json` matched nothing in the index by file name or title on 22 December 2026. Most (538) have only a Hindi PDF; about 25 are not PDFs.
+  - *Done*: `scripts/index_hindi_circulars.py` added 526 of them on 22 December 2026; the README lists what was left out.
 
 ---
 
