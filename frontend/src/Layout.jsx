@@ -1,6 +1,5 @@
 import {
   ArrowUpRight,
-  BookOpen,
   Building2,
   FileText,
   Files,
@@ -39,8 +38,8 @@ export function Sidebar({
           newQuestion();
         }}
       >
-        <span className="brand-symbol">
-          <BookOpen size={23} />
+        <span className="brand-symbol" aria-hidden="true">
+          PF
         </span>
         <span>
           {tr("EPFO")}
