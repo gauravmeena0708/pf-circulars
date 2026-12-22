@@ -139,7 +139,7 @@
       const g = svg('g',{class:'arc ' + a.type + (unresolved ? ' unresolved' : '')},
         svg('title',{},word + (unresolved ? ' (unresolved)' : '') + (a.scope ? ': ' + a.scope : '')),
         svg('path',{d:`M${x1},${y - 6} C${x1},${y - h * 1.33} ${x2},${y - h * 1.33} ${x2},${y - 6}`,'marker-end':`url(#ah-${key}-${a.type})`}),
-        svg('rect',{x:(x1 + x2) / 2 - label.length * 3.1 - 6,y:y - h - 9,width:label.length * 6.2 + 12,height:17,rx:8}),
+        svg('rect',{x:(x1 + x2) / 2 - label.length * 3.4 - 6,y:y - h - 9,width:label.length * 6.8 + 12,height:17,rx:8}),
         svg('text',{x:(x1 + x2) / 2,y:y - h + 3,'text-anchor':'middle'},label));
       root.append(g);
     }

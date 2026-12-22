@@ -491,6 +491,38 @@
 
     // --- View 2: Policy Network (D3 Force Graph) ---
 
+    const LABEL_WIDTH = 92;     // room for one line of a two-line label on a phone
+    const LABEL_HEIGHT = 78;    // circle, gap and two lines
+
+    function labelLines(name) {
+        const lines = [''];
+        name.split(' ').forEach(word => {
+            const last = lines[lines.length - 1];
+            if (last && (last + ' ' + word).length > 13) lines.push(word);
+            else lines[lines.length - 1] = last ? last + ' ' + word : word;
+        });
+        const shown = lines.slice(0, 2).map(l => l.length > 14 ? l.slice(0, 13) + '…' : l);
+        if (lines.length > 2 && !shown[1].endsWith('…')) shown[1] = shown[1].replace(/[\s,&]+$/, '') + '…';
+        return shown;
+    }
+
+    // Keeps the boxes made of a circle and its two-line label from overlapping.
+    function separateLabels() {
+        const nodes = state.simulation.nodes();
+        for (let pass = 0; pass < 4; pass++) {
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const a = nodes[i], b = nodes[j];
+                    const dx = b.x - a.x, dy = b.y - a.y;
+                    const ox = LABEL_WIDTH - Math.abs(dx), oy = LABEL_HEIGHT - Math.abs(dy);
+                    if (ox <= 0 || oy <= 0) continue;
+                    if (ox < oy) { const m = (dx < 0 ? -ox : ox) / 4; a.x -= m; b.x += m; }
+                    else { const m = (dy < 0 ? -oy : oy) / 4; a.y -= m; b.y += m; }
+                }
+            }
+        }
+    }
+
     function renderNetwork() {
         if (state.simulation) state.simulation.stop();
         const container = elements.networkContainer;
@@ -499,7 +531,8 @@
         if (!state.network) return;
 
         const width = container.clientWidth || 700;
-        const height = container.clientHeight || 560;
+        const narrow = width < 600;
+        const height = narrow ? Math.max(720, container.clientHeight || 560) : container.clientHeight || 560;
 
         const { nodes: rawNodes, links: rawLinks } = ExplorerData.filterNetwork(state.network, filteredRows());
         const threshold = state.networkThreshold;
@@ -532,7 +565,7 @@
             .append('svg')
             .attr('viewBox', `0 0 ${width} ${height}`)
             .attr('width', '100%')
-            .attr('height', '100%');
+            .attr('height', narrow ? height : '100%');
 
         const zoomLayer = svg.append('g');
 
@@ -541,12 +574,17 @@
             .on('zoom', (event) => zoomLayer.attr('transform', event.transform));
 
         svg.call(zoom).on('dblclick.zoom', null);
+        if (narrow) {
+            // One finger scrolls the page past the graph; two fingers zoom it.
+            zoom.filter(event => !event.ctrlKey && (!event.touches || event.touches.length > 1));
+            svg.style('touch-action', 'pan-y');
+        }
 
         // Scales
         const maxVal = d3.max(visibleLinks, d => d.value) || 1;
         const linkWidthScale = d3.scaleSqrt().domain([threshold, maxVal]).range([1.5, 7]);
         // Statutory hubs (UAN/KYC, the Act and Schemes) join many topics: draw them larger, not smaller.
-        const nodeRadius = d => d.is_hub ? 24 : 17;
+        const nodeRadius = d => (d.is_hub ? 24 : 17) - (narrow ? 5 : 0);
 
         // Links
         const linkGroup = zoomLayer.append('g').attr('class', 'links');
@@ -591,11 +629,13 @@
                 showTooltip(event, `<strong>${d.name}</strong><br>Click to view connected topics & circulars`);
             })
             .on('mousemove', moveTooltip)
-            .on('mouseleave', hideTooltip)
-            .call(d3.drag()
+            .on('mouseleave', hideTooltip);
+        if (!narrow) {
+            nodeElements.call(d3.drag()
                 .on('start', dragStarted)
                 .on('drag', dragged)
                 .on('end', dragEnded));
+        }
 
         nodeElements.append('circle')
             .attr('r', nodeRadius)
@@ -606,21 +646,31 @@
             .attr('dy', d => nodeRadius(d) + 14)
             .text(d => d.name.length > 20 ? d.name.slice(0, 18) + '…' : d.name);
 
+        // On a phone there is no room for one-line labels: put each on two short lines.
+        if (narrow) {
+            nodeElements.select('text').each(function (d) {
+                const lines = labelLines(d.name);
+                const text = d3.select(this).text(null);
+                lines.forEach((line, i) => text.append('tspan').attr('x', 0).attr('dy', i ? 13 : nodeRadius(d) + 14).text(line));
+            });
+        }
+
         svg.on('click', clearNetworkSelection);
 
         // Simulation
         if (state.simulation) state.simulation.stop();
 
         state.simulation = d3.forceSimulation(visibleNodes)
-            .force('link', d3.forceLink(visibleLinks).id(d => d.id).distance(d => 120 - Math.min(40, d.value)).strength(0.6))
-            .force('charge', d3.forceManyBody().strength(-350))
+            .force('link', d3.forceLink(visibleLinks).id(d => d.id).distance(d => 120 - Math.min(40, d.value)).strength(narrow ? 0.02 : 0.6))
+            .force('charge', d3.forceManyBody().strength(narrow ? -60 : -350))
             .force('center', d3.forceCenter(width / 2, height / 2))
-            .force('collide', d3.forceCollide().radius(d => nodeRadius(d) + 20))
+            .force('collide', narrow ? separateLabels : d3.forceCollide().radius(d => nodeRadius(d) + 20))
             .on('tick', () => {
                 visibleNodes.forEach(d => {
                     const r = nodeRadius(d) + 4;
-                    d.x = Math.max(r, Math.min(width - r, d.x));
-                    d.y = Math.max(r, Math.min(height - r, d.y));
+                    const side = narrow ? LABEL_WIDTH / 2 : r;
+                    d.x = Math.max(side, Math.min(width - side, d.x));
+                    d.y = Math.max(r, Math.min(height - r - (narrow ? 32 : 0), d.y));
                 });
 
                 linkElements
