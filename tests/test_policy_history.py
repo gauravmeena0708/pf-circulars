@@ -149,3 +149,15 @@ def test_explicit_future_commencement_is_respected_at_boundary(tmp_path):
     history = PolicyHistory(path)
     assert history.snapshot("2025-02-28")["documents"][0]["status"] == "not_yet_effective"
     assert history.snapshot("2025-03-01")["documents"][0]["status"] == "effective_date_established"
+
+
+def test_a_circular_title_brings_that_circulars_later_pages():
+    # Page 1 of this circular only recites the delay; the directions and deadlines are on page 2,
+    # which other circulars' first pages used to push out of the budget.
+    damages = PolicyHistory(DEFAULT_POLICY.parents[1] / "damages_7a/policy.json")
+    report = damages.search("Review of 7-A inquiries pending for more than 3 years", "2021-08-19")
+    pages = [(e["document_id"], e["metadata"]["page_number"]) for e in report["evidence"]]
+    assert ("damages_7a-2021-08-19-46ca9b", 2) in pages
+    # The circular asked for does not crowd out every other one.
+    assert len({doc for doc, _ in pages}) > 1
+    assert report["coverage"]["context_characters"] <= 16000

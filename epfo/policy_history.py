@@ -252,6 +252,21 @@ class PolicyHistory:
             else:
                 first.append(result)
                 seen_docs.add(result[1])
+        # A question that is a circular's own title asks for that circular. Its cover page is
+        # often only the preamble, so its other pages come next, within half the budget.
+        lead = next((i for i, row in enumerate(first) if row[1] in title_matches), None)
+        if lead is not None:
+            lead_doc, lead_pages = first[lead][1], {first[lead][2]["page_number"]}
+            room = max_characters // 2 - len(first[lead][2]["text"])
+            follow = []
+            for row in rest:
+                page = row[2]
+                if row[1] != lead_doc or page["page_number"] in lead_pages or len(page["text"]) > room:
+                    continue
+                lead_pages.add(page["page_number"])
+                room -= len(page["text"])
+                follow.append(row)
+            first[lead + 1 : lead + 1] = follow
         evidence, seen_pages, used = [], set(), 0
         omitted = set()
         for score, doc_id, page, start, chunk in first + rest:
