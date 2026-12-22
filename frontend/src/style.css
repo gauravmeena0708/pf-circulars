@@ -2685,18 +2685,22 @@ i.nat-forwarded,
 i.nat-routine,
 .nature.nat-routine {
   background: var(--nat-routine);
+  color: var(--ink);
 }
 i.nat-data_request,
 .nature.nat-data_request {
   background: var(--nat-data_request);
+  color: var(--ink);
 }
 i.nat-dissemination,
 .nature.nat-dissemination {
   background: var(--nat-dissemination);
+  color: var(--ink);
 }
 i.nat-communication,
 .nature.nat-communication {
   background: var(--nat-communication);
+  color: var(--ink);
 }
 .nature-legend {
   display: flex;

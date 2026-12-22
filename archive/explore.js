@@ -440,7 +440,7 @@
             .attr('x', 6)
             .attr('y', 16)
             .attr('fill', '#ffffff')
-            .attr('font-size', '11px')
+            .attr('font-size', '12px')
             .attr('font-weight', '700')
             .each(function(d) {
                 const rectWidth = d.x1 - d.x0;
@@ -776,7 +776,7 @@
                 <span class="tag-pill tag-policy">${link.value} Shared Circulars</span>
                 <span class="tag-pill tag-division">Co-occurrence</span>
             </div>
-            <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:4px;">
+            <p style="font-size:12px;color:var(--muted);line-height:1.55;margin-top:4px;">
                 These circulars bridge both policy domains through shared secondary tags, cross-referenced statutory provisions, or joint administrative directions.
             </p>
             <button type="button" id="btnOpenLinkDrawer" class="nav-btn nav-btn-primary" style="margin-top:10px;justify-content:center;">
@@ -852,7 +852,7 @@
                                     <strong>Impact:</strong> ${escapeHtml(m.impact)}
                                 </div>
                                 <button type="button" class="milestone-action-btn" data-milestone-id="${m.id}">
-                                    <span>📄</span> Inspect Founding Circulars (${m.circular_ids?.length || 0})
+                                    Inspect Founding Circulars (${m.circular_ids?.length || 0})
                                 </button>
                             </article>
                         `).join('')}
@@ -1067,12 +1067,12 @@
                 <div class="card-actions">
                     ${ocrSource > 0 ? `
                         <a href="index.html?fy=${encodeURIComponent(fy)}&doc=${encodeURIComponent(filename)}" target="_blank" class="card-read-btn" title="Open full text ledger view">
-                            📄 Read Paper View
+                            Read Paper View
                         </a>
                     ` : ''}
                     ${englishLink ? `<a href="${escapeHtml(officialPdf(englishLink).href)}" target="_blank" rel="noopener noreferrer" class="card-pdf-link">PDF (EN) ↗</a>` : ''}
                     ${hindiLink ? `<a href="${escapeHtml(officialPdf(hindiLink).href)}" target="_blank" rel="noopener noreferrer" class="card-pdf-link">PDF (HI) ↗</a>` : ''}
-                    ${addlLink ? `<a href="${escapeHtml(addlLink)}" target="_blank" rel="noopener noreferrer" class="card-pdf-link" title="${escapeHtml(addlTitle)}">📎 ${escapeHtml(addlTitle.length > 22 ? addlTitle.slice(0, 20) + '…' : addlTitle)}</a>` : ''}
+                    ${addlLink ? `<a href="${escapeHtml(addlLink)}" target="_blank" rel="noopener noreferrer" class="card-pdf-link" title="${escapeHtml(addlTitle)}">${escapeHtml(addlTitle.length > 22 ? addlTitle.slice(0, 20) + '…' : addlTitle)}</a>` : ''}
                 </div>
             `;
             list.appendChild(card);

@@ -281,8 +281,8 @@
   window.addEventListener('hashchange',() => { readHash(); renderList(); showSelected(); });
   function renderView() {
     const isSop=view==='sops';
-    $('page-title').textContent=isSop?'SOPs & procedures':'Policies & versions';
-    document.title=(isSop?'SOPs & procedures':'Policies & versions')+' · EPFO Circular Archive';
+    $('page-title').textContent=isSop?'SOPs & procedures':'Policy changes';
+    document.title=(isSop?'SOPs & procedures':'Policy changes')+' · EPFO Circular Archive';
     document.querySelector('.intro').textContent=isSop?'Browse SOP originals, recorded versions, amendments, FAQs and deployment instructions.':'Explore policy histories, follow recorded changes and open the evidence behind each instruction.';
     document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
     document.querySelectorAll('.pf-nav a[href^="policies.html"]').forEach(a=>{const sop=a.getAttribute('href').includes('view=sops');if(sop===isSop)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
