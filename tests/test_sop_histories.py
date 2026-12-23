@@ -91,3 +91,12 @@ def test_source_checked_sop_links_have_exact_quotes():
         for relation in h.relationships:
             if relation["verification"] == "source_checked":
                 h._check_evidence(relation["evidence"], relation["source"])
+
+
+def test_first_inoperative_sop_replaces_earlier_circulars_but_not_the_gazette_amendments():
+    h = PolicyHistory(BASE / "inoperative_accounts/policy.json")
+    replaced = {r["target"] for r in h.relationships if r["source"] == "inoperative-2024-02-07"}
+    assert {"inoperative-2011-03-11", "inoperative-2014-07-28", "inoperative-2016-12-07"} <= replaced
+    assert not replaced & {"inoperative-2014-07-08", "inoperative-interest-2015-01-12"}
+    corrected = next(r for r in h.relationships if r["source"] == "epf-corrigenda-2026-08-04")
+    assert corrected["type"] == "partially_modifies" and "paragraph 55" in corrected["scope"]

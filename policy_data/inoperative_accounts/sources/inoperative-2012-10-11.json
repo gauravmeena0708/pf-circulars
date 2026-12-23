@@ -1,0 +1,15 @@
+{
+  "document_id": "inoperative-2012-10-11",
+  "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/WSU_IntOnInopAcs_21354.pdf",
+  "pdf_sha256": "6ecb962ce68d08ad46ea69830da95961c84a3d5573630ffe3f443c1e04120c9e",
+  "total_pdf_pages": 1,
+  "extracted_on": "2026-12-23",
+  "page_numbering": "physical PDF page, one-based",
+  "pages": [
+    {
+      "page_number": 1,
+      "text": "Employees' Provident Fund Organisation\n(Ministry of Labour & Employment, Govt. Of India)\nHead Office\nNo.: WSU/Inoperative accounts/21354 Dated: 11.10.2012\nTo\nAll Regional P.F. Commissioners\nIn-charge of the ROs/SROs.\nSubject: Non-credit of interest to the Inoperative Accounts - Clarification thereof.\nSir,\nCertain references have been received at Head Office seeking clarification with regard to\nthe payment of interest to the inoperative accounts in those cases where the contribution has\nbeen received belatedly for the defaulted period.\n2. In this regard, it is clarified that if any arrear contribution is received subsequently in\nsuch inoperative account and the contribution covers the period of default, the said account\nwill qualify for the purpose of crediting of interest and those accounts will thereafter not be\ntreated as 'inoperative account' for that period.\n3. However if the amount is not claimed with in 36 month of it becoming payable the\namount shall be transferred to inoperative account.\n(This issues with the approval of FA&CAO).\nYours faithfully,\n(Abhay Ranjan)\nRegional P.F. Commissioner-I (F&A)",
+      "extraction_method": "tesseract_eng_180dpi_corrected_against_page_image"
+    }
+  ]
+}

@@ -715,6 +715,29 @@
    "review": "draft"
   },
   {
+   "id": "inoperative-interest-2026",
+   "question": "is interest paid on inoperative accounts",
+   "as_of": "2026-12-23",
+   "expect_policy": "inoperative_accounts",
+   "must_cite": [
+    "epf-scheme-2026-06-29-interest"
+   ],
+   "must_state": [
+    {
+     "fact": "no interest once the account is inoperative",
+     "any": [
+      "no interest",
+      "not (?:be )?(?:credited|paid|payable)",
+      "ceases?",
+      "stops?",
+      "interest is not"
+     ]
+    }
+   ],
+   "source": "EPF Scheme 2026, paragraph 42(5), physical page 85",
+   "review": "draft"
+  },
+  {
    "id": "apar-2024-25-self-appraisal",
    "question": "By what date must the officer reported upon submit the self-appraisal for APAR 2024-25, and through which system?",
    "as_of": "2025-08-26",

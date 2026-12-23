@@ -167,3 +167,17 @@ def test_best_page_does_not_go_first_when_a_later_circular_changes_it():
         relation = dict(source='new', target=first if kind == 'references' else 'old', type=kind)
         prompt = bounded_prompt('a question', chunks, policy_context={'relationships': [relation]})
         assert prompt.index(f'{first} text') < prompt.index(f'{"new" if first == "old" else "old"} text')
+
+
+@pytest.mark.parametrize(
+    "question,rule",
+    [
+        ("when does an account become inoperative", "55. Inoperative Account."),
+        ("does the 2026 scheme change inoperative accounts", "55. Inoperative Account."),
+        ("is interest paid on inoperative accounts", "(5) Interest shall not be credited"),
+    ],
+)
+def test_2026_scheme_rule_on_inoperative_accounts_reaches_the_model(question, rule):
+    result = route_retrieval(question, "2026-12-23", lambda: [])
+    prompt = bounded_prompt(question, result["chunks"], policy_context=result["policy_context"])
+    assert rule in prompt
