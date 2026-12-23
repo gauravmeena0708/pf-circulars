@@ -100,7 +100,9 @@ A source may state a page only when `page_provenance == "physical_pdf_page"`. Te
 
 All state (packets, uploads, chats) is in process memory keyed by an `X-Workspace-Session` header; there are no accounts or cookies. The deployment deliberately runs **one uvicorn worker** so the limits and stores stay consistent — do not add workers or assume shared state across processes.
 
-`epfo/usage.py` writes one JSON line per search, answer and feedback event to stdout (the Space log) and to `USAGE_LOG_FILE` if set, and keeps counts for `GET /api/stats`. It records no session, token or address. Question text is recorded only with feedback (the interface says so) or, for searches, when `USAGE_LOG_QUESTIONS=true`. The Space has no durable storage, so events are lost on restart unless a log file on persistent storage is configured.
+`epfo/usage.py` writes one JSON line per search, answer and feedback event to stdout (the Space log) and to `USAGE_LOG_FILE` if set, and keeps counts for `GET /api/stats`. It records no session, token or address. Long numbers, member ids, PANs and email addresses in typed text are masked (`usage.mask`); names are not.
+
+`epfo/usage_store.py` keeps the events permanently in a private Hugging Face dataset. It is on only inside a Space with `USAGE_DATASET` and `USAGE_DATASET_TOKEN` (a fine-grained token that can write to that dataset only) set as secrets; question text is then recorded for every search, which the line under the question box says. It refuses a public dataset, and deletes files older than `USAGE_RETENTION_DAYS` (180), squashing the dataset's history so the text is really gone. Without it, events are lost on restart, and question text is recorded only with feedback or when `USAGE_LOG_QUESTIONS=true`. `python -m scripts.usage_report --out <file outside the repo>` lists common questions, weak spots and unhelpful answers; the report holds readers' questions, so never commit it.
 
 ### Curated policy histories (`policy_data/`)
 

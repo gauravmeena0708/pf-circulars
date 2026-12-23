@@ -609,6 +609,11 @@ main {
   min-width: 0;
   padding: 7px 10px;
 }
+.usage-notice {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0 0;
+}
 .answer-feedback-notice {
   color: var(--muted);
   flex-basis: 100%;

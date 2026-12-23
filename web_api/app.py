@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from epfo import PRODUCT_NAME, currency, policy_pdfs, spelling, usage
+from epfo import PRODUCT_NAME, currency, policy_pdfs, spelling, usage, usage_store
 from epfo.citation_provenance import normalise_citation_stream
 from epfo.official_links import official_links, official_url
 from epfo.policy_history import PolicyHistory
@@ -44,13 +44,22 @@ async def lifespan(app):
                 for key in expired:
                     del FILES[key]
 
-    task = asyncio.create_task(cleanup())
+    async def save_usage():
+        while True:
+            await asyncio.sleep(usage_store.FLUSH_SECONDS)
+            await asyncio.to_thread(usage_store.flush)
+
+    tasks = [asyncio.create_task(cleanup()), asyncio.create_task(save_usage())]
     try:
         yield
     finally:
-        task.cancel()
-        with suppress(asyncio.CancelledError):
-            await task
+        for task in tasks:
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
+        # A restart would lose what is still waiting. Do not hold up the shutdown for long.
+        with suppress(TimeoutError):
+            await asyncio.wait_for(asyncio.to_thread(usage_store.flush), 8)
 
 
 app = FastAPI(title=PRODUCT_NAME, version='1.0.0', lifespan=lifespan)
@@ -352,6 +361,17 @@ def search(request: SearchRequest, http_request: Request):
         as_of_today=request.as_of == date.today(),
         seconds=round(time.monotonic() - started, 2),
         question=request.question.strip() if usage.questions_logged() else None,
+        searched_question=question if corrected and usage.questions_logged() else None,
+        search_id=packet_id[:12],
+        source_list=[
+            dict(
+                circular_no=s['metadata'].get('circular_no'),
+                title=s['metadata'].get('title'),
+                date=s['metadata'].get('date'),
+                page=s['metadata'].get('page_number'),
+            )
+            for s in sources
+        ],
     )
     return dict(
         packet_id=packet_id,
@@ -407,6 +427,7 @@ def answer(
         def finish(outcome):
             usage.record(
                 'answer',
+                search_id=packet_id[:12],
                 outcome=outcome,
                 route=packet.get('route'),
                 policy=(packet['context'] or {}).get('policy_id'),
@@ -464,6 +485,7 @@ def feedback(request: FeedbackRequest, http_request: Request):
         raise HTTPException(410, 'This answer is no longer available for feedback.')
     usage.record(
         'feedback',
+        search_id=request.packet_id[:12],
         helpful=request.helpful,
         route=packet.get('route'),
         policy=(packet['context'] or {}).get('policy_id'),
