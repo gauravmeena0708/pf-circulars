@@ -26,6 +26,8 @@ export default function ResearchResults({
   result,
   answer,
   generating,
+  emptyAnswer,
+  searchSuggestion,
   canGenerate,
   generate,
   source,
@@ -72,6 +74,23 @@ export default function ResearchResults({
           ]}
         />
       </div>
+      {result.searched_question && (
+        <p className="spelling-note" role="status">
+          {tr("Spelling corrected. Showing results for:")}{" "}
+          <strong>{result.searched_question}</strong>
+        </p>
+      )}
+      {result.suggestion && (
+        <p className="spelling-note" role="status">
+          {tr("Did you mean:")}{" "}
+          <button
+            className="text-button"
+            onClick={() => searchSuggestion(result.suggestion)}
+          >
+            {result.suggestion}
+          </button>
+        </p>
+      )}
       <div className="evidence-notice">
         <AlertCircle size={17} />
         <span>
@@ -193,8 +212,10 @@ export default function ResearchResults({
                   <h3>
                     {generating
                       ? tr("Writing your answer…")
-                      : result.sources.length
-                        ? tr("Your source documents are ready.")
+                      : emptyAnswer
+                        ? tr("No answer was returned.")
+                        : result.sources.length
+                          ? tr("Your source documents are ready.")
                         : tr("No matching sources were found.")}
                   </h3>
                   <p>
@@ -202,8 +223,10 @@ export default function ResearchResults({
                       ? tr(
                           "You can read the source pages while your answer is prepared.",
                         )
-                      : result.sources.length
-                        ? tr(
+                      : emptyAnswer
+                        ? tr("Please try again, or read the sources.")
+                        : result.sources.length
+                          ? tr(
                             "Read the original pages, or get an answer with references.",
                           )
                         : tr(
@@ -224,7 +247,9 @@ export default function ResearchResults({
                     )}{" "}
                     {generating
                       ? tr("Generating…")
-                      : tr("Get answer with references")}
+                      : emptyAnswer
+                        ? tr("Try again")
+                        : tr("Get answer with references")}
                   </button>
                   {!canGenerate && (
                     <small>

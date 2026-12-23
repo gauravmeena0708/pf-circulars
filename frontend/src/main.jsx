@@ -38,6 +38,7 @@ function App() {
     [result, setResult] = useState(null),
     [answer, setAnswer] = useState(""),
     [generating, setGenerating] = useState(false),
+    [emptyAnswer, setEmptyAnswer] = useState(false),
     [source, setSource] = useState(null),
     [sourceOpen, setSourceOpen] = useState(false),
     [resultTab, setResultTab] = useState("answer"),
@@ -102,6 +103,7 @@ function App() {
     setGenerating(false);
     setBusy(true);
     setError("");
+    setEmptyAnswer(false);
     setAnswer("");
     setResult(null);
     setSource(null);
@@ -151,6 +153,7 @@ function App() {
     const controller = new AbortController();
     answerAbort.current = controller;
     setGenerating(true);
+    setEmptyAnswer(false);
     setAnswer("");
     setError("");
     try {
@@ -165,7 +168,8 @@ function App() {
       }
       const reader = r.body.getReader(),
         decoder = new TextDecoder();
-      let pending = "";
+      let pending = "",
+        received = "";
       while (true) {
         const { done, value } = await reader.read();
         pending += decoder.decode(value || new Uint8Array(), { stream: !done });
@@ -175,6 +179,7 @@ function App() {
           if (!line) continue;
           const item = JSON.parse(line);
           if (item.error) throw Error(item.error);
+          received += item.text || "";
           if (
             item.text &&
             seq === requestSeq.current &&
@@ -184,6 +189,8 @@ function App() {
         }
         if (done) break;
       }
+      if (seq === requestSeq.current && !controller.signal.aborted)
+        setEmptyAnswer(!received.trim());
     } catch (e) {
       if (e.name !== "AbortError" && seq === requestSeq.current)
         setError(e.message);
@@ -367,6 +374,11 @@ function App() {
                   result={result}
                   answer={answer}
                   generating={generating}
+                  emptyAnswer={emptyAnswer}
+                  searchSuggestion={(question) => {
+                    setQuery(question);
+                    search(null, question, result.selection_mode);
+                  }}
                   canGenerate={canGenerate}
                   generate={generate}
                   source={source}

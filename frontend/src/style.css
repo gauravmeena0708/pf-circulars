@@ -3199,3 +3199,13 @@ html:lang(hi) h3 {
     padding: 6px;
   }
 }
+.spelling-note {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0 0 14px;
+}
+.spelling-note .text-button {
+  display: inline;
+  font-size: inherit;
+  text-decoration: underline;
+}

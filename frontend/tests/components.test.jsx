@@ -132,6 +132,26 @@ describe("research results", () => {
     expect(props.selectSource).toHaveBeenCalledWith(1);
   });
 
+  test("a spelling suggestion searches again when clicked", () => {
+    const searchSuggestion = vi.fn();
+    results({ result: { ...RESULT, sources: [], suggestion: "inoperative accounts" }, answer: "", searchSuggestion });
+    expect(screen.getByText(/Did you mean/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "inoperative accounts" }));
+    expect(searchSuggestion).toHaveBeenCalledWith("inoperative accounts");
+  });
+
+  test("a corrected topic word is stated, not hidden", () => {
+    results({ result: { ...RESULT, searched_question: "inoperative accounts" } });
+    expect(screen.getByText(/Spelling corrected/).textContent).toContain("inoperative accounts");
+  });
+
+  test("an empty answer is reported and can be tried again", () => {
+    const props = results({ answer: "", emptyAnswer: true });
+    expect(screen.getByText("No answer was returned.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(props.generate).toHaveBeenCalled();
+  });
+
   test("a search of all documents says the date limit was not applied", () => {
     results({ result: { ...RESULT, policy_context: null }, answer: "" });
     expect(screen.getByText(/No policy topic matched/).textContent).toContain("The date limit was not applied.");

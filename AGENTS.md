@@ -88,6 +88,8 @@ Environment: `.env` at the root with `GROQ_API_KEY` (answers go straight to Groq
 
 `hybrid_search` is passed as a lazy callable on purpose: curated evidence and the catalogue must work without loading embedding models or the index. Models load lazily on first hybrid query (`resources()` is `lru_cache`d).
 
+Before routing, `epfo/spelling.py` looks for near misses of words the circulars use (`epfo/known_words.txt`, written by `scripts/build_known_words.py`). If only the corrected question matches a curated policy, it is searched and the page says so; otherwise the correction is returned as `suggestion` and shown as a "Did you mean" button. `epfo/glossary.py` gives the model the full forms of the abbreviations its sources use ("DA" is a Dealing Assistant in claims); add a wrongly expanded abbreviation there.
+
 ### Citations
 
 The interface and the PDF/Word reports recognise a citation only as `[3]`. The model also writes `【3】`, `【3†L1-L4】`, `[1, 2]` and `[10, p. 5]`, so the answer stream passes through `citation_provenance.normalise_citation_stream`, which rewrites them and holds back a marker split across chunks. A provider failure during streaming reaches the reader as a short explanatory text, not an exception; `answer_generator.llm_error_kind` recognises those texts.

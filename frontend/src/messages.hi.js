@@ -1,6 +1,13 @@
 // Interface translations only. Official document titles, excerpts and evidence
 // limitations returned by the API are retained in their original language.
 export const hindi = {
+  "Did you mean:": "क्या आपका आशय यह था:",
+  "Spelling corrected. Showing results for:":
+    "वर्तनी सुधारी गई। इसके परिणाम दिखाए जा रहे हैं:",
+  "Try again": "फिर प्रयास करें",
+  "No answer was returned.": "कोई उत्तर नहीं मिला।",
+  "Please try again, or read the sources.":
+    "कृपया फिर प्रयास करें, या स्रोत पढ़ें।",
   Download: "डाउनलोड करें",
   "Download research report": "शोध रिपोर्ट डाउनलोड करें",
   "Download file": "फ़ाइल डाउनलोड करें",
