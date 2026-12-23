@@ -16,6 +16,7 @@ import DownloadMenu from "./DownloadMenu.jsx";
 import EvidenceStrip from "./EvidenceStrip.jsx";
 import { laterChangeFor } from "./evidence.js";
 import Markdown from "./Markdown";
+import ShareQuestion from "./ShareQuestion.jsx";
 import SourceDrawer from "./SourceDrawer.jsx";
 import Timeline, { Status } from "./Timeline.jsx";
 import { useI18n } from "./UiLanguage.jsx";
@@ -39,6 +40,7 @@ export default function ResearchResults({
   setResultTab,
   exportResearch,
   exportReport,
+  questionLink,
   setError,
 }) {
   const { t: tr } = useI18n();
@@ -50,6 +52,7 @@ export default function ResearchResults({
         <div>
           <h2>{result.question}</h2>
         </div>
+        <ShareQuestion link={questionLink} />
         <DownloadMenu
           ariaLabel="Download research report"
           disabled={generating}
