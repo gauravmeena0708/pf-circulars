@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from epfo import PRODUCT_NAME, currency, policy_pdfs, usage
+from epfo import PRODUCT_NAME, currency, policy_pdfs, spelling, usage
 from epfo.citation_provenance import normalise_citation_stream
 from epfo.official_links import official_links, official_url
 from epfo.policy_history import PolicyHistory
@@ -273,21 +273,27 @@ def search(request: SearchRequest, http_request: Request):
 
     pool = []
     started = time.monotonic()
+    question = request.question.strip()
+    # A misspelt topic word would miss its curated policy. Any other correction is only offered to the reader.
+    suggestion = spelling.suggest(question)
+    corrected = request.policy == 'auto' and spelling.finds_topic(question, suggestion)
+    if corrected:
+        question = suggestion
 
     def run_hybrid():
-        ranked = hybrid_search(request.question.strip(), extra=currency.EXTRA_CANDIDATES)
+        ranked = hybrid_search(question, extra=currency.EXTRA_CANDIDATES)
         top = getattr(config, 'TOP_N_RETRIEVAL', 5)
         pool[:] = ranked[top:]
         return ranked[:top]
 
     try:
         result = route_retrieval(
-            request.question.strip(),
+            question,
             request.as_of.isoformat(),
             run_hybrid,
             mode=request.policy,
             topic=request.topic,
-            named_search=lambda cutoff: circular_index().find(request.question, cutoff),
+            named_search=lambda cutoff: circular_index().find(question, cutoff),
         )
     except ValueError as error:
         usage.record('search_failed', outcome='invalid_request')
@@ -318,7 +324,7 @@ def search(request: SearchRequest, http_request: Request):
     # Curated histories carry their own supersession review; the general collection does not.
     freshness = None
     if result['route'] == 'hybrid':
-        freshness = currency.build_currency(result['chunks'], pool, request.question, corpus_as_of=corpus_date())
+        freshness = currency.build_currency(result['chunks'], pool, question, corpus_as_of=corpus_date())
     packet_id = uuid4().hex
     with _lock:
         now = time.monotonic()
@@ -330,7 +336,7 @@ def search(request: SearchRequest, http_request: Request):
         _packets[packet_id] = dict(
             created=now,
             owner=session,
-            question=request.question,
+            question=question,
             chunks=result['chunks'],
             context=result['policy_context'],
             currency=freshness,
@@ -350,6 +356,8 @@ def search(request: SearchRequest, http_request: Request):
     return dict(
         packet_id=packet_id,
         question=request.question,
+        searched_question=question if corrected else None,
+        suggestion=None if corrected else suggestion,
         route=result['route'],
         sources=sources,
         policy_context=result['policy_context'],
@@ -432,7 +440,8 @@ def answer(
                 written.append(text)
                 yield json.dumps({'text': text}, ensure_ascii=False) + '\n'
             # A provider failure arrives as a short explanatory text, not as an exception.
-            finish(llm_error_kind(''.join(written)) or 'ok')
+            text = ''.join(written)
+            finish(llm_error_kind(text) or ('ok' if text.strip() else 'empty'))
             yield json.dumps({'done': True}) + '\n'
         except Exception as error:
             finish('error')
