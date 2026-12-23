@@ -24,6 +24,8 @@ assert.equal(D.versionLabel(edition), '');
 assert.equal(D.versionLabel({title:'Joint Declaration SOP version 2.0'}), 'Version 2.0');
 assert.equal(D.versionLabel({title:'Circular dated 2026',version_label:'2026-06-29'}), '');
 assert.ok(D.filterPolicies(index.policies,'10C').some(p => p.id === 'eps_withdrawal'));
+assert.equal(D.filterPolicies(index.policies,'10C')[0].id,'eps_withdrawal');
+assert.ok(D.filterPolicies(index.policies,'10C').some(p => p.id === 'closed_establishments'));
 assert.ok(D.filterPolicies(index.policies,'G.S.R. 715').some(p => p.id === 'edli_benefits'));
 assert.ok(!D.filterPolicies(index.policies,'G.S.R. 715','2024-11-17').some(p => p.id === 'edli_benefits'));
 assert.equal(D.safeUrl('javascript:alert(1)'), '');

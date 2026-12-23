@@ -6,13 +6,16 @@
     },
     filterPolicies(policies, query = '', cutoff = '', view = 'policies') {
       const terms = query.trim().toLocaleLowerCase().split(/\s+/u).filter(Boolean);
-      return policies.filter(p => {
+      const inLabel = p => terms.length > 0 && terms.every(term => p.label.toLocaleLowerCase().includes(term));
+      const found = policies.filter(p => {
         const documents=api.documentsAsOf(p,cutoff,view);
         if (view === "sops" && !documents.length) return false;
         const text = [p.label, p.scope, ...documents.flatMap(d => [d.title, d.circular_no])]
           .filter(Boolean).join(' ').toLocaleLowerCase();
         return terms.every(term => text.includes(term));
       });
+      // A topic named in the search comes before those that only mention it.
+      return [...found.filter(inLabel), ...found.filter(p => !inLabel(p))];
     },
     safeUrl(value) {
       try {

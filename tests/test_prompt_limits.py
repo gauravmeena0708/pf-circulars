@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import pytest
 
 from epfo.answer_generator import bounded_prompt, describe_llm_error, get_llm_answer
+from epfo.policy_router import route_retrieval
 
 
 def failure():
@@ -136,3 +137,33 @@ def test_origin_question_preserves_classification_and_original_citations_on_retr
         if limit == 18000:
             assert 'In supersession of the directions' in numbered
     assert all('citation_number' not in c for c in chunks)
+
+
+def test_closed_establishment_rule_from_an_old_manual_reaches_the_model():
+    question = 'how to process pension claim if establishment is closed'
+    result = route_retrieval(question, '2026-12-23', lambda: [])
+    assert result['route'] == 'closed_establishments_policy'
+    for limit in (18000, 9000):
+        prompt = bounded_prompt(question, result['chunks'], policy_context=result['policy_context'], limit=limit)
+        assert 'attested with\nofficial seal and date by the Magistrate or Gazetted Officer' in prompt
+    # The 2021 rupee limits are for provident fund claims, not monthly pension.
+    assert not any(c['document_id'].startswith('delegation') for c in result['chunks'])
+
+
+def test_missing_returns_question_keeps_the_disbursement_steps():
+    question = 'payment of PF when closed establishment did not submit Form 3A'
+    result = route_retrieval(question, '2026-12-23', lambda: [])
+    prompt = bounded_prompt(question, result['chunks'], policy_context=result['policy_context'])
+    assert 'Regional Committee' in prompt and 'Public Notice' in prompt
+
+
+def test_best_page_does_not_go_first_when_a_later_circular_changes_it():
+    def page(doc, day, score):
+        meta = dict(date=day, title=doc, circular_no=doc, page_number=1)
+        return dict(document_id=doc, text=f'{doc} text ' * 300, score=score, metadata=meta)
+
+    chunks = [page('old', '2001-01-01', 9.0), page('new', '2020-01-01', 1.0)]
+    for kind, first in (('references', 'old'), ('supersedes', 'new')):
+        relation = dict(source='new', target=first if kind == 'references' else 'old', type=kind)
+        prompt = bounded_prompt('a question', chunks, policy_context={'relationships': [relation]})
+        assert prompt.index(f'{first} text') < prompt.index(f'{"new" if first == "old" else "old"} text')
