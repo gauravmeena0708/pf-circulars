@@ -69,6 +69,8 @@
             flex-wrap: wrap;
         }
 
+        .no-tier-filter .signal-switch,
+        .no-tier-filter > .stats-pills { display: none; }
         .no-archive-filters > .filter-controls,
         .no-archive-filters > .stats-pills {
             display: none;
@@ -494,7 +496,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            overflow-x: auto;
+            flex-wrap: wrap;
             padding-bottom: 4px;
         }
 
@@ -558,10 +560,11 @@
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 1px;
-            background: var(--line);
+            background: #ffffff;
         }
 
         .milestone-card {
+            box-shadow: 0 0 0 1px var(--line);
             background: #ffffff;
             padding: 16px 18px;
             display: flex;
@@ -604,16 +607,6 @@
             font-size: 12px;
             color: var(--ink-2);
             line-height: 1.55;
-        }
-
-        .milestone-impact {
-            padding: 8px 10px;
-            border-radius: 6px;
-            background: #f8fafc;
-            border-left: 3px solid var(--accent);
-            font-size: 12px;
-            color: var(--muted);
-            line-height: 1.45;
         }
 
         .milestone-action-btn {
@@ -990,7 +983,7 @@
                 Policy Network
             </button>
             <button type="button" id="tabMilestones" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelMilestones">
-                Milestone Chronicle
+                Milestones
             </button>
             <button type="button" id="tabMatrix" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelMatrix">
                 Division Matrix
@@ -1001,14 +994,14 @@
         <div class="filter-controls">
             <!-- Signal vs Noise Filter -->
             <div class="signal-switch" role="group" aria-label="Signal tier filter">
-                <button type="button" id="tierAll" class="signal-btn" data-tier="all" title="View all 9,534 circulars">
-                    All (9,534)
+                <button type="button" id="tierAll" class="signal-btn" data-tier="all" title="View all circulars">
+                    All <span class="signal-count"></span>
                 </button>
                 <button type="button" id="tierPolicy" class="signal-btn active" data-tier="policy" title="Filter to public policy, schemes & member welfare">
-                    Public Policy (~3,600)
+                    Public Policy <span class="signal-count"></span>
                 </button>
-                <button type="button" id="tierAdmin" class="signal-btn" data-tier="admin" title="Filter to internal cadre, transfers & exams">
-                    Internal Admin (~5,900)
+                <button type="button" id="tierAdmin" class="signal-btn" data-tier="admin" title="Filter to internal cadre, transfers, exams & RTI papers">
+                    Internal Admin <span class="signal-count"></span>
                 </button>
             </div>
 
@@ -1030,9 +1023,9 @@
 
         <!-- Live Metrics Counter Pills -->
         <div class="stats-pills">
-            <span class="stat-pill"><b id="statVisibleDocs">3,597</b> Circulars</span>
-            <span class="stat-pill"><b id="statVisibleDomains">13</b> Domains</span>
-            <span class="stat-pill"><b id="statBilingualPct">42%</b> Bilingual</span>
+            <span class="stat-pill"><b id="statVisibleDocs">–</b> Circulars</span>
+            <span class="stat-pill"><b id="statVisibleDomains">–</b> Domains</span>
+            <span class="stat-pill"><b id="statBilingualPct">–</b> Bilingual</span>
         </div>
     </div>
 
@@ -1069,6 +1062,7 @@
                     <div class="chart-title">
                         <h2 id="atlasTitle">Policy Domain Treemap</h2>
                         <p id="atlasSubtitle">Box size reflects circular volume. Click any colored block to zoom into subtopics; click a subtopic to open circulars.</p>
+                        <p>Topics are assigned automatically from each circular’s title and text, so some are wrong or missing. Check the circular itself.</p>
                     </div>
                 </div>
                 <div class="chart-svg-container" id="treemapContainer">
@@ -1084,6 +1078,7 @@
                     <div class="chart-title">
                         <h2>Cross-Domain Relationship & Statutory Network</h2>
                         <p>Interactive force network of policy domains, statutory hubs (7A/14B, Higher Pension, Exemption), and real shared circulars.</p>
+                        <p>Topics are assigned automatically from each circular’s title and text, so some are wrong or missing. Check the circular itself.</p>
                     </div>
                     <div class="filter-controls">
                         <div class="network-slider-control">
@@ -1118,8 +1113,8 @@
             <div class="chart-card" style="min-height: auto;">
                 <div class="chart-header">
                     <div class="chart-title">
-                        <h2>18-Year EPFO Policy Milestone Chronicle (2009–2027)</h2>
-                        <p>Chronological journey of landmark reforms, emergency COVID relief, the Higher Pension watershed, and CITES 2.0 modernization.</p>
+                        <h2>EPFO policy milestones, 2009–2026</h2>
+                        <p>A selection, not a complete history. Each summary was written from the circulars linked to it. Later circulars may have changed these rules.</p>
                     </div>
                 </div>
                 <div class="milestones-shell">

@@ -1,0 +1,407 @@
+{
+  "eras": [
+    {
+      "id": "computerisation",
+      "key": "2009–2011",
+      "title": "Computerisation"
+    },
+    {
+      "id": "uan",
+      "key": "2014–2017",
+      "title": "UAN, Aadhaar and mobile services"
+    },
+    {
+      "id": "covid",
+      "key": "2020–2021",
+      "title": "COVID-19 relief"
+    },
+    {
+      "id": "higher-pension",
+      "key": "2022–2023",
+      "title": "Higher pension judgment"
+    },
+    {
+      "id": "services",
+      "key": "2023–2025",
+      "title": "Member profile, pension payment and enrolment"
+    },
+    {
+      "id": "code",
+      "key": "2026",
+      "title": "Code on Social Security and the 2026 Schemes"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "computerisation",
+      "era": "computerisation",
+      "category": "Digital systems",
+      "title": "Computerisation project rolled out in batches",
+      "summary": "Head Office planned a parallel run at Karnal from 6 April 2009, 25 field offices from 1 July and the rest from 1 October 2009. By June 2010 the first-phase software was running in a first batch of 28 offices, and second batches of 53 and 58 offices were announced.",
+      "circulars": [
+        {
+          "date": "2009-03-16",
+          "file": "YOld Circulars/ProjectNewsLtr.pdf",
+          "text": "computerization project in 25 field offices"
+        },
+        {
+          "date": "2010-06-08",
+          "file": "Y2010-2011/ProjImple53.PDF",
+          "text": "first batch of 28 offices"
+        },
+        {
+          "date": "2010-06-23",
+          "file": "Y2010-2011/ModProj_17066.pdf",
+          "text": "second batch of 58 offices"
+        }
+      ]
+    },
+    {
+      "id": "interest-2010-11",
+      "era": "computerisation",
+      "category": "Finance",
+      "title": "9.5% interest for 2010-11",
+      "summary": "The Central Government approved 9.5% for 2010-11, on the condition that 4.72 crore member accounts were updated within six months. Head Office called the rate a one-time affair; 8.5% applied to settlements until the 2011-12 rate was declared.",
+      "circulars": [
+        {
+          "date": "2011-03-17",
+          "file": "Y2010-2011/EPF_RateOfInst.pdf",
+          "text": "crediting of interest @ 9.5% for the year 2010-11"
+        },
+        {
+          "date": "2011-03-18",
+          "file": "Y2010-2011/EPF_ROI_2010-11_40717.pdf",
+          "text": "rate of interest of 9.5% is a onetime affair"
+        }
+      ]
+    },
+    {
+      "id": "uan",
+      "era": "uan",
+      "category": "Digital systems",
+      "title": "Universal Account Number allotted",
+      "summary": "In July 2014 a UAN was allotted to all 4.17 crore members who had contributed in any of the previous six months. Employers were to pass the numbers to members and add Aadhaar, PAN and bank details.",
+      "circulars": [
+        {
+          "date": "2014-07-21",
+          "file": "Y2014-2015/R-1_UAN_ACC_2014.pdf",
+          "text": "decided to allot a Universal Account Number"
+        },
+        {
+          "date": "2014-07-25",
+          "file": "Y2014-2015/RI_AllotmentUAN_25072014.pdf",
+          "text": "4.17 crores members"
+        },
+        {
+          "date": "2014-09-12",
+          "file": "Y2014-2015/RI_UAN_DisseminationMembers_276.pdf",
+          "text": "non-receipt of the UAN from their respective employers"
+        }
+      ]
+    },
+    {
+      "id": "aadhaar-seeding",
+      "era": "uan",
+      "category": "Digital systems",
+      "title": "Aadhaar added to the UAN database",
+      "summary": "In November 2014 about 42 lakh Aadhaar numbers had been uploaded against 4.2 crore UANs. In November 2016 it was 1.82 crore against 7.95 crore, and the Ministry had set 31 December 2016 as the date for complete seeding.",
+      "circulars": [
+        {
+          "date": "2014-11-27",
+          "file": "Y2014-2015/RI_SeedingAadhaar_UAN_25789.pdf",
+          "text": "only around 42 Lac Aadhaar numbers"
+        },
+        {
+          "date": "2016-11-21",
+          "file": "Y2016-2017/CAIU_AadhaarSeeding_UAN_13466.pdf",
+          "text": "100% Aadhaar Seeding in Beneficiary Database by 31/12/2016"
+        }
+      ]
+    },
+    {
+      "id": "jeevan-pramaan",
+      "era": "uan",
+      "category": "Pension",
+      "title": "Digital life certificates for pensioners",
+      "summary": "Jeevan Pramaan, an Aadhaar-based online life certificate, was introduced for EPS 1995 pensioners in place of the paper certificate given each November. From November 2017 it could also be uploaded through the UMANG app.",
+      "circulars": [
+        {
+          "date": "2015-05-07",
+          "file": "Y2015-2016/Pension_JeevanPramaan_4538.pdf",
+          "text": "Aadhaar-based Online Digital Life Certificate"
+        },
+        {
+          "date": "2017-11-03",
+          "file": "Y2017-2018/Pension_UploadingJeevanPramaan_UMANG_15960.pdf",
+          "text": "uploaded afresh through Mobile App of UMANG"
+        }
+      ]
+    },
+    {
+      "id": "enrolment-2017",
+      "era": "uan",
+      "category": "Compliance",
+      "title": "Employees’ Enrolment Campaign 2017",
+      "summary": "Employers could declare employees left out between 1 April 2009 and 31 December 2016. The employee’s share was waived if it had not been deducted, and damages were Re 1 a year. The campaign began on 1 January 2017; notifications of 29 March 2017 extended it from 31 March to 30 June 2017.",
+      "circulars": [
+        {
+          "date": "2016-12-30",
+          "file": "Y2016-2017/Notification_GSR_1190E.pdf",
+          "text": "Special provision in respect of Employees’ Enrolment Campaign, 2017"
+        },
+        {
+          "date": "2017-01-17",
+          "file": "Y2016-2017/C1_EEC_17012017.pdf",
+          "text": "un-enrolled for any reason between 01.04.2009 and 31.12.2016"
+        },
+        {
+          "date": "2017-03-30",
+          "file": "Y2016-2017/C1_EEC_Notification_22026.pdf",
+          "text": "Extension of Employees Enrolment Campaign, 2017"
+        }
+      ]
+    },
+    {
+      "id": "exempted-monitoring",
+      "era": "uan",
+      "category": "Exempted establishments",
+      "title": "Monthly scoring of exempted establishments",
+      "summary": "After returns moved online, exempted establishments were scored on six parameters, including timely transfer of funds and investment. In April 2018 Head Office wrote about action against those scoring 300 or less.",
+      "circulars": [
+        {
+          "date": "2017-09-21",
+          "file": "Y2017-2018/Exem_RTMS_ExemEstt_13587.pdf",
+          "text": "on the basis of six parameters"
+        },
+        {
+          "date": "2018-04-09",
+          "file": "Y2018-2019/Exem_PerEva_ExEstt_909.pdf",
+          "text": "ranking list will be prepared"
+        }
+      ]
+    },
+    {
+      "id": "umang",
+      "era": "uan",
+      "category": "Digital systems",
+      "title": "EPFO services on the UMANG app",
+      "summary": "Members could view the passbook and raise and track claims on UMANG. Employers could look up remittance details and challan (TRRN) status.",
+      "circulars": [
+        {
+          "date": "2017-11-08",
+          "file": "Y2017-2018/IS_UMANGApp_16062.PDF",
+          "text": "functionalities have been made live under EPFO services as part of UMANG"
+        }
+      ]
+    },
+    {
+      "id": "covid-advance",
+      "era": "covid",
+      "category": "Member benefits",
+      "title": "COVID-19 advance, introduced and discontinued",
+      "summary": "G.S.R. 225(E) added paragraph 68L(3) to the EPF Scheme: a non-refundable advance of up to three months’ basic wages and dearness allowance or 75% of the balance, in force from 28 March 2020. Head Office discontinued the advance on 12 June 2024.",
+      "circulars": [
+        {
+          "date": "2020-03-28",
+          "file": "Y2019-2020/Gazette_notification_pandemic.pdf",
+          "text": "inserting Sub-Para (3) under Para 68L"
+        },
+        {
+          "date": "2024-06-12",
+          "file": "Y2024-2025/WSU_CircularCovid-19_advance-discontinue.pdf",
+          "text": "decided to discontinue the said advance with immediate effect"
+        }
+      ]
+    },
+    {
+      "id": "pmgky",
+      "era": "covid",
+      "category": "Government schemes",
+      "title": "Government paid the 24% contribution (PMGKY)",
+      "summary": "The Central Government credited both shares, 24% of wages, for employees earning below ₹15,000 in establishments of up to 100 employees where at least 90% earned below that. It covered the wage months March to May 2020 and was extended to August 2020.",
+      "circulars": [
+        {
+          "date": "2020-04-10",
+          "file": "Y2020-2021/covid_allinone.pdf",
+          "text": "pay 24 percent of the monthly wages for three months"
+        },
+        {
+          "date": "2020-07-14",
+          "file": "Y2020-2021/CI_Extn_PMGKY_1142.pdf",
+          "text": "June, 2020, July, 2020 and August, 2020"
+        }
+      ]
+    },
+    {
+      "id": "abry",
+      "era": "covid",
+      "category": "Government schemes",
+      "title": "Aatmanirbhar Bharat Rozgar Yojana guidelines",
+      "summary": "The Scheme helped employers registered with EPFO to recruit unemployed people, including those who lost work during the pandemic. The guidelines were issued on 31 December 2020.",
+      "circulars": [
+        {
+          "date": "2020-12-31",
+          "file": "Y2020-2021/caiu_abry_11769.pdf",
+          "text": "incentivize creation of new employment opportunities during the COVID recovery phase"
+        }
+      ]
+    },
+    {
+      "id": "higher-pension",
+      "era": "higher-pension",
+      "category": "Pension",
+      "title": "Higher pension after the Supreme Court judgment",
+      "summary": "Head Office issued a series of instructions to carry out the judgment of 4 November 2022: in December 2022 for employees who retired before 1 September 2014 after exercising the option, in January 2023 to re-examine pensions of those who retired without exercising it, and in February 2023 for those in service on that date. Payment instructions (May 2023) and revised FAQs (December 2023) followed.",
+      "circulars": [
+        {
+          "date": "2022-12-29",
+          "file": "Y2022-2023/Pension-2022-54877-15149.pdf",
+          "text": "implement the directions contained in para 44 (ix) of the judgment"
+        },
+        {
+          "date": "2023-01-05",
+          "file": "Y2022-2023/Pension202254877-15238.pdf",
+          "text": "CORRIGENDUM"
+        },
+        {
+          "date": "2023-01-25",
+          "file": "Y2022-2023/Pension2022-55893-15785.pdf",
+          "text": "narrated in R.C. Gupta"
+        },
+        {
+          "date": "2023-02-20",
+          "file": "Y2022-2023/Signed_Circular_SC_Pension_20022023.pdf",
+          "text": "directions contained in Para 44(iii) & (iv)"
+        },
+        {
+          "date": "2023-05-11",
+          "file": "Y2023-2024/Pension_PaymentMethod_11052023.pdf",
+          "text": "Transfer of due contribution with interest into Pension Fund"
+        },
+        {
+          "date": "2023-12-13",
+          "file": "Y2023-2024/Circular_Pnesion_13122023.pdf",
+          "text": "have been updated for ready reference"
+        }
+      ]
+    },
+    {
+      "id": "joint-declaration",
+      "era": "services",
+      "category": "Member services",
+      "title": "Joint declaration for correcting member details",
+      "summary": "The SOP of 22 August 2023 replaced all earlier instructions on correcting member profiles. Version 3.0 replaced it on 31 July 2024, and the simplified process of 16 January 2025 replaced the directions in version 3.0.",
+      "circulars": [
+        {
+          "date": "2023-08-22",
+          "file": "Y2023-2024/SOP_JointDeclarations_29082023.pdf",
+          "text": "In supersession of all the earlier circulars/guidelines/instructions with respect to member profile updation"
+        },
+        {
+          "date": "2024-07-31",
+          "file": "Y2024-2025/Circular_WSU_01082024.pdf",
+          "text": "approved the SOP version 3.0"
+        },
+        {
+          "date": "2025-01-16",
+          "file": "Y2024-2025/SimplificationOfJointDeclarationProcess_WSUCircular.pdf",
+          "text": "In supersession of the directions contained in the Joint Declaration SOP Version 3.0"
+        }
+      ]
+    },
+    {
+      "id": "cpps",
+      "era": "services",
+      "category": "Pension",
+      "title": "Centralised Pension Payment System",
+      "summary": "After a pilot in all Regional Offices in December 2024, every office was told to process pension claims for any bank account at any branch of a scheduled commercial bank in India.",
+      "circulars": [
+        {
+          "date": "2025-01-17",
+          "file": "Y2024-2025/CPPS_Circular_17012025.pdf",
+          "text": "any bank account of any branch of any scheduled commercial bank anywhere in India"
+        }
+      ]
+    },
+    {
+      "id": "enrolment-2025",
+      "era": "services",
+      "category": "Compliance",
+      "title": "Employees’ Enrolment Campaign 2025",
+      "summary": "From 1 November 2025 to 30 April 2026 employers could enrol employees left out between 1 July 2017 and 31 October 2025. The employee’s share was waived if it had not been deducted, and damages were a lump sum of ₹100.",
+      "circulars": [
+        {
+          "date": "2025-10-29",
+          "file": "Y2025-2026/CircularWithEnclosures_EEC2025.pdf",
+          "text": "left out from EPF coverage during the period 01.07.2017 to 31.10.2025"
+        }
+      ]
+    },
+    {
+      "id": "enrolment-2026",
+      "era": "code",
+      "category": "Compliance",
+      "title": "Employees’ Enrolment Campaign 2026",
+      "summary": "Notified under the Code on Social Security, 2020, for 1 July to 31 October 2026. It covers employees left out between 1 April 2009 and 31 March 2026.",
+      "circulars": [
+        {
+          "date": "2026-07-08",
+          "file": "Y2026-2027/Circular_EEC2026_08072026.pdf",
+          "text": "left out from EPF coverage during the period 01.04.2009 to 31.03.2026"
+        }
+      ]
+    },
+    {
+      "id": "interest-2025-26",
+      "era": "code",
+      "category": "Finance",
+      "title": "8.25% interest for 2025-26 credited in CITES 2.01",
+      "summary": "Head Office reported that processing was complete for about 34 crore accounts, which were with field offices for approval. Accounts and Enforcement Officers were allowed to approve accounts until 21 July 2026.",
+      "circulars": [
+        {
+          "date": "2026-07-09",
+          "file": "Y2026-2027/PromptInterestCredit_202627_CITES_1.pdf",
+          "text": "nearly around 34 Crore accounts"
+        }
+      ]
+    },
+    {
+      "id": "amnesty-vishwas",
+      "era": "code",
+      "category": "Compliance",
+      "title": "AMNESTY 2026 and VISHWAS 2026",
+      "summary": "Both are part of the EPF Scheme, 2026, and run for six months from 29 June 2026. AMNESTY regularises provident fund trusts recognised under the Income Tax Act but not exempted. VISHWAS settles disputes over damages at reduced rates.",
+      "circulars": [
+        {
+          "date": "2026-07-11",
+          "file": "Y2026-2027/Circular_AmnestySchemeExemption_11072026.pdf",
+          "text": "one-time scheme for regularisation of the exemption status"
+        },
+        {
+          "date": "2026-07-11",
+          "file": "Y2026-2027/Circular_VishwasCompliance_09072026.pdf",
+          "text": "amicable resolution of disputes relating to levy of damages"
+        }
+      ]
+    },
+    {
+      "id": "authorised-officers",
+      "era": "code",
+      "category": "Compliance",
+      "title": "Officers for sections 125 and 128 of the Code",
+      "summary": "Guidelines of 13 July 2026 set which officers assess dues (section 125) and levy damages (section 128), by number of members. A circular of 31 July 2026 partially modified them.",
+      "circulars": [
+        {
+          "date": "2026-07-13",
+          "file": "Y2026-2027/Circular_AuthorisedOfficers-Sec125&128_CoSS.pdf",
+          "text": "function as Authorised Officers and Officers competent to levy and recover damages"
+        },
+        {
+          "date": "2026-07-31",
+          "file": "Y2026-2027/Circular_AuthorisedOfficers_Sec125&128_CoSS31072026.pdf",
+          "text": "In partial modification to the HO Circular"
+        }
+      ]
+    }
+  ]
+}

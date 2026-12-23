@@ -9,7 +9,7 @@ Implements the Policy Intelligence Hub specification:
 - Tier classification: 'policy' (Public Policy & Schemes) vs 'admin' (Internal Administration)
 - Originating division extraction (WSU, Pension, Compliance, Finance, Legal, etc.)
 - Real-data cross-domain network generation (data/topics/network.json)
-- Policy milestone chronicle generation (data/topics/milestones.json)
+- Policy milestones, written by hand in hub_milestones.json (data/topics/milestones.json)
 - Compact, optimized data files for explore.html:
   - data/topics/taxonomy.json
   - data/topics/assignments.json
@@ -27,6 +27,9 @@ import sys
 import unicodedata
 from collections import Counter, defaultdict
 from functools import cache
+from pathlib import Path
+
+MILESTONES_PATH = Path(__file__).with_name("hub_milestones.json")
 
 # --- Taxonomy Definition ---
 
@@ -853,12 +856,46 @@ def extract_division(circular_no, title):
     return "Head Office"
 
 
+RTI_PATTERN = re.compile(
+    r"\bR\.?\s?T\.?\s?I\b|right to information|information commission|सूचना\s*(?:का|के)?\s*अधिकार|आर\.?\s?टी\.?\s?आई",
+    re.I,
+)
+# Titles about how RTI work is organised. Every other RTI title may name the applicant.
+RTI_ADMINISTRATIVE_PATTERN = re.compile(
+    r"\b(?:quarterly|annual) returns?\b|appellate authority[^-]*\bCPIO|designated|nominati(?:ng|on)|seminar|workshop"
+    r"|training|uploading of RTI|repeated RTI applications|issue tracker|important supreme court judgment",
+    re.I,
+)
+RTI_REQUEST_PATTERN = re.compile(
+    r"supply(?:ing)? of information|application of|appeal filed|\b(?:shri|smt|sh|ms|mr|mrs)\b|श्री|सुश्री", re.I
+)
+
+
+def is_rti_paper(subtopic, title):
+    return subtopic == "rti_act" or bool(RTI_PATTERN.search(title or ""))
+
+
+def hides_applicant(subtopic, title):
+    """
+    True for a paper on one person's RTI request. Names appear with and without "Shri", so the hub
+    hides the whole title and number of these papers instead of looking for names.
+    """
+    if not is_rti_paper(subtopic, title):
+        return False
+    title = title or ""
+    return bool(RTI_REQUEST_PATTERN.search(title)) or not RTI_ADMINISTRATIVE_PATTERN.search(title)
+
+
 def determine_tier(domain, subtopic, title, doc_type=None):
     """
     Tag every circular as:
     - 'policy': Public policy, welfare, schemes, member/employer rules
-    - 'admin': Internal personnel, staff exams, cadre, transfers, routine bureaucracy
+    - 'admin': Internal personnel, staff exams, cadre, transfers, routine bureaucracy,
+      and Right to Information papers, which answer one person's request and set no policy
     """
+    if subtopic == "rti_act" or hides_applicant(subtopic, title):
+        return "admin"
+
     if doc_type:
         dt_upper = doc_type.upper()
         if dt_upper in ('SENIORITY LIST', 'EXAM', 'DEPUTATION', 'SUPERANNUATION', 'APPOINTMENT', 'VRS', 'PROMOTION'):
@@ -1132,243 +1169,42 @@ def generate_network_data(assignments, documents, min_strength=None):
     return {"nodes": nodes, "links": links}
 
 
-def generate_milestones_data(documents):
+def generate_milestones_data(documents, specs=None):
     """
-    Curate 15 landmark policy moments across 2009-2027 organized into 6 eras.
+    Resolve the milestones in hub_milestones.json to catalogue positions.
+
+    Each milestone names its circulars by file and issue date, because positions shift when new
+    circulars arrive. A circular that is not in the catalogue stops the build: a milestone must
+    never appear without the circulars it was written from.
     """
-    eras = [
-        {
-            "id": "era1",
-            "key": "2009-2013",
-            "title": "Computerization & Centralization",
-            "desc": "Transition from local regional ledgers to core computerized databases.",
-        },
-        {
-            "id": "era2",
-            "key": "2014-2017",
-            "title": "UAN & Digital India Leap",
-            "desc": "Launch of the Universal Account Number (UAN) and nationwide Aadhaar seeding.",
-        },
-        {
-            "id": "era3",
-            "key": "2018-2020",
-            "title": "Mobile Services & Ease of Business",
-            "desc": "UMANG app services, automated claim settlement, and ECR 2.0 electronic returns.",
-        },
-        {
-            "id": "era4",
-            "key": "2020-2022",
-            "title": "COVID-19 Emergency Relief",
-            "desc": "Special non-refundable pandemic advances and PMGKY contribution subsidies.",
-        },
-        {
-            "id": "era5",
-            "key": "2022-2024",
-            "title": "Higher Pension Watershed",
-            "desc": "Implementation of Supreme Court judgment on higher pension and online joint options.",
-        },
-        {
-            "id": "era6",
-            "key": "2024-2027",
-            "title": "Next-Gen CITES 2.0 & Statutory Reform",
-            "desc": "CITES 2.0 architecture revamp, Code on Social Security 2020, and Amnesty 2026.",
-        },
-    ]
+    if specs is None:
+        specs = json.loads(MILESTONES_PATH.read_text(encoding='utf-8'))
 
-    milestone_specs = [
-        {
-            "id": "ms_cbs_start",
-            "era": "era1",
-            "date": "15/09/2010",
-            "year": "2010-2011",
-            "title": "National Database & Core Centralization",
-            "category": "Digital Systems",
-            "summary": "Initiation of central electronic data interchange and national subscriber database consolidation.",
-            "impact": "Layed the structural groundwork for portable account numbers across regional offices.",
-            "query": re.compile(r"national data|centralized|computerization", re.I),
-        },
-        {
-            "id": "ms_interest_2011",
-            "era": "era1",
-            "date": "08/04/2011",
-            "year": "2010-2011",
-            "title": "Declaration of Historic 9.50% Interest Rate",
-            "category": "Finance",
-            "summary": "Central Board approved 9.50% interest rate credited into member accounts for 2010-11.",
-            "impact": "Highest declared interest rate in recent EPFO operational history.",
-            "query": re.compile(r"9\.50%|rate of interest.*2010-11", re.I),
-        },
-        {
-            "id": "ms_uan_launch",
-            "era": "era2",
-            "date": "01/10/2014",
-            "year": "2014-2015",
-            "title": "Launch of Universal Account Number (UAN)",
-            "category": "Member Services",
-            "summary": "Mandated a single permanent UAN for every contributing employee across job changes.",
-            "impact": "Eliminated repetitive manual PF account transfers during job switches for millions of workers.",
-            "query": re.compile(r"universal account number|uan.*allotment", re.I),
-        },
-        {
-            "id": "ms_aadhaar_mandate",
-            "era": "era2",
-            "date": "20/06/2015",
-            "year": "2015-2016",
-            "title": "Aadhaar Seeding & Digital Life Certificates",
-            "category": "Digital Systems",
-            "summary": "Integration of Aadhaar with UAN and Jeevan Pramaan biometric verification for pensioners.",
-            "impact": "Pensioners no longer required physical visits to bank branches for annual life certificates.",
-            "query": re.compile(r"aadhaar|jeevan pramaan|biometric.*life certificate", re.I),
-        },
-        {
-            "id": "ms_eec_2017",
-            "era": "era2",
-            "date": "02/01/2017",
-            "year": "2016-2017",
-            "title": "Employees' Enrolment Campaign 2017",
-            "category": "Compliance",
-            "summary": "Special amnesty and compliance drive encouraging voluntary declaration of unorganized workers.",
-            "impact": "Over 10 million previously informal workers enrolled into formal social security coverage.",
-            "query": re.compile(r"enrolment campaign.*2017|eec", re.I),
-        },
-        {
-            "id": "ms_umang_mobile",
-            "era": "era3",
-            "date": "23/11/2017",
-            "year": "2017-2018",
-            "title": "Mobile Passbook & Services on UMANG App",
-            "category": "Member Services",
-            "summary": "Rollout of e-passbook viewing, claim submission, and pension tracking on mobile handsets.",
-            "impact": "Transformed EPFO from counter-based field office queues into a 24x7 smartphone self-service.",
-            "query": re.compile(r"umang|mobile app|epassbook|e-passbook", re.I),
-        },
-        {
-            "id": "ms_exempted_monitoring",
-            "era": "era3",
-            "date": "14/05/2019",
-            "year": "2019-2020",
-            "title": "Standardized Audit of Private Exempted Trusts",
-            "category": "Exemptions",
-            "summary": "Introduced strict computerized compliance and investment guidelines for private PF trusts.",
-            "impact": "Protected retirement savings of millions of employees in large private corporate trusts.",
-            "query": re.compile(r"performance of exempted|private trust|monitoring of exempted", re.I),
-        },
-        {
-            "id": "ms_covid_advance",
-            "era": "era4",
-            "date": "28/03/2020",
-            "year": "2019-2020",
-            "title": "Emergency COVID-19 Non-Refundable Advance",
-            "category": "Relief",
-            "summary": "Notified emergency amendment allowing up to 75% non-refundable advance during national lockdowns.",
-            "impact": "Disbursed tens of thousands of crores in emergency liquidity within 72 hours of application.",
-            "query": re.compile(r"covid|corona|pandemic.*advance", re.I),
-        },
-        {
-            "id": "ms_pmgky_subsidy",
-            "era": "era4",
-            "date": "15/04/2020",
-            "year": "2020-2021",
-            "title": "PMGKY Government Contribution Subvention",
-            "category": "Relief",
-            "summary": "Government paid complete 24% employer and employee PF contributions for small businesses.",
-            "impact": "Prevented mass layoffs in micro, small, and medium enterprises during pandemic disruptions.",
-            "query": re.compile(r"pmgky|pradhan mantri garib kalyan", re.I),
-        },
-        {
-            "id": "ms_sc_pension_judgment",
-            "era": "era5",
-            "date": "04/11/2022",
-            "year": "2022-2023",
-            "title": "Supreme Court Higher Pension Landmark Ruling",
-            "category": "Pension",
-            "summary": "Supreme Court upheld validity of 2014 EPS amendments while granting window for higher wage options.",
-            "impact": "Enabled over 1.7 million employees to apply for higher monthly pension calculations.",
-            "query": re.compile(r"04\.11\.2022|supreme court.*pension|higher wages.*judgment", re.I),
-        },
-        {
-            "id": "ms_joint_declaration_sop",
-            "era": "era5",
-            "date": "22/08/2023",
-            "year": "2023-2024",
-            "title": "Standard Operating Procedure on Joint Declarations",
-            "category": "Member Services",
-            "summary": "Completely digitized the member profile correction process (name, DOB, father's name, DOJ).",
-            "impact": "Drastically reduced rejection of claim settlements caused by demographic discrepancies.",
-            "query": re.compile(r"joint declaration|profile correction|sop.*joint", re.I),
-        },
-        {
-            "id": "ms_higher_pension_validation",
-            "era": "era5",
-            "date": "01/06/2023",
-            "year": "2023-2024",
-            "title": "Online Portal for Joint Options Validation",
-            "category": "Pension",
-            "summary": "Deployed automated backend for employers and field offices to validate pension on higher wages.",
-            "impact": "Standardized the wage verification and differential contribution transfer calculations.",
-            "query": re.compile(r"validation of joint option|pohw|higher wages.*option", re.I),
-        },
-        {
-            "id": "ms_coss_officers",
-            "era": "era6",
-            "date": "13/07/2026",
-            "year": "2026-2027",
-            "title": "Code on Social Security 2020 Officer Notification",
-            "category": "Compliance",
-            "summary": "Notified authorized officers to initiate proceedings under Section 125 & 128 of the Social Security Code.",
-            "impact": "Operational milestone transitioning statutory compliance to the modern Code on Social Security.",
-            "query": re.compile(r"code on social security|authorised officers.*125", re.I),
-        },
-        {
-            "id": "ms_amnesty_2026",
-            "era": "era6",
-            "date": "11/07/2026",
-            "year": "2026-2027",
-            "title": "Launch of AMNESTY 2026 & VISHWAS 2026",
-            "category": "Compliance",
-            "summary": "Dual regularisation schemes for unexempted private trusts and dispute settlement on 14B damages.",
-            "impact": "Fast-tracked resolution of long-standing employer disputes and trust regularizations.",
-            "query": re.compile(r"amnesty.*2026|vishwas.*2026", re.I),
-        },
-        {
-            "id": "ms_cites_2026",
-            "era": "era6",
-            "date": "09/07/2026",
-            "year": "2026-2027",
-            "title": "Next-Gen CITES 2.01 & Automated Interest Credit",
-            "category": "Digital Systems",
-            "summary": "Deployment of CITES 2.01 with prompt 8.25% annual interest credit automation across accounts.",
-            "impact": "Significantly shortened account settlement turnarounds and eliminated annual interest credit lags.",
-            "query": re.compile(r"cites 2\.0|prompt interest.*cites", re.I),
-        },
-    ]
+    positions = {}
+    for doc_id, doc in enumerate(documents):
+        for link in (doc[5], doc[4]):
+            if link:
+                positions.setdefault((link.split('/Circulars/')[-1], doc[3]), doc_id)
 
-    # Resolve matching circular IDs from catalog
-    milestones_output = []
-    for spec in milestone_specs:
-        matched_ids = []
-        for doc_id, doc in enumerate(documents):
-            text = f"{doc[1] or ''} {doc[2] or ''}"
-            if spec["query"].search(text):
-                matched_ids.append(doc_id)
-                if len(matched_ids) >= 8:
-                    break
-
-        milestones_output.append(
+    milestones = []
+    for spec in specs["milestones"]:
+        circulars = []
+        for circular in spec["circulars"]:
+            year, month, day = circular["date"].split('-')
+            key = (circular["file"], f"{day}/{month}/{year}")
+            if key not in positions:
+                raise ValueError(f"Milestone {spec['id']}: circular {key[0]} of {key[1]} is not in the catalogue")
+            circulars.append({"id": positions[key], "text": circular["text"]})
+        first = documents[circulars[0]["id"]]
+        milestones.append(
             {
-                "id": spec["id"],
-                "era": spec["era"],
-                "date": spec["date"],
-                "year": spec["year"],
-                "title": spec["title"],
-                "category": spec["category"],
-                "summary": spec["summary"],
-                "impact": spec["impact"],
-                "circular_ids": matched_ids,
+                **{field: spec[field] for field in ("id", "era", "title", "category", "summary")},
+                "date": first[3],
+                "circular_ids": [circular["id"] for circular in circulars],
+                "checked_text": [circular["text"] for circular in circulars],
             }
         )
-
-    return {"eras": eras, "milestones": milestones_output}
+    return {"eras": specs["eras"], "milestones": milestones}
 
 
 def run_classification():
@@ -1580,6 +1416,7 @@ def run_classification():
                     "doc_type",
                 ],
                 "rows": assignments,
+                "rti_request_ids": [row[0] for row in assignments if hides_applicant(row[2], documents[row[0]][1])],
             },
             f,
             ensure_ascii=False,
@@ -1639,7 +1476,7 @@ def run_classification():
     with open(os.path.join(out_dir, 'network.json'), 'w', encoding='utf-8') as f:
         json.dump(network_data, f, ensure_ascii=False, indent=2)
 
-    # 5e. milestones.json (policy eras and landmark chronicle)
+    # 5e. milestones.json (checked milestones and their circulars)
     milestones_data = generate_milestones_data(documents)
     milestones_data["build_id"] = catalog_data.get("build_id")
     with open(os.path.join(out_dir, 'milestones.json'), 'w', encoding='utf-8') as f:

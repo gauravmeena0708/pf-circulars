@@ -1,4 +1,19 @@
 const ExplorerData = {
+    // Papers on one person's RTI request often name that person in the title or number.
+    // assignments.json lists them, and the hub shows this wording instead.
+    displayNames(id, doc, requestIds) {
+        if (requestIds.has(id)) {
+            return { title: 'Right to Information request (details hidden)', number: 'RTI', attachment: 'Attachment' };
+        }
+        return { title: doc[1] || 'Untitled Circular', number: doc[2] || '—', attachment: doc[12] || 'Attachment' };
+    },
+
+    countTiers(rows) {
+        const counts = { all: rows.length, policy: 0, admin: 0 };
+        for (const row of rows) counts[row[6]] += 1;
+        return counts;
+    },
+
     filterRows(rows, filters) {
         return rows.filter(row =>
             (filters.activeTier === 'all' || row[6] === filters.activeTier) &&

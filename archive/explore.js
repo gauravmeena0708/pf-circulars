@@ -1,6 +1,6 @@
 /**
  * explore.js - EPFO Policy Intelligence Hub Controller
- * Unifies Policy Atlas, Real-Data Network, Milestone Chronicle, and Division Matrix.
+ * Unifies Policy Atlas, Real-Data Network, Milestones, and Division Matrix.
  */
 (() => {
     'use strict';
@@ -12,6 +12,7 @@
         network: null,
         milestones: null,
         assignments: null,
+        rtiRequestIds: new Set(),   // papers whose titles may name an RTI applicant
         catalog: null,
         archiveReady: false,
         activeView: 'atlas',
@@ -111,6 +112,7 @@
 
             // Populate filter selects
             populateFilters();
+            showTierCounts();
 
             // Setup event listeners
             setupEventListeners();
@@ -129,7 +131,10 @@
                 state.assignments ? Promise.resolve(null) : fetch('data/topics/assignments.json', { cache: 'no-cache' }).then(r => r.json()),
                 state.catalog ? Promise.resolve(null) : fetch('data/search/catalog.json', { cache: 'no-cache' }).then(r => r.json()),
             ]);
-            if (assignResp) state.assignments = assignResp;
+            if (assignResp) {
+                state.assignments = assignResp;
+                state.rtiRequestIds = new Set(assignResp.rti_request_ids);
+            }
             if (catResp) state.catalog = catResp;
             const buildId = state.catalog.build_id;
             const assets = [state.assignments, state.summary, state.network, state.milestones];
@@ -287,6 +292,7 @@
         state.activeView = viewName;
         // The archive filters (tier, year, division, type) do not apply to the provision lookup.
         elements.controls.classList.toggle('no-archive-filters', viewName === 'provisions');
+        elements.controls.classList.toggle('no-tier-filter', viewName === 'milestones');
 
         Object.entries(elements.tabs).forEach(([name, btn]) => {
             const isActive = name === viewName;
@@ -323,8 +329,20 @@
         }
     }
 
-    function filteredRows() {
-        return ExplorerData.filterRows(state.assignments.rows, state);
+    // Milestones name their own circulars, so the public/internal filter does not apply to them.
+    function filteredRows(anyTier = false) {
+        return ExplorerData.filterRows(state.assignments.rows, anyTier ? { ...state, activeTier: 'all' } : state);
+    }
+
+    function displayNames(row) {
+        return ExplorerData.displayNames(row[0], state.catalog.documents[row[0]], state.rtiRequestIds);
+    }
+
+    function showTierCounts() {
+        const counts = ExplorerData.countTiers(state.assignments.rows);
+        elements.signalButtons.forEach(btn => {
+            btn.querySelector('.signal-count').textContent = `(${counts[btn.dataset.tier].toLocaleString('en-IN')})`;
+        });
     }
 
     function updateMetrics() {
@@ -854,7 +872,7 @@
         const { milestones: msData } = state;
         if (!msData) return;
 
-        const ids = new Set(filteredRows().map(row => row[0]));
+        const ids = new Set(filteredRows(true).map(row => row[0]));
         const milestones = msData.milestones.map(milestone => ({
             ...milestone,
             circular_ids: (milestone.circular_ids || []).filter(id => ids.has(id))
@@ -885,24 +903,20 @@
                     <div class="era-header">
                         <div>
                             <h3>${escapeHtml(era.title)} (${escapeHtml(era.key)})</h3>
-                            <span>${escapeHtml(era.desc)}</span>
                         </div>
-                        <span class="stat-pill"><b>${eraMilestones.length}</b> Major Landmarks</span>
+                        <span class="stat-pill"><b>${eraMilestones.length}</b> ${eraMilestones.length === 1 ? 'milestone' : 'milestones'}</span>
                     </div>
                     <div class="milestone-cards-grid">
                         ${eraMilestones.map(m => `
                             <article class="milestone-card">
                                 <div class="milestone-meta-row">
                                     <span class="milestone-badge">${escapeHtml(m.category)}</span>
-                                    <span class="milestone-date">${escapeHtml(m.date)} · FY ${escapeHtml(m.year)}</span>
+                                    <span class="milestone-date">${escapeHtml(m.date)}</span>
                                 </div>
                                 <h4 class="milestone-title">${escapeHtml(m.title)}</h4>
                                 <p class="milestone-desc">${escapeHtml(m.summary)}</p>
-                                <div class="milestone-impact">
-                                    <strong>Impact:</strong> ${escapeHtml(m.impact)}
-                                </div>
                                 <button type="button" class="milestone-action-btn" data-milestone-id="${m.id}">
-                                    Inspect Founding Circulars (${m.circular_ids?.length || 0})
+                                    ${m.circular_ids.length === 1 ? 'Open the circular' : `Open the ${m.circular_ids.length} circulars`}
                                 </button>
                             </article>
                         `).join('')}
@@ -918,8 +932,9 @@
                 const m = milestones.find(item => item.id === mId);
                 if (m) {
                     openDrawer({
-                        ids: m.circular_ids || [],
-                        title: `Founding Circulars: ${m.title}`
+                        ids: m.circular_ids,
+                        anyTier: true,
+                        title: m.title
                     });
                 }
             });
@@ -1017,7 +1032,7 @@
     // --- Slide-Over Document Drawer ---
 
     async function openDrawer(params = {}) {
-        const { domain, subtopic, division, fy, ids, search, title } = params;
+        const { domain, subtopic, division, fy, ids, search, title, anyTier } = params;
 
         elements.drawerTitle.textContent = title || 'Matching Circulars';
         elements.drawerSubtitle.textContent = 'Loading records from archive catalog...';
@@ -1030,7 +1045,7 @@
         await ensureAssignmentsAndCatalog();
 
         const idSet = ids ? new Set(ids) : null;
-        const matchingRows = filteredRows().filter(row =>
+        const matchingRows = filteredRows(anyTier).filter(row =>
             (!idSet || idSet.has(row[0])) &&
             (!domain || row[1] === domain) &&
             (!subtopic || row[2] === subtopic) &&
@@ -1039,7 +1054,7 @@
         );
 
         state.drawerRows = matchingRows;
-        elements.drawerSubtitle.textContent = `${matchingRows.length.toLocaleString('en-IN')} circulars found`;
+        elements.drawerSubtitle.textContent = `${matchingRows.length.toLocaleString('en-IN')} ${matchingRows.length === 1 ? 'circular' : 'circulars'} found`;
 
         renderDrawerCards(matchingRows);
 
@@ -1052,8 +1067,9 @@
             } else {
                 const filtered = matchingRows.filter(r => {
                     const doc = state.catalog.documents[r[0]];
-                    const t = (doc[1] || '').toLowerCase();
-                    const c = (doc[2] || '').toLowerCase();
+                    const names = displayNames(r);
+                    const t = names.title.toLowerCase();
+                    const c = names.number.toLowerCase();
                     const d = (doc[3] || '').toLowerCase();
                     return t.includes(q) || c.includes(q) || d.includes(q);
                 });
@@ -1081,8 +1097,7 @@
             if (!doc) return;
 
             // doc: [serial_no, title, circular_no, date, hindi_pdf_link, english_pdf_link, year, ocr_source, division, sub_division, doc_type, addl_link, addl_link_title]
-            const title = doc[1] || 'Untitled Circular';
-            const cno = doc[2] || '—';
+            const { title, number: cno, attachment: addlTitle } = displayNames(r);
             const date = doc[3] || '—';
             const hindiLink = doc[4];
             const englishLink = doc[5];
@@ -1097,7 +1112,6 @@
             const docType = r[9] || (doc[10] || 'Circular');
             const domainName = state.taxonomy[r[1]]?.name || r[1];
             const addlLink = doc[11] || null;
-            const addlTitle = doc[12] || 'Attachment';
 
             const card = document.createElement('article');
             card.className = 'circular-card';

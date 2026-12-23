@@ -83,6 +83,14 @@ and does not turn announcements into dated operative evidence.
 
 The Policy hub opens on **Provisions**: every circular that cites a section of the EPF Act or the Code, or a paragraph of the EPF, Pension or EDLI Scheme, in issue order, with the cited line, its PDF page and a link to any curated history. `scripts/build_provision_index.py` reads the search index's passages (they need `git lfs pull`) and writes `archive/data/provisions.json`, which is committed because the Pages workflow checks out without LFS; rerun it after the index changes. A citation counts only when the instrument is named next to the number, or the number is one only the EPF law uses (7A, 14B, 68L) and nothing in the passage names another law; generic "the Act" or "the Scheme" is marked "Instrument inferred". A circular's own paragraphs, other schemes (MACP, ELI, ABRY), Right to Information requests and sub-paragraph numbers are left out. Citing a provision is not changing it, and the page says so.
 
+## Policy hub topics, milestones and RTI papers
+
+Topics and the public/internal split are assigned by rules in `scripts/archive_topics.py`, and the page says so. The filter-button counts are calculated from the data.
+
+**Milestones** are written by hand in `scripts/hub_milestones.json`. Each one lists its circulars by file and issue date, with a phrase (`text`) copied from each. The build stops if a circular is not in the catalogue, and `archive/tests/test_explorer.js` fails if a phrase is not in that circular's text. To add a milestone, read its circulars and state only what they say; do not add claims about results.
+
+**Right to Information papers** count as internal. Their titles often name the applicant, with or without "Shri", so the hub replaces the title and number of every paper on one person's request. Only titles about how RTI work is organised (returns, designated officers, workshops) are shown. This covers the hub page only: `data/search/catalog.json` and the Circulars page still carry the issuer's titles.
+
 ## How the rules fit together
 
 `framework.html` traces the chain from the Preamble and Directive Principles, through the Concurrent List and the Act or Code, the Schemes and Gazette notifications, to manuals, SOPs and circulars, and links each layer to the archive's views. Its live counts come from `data/framework.json`, which `scripts/build_framework.py` writes at the end of the Pages build from the other builders' output; a link whose view is not built is hidden. The constitutional and legal wording is orientation, not legal advice, and should be reviewed by someone who knows the law before it is changed.
