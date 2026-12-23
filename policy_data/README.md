@@ -1,6 +1,6 @@
 # Registered policy version and date histories
 
-The registry now contains 40 policy collections. Recent additions include EDLI
+The registry now contains 43 policy collections. Recent additions include EDLI
 benefits, EPS withdrawal benefit/scheme certificates, and member nomination/death
 claims. These are initial historical collections with explicit gaps, including
 2026 transitions. See each collection README for source coverage. Older counts
@@ -270,3 +270,10 @@ Two new staff collections, both from checked originals in the issuer table and m
 Both collections come before `claim_authority` in the registry. Questions about delegation of
 powers still go to `delegation`, and transfer TA, internal-audit tour programmes and long-term
 care ("LTC" in ISSA webinars) stay out. The pages are not yet in the search index.
+
+## Claims from closed establishments
+
+**Claims from closed establishments** covers provident fund and pension claims when the employer cannot
+attest the form (see [closed_establishments](closed_establishments/README.md)). Its main rules are in the
+undated Manuals of Accounting Procedure, so a prompt that is short of space keeps the page that best
+matches the question ahead of newer pages, unless a later circular changes that document.

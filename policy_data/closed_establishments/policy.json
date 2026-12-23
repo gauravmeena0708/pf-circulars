@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "id": "closed_establishments",
+  "reviewed_on": "2026-12-23",
+  "topics": [
+    {
+      "id": "pension_claims",
+      "label": "Pension claims (Form 10-D and 10-C)",
+      "include": "pension|\\b10\\s*-?\\s*[cd]\\b|\\bEPS\\b"
+    },
+    {
+      "id": "pf_claims",
+      "label": "Provident fund claims and who may attest",
+      "include": "^(?!.*(?:pension|\\b10\\s*-?\\s*d\\b|\\b[36]\\s*-?\\s*A\\b)).*(?:\\b(?:e?pf)\\b|provident|form\\s*-?\\s*19|withdraw|attest)"
+    },
+    {
+      "id": "approval_limits",
+      "label": "Who approves the claim, and limits",
+      "include": "^(?!.*(?:pension|\\b10\\s*-?\\s*d\\b)).*(?:approv|limit|authorit(?:y|ies)\\s+to\\s+(?:approve|settle)|up\\s*to\\s+what\\s+amount|process|settle\\w*)"
+    },
+    {
+      "id": "missing_records",
+      "label": "Returns or records not available",
+      "include": "3\\s*-?\\s*A\\b|6\\s*-?\\s*A\\b|\\breturns?\\b|records?|disbursement\\s+scheme"
+    }
+  ],
+  "documents": [
+    {
+      "id": "pension-manual-2024-form-10d",
+      "title": "Pension Manual 2024 (EPS 1995): how the office processes Form 10-D and issues the PPO",
+      "circular_no": "Pension Manual, paras 7.2.3 to 7.2.5 (preface dated 15.11.2024)",
+      "issued_on": "2024-11-30",
+      "authority": "EPFO manual",
+      "source_url": "https://www.epfo.gov.in/wp-content/uploads/2025/11/Pension_Manual.pdf",
+      "source_file": "sources/pension-manual-2024-form-10d.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "pension-manual-2024-form-10d",
+        "page_number": 103,
+        "quote": "Form-10D is prescribed for the issue of PPO for monthly pension to member/beneficiary."
+      },
+      "notes": "The preface is dated 15 November 2024 but records approval in the CBT meeting of 30 November 2024; the later date is used. The checked pages describe all Form 10-D claims and give no separate rule for closed establishments.",
+      "date_note": "The preface is dated 15 November 2024 but records approval in the CBT meeting of 30 November 2024; the later date is used.",
+      "topics": [
+        "pension_claims"
+      ]
+    },
+    {
+      "id": "map-iii-pension-claims",
+      "title": "Manual of Accounting Procedure Part III (EPS 1995; whether it continues under the EPS 2026 is not confirmed): attesting Form 10-D and Form 10-C claims, including closed establishments",
+      "circular_no": "MAP Part III, paras 9.2.1 and 9.2.2 (undated; published 1997)",
+      "issued_on": "1997-12-02",
+      "authority": "EPFO manual",
+      "source_url": "https://www.epfo.gov.in/wp-content/uploads/2025/11/MAP_PartIII.pdf",
+      "source_file": "sources/map-iii-pension-claims.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "map-iii-pension-claims",
+        "page_number": 105,
+        "quote": "Only where the estab-\nlishment is closed down and the employer is unable to attest the form"
+      },
+      "notes": "The manual prints no date. The Pension Manual (preface) says it was published in 1997 and names the CBT meeting of 2 December 1997; that date is used here only to place it in order. Text lost at the edge of the scan was corrected against the page image.",
+      "date_note": "The manual prints no date. The Pension Manual (preface) says it was published in 1997 and names the CBT meeting of 2 December 1997; that date is used here only to place it in order.",
+      "topics": [
+        "pension_claims"
+      ]
+    },
+    {
+      "id": "closed-2012-05-23",
+      "title": "Payment of PF accumulations after closure of establishment, in absence of Form 3A/6A (Disbursement Scheme)",
+      "circular_no": "WSU/17(2)2000/4636",
+      "issued_on": "2012-05-23",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2012-2013/WSU_PaymentPFaccumulations_4636.pdf",
+      "source_file": "sources/closed-2012-05-23.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "closed-2012-05-23",
+        "page_number": 1,
+        "quote": "Payment of PF accumulations after closure of establishment, in absence of"
+      },
+      "notes": "Number, date and subject checked on the original scan.",
+      "topics": [
+        "missing_records"
+      ]
+    },
+    {
+      "id": "map-iia-claims",
+      "title": "Manual of Accounting Procedure Part II-A (EPF Scheme 1952; whether it continues under the 2026 Scheme is not confirmed): who may attest a claim, and claims from closed establishments",
+      "circular_no": "MAP Part II-A, paras 10.17 to 10.19 (undated; in use by 15.06.2012)",
+      "issued_on": "2012-06-15",
+      "authority": "EPFO manual",
+      "source_url": "https://www.epfo.gov.in/wp-content/uploads/2025/11/MAP_PartIIA.pdf",
+      "source_file": "sources/map-iia-claims.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "map-iia-claims",
+        "page_number": 164,
+        "quote": "In respect of closed establishment where the employees finds it\ndifficult to get the attestation of the employer"
+      },
+      "notes": "The manual prints no date. It is placed here at 15 June 2012 because the claim settlement SOP of 24 August 2017 (page 7) says that a circular of that date (WSU/17(2)2000/7637) amended its paragraph 10.15; the manual itself is older. Do not cite 15 June 2012 as its date. OCR slips were corrected against the page image.",
+      "date_note": "The manual prints no date. It is placed here at 15 June 2012 because the claim settlement SOP of 24 August 2017 (page 7) says that a circular of that date (WSU/17(2)2000/7637) amended its paragraph 10.15; the manual itself is older.",
+      "topics": [
+        "pf_claims"
+      ]
+    },
+    {
+      "id": "map-iia-missing-returns",
+      "title": "Manual of Accounting Procedure Part II-A (EPF Scheme 1952): provisional settlement when Form 3A or later returns are missing",
+      "circular_no": "MAP Part II-A, para 10.20 (undated; in use by 15.06.2012)",
+      "issued_on": "2012-06-15",
+      "authority": "EPFO manual",
+      "source_url": "https://www.epfo.gov.in/wp-content/uploads/2025/11/MAP_PartIIA.pdf",
+      "source_file": "sources/map-iia-missing-returns.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "map-iia-missing-returns",
+        "page_number": 165,
+        "quote": "The claim should be provisionally settled in absence of"
+      },
+      "notes": "The manual prints no date. It is placed here at 15 June 2012 because the claim settlement SOP of 24 August 2017 (page 7) says that a circular of that date (WSU/17(2)2000/7637) amended its paragraph 10.15; the manual itself is older. Do not cite 15 June 2012 as its date.",
+      "date_note": "The manual prints no date. It is placed here at 15 June 2012 because the claim settlement SOP of 24 August 2017 (page 7) says that a circular of that date (WSU/17(2)2000/7637) amended its paragraph 10.15; the manual itself is older.",
+      "topics": [
+        "missing_records"
+      ]
+    },
+    {
+      "id": "closed-2013-10-07",
+      "title": "Fraudulent withdrawal by forged statutory returns: watch claims from closed establishments",
+      "circular_no": "Vig.II(4)2013/5935",
+      "issued_on": "2013-10-07",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/Vig_FraudulentWithdrawal_5935.pdf",
+      "source_file": "sources/closed-2013-10-07.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "closed-2013-10-07",
+        "page_number": 2,
+        "quote": "processing the claims specially pertaining to closed establishment"
+      },
+      "notes": "Number, date and subject checked on the original scan. The scan is stamped 7 October 2013; the OCR misreads the stamp.",
+      "topics": [
+        "pf_claims"
+      ]
+    },
+    {
+      "id": "closed-2013-10-08",
+      "title": "Record of decisions of the review meeting of 4 October 2013: documents required for pension claims",
+      "circular_no": "Conf.7(3)2013/RCs Review Meeting",
+      "issued_on": "2013-10-08",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2013-2014/Conf_RCsReviewMeet.pdf",
+      "source_file": "sources/closed-2013-10-08.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "closed-2013-10-08",
+        "page_number": 15,
+        "quote": "In case of closed establishments document be attested from Magistrate/Gazetted"
+      },
+      "notes": "Number, date and subject checked on the original scan. Page 15 is a presentation attached to the record. The letter is addressed to the Delhi, Punjab and Himachal, and Haryana and Rajasthan zones only.",
+      "topics": [
+        "pension_claims"
+      ]
+    },
+    {
+      "id": "closed-2014-06-09",
+      "title": "Issues related to customer service: claims held up because closed establishments left no records",
+      "circular_no": "CSD-I/Visit note/RO, Delhi-SRO, Rohtak/2014/6183",
+      "issued_on": "2014-06-09",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2014-2015/CSD_CustomerService_6183.pdf",
+      "source_file": "sources/closed-2014-06-09.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "closed-2014-06-09",
+        "page_number": 3,
+        "quote": "especially in closed\nestablishments"
+      },
+      "notes": "Printed date 5 June 2014, issue stamp 9 June 2014, as in the EPFO listing. Subject checked on the original scan.",
+      "topics": [
+        "missing_records"
+      ]
+    },
+    {
+      "id": "claim_forms_payments-2017-02-20-0e964e",
+      "title": "Composite Claim Forms (Aadhaar and Non-Aadhaar) replacing Forms 19, 10C and 31",
+      "circular_no": "Manual/Amendment/2011/Pt/31792",
+      "issued_on": "2017-02-20",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/Composite_Claim_Forms_31792.pdf",
+      "source_file": "../claim_forms_payments/sources/claim_forms_payments-2017-02-20-0e964e.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "claim_forms_payments-2017-02-20-0e964e",
+        "page_number": 4,
+        "quote": "without attestation of claim form by the\nemployers"
+      },
+      "notes": "Shared with the claim forms collection.",
+      "topics": [
+        "pf_claims"
+      ]
+    },
+    {
+      "id": "closed-2017-03-03",
+      "title": "Pension Claim Form (Aadhaar), Form 10-D: no employer attestation, but only if Aadhaar and bank account were already seeded and digitally verified by the employer and Form 11 details are complete",
+      "circular_no": "Pension-1/7(1)/96/2017/Forms/32614",
+      "issued_on": "2017-03-03",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/Pension_PenClaimForm(Aadhar)_32614.pdf",
+      "source_file": "sources/closed-2017-03-03.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "closed-2017-03-03",
+        "page_number": 2,
+        "quote": "The attestation of employers on such Pension Claim Form (Aadhaar) is not required."
+      },
+      "notes": "Number, date and subject checked on the original scan.",
+      "topics": [
+        "pension_claims"
+      ]
+    },
+    {
+      "id": "delegation-2021-11-24-327be5",
+      "title": "Who approves provident fund claims from closed establishments and those with no contribution for 24 months",
+      "circular_no": "WSU/360/2021/Delegation of Financial Power/(E-40508)/3054",
+      "issued_on": "2021-11-24",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/WSU_DelegationFP_SettlementClaims_24112021-5.pdf",
+      "source_file": "../claim_authority/sources/delegation-2021-11-24-327be5.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "delegation-2021-11-24-327be5",
+        "page_number": 1,
+        "quote": "Delegation of Financial Powers for settlement of claims in respect of\nclosed establishments and non contributing establishments"
+      },
+      "notes": "Shared with the claim settlement authority collection. The limits are issued under paragraph 24(3) of the EPF Scheme, 1952; the circular does not mention monthly pension claims in Form 10-D.",
+      "topics": [
+        "approval_limits"
+      ]
+    },
+    {
+      "id": "pension-manual-2024",
+      "title": "Pension Manual 2024 (EPS 1995): scrutiny of offline pension claim forms",
+      "circular_no": "Pension Manual, paras 7.1.4 and 7.2 (preface dated 15.11.2024)",
+      "issued_on": "2024-11-30",
+      "authority": "EPFO manual",
+      "source_url": "https://www.epfo.gov.in/wp-content/uploads/2025/11/Pension_Manual.pdf",
+      "source_file": "sources/pension-manual-2024.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "pension-manual-2024",
+        "page_number": 100,
+        "quote": "Scrutiny points as mentioned below should be checked."
+      },
+      "notes": "The preface is dated 15 November 2024 but records approval in the CBT meeting of 30 November 2024; the later date is used. The checked pages do not state a separate rule for closed establishments.",
+      "date_note": "The preface is dated 15 November 2024 but records approval in the CBT meeting of 30 November 2024; the later date is used.",
+      "topics": [
+        "pension_claims"
+      ]
+    },
+    {
+      "id": "jd-2025-01-16",
+      "title": "Simplification of Joint Declaration process: attestation for members of closed establishments",
+      "circular_no": "WSU/JointDeclaration/E-54018/2024-25/006",
+      "issued_on": "2025-01-16",
+      "authority": "EPFO administrative circular",
+      "source_url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/09/SimplificationOfJointDeclarationProcess_WSUCircular-10.pdf",
+      "source_file": "../joint_declaration/sources/jd-2025-01-16.json",
+      "verification": "source_checked",
+      "effective_from": null,
+      "effective_date_evidence": null,
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "jd-2025-01-16",
+        "page_number": 1,
+        "quote": "In case of closed establishments, the physical JD request duly attested by any"
+      },
+      "notes": "Shared with the Joint Declaration collection. It is about correcting member details, but confirms that Head Office still relied on MAP Part II-A para 10.18 in 2025.",
+      "topics": [
+        "pf_claims"
+      ]
+    },
+    {
+      "id": "epf-scheme-2026-06-29",
+      "title": "Employees' Provident Funds Scheme, 2026, which replaced the 1952 Scheme from 29 June 2026: filing of claims (paragraph 54, which does not mention closed establishments)",
+      "circular_no": "G.S.R. 525(E)",
+      "issued_on": "2026-06-29",
+      "authority": "Ministry of Labour and Employment gazette notification",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+      "source_file": "sources/epf-scheme-2026-06-29.json",
+      "verification": "source_checked",
+      "effective_from": "2026-06-29",
+      "effective_date_evidence": {
+        "document_id": "epf-scheme-2026-06-29",
+        "page_number": 66,
+        "quote": "It shall come into force on the date of its publication in the Official Gazette."
+      },
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "epf-scheme-2026-06-29",
+        "page_number": 94,
+        "quote": "54. Filing of claims."
+      },
+      "notes": "Native text of the English gazette pages. Paragraph 54 does not mention closed establishments. Sub-paragraph (4) is printed without its opening words in the gazette. The corrigenda G.S.R. 703(E) of 4 August 2026 do not change paragraph 54.",
+      "topics": [
+        "pf_claims"
+      ]
+    },
+    {
+      "id": "eps-scheme-2026-06-29-para-17",
+      "title": "Employees' Pension Scheme, 2026, which replaced the EPS 1995 from 29 June 2026: time limit for pension claims (paragraph 17, which does not mention attestation or closed establishments)",
+      "circular_no": "G.S.R. 527(E)",
+      "issued_on": "2026-06-29",
+      "authority": "Ministry of Labour and Employment gazette notification",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
+      "source_file": "sources/eps-scheme-2026-06-29-para-17.json",
+      "verification": "source_checked",
+      "effective_from": "2026-06-29",
+      "effective_date_evidence": {
+        "document_id": "eps-scheme-2026-06-29-para-17",
+        "page_number": 43,
+        "quote": "It shall come into force on the date of its publication in the Official Gazette."
+      },
+      "version_label": null,
+      "source_host_kind": "issuer_hosted",
+      "subject_evidence": {
+        "document_id": "eps-scheme-2026-06-29-para-17",
+        "page_number": 55,
+        "quote": "The claims, complete in all respects and submitted along with"
+      },
+      "notes": "Native text of the English gazette pages. Paragraph 17 does not mention closed establishments or attestation.",
+      "topics": [
+        "pension_claims"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "closed-jd-2025-map-iia",
+      "source": "jd-2025-01-16",
+      "target": "map-iia-claims",
+      "type": "references",
+      "verification": "source_checked",
+      "scope": "Uses the list of officials in paragraph 10.18 for Joint Declarations from closed establishments.",
+      "evidence": {
+        "document_id": "jd-2025-01-16",
+        "page_number": 1,
+        "quote": "one of the authorities who are authorized to attest the claim vide Para 10.18 of\nthe MAP Part II-A"
+      },
+      "effective_from": null,
+      "effective_date_evidence": null
+    }
+  ],
+  "limitations": [
+    "This collection is about provident fund and pension claims when the establishment has closed or the employer cannot attest the form: who may attest, who approves, and what to do when records are missing. Correcting member details is in the Joint Declaration collection, death claims in the nomination and death claims collection, and approval limits also in the claim settlement authority collection.",
+    "No single circular sets out the whole procedure. The rule for pension claims (Form 10-D) comes from MAP Part III para 9.2.1 and for provident fund claims from MAP Part II-A paras 10.18 and 10.19(iii). Both manuals were written under the 1952 and 1995 Schemes and print no date; the dates shown only place them in order and must not be cited as their dates.",
+    "The Pension Manual of 2024 revises MAP Part III. Its checked pages mention attestation by the employer or authorised authorities but give no separate rule for closed establishments, and it does not say that para 9.2.1 is withdrawn.",
+    "The EPF Scheme 2026 and the EPS 2026 replaced the 1952 and 1995 Schemes from 29 June 2026. Their checked claim paragraphs do not mention closed establishments. No later circular was found that says whether the older attestation lists continue under the new Schemes: confirm with Head Office before relying on them.",
+    "The approval limits of 24 November 2021 are issued under the EPF Scheme, 1952 and do not mention monthly pension. For Form 10-D the Pension Manual has the Accounts Officer approve the worksheet before the Pension section issues the PPO. The limits cover closed establishments and those with no contribution for 24 months. No later change to them was found in the circulars held, which does not prove that there is none.",
+    "If the account is also inoperative or transaction-less, it must first be unblocked under the SOP of 2 August 2024 (version 2.0): for an establishment marked as closed, the request goes directly to the Dealing Assistant (paras 5.5.6 and 5.7.2). See the inoperative accounts collection. The 2011 and 2014 circulars on payment out of inoperative accounts are not used here, because the SOP of 7 February 2024 supersedes earlier instructions on such accounts.",
+    "The claim settlement SOP of 24 August 2017 is in the claim forms collection. It repeats the conditions of the Pension Claim Form (Aadhaar) and sends Forms 10C and 10D to MAP Part III para 9.4 for checking, but has no separate rule for closed establishments.",
+    "The original circulars were read from a local copy of the EPFO website; whether the public links return identical files was not checked for every document. Scanned pages are OCR."
+  ]
+}

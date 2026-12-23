@@ -16,6 +16,29 @@ BASE = Path(__file__).parents[1] / 'policy_data'
 
 COLLECTIONS = [
     dict(
+        id='closed_establishments',
+        docs=15,
+        rels=1,
+        route=[
+            'how to process pension claim if establishment is closed',
+            'who can attest claim form of closed establishment',
+            'my company has shut down, how do I get my pension',
+            'employer not available to attest claim form',
+            'Form 10C closed establishment',
+            'payment of PF accumulations after closure of establishment in absence of Form 3A/6A',
+        ],
+        not_route=[
+            'JD closed establishment',
+            'inoperative account closed establishment claim',
+            'death claim closed establishment nominee',
+            'delegation of financial powers for settlement of claims in closed establishments',
+            'transfer claim when previous employer closed',
+            'pension bank account closed',
+            'compliance audit where establishment is closed',
+        ],
+        effective={'2026-06-29': '2026-06-29'},
+    ),
+    dict(
         id='inoperative_accounts',
         docs=2,
         rels=1,

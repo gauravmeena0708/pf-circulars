@@ -1276,7 +1276,8 @@
        ],
        "status_kind": "other",
        "collections": [
-        "claim_authority"
+        "claim_authority",
+        "closed_establishments"
        ],
        "span": [
         2010,

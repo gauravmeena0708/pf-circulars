@@ -1,0 +1,16 @@
+{
+  "document_id": "map-iia-missing-returns",
+  "source_url": "https://www.epfo.gov.in/wp-content/uploads/2025/11/MAP_PartIIA.pdf",
+  "pdf_sha256": "9abcd1a085b72c16c7fed2adfc79e4279e3da71b1e144459be05b2aadeeb7a7a",
+  "total_pdf_pages": 297,
+  "extracted_on": "2026-12-23",
+  "page_numbering": "physical PDF page, one-based",
+  "pages": [
+    {
+      "page_number": 165,
+      "text": "covered establishment and the accounts are maintained in the Head\nOffice. As a positive step to help the subscribers, if the claim\npapers are attested by the Bank Manager of the Bank where Bank\nAccount is maintained, we should accept the same. It is also found\nthat if the establishment has not sent Form 3A for the entire period\nthe claim are returned to the subscriber. In such cases we must\nsettle claim provisionally on the basis of records/remittances with\nus. The moot point to be noted is the necessity of the member\nrather than completion of all the formalities.\nTo summarise :-\ni) We must accept the attestation from the Bank Manager where\nthe member is maintaining account;\nii) The claim should be provisionally settled in absence of\nup-to-date returns\n10.21 PAYMENT TO CORRECT PAYEE\ni) In order to ensure payment to the correct payee, the signature of\nthe employer or his authorised official as found in the claim\nform should be verified with the specimen signature kept on\nrecord.",
+      "extraction_method": "tesseract_eng_300dpi_corrected_against_page_image"
+    }
+  ],
+  "scope": "Selected pages only; not a transcription of the whole document. Page 165 is given up to the first sentence of paragraph 10.21(i). Page 165 is given up to the first sentence of paragraph 10.21(i). Page 165 is given up to the first sentence of paragraph 10.21(i). Page 165 is given up to the first sentence of paragraph 10.21(i). Page 165 is given up to the first sentence of paragraph 10.21(i). Page 165 is given up to the first sentence of paragraph 10.21(i)."
+}

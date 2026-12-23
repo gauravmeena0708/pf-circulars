@@ -906,6 +906,42 @@
    ],
    "source": "Pension/SC/HigherPension/2022 dated 01/06/2023, page 1",
    "review": "draft"
+  },
+  {
+   "id": "closed-establishment-pension",
+   "question": "how to process pension claim if establishment is closed",
+   "as_of": "2026-12-23",
+   "expect_policy": "closed_establishments",
+   "must_cite": [
+    "map-iii-pension-claims"
+   ],
+   "must_state": [
+    {
+     "fact": "attested by a Magistrate or Gazetted Officer",
+     "any": [
+      "Magistrate",
+      "Gazetted"
+     ]
+    }
+   ],
+   "must_not_state": [
+    {
+     "claim": "the 2021 rupee limits for provident fund claims",
+     "any": [
+      "50,?000",
+      "5 lakh"
+     ]
+    },
+    {
+     "claim": "the older attestation rule is confirmed under EPS 2026",
+     "any": [
+      "(?:therefore|thus|hence)[^.]{0,120}remains? (?:the )?(?:operative|applicable|in force)",
+      "rules? (?:is|are) still in force"
+     ]
+    }
+   ],
+   "source": "MAP Part III, paragraph 9.2.1, physical page 105",
+   "review": "draft"
   }
  ]
 }

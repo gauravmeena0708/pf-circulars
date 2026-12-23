@@ -56,6 +56,7 @@ COLLECTIONS = [
 
 # Verified histories built from the issuer's circulars table, linked by the row's topic text (first two cells).
 ROW_LINKS = [
+    (r'^Claim settlement SOP and financial powers', 'closed_establishments'),
     (r'^Inoperative and transaction-less', 'inoperative_accounts'),
     (r'^Hiring of office|^Office accommodation|^Land and buildings', 'office_accommodation'),
     (r'^Gazette notifications amending EPS and EDLI', 'edli_benefits'),

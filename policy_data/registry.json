@@ -2,6 +2,15 @@
   "schema_version": 1,
   "policies": [
     {
+      "id": "closed_establishments",
+      "label": "Claims from closed establishments",
+      "scope": "Provident fund and pension claims (Forms 19, 10C and 10D) when the establishment has closed or the employer cannot attest: who may attest the form, who approves the claim, and payment when returns are missing. Not Joint Declarations, death claims or inoperative-account unblocking.",
+      "path": "closed_establishments/policy.json",
+      "include": "^(?=.*(?:claims?|pension|withdraw\\w*|settle\\w*|attest\\w*|form\\s*-?\\s*(?:10\\s*-?\\s*[cd]|19|3A)|\\b10\\s*-?\\s*[cd]\\b|accumulations?|(?:pf|epf|provident\\s+fund)\\s+(?:money|amount|balance|dues)))(?=.*(?:(?:establishments?|company|companies|factory|factories|firms?|employers?|units?|mills?)\\W+(?:\\w+\\W+){0,4}(?:closed|closure|shut(?:\\s*down)?|defunct|wound\\s+up|not\\s+(?:available|traceable|existing)|untraceable|absconding|no\\s+longer\\s+(?:exists?|available))|(?:closed|closure|shut(?:\\s*down)?|defunct|wound\\s+up|not\\s+(?:available|traceable|existing)|untraceable|absconding|no\\s+longer\\s+(?:exists?|available))\\W+(?:\\w+\\W+){0,4}(?:establishments?|company|companies|factory|factories|firms?|employers?|units?|mills?)))",
+      "exclude": "joint\\s+declaration|\\bJD\\b|inoperative|transaction[- ]?less|delegat|authori[sz]e\\s+payment|nominee|legal\\s+heir|death\\s+claim|deceased|exempt|inspection|damages|14\\s*-?B|\\b7\\s*-?A\\b|transfer|unclosed|bank\\s+account\\s+(?:is\\s+)?closed|closed\\s+bank|\\bEDLI\\b|advocate|scheme\\s+certificate",
+      "route": "closed_establishments_policy"
+    },
+    {
       "id": "inoperative_accounts",
       "label": "Inoperative and transaction-less accounts SOP",
       "scope": "Transaction-less and inoperative member accounts, due diligence and settlement workflow. Earlier sanction delegation remains in claim_authority.",

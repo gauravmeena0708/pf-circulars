@@ -309,7 +309,19 @@ def bounded_prompt(
         raise ValueError("Please shorten the question to 6,000 characters.")
     selected = [{**c, "citation_number": c.get("citation_number", i + 1)} for i, c in enumerate(chunks)]
     if policy_context:
-        priority = _origin_pages(query, selected) if ORIGIN_QUESTION.search(query) else []
+        # The newest pages come first, so an old rule that is still the answer would be the first
+        # dropped for size. Keep the page that matches the question best ahead of them, unless a
+        # later circular in the collection changes that document.
+        changed = {
+            r.get("target")
+            for r in policy_context.get("relationships", [])
+            if r.get("type") in ("supersedes", "partially_modifies")
+        }
+        best = max(selected, key=lambda c: c.get("score") or 0, default=None)
+        usable = best and best.get("score") and best.get("document_id") and best["document_id"] not in changed
+        priority = [best] if usable else []
+        if ORIGIN_QUESTION.search(query):
+            priority = _origin_pages(query, selected) or priority
         selected.sort(
             key=lambda c: (
                 _issue_day(c),
