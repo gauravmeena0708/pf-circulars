@@ -519,6 +519,22 @@ main {
   font-size: 12px;
   padding: 8px 12px;
 }
+.results-heading > .download-control {
+  flex: 0 1 auto;
+}
+.results-heading > .share-question {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-question input {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  min-width: 220px;
+  padding: 8px 10px;
+}
 .results-grid {
   display: block;
 }
@@ -612,7 +628,7 @@ main {
 .usage-notice {
   color: var(--muted);
   font-size: 12px;
-  margin: 8px 0 0;
+  margin: 8px 14px 0;
 }
 .answer-feedback-notice {
   color: var(--muted);

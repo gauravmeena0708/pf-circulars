@@ -20,6 +20,7 @@ import ResearchResults from "./ResearchResults.jsx";
 import { headers, request as fetchWorkspace, saveResponse } from "./client";
 import { KIND_LABELS, sourceKind } from "./evidence.js";
 import { api, download, post } from "./lib";
+import { readShareLink, shareLink } from "./share.js";
 
 // App holds the state shared between pages; each page's markup lives in its own file.
 function App() {
@@ -48,7 +49,8 @@ function App() {
     [historyTopic, setHistoryTopic] = useState(""),
     [hasToken, setHasToken] = useState(false),
     [librarySort, setLibrarySort] = useState("latest"),
-    [divisionFocus, setDivisionFocus] = useState("");
+    [divisionFocus, setDivisionFocus] = useState(""),
+    [sharedQuestion, setSharedQuestion] = useState(null);
   const requestSeq = useRef(0),
     answerAbort = useRef(null),
     researchOptions = useRef(null),
@@ -72,6 +74,30 @@ function App() {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, []);
+  // A shared question link fills the form; the question is asked once that state is in place.
+  useEffect(() => {
+    if (!catalog) return;
+    const open = () => {
+      const shared = readShareLink(window.location.hash, catalog);
+      if (!shared) return;
+      // Later questions would not match the address, so the link is used once.
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      setQuery(shared.question);
+      setPolicy(shared.policy);
+      setQueryTopic(shared.topic);
+      setDay(shared.day);
+      setLanguage(shared.language);
+      setSharedQuestion(shared);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, [catalog]);
+  useEffect(() => {
+    if (!sharedQuestion) return;
+    setSharedQuestion(null);
+    search(null, sharedQuestion.question, sharedQuestion.policy);
+  }, [sharedQuestion]);
   useEffect(() => {
     if (page !== "history") return;
     let live = true;
@@ -110,22 +136,23 @@ function App() {
     setSourceOpen(false);
     setResultTab("answer");
     setPage("research");
+    const topic = (
+      catalog?.policies.find((p) => p.id === mode)?.topics || []
+    ).some((t) => t.id === queryTopic)
+      ? queryTopic
+      : null;
     try {
       const r = await api(
         "/api/search",
         post({
           question: question.trim(),
           policy: mode,
-          topic: (
-            catalog?.policies.find((p) => p.id === mode)?.topics || []
-          ).some((t) => t.id === queryTopic)
-            ? queryTopic
-            : null,
+          topic,
           as_of: day,
         }),
       );
       if (seq !== requestSeq.current) return;
-      const packet = { ...r, selection_mode: mode };
+      const packet = { ...r, selection_mode: mode, selection_topic: topic };
       setResult(packet);
       setSource(r.sources[0] || null);
       if (documentsOnly || !(catalog?.answer_enabled || hasToken))
@@ -390,6 +417,14 @@ function App() {
                   setResultTab={setResultTab}
                   exportResearch={exportResearch}
                   exportReport={exportReport}
+                  questionLink={shareLink({
+                    question: result.question,
+                    policy: result.selection_mode,
+                    topic: result.selection_topic,
+                    day: result.as_of,
+                    today: catalog?.today,
+                    language,
+                  })}
                   setError={setError}
                 />
               )}
