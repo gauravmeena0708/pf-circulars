@@ -40,12 +40,17 @@ COLLECTIONS = [
     ),
     dict(
         id='inoperative_accounts',
-        docs=2,
-        rels=1,
-        route=['transaction-less accounts SOP version 2', 'inoperative accounts due diligence'],
+        docs=16,
+        rels=14,
+        route=[
+            'transaction-less accounts SOP version 2',
+            'inoperative accounts due diligence',
+            'is interest paid on inoperative accounts',
+            'when does an account become inoperative',
+        ],
         not_route=['delegation of power to authorise claims out of inoperative accounts Account Officer'],
         unverified=['inop-v2-earlier-sop'],
-        effective={'2024-08-02': '2024-08-02'},
+        effective={'2024-08-02': '2024-08-02', '2015-01-12': '2011-04-01', '2026-06-29': '2026-06-29'},
     ),
     dict(
         id='account_freezing',
