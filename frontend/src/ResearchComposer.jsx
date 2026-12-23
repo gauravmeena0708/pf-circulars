@@ -236,6 +236,9 @@ export default function ResearchComposer({
           {tr("Search documents only")}
         </button>
       </div>
+      <p className="usage-notice">
+        {tr("Questions and feedback may be saved to improve this tool.")}
+      </p>
       {catalog && !(catalog.answer_enabled || hasToken) && (
         <p className="inference-unavailable" role="status">
           {tr(

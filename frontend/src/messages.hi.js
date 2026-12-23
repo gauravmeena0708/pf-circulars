@@ -430,6 +430,8 @@ export const hindi = {
   "What was wrong? (optional)": "क्या गलत था? (वैकल्पिक)",
   Send: "भेजें",
   "Feedback could not be sent.": "प्रतिक्रिया भेजी नहीं जा सकी।",
+  "Questions and feedback may be saved to improve this tool.":
+    "इस टूल को बेहतर बनाने के लिए प्रश्न और प्रतिक्रिया सहेजी जा सकती हैं।",
   "Your question and rating are recorded to improve this tool.":
     "इस टूल को बेहतर बनाने के लिए आपका प्रश्न और रेटिंग दर्ज की जाती है।",
   "supersedes": "प्रतिस्थापित करता है",
