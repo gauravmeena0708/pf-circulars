@@ -135,3 +135,34 @@ def corpus_as_of(passages_db):
     today = date.today()
     days = [d for d in (parse_issue_date(r[0]) for r in rows) if d and d <= today]
     return max(days) if days else None
+
+
+# "No later circular or amendment supersedes this": the collection cannot show that, because it is not
+# complete. The model writes it even when told not to, so the answer gets a note instead.
+_CHANGE = r'(?:supersed|amend|modif|replac|chang|overrid|withdr|revis|alter|contradict|provid|allow|permit)\w*'
+_INSTRUMENT = r'(?:circulars?|amendments?|instructions?|provisions?|notifications?|orders?|rules?|guidelines?|sops?)'
+_NO_LATER_CHANGE = re.compile(
+    rf'\bno\s+(?:(?:later|subsequent|newer|further|recent|other|more)\s+)(?:[\w/-]+\s+){{0,3}}?{_INSTRUMENT}\b[^.\n]{{0,80}}?\b{_CHANGE}'
+    rf'|\b(?:has|have)\s+not\s+been\s+(?:\w+\s+)?(?:superseded|amended|modified|replaced|withdrawn|revised)\b'
+    rf'|\b(?:(?:remains?|(?:is|are)\s+(?:still|currently))\s+in\s+force|(?:remains?|is)\s+the\s+latest\s+(?:circular|instruction|position|rule))\b'
+    r'|(?:कोई|किसी)\s+(?:भी\s+)?(?:बाद\s+का|नया|नवीनतम|अन्य)\s+[^।\n]{0,60}(?:नहीं|न\s)',
+    re.I,
+)
+# Wording that already states the limit, in the same sentence.
+_LIMITED = re.compile(
+    r'\b(?:not\s+(?:confirmed|established|certain|stated|clear|verified)|cannot|unclear|unverified|whether|if)\b'
+    r'|\b(?:in|among|within)\s+(?:the|these|this)\s+(?:\w+\s+){0,2}(?:sources|collection|documents)\b',
+    re.I,
+)
+NOTES = {
+    'English': 'Note: this tool cannot confirm that no later circular exists. Please check before relying on this.',
+    'Hindi': 'नोट: यह टूल पुष्टि नहीं कर सकता कि बाद का कोई परिपत्र मौजूद नहीं है। इस पर निर्भर होने से पहले कृपया जाँच लें।',
+}
+
+
+def later_change_note(answer, language='English'):
+    """A note for an answer that says nothing later changes the rule, or '' when it makes no such claim."""
+    for sentence in re.split(r'(?<=[.।!?])\s+|\n+', answer):
+        if _NO_LATER_CHANGE.search(sentence) and not _LIMITED.search(sentence):
+            return '\n\n*' + NOTES.get(language, NOTES['English']) + '*'
+    return ''

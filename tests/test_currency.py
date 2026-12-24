@@ -167,3 +167,25 @@ def test_the_shipped_link_map_points_only_at_cdn_upload_paths():
     data = json.loads(LINKS_FILE.read_bytes())
     assert data['new_prefix'] == 'https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/'
     assert all(v.endswith('.pdf') and v[:4].isdigit() for v in data['links'].values())
+
+
+@pytest.mark.parametrize(
+    'answer, noted',
+    [
+        # Both sentences come from real answers.
+        ('Interest stops [1]. No later circular or amendment supersedes this provision.', True),
+        ('No other statutory or circular provision provides for interest on such accounts.', True),
+        ('The 2024 SOP has not been superseded [2].', True),
+        ('The rule is still in force.', True),
+        ('ब्याज नहीं मिलता [1]। बाद का नियम वही है। कोई बाद का परिपत्र इसे नहीं बदलता।', True),
+        ('Interest shall not be credited once the account is inoperative [1].', False),
+        ('It is not confirmed whether the rule is still in force.', False),
+        ('No later circular in these sources changes the rule.', False),
+        ('No other document is required [3]. The SOP was amended in 2025 [2].', False),
+        ('The Scheme came into force on 29 June 2026 [1].', False),
+        ('The EPF Scheme 2026 is in force from 29 June 2026 [1].', False),
+    ],
+)
+def test_a_claim_that_nothing_later_changes_the_rule_gets_a_note(answer, noted):
+    assert bool(currency.later_change_note(answer)) is noted
+    assert 'नोट' in currency.later_change_note('No later circular amends this.', 'Hindi')

@@ -462,7 +462,11 @@ def answer(
                 yield json.dumps({'text': text}, ensure_ascii=False) + '\n'
             # A provider failure arrives as a short explanatory text, not as an exception.
             text = ''.join(written)
-            finish(llm_error_kind(text) or ('ok' if text.strip() else 'empty'))
+            failure = llm_error_kind(text)
+            note = '' if failure else currency.later_change_note(text, request.language)
+            if note:
+                yield json.dumps({'text': note}, ensure_ascii=False) + '\n'
+            finish(failure or ('ok' if text.strip() else 'empty'))
             yield json.dumps({'done': True}) + '\n'
         except Exception as error:
             finish('error')

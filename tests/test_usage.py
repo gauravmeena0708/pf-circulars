@@ -68,6 +68,16 @@ def test_answer_outcome_distinguishes_a_real_answer_from_a_provider_failure(even
     assert client.get('/api/stats').json()['counts']['answer.outcome.rate_limited'] == 1
 
 
+def test_an_answer_that_rules_out_later_changes_ends_with_a_note(events, monkeypatch):
+    lines = generate(
+        monkeypatch, search(), ['Not required [1]. No later circular ', 'supersedes this.']
+    ).text.splitlines()
+    assert 'cannot confirm that no later circular exists' in json.loads(lines[-2])['text']
+    assert json.loads(lines[-1]) == {'done': True}
+    plain = generate(monkeypatch, search(), ['Not required [1].']).text
+    assert 'cannot confirm' not in plain
+
+
 def test_feedback_records_the_rating_with_the_question(events):
     packet = search()
     body = {'packet_id': packet['packet_id'], 'helpful': False, 'comment': '  Cites the wrong circular. '}
