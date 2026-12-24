@@ -92,7 +92,7 @@ Before routing, `epfo/spelling.py` looks for near misses of words the circulars 
 
 ### Citations
 
-The interface and the PDF/Word reports recognise a citation only as `[3]`. The model also writes `【3】`, `【3†L1-L4】`, `[1, 2]` and `[10, p. 5]`, so the answer stream passes through `citation_provenance.normalise_citation_stream`, which rewrites them and holds back a marker split across chunks. A provider failure during streaming reaches the reader as a short explanatory text, not an exception; `answer_generator.llm_error_kind` recognises those texts. When an answer claims that no later circular changes a rule, `currency.later_change_note` adds a short note at its end, because the collection cannot show that.
+The interface and the PDF/Word reports recognise a citation only as `[3]`. The model also writes `【3】`, `【3†L1-L4】`, `[1, 2]` and `[10, p. 5]`, so the answer stream passes through `citation_provenance.normalise_citation_stream`, which rewrites them and holds back a marker split across chunks. A provider failure during streaming reaches the reader as a short explanatory text, not an exception; `answer_generator.llm_error_kind` recognises those texts. Answer length "auto" (the interface's default) is resolved by the wording rules in `epfo/answer_length.py`; add a misjudged question to `tests/test_answer_length.py`. When an answer claims that no later circular changes a rule, `currency.later_change_note` adds a short note at its end, because the collection cannot show that.
 
 A source may state a page only when `page_provenance == "physical_pdf_page"`. Text that lost its page boundaries is `document_only`. New circulars are indexed page by page; `scripts/backfill_pages.py` assigns pages to older passages by matching them to the source PDF.
 

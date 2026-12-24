@@ -19,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from epfo import PRODUCT_NAME, currency, policy_pdfs, spelling, usage, usage_store
+from epfo.answer_length import choose_length
 from epfo.citation_provenance import normalise_citation_stream
 from epfo.official_links import official_links, official_url
 from epfo.policy_history import PolicyHistory
@@ -83,7 +84,7 @@ class FeedbackRequest(BaseModel):
 
 class AnswerRequest(BaseModel):
     language: str = 'English'
-    detail: Literal['brief', 'detailed'] = 'brief'
+    detail: Literal['auto', 'brief', 'detailed'] = 'brief'
 
 
 def check_day(day):
@@ -421,6 +422,8 @@ def answer(
         )
     from epfo.answer_generator import describe_llm_error, get_llm_answer, initialize_llm, llm_error_kind
 
+    detail = choose_length(packet['question']) if request.detail == 'auto' else request.detail
+
     def events():
         started, written = time.monotonic(), []
 
@@ -432,7 +435,8 @@ def answer(
                 route=packet.get('route'),
                 policy=(packet['context'] or {}).get('policy_id'),
                 language=request.language,
-                detail=request.detail,
+                detail=detail,
+                chosen_length=request.detail,
                 own_token=bool(x_hf_token) or None,
                 characters=sum(map(len, written)),
                 seconds=round(time.monotonic() - started, 2),
@@ -440,7 +444,7 @@ def answer(
 
         try:
             options = {'hf_token': x_hf_token} if x_hf_token else {}
-            if request.detail == 'detailed':
+            if detail == 'detailed':
                 options['max_new_tokens'] = max(config.LLM_MAX_NEW_TOKENS, 2048)
             model = initialize_llm(**options)
             stream = get_llm_answer(
@@ -451,7 +455,7 @@ def answer(
                 answer_language=request.language,
                 policy_context=packet['context'],
                 currency=packet.get('currency'),
-                answer_detail=request.detail,
+                answer_detail=detail,
             )
             if isinstance(stream, str):
                 stream = [stream]

@@ -33,7 +33,7 @@ function App() {
     [queryTopic, setQueryTopic] = useState(""),
     [day, setDay] = useState(new Date().toLocaleDateString("en-CA")),
     [language, setLanguage] = useState("English"),
-    [detail, setDetail] = useState("brief");
+    [detail, setDetail] = useState("auto");
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [result, setResult] = useState(null),
