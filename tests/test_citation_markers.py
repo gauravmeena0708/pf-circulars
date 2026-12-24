@@ -16,6 +16,11 @@ from epfo.policy_registry import select_policy
         ('without transfer [1] para 2, [2] para 8.', 'without transfer [1] para 2, [2] para 8.'),
         ('both apply [1, 2] and [3;4;5].', 'both apply [1][2] and [3][4][5].'),
         ('see [2: para 4]', 'see [2] (para 4)'),
+        ('within 20 days [1, 54(7‑8)].', 'within 20 days [1] (54(7‑8)).'),
+        ('moved there [1, 55(i)] and [2, 68J(1)].', 'moved there [1] (55(i)) and [2] (68J(1)).'),
+        ('that SOP applies [14, Special Cases].', 'that SOP applies [14] (Special Cases).'),
+        ('after [5, 10 and 15 years] of service', 'after [5, 10 and 15 years] of service'),
+        ('a link [3, Annexure](https://example.com) stays', 'a link [3, Annexure](https://example.com) stays'),
         ('unchanged [1][6] and [12].', 'unchanged [1][6] and [12].'),
         (
             'a [link](https://example.com) and a list [a, b] stay',
@@ -34,6 +39,7 @@ def test_citation_styles_are_rewritten(written, expected):
     [
         'The limit is ₹1,00,000【9†source】 and was deployed on 10 April 2024 [1, 2]. Review is quarterly [10, p. 5].',
         'पेंशन दावा किसी भी शाखा के लिए संसाधित किया जा सकता है【1】।',
+        'Settled within 20 days [1, 54(7‑8)], except frozen accounts [14, Special Cases].',
         'No citation here, only an opening [ that never closes',
     ],
 )

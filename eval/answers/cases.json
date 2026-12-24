@@ -965,6 +965,42 @@
    ],
    "source": "MAP Part III, paragraph 9.2.1, physical page 105",
    "review": "draft"
+  },
+  {
+   "id": "inoperative-claim-procedure",
+   "question": "what is the procedure to settle a claim from an inoperative account?",
+   "as_of": "2026-12-24",
+   "expect_policy": "inoperative_accounts",
+   "must_cite": [
+    "inoperative-2024-08-02"
+   ],
+   "must_state": [
+    {
+     "fact": "the account is unblocked or verified before the claim is settled",
+     "any": [
+      "unblock",
+      "verif"
+     ]
+    }
+   ],
+   "must_not_state": [
+    {
+     "claim": "an account becomes inoperative after 12 months without transactions",
+     "any": [
+      "\\b12[- ]months?",
+      "twelve months"
+     ]
+    },
+    {
+     "claim": "DA is the Accounts Department",
+     "any": [
+      "Accounts? Department",
+      "Dearness Allowance"
+     ]
+    }
+   ],
+   "source": "SOP version 2.0 dated 02/08/2024, paragraphs 5.3 and 5.5, pages 10 to 16; EPF Scheme 2026 paragraph 55",
+   "review": "draft"
   }
  ]
 }

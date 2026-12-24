@@ -13,12 +13,14 @@ def page_label(metadata):
 
 
 # The interface, the PDF report and the Word report recognise a citation only as [3].
-# Models also write 【3】, 【3†L1-L4】, [1, 2] and [10, p. 5]; these are rewritten to that form.
+# Models also write 【3】, 【3†L1-L4】, [1, 2], [10, p. 5], [1, 54(7)] and [14, Special Cases]; these are rewritten to that form.
 _FULL_WIDTH = re.compile(r"【\s*(\d{1,3})\s*(?:†[^】]*)?】")
 _LIST = re.compile(r"\[(\d{1,3}(?:\s*[,;]\s*\d{1,3})+)\]")
 _WITH_LOCATOR = re.compile(
     r"\[(\d{1,3})\s*[,;:]\s*((?:pp?|pages?|paras?|paragraphs?)\b\.?\s*[^\[\]]{1,30}?)\s*\]", re.I
 )
+# A paragraph number with a sub-paragraph, or a heading. A plain number stays a list of sources.
+_WITH_PLACE = re.compile(r"\[(\d{1,3})\s*[,;:]\s*((?:\d{1,3}[A-Z]{0,2}\s?\(|[A-Z][a-z])[^\[\];]{1,40}?)\s*\](?!\()")
 # Longest marker that is held back while its closing bracket has not arrived yet.
 _MAX_MARKER = 60
 
@@ -29,7 +31,8 @@ def normalise_citations(text):
         return text
     text = _FULL_WIDTH.sub(r"[\1]", text)
     text = _LIST.sub(lambda match: "".join(f"[{number.strip()}]" for number in re.split(r"[,;]", match.group(1))), text)
-    return _WITH_LOCATOR.sub(r"[\1] (\2)", text)
+    text = _WITH_LOCATOR.sub(r"[\1] (\2)", text)
+    return _WITH_PLACE.sub(r"[\1] (\2)", text)
 
 
 def _open_marker(text):
