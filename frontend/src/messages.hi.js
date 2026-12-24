@@ -210,6 +210,7 @@ export const hindi = {
   "Preparing your answer with references…":
     "संदर्भ सहित उत्तर तैयार हो रहा है…",
   Copied: "कॉपी किया गया",
+  "Automatic length": "स्वचालित लंबाई",
   "Share question": "प्रश्न साझा करें",
   "Link copied": "लिंक कॉपी हो गया",
   "Link to this question": "इस प्रश्न का लिंक",

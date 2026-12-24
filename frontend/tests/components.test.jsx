@@ -259,6 +259,13 @@ describe("question composer", () => {
     expect(screen.getByLabelText("Policy subtopic")).toBeTruthy();
   });
 
+  test("answer length can be left to the question", () => {
+    composer({ detail: "auto" });
+    const length = screen.getByLabelText("Answer length");
+    expect(length.value).toBe("auto");
+    expect([...length.options].map((o) => o.textContent)).toEqual(["Automatic length", "Brief answer", "Detailed explanation"]);
+  });
+
   test("with default filters there is no flag and no subtopic control", () => {
     composer();
     expect(screen.queryByText("Custom filters")).toBeNull();

@@ -149,6 +149,30 @@ def test_answer_stream_uses_the_selected_evidence_packet(monkeypatch, detail):
     assert len(calls['chunks']) == len(packet['sources'])
 
 
+@pytest.mark.parametrize(
+    'question, expected',
+    [('Bank KYC employer approval procedure', 'detailed'), ('Is bank KYC employer approval needed?', 'brief')],
+)
+def test_automatic_length_is_resolved_before_generation(monkeypatch, question, expected):
+    from types import SimpleNamespace
+
+    from epfo import answer_generator, config
+
+    calls = {}
+    monkeypatch.setattr(config, 'HF_TOKEN', 'test-only-not-a-real-token')
+    monkeypatch.setattr(answer_generator, 'initialize_llm', lambda **kw: calls.update(tokens=kw.get('max_new_tokens')))
+    monkeypatch.setattr(
+        answer_generator,
+        'get_llm_answer',
+        lambda *a, **kw: calls.update(detail=kw['answer_detail']) or iter(['Yes [1].']),
+    )
+    monkeypatch.setattr(module, 'limiter', lambda: SimpleNamespace(try_acquire=lambda: (True, 0)))
+    body = {'question': question, 'policy': 'bank_kyc', 'as_of': '2025-04-03'}
+    packet = client.post('/api/search', json=body).json()
+    assert client.post('/api/answers/' + packet['packet_id'], json={'detail': 'auto'}).status_code == 200
+    assert calls['detail'] == expected and (calls['tokens'] is not None) == (expected == 'detailed')
+
+
 def test_invalid_answer_detail_is_rejected_before_inference():
     assert client.post('/api/answers/not-a-packet', json={'detail': 'unbounded'}).status_code == 422
 

@@ -122,6 +122,7 @@ export default function ResearchComposer({
                 disabled={busy || generating}
                 onChange={(e) => setDetail(e.target.value)}
               >
+                <option value="auto">{tr("Automatic length")}</option>
                 <option value="brief">{tr("Brief answer")}</option>
                 <option value="detailed">
                   {tr("Detailed explanation")}
