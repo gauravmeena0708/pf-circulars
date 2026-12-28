@@ -42,7 +42,7 @@ def test_readable_pdfs_are_converted_and_scanned_only_narrows_them(tmp_path):
 
 
 def test_hindi_files_always_read_hindi_and_english():
-    assert m.languages('hi', 'eng') == 'hin+eng'
+    assert m.languages('hi', 'eng') == 'eng+hin'
     assert m.languages('en', 'eng+hin') == 'eng+hin'
 
 

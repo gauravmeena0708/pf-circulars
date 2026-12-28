@@ -169,7 +169,9 @@ def current_cdn(url):
         return None
     links = _links()
     moved = links['links'].get(unquote(match['path'])) or links['links'].get(match['path'])
-    return links['new_prefix'] + moved if moved else None
+    if moved and not moved.startswith('https://'):
+        moved = links['new_prefix'] + moved
+    return moved
 
 
 def remote_size(session, url):

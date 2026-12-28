@@ -1,6 +1,7 @@
 """Read the indexed circulars' badly scanned pages again, in English and Hindi and turned upright.
 
     python scripts/reread_poor_scans.py            # continues where it stopped
+    python scripts/reread_poor_scans.py --hindi    # the Hindi files' scans, whatever their confidence
     python scripts/add_missing_pages.py --reread <root>/_offline_index/reread/poor_scans.sqlite --output-dir <folder>
 
 The offline index reads a file with an English name in English only, so Hindi and sideways pages in
@@ -8,6 +9,9 @@ it come out as nonsense with a low confidence. This writes better text for those
 file; neither the offline index nor the search index is changed. It needs Tesseract with the
 English, Hindi and orientation (osd) data, and takes a few seconds a page. Printed text is
 reliable; stamped dates and handwriting often are not.
+
+Hindi files were first read with the languages in the order hin+eng, which drops digits from dates
+without lowering the confidence, so --hindi reads all of those pages again, into hindi_scans.sqlite.
 """
 
 import argparse
@@ -127,6 +131,21 @@ def poor_pages(offline_db, circulars):
         ]
 
 
+def hindi_pages(offline_db, first=()):
+    """Pages read as hin+eng, those of the circulars in ``first`` (lower-case paths) before the rest."""
+    with closing(sqlite3.connect(f'file:{Path(offline_db).as_posix()}?mode=ro', uri=True)) as db:
+        paths = dict(db.execute('select id, rel_path from documents'))
+        jobs = [
+            (number, paths[number], page, None if confidence is None else float(confidence))
+            for number, page, confidence in db.execute(
+                'select cast(doc_id as integer), cast(page_no as integer), conf from pages '
+                "where method = 'ocr_hin_eng' order by 1, 2"
+            )
+            if number in paths
+        ]
+    return sorted(jobs, key=lambda job: job[1].casefold() not in first)
+
+
 def main():
     from dotenv import load_dotenv
 
@@ -137,6 +156,7 @@ def main():
     parser.add_argument('--root', default=os.environ.get('OFFLINE_INDEX_ROOT'), help='Folder of the offline index')
     parser.add_argument('--limit', type=int, default=0, help='Read at most this many pages (0 = all)')
     parser.add_argument('--workers', type=int, default=3, help='Pages read at once; each needs several hundred MB')
+    parser.add_argument('--hindi', action='store_true', help='Read the pages first read as hin+eng')
     args = parser.parse_args()
     if not args.root:
         parser.error('Set OFFLINE_INDEX_ROOT in .env or pass --root')
@@ -144,10 +164,11 @@ def main():
     os.environ['OMP_THREAD_LIMIT'] = '1'
     folder = Path(args.root) / '_offline_index'
     (folder / 'reread').mkdir(exist_ok=True)
-    jobs = poor_pages(
+    find, name = (hindi_pages, 'hindi_scans.sqlite') if args.hindi else (poor_pages, 'poor_scans.sqlite')
+    jobs = find(
         folder / 'circulars.sqlite', indexed_circulars(ROOT / 'vector_store/data_index/faiss_index.passages.db')
     )
-    with closing(sqlite3.connect(folder / 'reread' / 'poor_scans.sqlite')) as out:
+    with closing(sqlite3.connect(folder / 'reread' / name)) as out:
         out.execute(SCHEMA)
         done = set(out.execute('select doc_id, page_no from pages where error is null'))
         jobs = [job for job in jobs if (job[0], job[2]) not in done]

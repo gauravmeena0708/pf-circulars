@@ -6,7 +6,7 @@ text, searchable through FTS5:
 * pages with a text layer are read in full, every page, with PyMuPDF;
 * scanned pages are read with local Tesseract only (no service, no token), at 300 dpi, every page
   (or only the first ``ocr_pages`` when a limit is given); English files with ``eng``, Hindi files
-  with ``hin+eng``;
+  with ``eng+hin`` (in the other order Tesseract drops digits: "26.05.2017" becomes "26.05.207");
 * the letterhead at the top of page 1 (organisation name, ministry, address, phone, website and the
   OCR noise these produce) is removed, since the website metadata already gives subject, number,
   date and division.
@@ -27,6 +27,7 @@ from datetime import datetime
 from pathlib import Path
 
 URL_BASE = 'https://www.epfindia.gov.in/site_docs/PDFs/Circulars/'
+HINDI_OCR = 'eng+hin'  # English first: the other order loses digits in dates and numbers
 MIN_TEXT_LAYER = 80  # characters on a page before it counts as having a text layer
 THIN_TEXT = 1200  # a page with less typed text than this that is mostly an image is also OCRed
 IMAGE_COVER = 0.5  # share of the page area covered by images for that rule
@@ -249,13 +250,13 @@ def scan(db: sqlite3.Connection, root: Path, rows: list[dict], ocr_pages: int | 
                         # typed text over a scan (often just the subject line): OCR too, keep the longer
                         db.execute(
                             'insert or replace into ocr_queue values (?,?,?,?)',
-                            (doc_id, number + 1, 'hin+eng' if lang == 'hi' else 'eng', priority(row, total)),
+                            (doc_id, number + 1, ocr_languages(lang), priority(row, total)),
                         )
                         queued += 1
                 elif within(number):
                     db.execute(
                         'insert or replace into ocr_queue values (?,?,?,?)',
-                        (doc_id, number + 1, 'hin+eng' if lang == 'hi' else 'eng', priority(row, total)),
+                        (doc_id, number + 1, ocr_languages(lang), priority(row, total)),
                     )
                     queued += 1
                 else:
@@ -329,7 +330,7 @@ def requeue(db: sqlite3.Connection, root: Path, first_pages: int = 5, log=print)
                     (
                         doc_id,
                         page_no,
-                        'hin+eng' if lang == 'hi' else 'eng',
+                        ocr_languages(lang),
                         base + (0 if page_no <= first_pages else 1e7),
                     ),
                 )
@@ -406,6 +407,10 @@ def free_ram_gb() -> float:
         return 99.0
 
 
+def ocr_languages(lang: str) -> str:
+    return HINDI_OCR if lang == 'hi' else 'eng'
+
+
 def ocr_queue(
     db_path: Path,
     root: Path,
@@ -437,6 +442,8 @@ def ocr_queue(
             time.sleep(30)
         doc_id, page_no, lang, rel, subject = item
         try:
+            if lang == 'hin+eng':  # queued before the order was corrected
+                lang = HINDI_OCR
             text, conf = ocr_page(root / rel, page_no, lang)
             if page_no == 1:
                 text = strip_letterhead(text)

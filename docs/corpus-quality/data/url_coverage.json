@@ -1,0 +1,249 @@
+{
+ "made_at": "2026-12-28T09:15:25+00:00",
+ "files": 13846,
+ "unique_files": 11673,
+ "status_meaning": {
+  "VERIFIED_EXACT_HASH": "the online file was downloaded and its SHA-256 is that of the offline original",
+  "FINGERPRINT_MATCH": "provisional: the ETag equals the MD5 of the offline original; the file was not downloaded",
+  "VERIFIED_CONTENT_EQUIVALENT": "other bytes; dates, numbers, operative words, text and page pictures all agree",
+  "HIGH_CONFIDENCE_CANDIDATE": "unverified: looks the same, but the text could not prove it",
+  "AMBIGUOUS": "unverified: a file with this name is online and its content differs or was not compared",
+  "UNRESOLVED": "no candidate found under the names tried, if any; it may still be online under another name"
+ },
+ "files_by_status": {
+  "UNRESOLVED": 11666,
+  "VERIFIED_EXACT_HASH": 2175,
+  "AMBIGUOUS": 4,
+  "VERIFIED_CONTENT_EQUIVALENT": 1
+ },
+ "unique_files_by_status": {
+  "UNRESOLVED": 9745,
+  "VERIFIED_EXACT_HASH": 1925,
+  "AMBIGUOUS": 2,
+  "VERIFIED_CONTENT_EQUIVALENT": 1
+ },
+ "folders": {
+  "(top)": {
+   "files": 5,
+   "UNRESOLVED": 4,
+   "VERIFIED_EXACT_HASH": 1,
+   "unique_online": 1
+  },
+  "OldCirculars_Notifications": {
+   "files": 219,
+   "UNRESOLVED": 219,
+   "unique_online": 0
+  },
+  "Y2009-2010": {
+   "files": 1042,
+   "UNRESOLVED": 933,
+   "VERIFIED_EXACT_HASH": 108,
+   "AMBIGUOUS": 1,
+   "unique_online": 108
+  },
+  "Y2010-2011": {
+   "files": 1044,
+   "UNRESOLVED": 935,
+   "VERIFIED_EXACT_HASH": 108,
+   "AMBIGUOUS": 1,
+   "unique_online": 108
+  },
+  "Y2011-2012": {
+   "files": 699,
+   "UNRESOLVED": 627,
+   "VERIFIED_EXACT_HASH": 72,
+   "unique_online": 72
+  },
+  "Y2012-2013": {
+   "files": 734,
+   "UNRESOLVED": 653,
+   "AMBIGUOUS": 1,
+   "VERIFIED_EXACT_HASH": 80,
+   "unique_online": 80
+  },
+  "Y2013-2014": {
+   "files": 1352,
+   "UNRESOLVED": 1259,
+   "VERIFIED_EXACT_HASH": 93,
+   "unique_online": 93
+  },
+  "Y2014-2015": {
+   "files": 1118,
+   "VERIFIED_EXACT_HASH": 99,
+   "UNRESOLVED": 1019,
+   "unique_online": 99
+  },
+  "Y2015-2016": {
+   "files": 984,
+   "UNRESOLVED": 871,
+   "VERIFIED_EXACT_HASH": 113,
+   "unique_online": 113
+  },
+  "Y2016-2017": {
+   "files": 876,
+   "UNRESOLVED": 719,
+   "VERIFIED_EXACT_HASH": 157,
+   "unique_online": 153
+  },
+  "Y2017-2018": {
+   "files": 815,
+   "UNRESOLVED": 601,
+   "VERIFIED_EXACT_HASH": 214,
+   "unique_online": 212
+  },
+  "Y2018-2019": {
+   "files": 733,
+   "VERIFIED_EXACT_HASH": 116,
+   "UNRESOLVED": 617,
+   "unique_online": 116
+  },
+  "Y2019-2020": {
+   "files": 573,
+   "UNRESOLVED": 457,
+   "VERIFIED_EXACT_HASH": 116,
+   "unique_online": 116
+  },
+  "Y2020-2021": {
+   "files": 320,
+   "UNRESOLVED": 217,
+   "VERIFIED_EXACT_HASH": 102,
+   "VERIFIED_CONTENT_EQUIVALENT": 1,
+   "unique_online": 102
+  },
+  "Y2021-2022": {
+   "files": 334,
+   "UNRESOLVED": 235,
+   "VERIFIED_EXACT_HASH": 99,
+   "unique_online": 99
+  },
+  "Y2022-2023": {
+   "files": 495,
+   "UNRESOLVED": 391,
+   "VERIFIED_EXACT_HASH": 104,
+   "unique_online": 103
+  },
+  "Y2023-2024": {
+   "files": 458,
+   "UNRESOLVED": 347,
+   "VERIFIED_EXACT_HASH": 111,
+   "unique_online": 108
+  },
+  "Y2024-2025": {
+   "files": 402,
+   "UNRESOLVED": 304,
+   "VERIFIED_EXACT_HASH": 98,
+   "unique_online": 96
+  },
+  "Y2025-2026": {
+   "files": 395,
+   "VERIFIED_EXACT_HASH": 199,
+   "UNRESOLVED": 196,
+   "unique_online": 192
+  },
+  "Y2026-2027": {
+   "files": 176,
+   "UNRESOLVED": 101,
+   "VERIFIED_EXACT_HASH": 75,
+   "unique_online": 73
+  },
+  "YOld Circulars": {
+   "files": 1072,
+   "UNRESOLVED": 961,
+   "VERIFIED_EXACT_HASH": 110,
+   "AMBIGUOUS": 1,
+   "unique_online": 110
+  }
+ },
+ "recorded_links_newly_verified": 49,
+ "names_asked_for": 20085,
+ "addresses_asked": 23270,
+ "addresses_serving_a_file": 3123,
+ "answer_meaning": {
+  "200": "served",
+  "403": "refused or missing: the CDN gives the same answer for both, so it is not proof of absence",
+  "404": "the site host has nothing at this address; the file may be at another one"
+ },
+ "address_answers": {
+  "cdn": {
+   "200": 2665,
+   "403": 5292
+  },
+  "site": {
+   "200": 344,
+   "404": 14807
+  }
+ },
+ "verified_by_host": {
+  "pmvbry-cdn.epfindia.gov.in": 1762,
+  "pmvbry.epfindia.gov.in": 162,
+  "www.epfo.gov.in": 1
+ },
+ "listed_or_linked_addresses_not_served": [
+  "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/07/surr_exemp_BNBNG-42680.pdf",
+  "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/07/surr_exemp_TNMAS-11184.pdf",
+  "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/07/EDLI_1976-1.pdf",
+  "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/07/EPFAct1952-1.pdf",
+  "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/07/EPFScheme-1.pdf",
+  "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/07/EPS95_update102008-1.pdf",
+  "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/07/Email_Policy_NIC-1.pdf",
+  "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/08/ASD_LeaseAgreement_234.pdf",
+  "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/08/EPFO_Housing.pdf",
+  "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/08/EPFO_HousingScheme_revised.pdf",
+  "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/08/Email_Creation_Form.pdf",
+  "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/08/Email_ResetPW_Form.pdf",
+  "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/08/Employeeoftheweek18042020_CorrectData.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Form10.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Form11Revised.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Form12A.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Form3A.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Form5.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Form5A.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Form5PS.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Form6A.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Form7PS.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Form8PS.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Form9.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/Invest_ROI_2020-21.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/OM_DDVig_ADVig.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/OM_YPLaw.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/07/WSU_AdmnCharges_4570.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/08/Amritsa_%2020_Hindi.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/08/Bathinda_24_Hindi.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/08/EK_SAKRATMAK_PEHAL.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/08/Ek_Tukda_Muskan.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/08/Jalandhar_20_%20Hindi.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/08/Ludhiana_12_Hindi.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/08/Shimla_25_Hindi.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/APAR_AssttDirector%28OL%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/APAR_DD%28Vig%29_AD%28Vig%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/APAR_Director%28OL%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/APAR_DyDirector%28OL%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/Amend_RR_AssttProgrammer_Hindi.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/Communication_Framework_Document_08122023.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/EPF_StaffServiceRegulations1962_AmdUptoApril1972.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/Manual_SOP_ClaimSettlement.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/Manual_for_Inspector_cum_Facilitator.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_ACC%28IS%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_ACC_Amended_2013.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_AD%28Audit%29_Hindi.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_AD%28OL%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_AD%28VIG%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_AE%28Civil%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_AE%28Electrical%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_Amendment_2006_AO-EO.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_Amendment_Assistant.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_Amendment_DPA.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_Amendment_UDC2012.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_DD%28Audit%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_DIR%28Vig%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_EE%28Civil%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_EE%28Electrical%29.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/RR_RPFCII_Amended_2011_Eng.pdf",
+  "https://www.epfo.gov.in/wp-content/uploads/2025/11/Recovery_Manual.pdf"
+ ],
+ "cdn_files_not_in_the_offline_copy": 806,
+ "sha256_confirmations": [
+  2095,
+  2096
+ ]
+}

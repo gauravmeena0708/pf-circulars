@@ -97,7 +97,7 @@ def test_scan_reads_text_layers_and_queues_only_the_first_scanned_pages(site):
     ).fetchall()
     scanned = sorted(p for f, p, _ in queue if f == 'Scanned_1.pdf')
     assert scanned == [1, 2, 3, 4, 5]
-    assert ('RRC_RecArrearDues_8093_Hindi.pdf', 1, 'hin+eng') in queue
+    assert ('RRC_RecArrearDues_8093_Hindi.pdf', 1, 'eng+hin') in queue
     hindi = db.execute("select lang, english_twin from documents where filename like '%Hindi%'").fetchone()
     assert hindi == ('hi', 'RRC_RecArrearDues_8093.pdf')
     assert db.execute("select ocr_skipped from documents where filename='Scanned_1.pdf'").fetchone()[0] == 2
@@ -121,6 +121,8 @@ def test_search_returns_the_full_local_path_and_page(site):
 
 def test_ocr_queue_records_pages_and_resumes(site, monkeypatch):
     root, db, _ = site
+    db.execute("update ocr_queue set lang = 'hin+eng' where lang = 'eng+hin'")  # queued before the order was changed
+    db.commit()
     db.close()
     calls = []
 
@@ -132,6 +134,7 @@ def test_ocr_queue_records_pages_and_resumes(site, monkeypatch):
     first = oi.ocr_queue(root.parent / 'idx.sqlite', root, limit=2, log=lambda *_: None)
     rest = oi.ocr_queue(root.parent / 'idx.sqlite', root, log=lambda *_: None)
     assert first['done'] == 2 and rest['done'] == 4 and len(set(calls)) == 6
+    assert {lang for name, _, lang in calls if 'Hindi' in name} == {'eng+hin'}
     db = oi.connect(root.parent / 'idx.sqlite')
     assert db.execute('select count(*) from ocr_queue').fetchone()[0] == 0
     assert [h['method'] for h in oi.search(db, 'EDLI assurance', root)] == ['ocr_eng']

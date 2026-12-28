@@ -84,7 +84,7 @@ def pilot_sample(rows, size, seed=7):
 
 
 def languages(lang, english):
-    return 'hin+eng' if lang == 'hi' else english
+    return 'eng+hin' if lang == 'hi' else english
 
 
 def convert(source, target, lang, timeout):

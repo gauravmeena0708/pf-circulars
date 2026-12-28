@@ -9,8 +9,17 @@
     return node;
   }
   const array = value => Array.isArray(value) ? [...value] : value ? [value] : [];
-  const link = (url, label, cls = '') => D.safeUrl(url)
-    ? el('a', {href:D.safeUrl(url),class:cls,target:'_blank',rel:'noopener noreferrer'},label) : null;
+  function sourceLink(doc, page, label, cls = '') {
+    if (!D.safeUrl(doc.source_url)) return null;
+    // Resolve the original path before sourcePage adds the evidence fragment.
+    const resolved = window.officialPdf(doc.source_url);
+    const href = D.sourcePage({...doc, source_url:resolved.href}, page);
+    if (!href) return null;
+    const archived = resolved.kind === 'archived';
+    return el('a', {href,class:cls,target:'_blank',rel:'noopener noreferrer',
+      title:archived ? 'The Internet Archive may have a saved copy.' : null},
+      archived ? label.replace(' ?','') + ' (Internet Archive) ?' : label);
+  }
   const pill = (text,kind = '') => el('span',{class:'pill ' + kind},text);
   const details = (title,...body) => el('details',{},el('summary',{},title),...body);
   const cache = new Map();
@@ -66,7 +75,7 @@
         el('div',{class:'change-title'},(verbs[r.type] || r.type) + ' · ' + (target?.title || r.target)),
         el('p',{},r.scope),
         pill(checked ? 'Relationship quote checked' : 'Relationship unverified',checked ? '' : 'warn'),
-        checked && !doc.compiled_copy && doc.evidence_pages.includes(page) ? link(D.sourcePage(doc,page),'Evidence · PDF page ' + page) : null,
+        checked && !doc.compiled_copy && doc.evidence_pages.includes(page) ? sourceLink(doc,page,'Evidence · PDF page ' + page) : null,
         r.evidence?.quote ? details('Read the recorded quote',el('blockquote',{},r.evidence.quote)) : null);
     });
   }
@@ -102,8 +111,8 @@
       el('div',{class:'dates'},el('span',{},'Stated effective date ',el('strong',{},doc.effective_from ? D.date(doc.effective_from) : 'Not established')),
         doc.publication_date && doc.publication_date !== doc.issued_on ? el('span',{},'Published ' + D.date(doc.publication_date)) : null),
       effective?.quote ? details(doc.compiled_copy ? 'Effective-date evidence in compiled copy' : 'Effective-date evidence · PDF page ' + effective.page_number,el('p',{},effective.quote),
-        link(D.sourcePage(doc,effective.page_number),'View the evidence ↗')) : null,
-      el('div',{class:'source-actions'},link(D.sourcePage(doc,first),'View cited source ↗','source-link'),
+        sourceLink(doc,effective.page_number,'View the evidence ↗')) : null,
+      el('div',{class:'source-actions'},sourceLink(doc,first,'View cited source ↗','source-link'),
         pill(availability,doc.has_page_text && !doc.compiled_copy ? 'neutral' : 'warn'),
         el('button',{class:'copy-link','data-document':doc.id,'aria-label':'Copy a link to ' + doc.title},'Copy link')),
       doc.has_page_text ? el('div',{class:'evidence'},doc.compiled_copy ? 'Extracted from a compilation. Original page mapping is unavailable.' : doc.evidence_pages.length + ' physical PDF page' + (doc.evidence_pages.length === 1 ? '' : 's') + ' with extracted text') : null,
@@ -294,7 +303,7 @@
     if(isSop) $('sop-gaps').replaceChildren(el('details',{class:'limits'},
       el('summary',{},'Sources still under review · '+(inventory.sop_pending_sources||[]).length),
       el('p',{},'These references have no established issue date or lack an operative original. They are outside the dated evidence below.'),
-      el('ul',{},(inventory.sop_pending_sources||[]).map(p=>el('li',{},el('strong',{},p.title),' — '+p.reason+' ',link(p.source_url,'View reference ↗'))))));
+      el('ul',{},(inventory.sop_pending_sources||[]).map(p=>el('li',{},el('strong',{},p.title),' — '+p.reason+' ',sourceLink(p,null,'View reference ↗'))))));
   }
   document.querySelector('.view-switch').addEventListener('click',e=>{
     const b=e.target.closest('[data-view]');if(!b)return;

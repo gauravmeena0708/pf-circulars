@@ -1,0 +1,554 @@
+[
+ {
+  "path": "Circulars/YOld Circulars/CS_AC_92034.pdf",
+  "sha256": "6bbd229a7702970069dc48fa0a91eee1be32b3ee0fcbb48e8083d0b312f4e170",
+  "page": 1,
+  "group": "old_scan",
+  "script": "english",
+  "verified_by": null,
+  "left_out": "dispatch number and day, written by hand",
+  "values": {
+   "number": [
+    "CS-3(6)/2009/Air-conditioner"
+   ],
+   "date": [
+    "06/08/2010",
+    "08/12/2010"
+   ],
+   "amount": [
+    "36.00"
+   ]
+  },
+  "text": "\"केन्द्रीय निधि\"\nTelegram: \"KENDRIYA NIDHI\" New Delhi\nई मेल /E-Mail:cpfc@alpha.nic.in\nदूरभाष / Telephone 011-26172674\nफेक्स /FAX 011-26192008\nEmployees' Provident Fund Organisation\n(Ministry of Labour, Govt. Of India)\nमुख्यालय/ Head Office\nभविष्य निधि भवन, 14- भीकाजी कामा प्लेस, नई दिल्ली-110066\nBhavishya Nidhi Bhawan, 14-Bhikaji Cama Place, New Delhi-110066\nNo. CS-3(6)/2009/Air-conditioner/\nDated: Jan ,2011\nTo\nAll Additional CPFC\n(All political State)\nSub: - Provision of air-conditioner at various offices building.\nSir,\nThe proposal on the above subject having the estimated value Rs. 36.00 Crores was placed before the 68th EC meeting held on 06/08/2010 in which the matter has been discussed and decided that the proposal contained in the memorandum was approved in principal by the EC subject to the condition that it will be cleared by the finance division before finalizing the procurement. Accordingly the proposal was submitted to finance wing for concurrence and allocation of the budget but the finance wing raised the observation that fixing up a monetary limit of Rs. 36 crores may not be appropriate and cost of the ACs, including the installation cost requisite changes in ceilings etc. be worked out with the consultation of the expert and only then be put up for financial concurrence.\nDuring the 69th EC meeting held on 08/12/2010 attention were focused on the Action taken report on 68th EC minutes of meeting by the committee and observed by the Chairman CBT that the decision of the EC on the above subject agenda item was not recorded correctly and decided to be amended as below.\n\" The chairman indicated that the provisioning of air conditioning facility was important for EPFO offices .It is important to modernize the offices not only for providing good working conditions but to have better output. The member visiting EPFO offices should also feel comfortable. He observed that the agenda may be approved by the committee and RPFCs in-charge may be authorized to"
+ },
+ {
+  "path": "Circulars/Y2010-2011/UpdEsttMaster.pdf",
+  "sha256": "cccbe8056d821ccabdf5077801c0ee384b447e6fae82848e319aeadb23b691e1",
+  "page": 4,
+  "group": "poor_scan",
+  "script": "english",
+  "verified_by": null,
+  "left_out": "nothing; the page is turned by 90 degrees",
+  "values": {
+   "date": [
+    "07-09-2010"
+   ],
+   "amount": [
+    "1724",
+    "1270",
+    "4332",
+    "3158",
+    "1329",
+    "1226",
+    "4073",
+    "1780",
+    "4673",
+    "3097",
+    "10646",
+    "7683",
+    "5997",
+    "1100",
+    "10140",
+    "7592",
+    "14458",
+    "11096",
+    "4248",
+    "1557",
+    "4813",
+    "4772",
+    "3321",
+    "3118",
+    "1396",
+    "1172",
+    "2950",
+    "2500",
+    "2778",
+    "2444",
+    "6811",
+    "6792",
+    "4798",
+    "2203",
+    "73.67",
+    "72.90",
+    "92.25",
+    "43.70",
+    "66.27",
+    "72.17",
+    "18.34",
+    "74.87",
+    "76.75",
+    "36.65",
+    "99.15",
+    "93.89",
+    "83.95",
+    "84.75",
+    "87.98",
+    "99.72"
+   ]
+  },
+  "text": "S. No. Name of RO SRO Total No. of Estt. No. of Estt. Updated (%) No. of estt. Updated Name of ACC\n48 Kanpur Allahabad 1724 1270 73.67 ACC (UP & BR)\n49 Kanpur Bareilly 4332 3158 72.90 ACC (UP & BR)\n50 Kanpur Gorakhpur 1329 1226 92.25 ACC (UP & BR)\n51 Kanpur Lucknow 4073 1780 43.70 ACC (UP & BR)\n52 Kanpur Varanasi 4673 3097 66.27 ACC (UP & BR)\n53 Meerut Meerut 10646 7683 72.17 ACC (UP & BR)\n54 Meerut Noida 5997 1100 18.34 ACC (UP & BR)\n55 Patna Patna 10140 7592 74.87 ACC (UP & BR)\n56 Patna Bhagalpur 0.00 ACC (UP & BR)\n57 Patna Muzaffarpur 0.00 ACC (UP & BR)\n58 Kolkata Kolkata 14458 11096 76.75 ACC (WB,NER, JH)\n59 Kolkata Durgapur 4248 1557 36.65 ACC (WB,NER, JH)\n60 Kolkata Howrah 4813 4772 99.15 ACC (WB,NER, JH)\n61 Kolkata Portblair 0.00 ACC (WB,NER, JH)\n62 Kolkata Titagarh 3321 3118 93.89 ACC (WB,NER, JH)\n63 Jalpaiguri Jalpaiguri 1396 1172 83.95 ACC (WB,NER, JH)\n64 Jalpaiguri Siliguri 2950 2500 84.75 ACC (WB,NER, JH)\n65 Jalpaiguri Darjeeling 225 0 0.00 ACC (WB,NER, JH)\n66 Jalpaiguri Jangipur 2778 2444 87.98 ACC (WB,NER, JH)\n67 Ranchi Ranchi 6811 6792 99.72 ACC (WB,NER, JH)\n68 Guwahati Guwahati 4798 0.00 ACC (WB,NER, JH)\n69 Guwahati Shillong 638 0.00 ACC (WB,NER, JH)\n70 Guwahati Tinsukia 2203 0.00 ACC (WB,NER, JH)\n3/4 07-09-2010",
+  "table": [
+   [
+    "S. No.",
+    "Name of RO",
+    "SRO",
+    "Total No. of Estt.",
+    "No. of Estt. Updated",
+    "(%) No. of estt. Updated",
+    "Name of ACC"
+   ],
+   [
+    "48",
+    "Kanpur",
+    "Allahabad",
+    "1724",
+    "1270",
+    "73.67",
+    "ACC (UP & BR)"
+   ],
+   [
+    "49",
+    "Kanpur",
+    "Bareilly",
+    "4332",
+    "3158",
+    "72.90",
+    "ACC (UP & BR)"
+   ],
+   [
+    "50",
+    "Kanpur",
+    "Gorakhpur",
+    "1329",
+    "1226",
+    "92.25",
+    "ACC (UP & BR)"
+   ],
+   [
+    "51",
+    "Kanpur",
+    "Lucknow",
+    "4073",
+    "1780",
+    "43.70",
+    "ACC (UP & BR)"
+   ],
+   [
+    "52",
+    "Kanpur",
+    "Varanasi",
+    "4673",
+    "3097",
+    "66.27",
+    "ACC (UP & BR)"
+   ],
+   [
+    "53",
+    "Meerut",
+    "Meerut",
+    "10646",
+    "7683",
+    "72.17",
+    "ACC (UP & BR)"
+   ],
+   [
+    "54",
+    "Meerut",
+    "Noida",
+    "5997",
+    "1100",
+    "18.34",
+    "ACC (UP & BR)"
+   ],
+   [
+    "55",
+    "Patna",
+    "Patna",
+    "10140",
+    "7592",
+    "74.87",
+    "ACC (UP & BR)"
+   ],
+   [
+    "56",
+    "Patna",
+    "Bhagalpur",
+    "",
+    "",
+    "0.00",
+    "ACC (UP & BR)"
+   ],
+   [
+    "57",
+    "Patna",
+    "Muzaffarpur",
+    "",
+    "",
+    "0.00",
+    "ACC (UP & BR)"
+   ],
+   [
+    "58",
+    "Kolkata",
+    "Kolkata",
+    "14458",
+    "11096",
+    "76.75",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "59",
+    "Kolkata",
+    "Durgapur",
+    "4248",
+    "1557",
+    "36.65",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "60",
+    "Kolkata",
+    "Howrah",
+    "4813",
+    "4772",
+    "99.15",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "61",
+    "Kolkata",
+    "Portblair",
+    "",
+    "",
+    "0.00",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "62",
+    "Kolkata",
+    "Titagarh",
+    "3321",
+    "3118",
+    "93.89",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "63",
+    "Jalpaiguri",
+    "Jalpaiguri",
+    "1396",
+    "1172",
+    "83.95",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "64",
+    "Jalpaiguri",
+    "Siliguri",
+    "2950",
+    "2500",
+    "84.75",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "65",
+    "Jalpaiguri",
+    "Darjeeling",
+    "225",
+    "0",
+    "0.00",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "66",
+    "Jalpaiguri",
+    "Jangipur",
+    "2778",
+    "2444",
+    "87.98",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "67",
+    "Ranchi",
+    "Ranchi",
+    "6811",
+    "6792",
+    "99.72",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "68",
+    "Guwahati",
+    "Guwahati",
+    "4798",
+    "",
+    "0.00",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "69",
+    "Guwahati",
+    "Shillong",
+    "638",
+    "",
+    "0.00",
+    "ACC (WB,NER, JH)"
+   ],
+   [
+    "70",
+    "Guwahati",
+    "Tinsukia",
+    "2203",
+    "",
+    "0.00",
+    "ACC (WB,NER, JH)"
+   ]
+  ]
+ },
+ {
+  "path": "Circulars/Y2017-2018/BKG_ServiceCharges_100_Hindi_Sl.95.pdf",
+  "sha256": "db3addb278d41868ea2014167812374338c6c708a91d1d1a2b6db70f4952eefc",
+  "page": 1,
+  "group": "known_ocr_errors",
+  "script": "hindi",
+  "verified_by": null,
+  "left_out": "signature",
+  "values": {
+   "number": [
+    "2007/100"
+   ],
+   "date": [
+    "26.05.2017",
+    "17.12.2016",
+    "01.12.2015",
+    "01.04.2016",
+    "15.12.2016",
+    "12.04.2017"
+   ],
+   "amount": [
+    "12/-",
+    "50/-"
+   ]
+  },
+  "text": "कर्मचारी भविष्य निधि संगठन\nEmployees' Provident Fund Organisation\n(श्रम एवं रोजगार मंत्रालय, भारत सरकार)\n(MINISTRY OF LABOUR & EMPLOYMENT, GOVERNMENT OF INDIA)\nमुख्य कार्यालय/Head Office\nभविष्य निधि भवन, 14, भीकाएजी कामा प्लेस, नई दिल्ली-110066\nBhavishya Nidhi Bhawan, 14, Bhikaiji Cama Place, New Delhi-110066\nवैबसाईट/ Website: www.epfindia.gov.in, www.epfindia.nic.in\n95\nवेब परिचालन\nसंख्या : बैंकिग /सेवा प्रभार/2007/100\nदिनांक: 26.05.2017\nसेवा में,\nअपर के.भ.नि.आ.\nसभी आंचलिक कार्यालय\nविषय: सेवा प्रभार वापस करने के संबंध में ।\nमहोदय,\nउपर्युक्त विषय के संदर्भ में, उल्लेखनीय है कि भारतीय स्टेट बैंक के साथ अनुबंध का दिनांक 17.12.2016 (01.12.2015 से प्रभावी) को नवीकरण किया गया है जिसमें सेवा प्रभार की दर घटा कर (दिनांक 01.04.2016 से प्रभावी) इंटरनेट बैंकिंग द्वारा एकत्रीकरण हेतु रू. 12/- प्रति लेन-देन और फिजिकल मोड (चैक) के माध्यम से एकत्रीकरण हेतु रू. 50/- प्रति लेन-देन कर दी गई है।\n2. चूंकि सेवा प्रभार की घटी हुई दर दिनांक 01.04.2016 से प्रभावी होगी और अनुबंध पर दिनांक 15.12.2016 को हस्ताक्षर हुए हैं, भारतीय स्टेट बैंक लिंक द्वारा काटा गया अतिरिक्त सेवा प्रभार भारतीय स्टेट बैंक लिंक द्वारा संबंधित खातों में वापस किया जाएगा। श्री एस.के. पांडा, उप निदेशक (सूचना सेवा) द्वारा फील्ड कार्यालयों को पहले ही आवश्यक लिंक उपलब्ध कराया गया है और इसकी सूचना क्षे.भ.नि.आ.-। (वि. एवं ले.) द्वारा दिनांक 12.04.2017 को भेजे गए ई-मेल द्वारा दी गई है।\n3. उपर्युक्त के आधार पर, सभी अंचलों के अपर के.भ.नि. आयुक्तों से अनुरोध है कि उनके क्षेत्राधिकार के अंतर्गत कार्यालयों हेतु सेवा प्रभार के वापस किए जाने से संबंधित जानकारी निम्नलिखित प्रारूप में जल्द से जल्द भेजें:\nफील्ड कार्यालय का नाम\nकार्यालय द्वारा दावा किया गया /देय सेवा प्रभार की वापसी\nअवधि जिसके लिए सेवा प्रभार की वापसी का दावा किया गया है।\nभारतीय स्टेट बैंक लिंक शाखा द्वारा वापस किया गया सेवा प्रभार\nटिप्पणी\nभवदीया,\n(उदिता चौधरी)\nअपर के.भ.नि.आ. (वि. एवं ले.)\nप्रतिलिपि:\nक्षेत्र के सभी क्षे.भ.नि.आ./प्रभारी\nE:\\amit bhatia\\april 2017 web letter\\95 BANKING .docx 21-06-2017\n1"
+ },
+ {
+  "path": "Circulars/Y2014-2015/HRM8_DepuVac_EPFAT_16986.pdf",
+  "sha256": "2c5f0174084c760288c65f90dca29ec48b235957aa2746daf005338853d32eae",
+  "page": 4,
+  "group": "annexure",
+  "script": "english",
+  "verified_by": null,
+  "left_out": "nothing; a black scan line crosses the page",
+  "values": {},
+  "text": "ANNEXURE II\nCURRICULUM VITAE PROFORMA\n1. Name and Address (in Block Letters)\n2. Date of Birth (in Christian era)\n3. Date of retirement under Central/State Government Rules\n4. Educational Qualifications\n5. Whether Educational and other qualifications required for the post are satisfied. (if any qualification has been treated as equivalent to the one prescribed in the Rules, state the authority for the same)\nQualifications/ Experience required\nQualifications/ Experience possessed by the officer\nEssential:\n(1)\n(2)\n(3)\nDesired:\n(1)\n(2)\n6. Please State clearly whether in the light of entries made by you above, you meet the requirement of the post\n7. Details of Employment, in chronological order. Enclose a separate sheet duly authenticated by your signature, if the space below is insufficient.\nOffice/Institution\nPost held\nFrom\nTo\nScale of Pay and Basic Pay\nNature of duties (in detail)\n8. Nature of present employment i.e. Ad-hoc or Temporary or Quasi-Permanent or Permanent\n9. In case the present employment is held on deputation/contract basis, please state:-\na) The date of initial appointment"
+ },
+ {
+  "path": "Acts_Schemes_Manuals/09_SOPs/SOP_Joint_Declaration_Version2.pdf",
+  "sha256": "b029969fc76369287ca3f428c13ec57648b741b9efe3f4b5a134a9707f0a8a70",
+  "page": 11,
+  "group": "table",
+  "script": "english",
+  "verified_by": null,
+  "left_out": "nothing",
+  "values": {
+   "number": [
+    "JD/2024/1"
+   ],
+   "reference": [
+    "Para 6 above",
+    "Para 6.2 to 6.8",
+    "Form-2"
+   ]
+  },
+  "text": "EPFO STANDARD OPERATING PROCEDURE\nJD COMMITTEE\nSOP No: JD/2024/1\nSOP Title: Joint Declaration\nprocess the case.\n3\nMember is dead\nJD form will be signed by Nominee as mentioned in Form-2. Thereafter, Dealing Assistant will scan the JD, and it will be further processed in the FO interface as mentioned in Para 6 above, with the option to revert the request to the establishment for any query online. In case there is more than one nominee in Form-2, then the consent of all nominees/family members/Legal heirs will be required for filing the JD request. The rest of the process remains the same.\n6.10 In case of the death of a member without an Aadhaar, then the nominee's Aadhaar will be saved in the system, and the nominee may be allowed to sign the JD form. Other processes will remain the same. There may be cases where the deceased member has not filed a nomination during his lifetime. In the absence of a valid nomination, one of the family members/legal heirs of the member may be allowed to attest the JD and submit his/her Aadhaar with the consent of other family members/legal heirs.\n6.11 Cases in which\nMembers do not have UAN or\nMembers have UAN and seeded with Aadhaar, but the Aadhaar details mismatch with the office records, and the UAN is not activated or\nMember's UAN is not linked with Aadhaar;\nAs the member will not be able to login to the member portal to submit joint declarations, the employers shall have the option to upload the member profile correction request along with the necessary documents. The remaining process shall be governed as mentioned in Para 6.2 to 6.8 of this SOP. (Inserted in the SOP version 2)\n6.12 The frequency for which corrections can be made in various parameters is listed in Table 6 below: -\nTABLE-6\nSr. No. Parameter Number Of Times Changes Allowed\n1 Member name 1\n2 Gender 1\n3 Date of birth 1\n4 Parent Name 1\n10",
+  "table": [
+   [
+    "Sr. No.",
+    "Parameter",
+    "Number Of Times Changes Allowed"
+   ],
+   [
+    "1",
+    "Member name",
+    "1"
+   ],
+   [
+    "2",
+    "Gender",
+    "1"
+   ],
+   [
+    "3",
+    "Date of birth",
+    "1"
+   ],
+   [
+    "4",
+    "Parent Name",
+    "1"
+   ]
+  ]
+ },
+ {
+  "path": "Circulars/Y2019-2020/PDNASS_IWS_Dec2019_1465_H.pdf",
+  "sha256": "80515404e6e3e0da59050f9a7d4762362d010f60b5c2e47be87552f2d5050603",
+  "page": 1,
+  "group": "hindi_or_bilingual",
+  "script": "hindi",
+  "verified_by": null,
+  "left_out": "dispatch number and date, written by hand",
+  "values": {
+   "number": [
+    "13/44/2019-20"
+   ],
+   "date": [
+    "02-04 दिसम्बर, 2019",
+    "02 दिसम्बर 2019"
+   ]
+  },
+  "text": "पंडित दीनदयाल उपाध्याय राष्ट्रीय सामाजिक सुरक्षा अकादमी\nPANDIT DEENDAYAL UPADHYAYA NATIONAL ACADEMY OF SOCIAL SECURITY\nकर्मचारी भविष्य निधि संगठन, श्रम एवं रोजगार मंत्रालय, भारत सरकार\nEmployees' Provident Fund Organisation (Ministry of Labour & Employment, Govt. of India)\n30-31, इंस्टीट्यूशनल एरिया, जनकपुरी, नई दिल्ली 110058\n30-31, Institutional Area, Janak Puri, New Delhi-110058\nदूरभाष-28524248 फैक्स-28525987\nPhone: 2852428 Fax: 28525987\nPhone: 011-28520468 (After office Hours/Holidays)\nEmail: natrss@epfindia.gov.in\nसं.- 13/44/2019-20/पीडीनास/\nदिनांक:-\nसेवा में,\nआंचलिक अपर के.भ.नि.आ./अपर के.भ.नि.आ. (एएसडी),\nक्षेत्रीय भ.नि. आयुक्त-I,\nक्षेत्रीय कार्यालय (सहभागियों की सूची के अनुसार)\nविषय: \"क.पें.यो. & अंतर्राष्ट्रीय कामगारों\" पर दिनांक 02-04 दिसम्बर, 2019 को होने वाले प्रशिक्षण कार्यक्रम में नामांकन के संबंध में ।\nमहोदय,\nपंडित दीनदयाल उपाध्याय राष्ट्रीय सामाजिक सुरक्षा अकादमी (पीडीनास) ऊपर उल्लिखित पते पर दिनांक 02-04 दिसम्बर, 2019 को \"क.पें.यो. & अंतर्राष्ट्रीय कामगारों\" पर तीन दिवसीय प्रशिक्षण कार्यक्रम का आयोजन कर रहा है । इस प्रशिक्षण कार्यक्रम में निम्नलिखित विषय कवर्ड होने प्रस्तावित हैं:\nपेंशन में वैश्विक प्रवृतियाँ-भारत के लिए नीति संकेतक\nएनपीएस Vs क.पें.यो. - पेंशन योजनाओं का निवेश\nपेंशन का सार्वभौमिकरण-सर्वोत्तम वैश्विक पद्धतियां\nअंतर्राष्ट्रीय कामगार- मुद्दे एवं चुनौतियाँ\nपेंशन योजनाओं को डिज़ाइन करना- एक बीमांकिक परिदृश्य\nक.पें.यो, 1995: मुकद्दमेबाजी कम करना- मुद्दे एवं चुनौतियाँ\n2. ऊपर उल्लिखित कार्यक्रम के लिए सक्षम प्राधिकारी द्वारा विधिवत अनुमोदित सहभागियों की सूची इस पत्र के साथ संलग्न है । सभी संबंधित प्रभारी अधिकारियों से अपने-अपने अंचलों/क्षेत्रीय कार्यालयों/मुख्यालय में तैनात संबंधित अधिकारियों को इस निदेश के साथ कार्यमुक्त करने का अनुरोध है कि वे पीडीनास में इस प्रशिक्षण कार्यक्रम के लिए दिनांक 02 दिसम्बर 2019 को प्रातः ठीक 9:30 बजे रिपोर्ट करें । प्रशिक्षणार्थी अधिकारियों के लिए हॉस्टल आवास व्यवस्था कार्यक्रम आरंभ होने से एक दिन पूर्व तथा कार्यक्रम के समाप्त होने के एक दिन पश्चात् तक उपलब्ध रहेगी । सहभागियों के लिए योग कक्षाएं अनिवार्य हैं । अतः संबंधित अधिकारियों को योग कक्षाओं के लिए उपयुक्त पोशाक लाने का परामर्श दिया जाए । संबंधित अधिकारी के कार्यमुक्ति आदेश की प्रति इस अकादमी को ईमेल द्वारा ही अग्रेषित की जाए ।"
+ },
+ {
+  "path": "Circulars/Y2013-2014/CONF_202CBT_16982_Hindi_Sl.645.pdf",
+  "sha256": "7d45148d4b37a498f7d9f100e9ca907df0ced99cd2540e692cdf2f3ef49da612",
+  "page": 1,
+  "group": "no_current_official_url",
+  "script": "hindi",
+  "verified_by": null,
+  "left_out": "date and signature, written by hand",
+  "values": {
+   "date": [
+    "26.12.2013"
+   ],
+   "amount": [
+    "155",
+    "160",
+    "205",
+    "206"
+   ]
+  },
+  "text": "कर्मचारी भविष्य निधि संगठन\nEMPLOYEES' PROVIDENT FUND ORGANISATION\n(श्रम एवं रोजगार मंत्रालय, भारत सरकार)\nMINISTRY OF LABOUR AND EMPLOYMENT, GOVERNMENT OF INDIA\nमुख्य कार्यालय/Head Office\nभविष्य निधि भवन, 14,भीकाजी कामा प्लेस नई दिल्ली -110066\nBhavishya Nidhi Bhawan , 14, Bhikaji Cama Place, New Delhi -110066\nwww.epfindia.gov.in, www.epfindia.nic.in\nसंख्या सम्मेलन 1(1)202वीं सी.बी.टी./2013\nदिनांक\nसेवा में,\nसभी सदस्य,\nकेन्द्रीय न्यासी बोर्ड, क.भ.नि. ।\nविषय: केन्द्रीय न्यासी बोर्ड, कर्मचारी भविष्य निधि (के.न्या.बो., क.भ.नि.) की 202वीं बैठक ।\nसंदर्भ: इस कार्यालय का समसंख्यक पत्र दिनांक 26.12.2013 ।\nमहोदय,\nमैं आपका ध्यान उपर्युक्त विषय से संबंधित संदर्भित पत्र की ओर दिलाता हूं । निम्नलिखित अद्यतन की गई कार्यसूची की मदें आपके अवलोकन एवं रिकॉर्ड हेतु प्रेषित है :-\ni उक्त कार्यसूची पुस्तिका की मद संख्या 12 में सुधार कर इसे अद्यतन किया गया है । यह संदर्भित पत्र द्वारा परिचालित कार्यसूची पुस्तिका के पृष्ठ संख्या 155 से 160 तक को प्रतिस्थापित करेगी ।\nii उक्त कार्यसूची पुस्तिका की मद संख्या 28 में सुधार कर इसे अद्यतन किया गया है । यह संदर्भित पत्र द्वारा परिचालित कार्यसूची पुस्तिका के पृष्ठ संख्या 205 से 206 तक को प्रतिस्थापित करेगी ।\n2. कृपया पावती दें ।\nभवदीय,\n(पी.के. उद्गाता)\nअपर केन्द्रीय भविष्य निधि आयुक्त (सम्मेलन)"
+ },
+ {
+  "path": "Circulars/Y2025-2026/Circular_Sparrow_26082025.pdf",
+  "sha256": "7e46cf99b4a2fa775fda563c745278870940cae7abb5eff7c266608d51c018f1",
+  "page": 1,
+  "group": "long_manual",
+  "script": "english",
+  "verified_by": null,
+  "left_out": "dispatch number by hand; stamped date 26 AUG 2025",
+  "values": {
+   "number": [
+    "HRD-II/65/2025/APAR/2024-25"
+   ],
+   "date": [
+    "31st August, 2025",
+    "20th September, 2025",
+    "21st September, 2025",
+    "10th October, 2025",
+    "11th October, 2025",
+    "31st October, 2025",
+    "01st November, 2025",
+    "07th November, 2025",
+    "22nd November, 2025",
+    "28th November, 2025"
+   ]
+  },
+  "text": "कर्मचारी भविष्य निधि संगठन\nEmployees Provident Fund Organisation\nश्रम एवं रोज़गार मंत्रालय, भारत सरकार\nMINISTRY OF LABOUR & EMPLOYMENT, GOVERNMENT OF INDIA\nमुख्यकार्यालय/ HEAD OFFICE\nएन.बी.सी.सी सेंटर, ब्लॉक-2, ग्राउंड फ्लोर- 4th फ्लोर, ईस्ट किदवई नगर, नईदिल्ली -110023\nNBCC Centre, Block-2, Ground Floor- 4th Floor, East Kidwai Nagar, New Delhi-110023\nWebsite: www.epfindia.gov.in, www.epfindia.nic.in\nFile No.HRD-II/65/2025/APAR/2024-25\nDated:\nTo,\nAll Additional CPFCs (HQ)/ Director (PDNASS)\nAll Addl. CPFCs (Zones)\nAll RPFCs/OIC in charge of ROs/ASD-HO/ZTIs/DOs\nSubject: Submission for Annual Performance Assessment Report (APAR) for the year 2024-25 through SPARROW-reg.\nMadam/Sir,\nWith reference to the subject cited above, it is to inform that APARs for the year 2024-25 for all cadres are to be mandatorily filed through Smart Performance Appraisal Report Recording Online Window (SPARROW). The SPARROW module can be accessed through URL https://sconnect.railtel.in/ and the login details to be used for https://sconnect.railtel.in/ are the same as being currently used for the Virtual Private Network (VPN) being used for accessing e-office i.e., https://epfo-vpn.rcil.gov.in.\n2. In this connection, the timelines for completion of various APAR activities for the year 2024-25 are as under: -\nS. No. Activities Timeline (Date on or before to be completed) Auto Forward\n1 Mapping of Reporting and Reviewing Officers 31st August, 2025 -\n2 Submission of resume/self-appraisal by the officer reported upon to the Reporting Officer 20th September, 2025 21st September, 2025\n3 Submission of report by Reporting Officer to Reviewing Officer 10th October, 2025 11th October, 2025\n4 APAR to be completed by Reviewing Officer and to be sent to Administration or CR Section / Cell 31st October, 2025 01st November, 2025\n5 Disclosure of APAR to the officer reported upon 07th November, 2025 -\n6 Submission of representation, if any, on APAR by the officer reported upon Within 15 days from the date of disclosure i.e. 22nd November, 2025\n7 Forwarding of representation by the APAR Custodian to the Competent Authority 28th November, 2025",
+  "table": [
+   [
+    "S. No.",
+    "Activities",
+    "Timeline (Date on or before to be completed)",
+    "Auto Forward"
+   ],
+   [
+    "1",
+    "Mapping of Reporting and Reviewing Officers",
+    "31st August, 2025",
+    "-"
+   ],
+   [
+    "2",
+    "Submission of resume/self-appraisal by the officer reported upon to the Reporting Officer",
+    "20th September, 2025",
+    "21st September, 2025"
+   ],
+   [
+    "3",
+    "Submission of report by Reporting Officer to Reviewing Officer",
+    "10th October, 2025",
+    "11th October, 2025"
+   ],
+   [
+    "4",
+    "APAR to be completed by Reviewing Officer and to be sent to Administration or CR Section / Cell",
+    "31st October, 2025",
+    "01st November, 2025"
+   ],
+   [
+    "5",
+    "Disclosure of APAR to the officer reported upon",
+    "07th November, 2025",
+    "-"
+   ],
+   [
+    "6",
+    "Submission of representation, if any, on APAR by the officer reported upon",
+    "Within 15 days from the date of disclosure i.e. 22nd November, 2025",
+    ""
+   ],
+   [
+    "7",
+    "Forwarding of representation by the APAR Custodian to the Competent Authority",
+    "28th November, 2025",
+    ""
+   ]
+  ]
+ },
+ {
+  "path": "Circulars/Y2022-2023/Communication-Social-Media-10.pdf",
+  "sha256": "106b6ffe06815523d780bd4a60ca78f6504d351294fa13ae1545a7821de07d4c",
+  "page": 1,
+  "group": "recent_digital",
+  "script": "english",
+  "verified_by": null,
+  "left_out": "words inside the logos",
+  "values": {
+   "number": [
+    "PDNASS/COURSE DIRECTOR/2023/02/10"
+   ],
+   "date": [
+    "10-02-2023",
+    "15th to 17th February 2023",
+    "15th February, 2023"
+   ]
+  },
+  "text": "पंडित दीनदयाल उपाध्याय राष्ट्रीय सामाजिक सुरक्षा अकादमी\nPANDIT DEENDAYAL UPADHYAYA NATIONAL ACADEMY OF SOCIAL SECURITY\nकर्मचारी भविष्य निधि संगठन (श्रम एवं रोजगार मंत्रालय,भारत सरकार)\nEMPLOYEES PROVIDENT FUND ORGANISATION\nMINISTRY OF LABOUR AND EMPLOYMENT\nGOVERNMENT OF INDIA\nPDNASS/COURSE DIRECTOR/2023/02/10\nDATED: 10-02-2023\nTo,\nRespected Zonal Addl. CPFCs/Addl. CPFC (ASD),\nRespected RPFC-I (s),\nRegional Offices (As per list of participants)\nSubject: Online Training Programme on \"COMMUNICATION IN THE TIMES OF SOCIAL MEDIA AND DIGITAL LITERACY\" to be held from 15th to 17th February 2023-reg.\nRespected Ma`am(s)/Sir(s),\nPandit Deendayal Upadhyaya National Academy of Social Security (PDNASS) is conducting a two days Online Training Programme on \"COMMUNICATION IN THE TIMES OF SOCIAL MEDIA AND DIGITAL LITERACY\" scheduled to be held from 15th to 17th February 2023 online through Webex.\n2. The list of participants for the above mentioned training programme is enclosed herewith. Due care has been taken while nominating officers for the above Training Programme. However, in case there is any error in any officer's data, same may please be brought to the notice of undersigned by the concerned officer/ office for rectification.\n3. All the concerned Respected OICs are requested to kindly direct the nominated officer(s) posted in their respective Zones/Regional Offices/HO with directions to attend training Online Through Webex on 15th February, 2023 at 10.00 AM sharp.\n4. The Webex Link for the training is as mentioned below\n30-31 इंस्टिटयूशनल एरिया, जनकपुरी, नई दिल्ली 110058,\nफोन-28524248, फ़ैक्स-28525987\n30-31 Institutional Area, Near CNG Petrol Pump, D-Block, Janakpuri, New Delhi - 110058\nPhone: 011-28524248, Fax: 28525987\nEmail: natrss@epfindia.gov.in, pdnass@epfindia.gov.in"
+ },
+ {
+  "path": "Circulars/OldCirculars_Notifications/SO2276_30081989.pdf",
+  "sha256": "c54ca6ae910dd9caa62b007c7ee2e55103bac0a76249fd7345503af56db6fb63",
+  "page": 1,
+  "group": "broken_text_layer",
+  "script": "english_part",
+  "verified_by": null,
+  "left_out": "the masthead and the Hindi columns: too damaged to transcribe with confidence; scored only on whether this passage is found",
+  "values": {
+   "number": [
+    "5(44)/89"
+   ],
+   "date": [
+    "8th August, 1989"
+   ],
+   "reference": [
+    "rule 6",
+    "rule 4",
+    "S.O. 2199"
+   ]
+  },
+  "text": "MINISTRY OF LAW AND JUSTICE\n(Department of Legal Affairs)\nNOTICES\nNew Delhi, the 8th August, 1989\nS.O. 2199.-Notice is hereby given by the Competent Authority in pursuance of rule 6 of the Notaries, 1956, that application has been made to the said Authority, under rule 4 of the said Rules, by Miss. Kubru Najmudin Valikarimwala for appointment as a Notary to practise in Ahmedabad.\n2. Any obection to the appointment of the said person as a Notary may be submitted in writing to the undersigned within fourteen days of the publication of this Notice.\n[No. F 5(44)/89-Judl.]"
+ }
+]

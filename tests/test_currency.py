@@ -159,14 +159,27 @@ def test_search_results_carry_links_on_the_current_site(monkeypatch):
     assert result['sources'][0]['metadata']['english_pdf_link'] == 'https://www.epfo.gov.in/A/1.pdf'
 
 
-def test_the_shipped_link_map_points_only_at_cdn_upload_paths():
+def test_the_shipped_link_map_points_only_at_official_uploads():
     import json
 
     from epfo.official_links import LINKS_FILE
 
     data = json.loads(LINKS_FILE.read_bytes())
     assert data['new_prefix'] == 'https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/'
-    assert all(v.endswith('.pdf') and v[:4].isdigit() for v in data['links'].values())
+    hosts = ('https://pmvbry.epfindia.gov.in/wp-content/uploads/', 'https://www.epfo.gov.in/wp-content/uploads/')
+    for value in data['links'].values():
+        path = next((value.removeprefix(h) for h in hosts if value.startswith(h)), value)
+        assert path.endswith('.pdf') and path[:4].isdigit(), value
+
+
+def test_a_link_on_the_sites_own_host_is_used_as_recorded(monkeypatch):
+    from epfo import official_links as o
+
+    full = 'https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/09/B-1.pdf'
+    monkeypatch.setattr(o, '_links', lambda: ('https://cdn.example/', {'Y1/A.pdf': '2025/09/A.pdf', 'Y1/B.pdf': full}))
+    old = 'https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y1/'
+    assert o.official_url(old + 'B.pdf') == o.download_url(old + 'B.pdf') == full
+    assert o.official_url(old + 'A.pdf') == 'https://cdn.example/2025/09/A.pdf'
 
 
 @pytest.mark.parametrize(

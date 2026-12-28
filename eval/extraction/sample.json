@@ -1,0 +1,960 @@
+{
+ "seed": 7,
+ "per_group": 7,
+ "candidates": {
+  "annexure": 850,
+  "broken_text_layer": 663,
+  "hindi_or_bilingual": 1779,
+  "known_ocr_errors": 837,
+  "long_manual": 135,
+  "no_current_official_url": 7601,
+  "old_scan": 2641,
+  "poor_scan": 706,
+  "recent_digital": 145,
+  "table": 1180
+ },
+ "documents": [
+  {
+   "group": "long_manual",
+   "doc_id": 12334,
+   "path": "Circulars/Y2025-2026/Circular_Sparrow_26082025.pdf",
+   "sha256": "7e46cf99b4a2fa775fda563c745278870940cae7abb5eff7c266608d51c018f1",
+   "lang": "en",
+   "date": "2025-08-26",
+   "circular_no": "File No.HRD-I/65/2025/APAR/2024/1407",
+   "total_pages": 87,
+   "pages": [
+    1,
+    44
+   ]
+  },
+  {
+   "group": "long_manual",
+   "doc_id": 10351,
+   "path": "Circulars/Y2020-2021/HRM_Rev_Deli_power_478_23072020.pdf",
+   "sha256": "becce0d5b23c0e09fb3e81e9d1fa0d11f232069187822dec2e7592d68088a79b",
+   "lang": "en",
+   "date": "2020-07-23",
+   "circular_no": "HO No. HRM-V/11(07)CompassionatAppointment/PolicyMatter/2019/Vol.III/478/2020",
+   "total_pages": 85,
+   "pages": [
+    1,
+    43
+   ]
+  },
+  {
+   "group": "long_manual",
+   "doc_id": 13879,
+   "path": "Acts_Schemes_Manuals/05_Rules_2026/Other_Code_Rules/Code_on_Wages_Central_Rules_2026.pdf",
+   "sha256": "39fd8e7c94ea7515c285f1a5e35fe77697adce4a0f557fe0f1393bb82d9b91aa",
+   "lang": "en",
+   "date": null,
+   "circular_no": null,
+   "total_pages": 69,
+   "pages": [
+    1,
+    35
+   ]
+  },
+  {
+   "group": "long_manual",
+   "doc_id": 3154,
+   "path": "Circulars/Y2012-2013/EnclPt-2e.pdf",
+   "sha256": "b8aa9e74c574d93920f6b06652167095335ee2a199fff9524c6cb5c847a38f9d",
+   "lang": "en",
+   "date": null,
+   "circular_no": null,
+   "total_pages": 56,
+   "pages": [
+    1,
+    29
+   ]
+  },
+  {
+   "group": "long_manual",
+   "doc_id": 5747,
+   "path": "Circulars/Y2014-2015/HRM8_MedicalReimbursement_Pensioners_6637.pdf",
+   "sha256": "92a439965f4119d3ba8e99fa668acc62a90d28fb6697b5b77a644a6609301a07",
+   "lang": "en",
+   "date": "2014-06-16",
+   "circular_no": "HO No. HRM-8/9(10)2013/Medical/Bangalore/6637",
+   "total_pages": 68,
+   "pages": [
+    1,
+    35
+   ]
+  },
+  {
+   "group": "long_manual",
+   "doc_id": 7112,
+   "path": "Circulars/Y2015-2016/RPFC_II_PP.pdf",
+   "sha256": "2cd705ca7d05c89d8b614593add8962c0a0d57ff78c4219529d0e4fcccfc7921",
+   "lang": "en",
+   "date": null,
+   "circular_no": null,
+   "total_pages": 81,
+   "pages": [
+    1,
+    41
+   ]
+  },
+  {
+   "group": "long_manual",
+   "doc_id": 13154,
+   "path": "Circulars/YOld Circulars/EPS95_update102008_OLD.pdf",
+   "sha256": "f2b6048f7088d51722358e4816ef12ae9482cd6ac3ed7cec7407a2ece3e0858a",
+   "lang": "en",
+   "date": null,
+   "circular_no": null,
+   "total_pages": 52,
+   "pages": [
+    1,
+    27
+   ]
+  },
+  {
+   "group": "recent_digital",
+   "doc_id": 10952,
+   "path": "Circulars/Y2022-2023/Communication-Social-Media-10.pdf",
+   "sha256": "106b6ffe06815523d780bd4a60ca78f6504d351294fa13ae1545a7821de07d4c",
+   "lang": "en",
+   "date": "2023-02-10",
+   "circular_no": "No. PDNASS/COURSE DIRECTOR/2023/02/10",
+   "total_pages": 6,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "recent_digital",
+   "doc_id": 12443,
+   "path": "Circulars/Y2025-2026/NotificationOfExam_SectionOfficer.pdf",
+   "sha256": "107a03f95b95789a557c7584c68b5d410e81aac0639484559a1592e2971535c9",
+   "lang": "en",
+   "date": "2026-03-18",
+   "circular_no": "No. A-45013/7/2022-EXAM/910",
+   "total_pages": 4,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "recent_digital",
+   "doc_id": 11468,
+   "path": "Circulars/Y2023-2024/Circular_Pnesion_13122023.pdf",
+   "sha256": "9fa86f1b83af10ceff6b3c72bc7e7bb9ad048c82fb10524d94e98a89d7e9d511",
+   "lang": "en",
+   "date": "2023-12-13",
+   "circular_no": "No. e-399180/2543",
+   "total_pages": 12,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "recent_digital",
+   "doc_id": 10917,
+   "path": "Circulars/Y2022-2023/Campaign_Social_Media_Handles_23112022.pdf",
+   "sha256": "e709267cd6311f0f5f744d04a45149a74265a033420557b844eff02747d897fe",
+   "lang": "en",
+   "date": "2022-11-22",
+   "circular_no": "No. 49598/C&amp;PR/2021",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "recent_digital",
+   "doc_id": 11051,
+   "path": "Circulars/Y2022-2023/HRD_ChannelSubmission_607.pdf",
+   "sha256": "9e7ef2ad7950dc3da6f06f5ab76c5b6dcb6468e1b9ee81b4a42b48bda12f9add",
+   "lang": "en",
+   "date": "2022-05-17",
+   "circular_no": "HO No. HRD/35/2022/ChannelOfSubmission/607",
+   "total_pages": 1,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "recent_digital",
+   "doc_id": 12281,
+   "path": "Circulars/Y2025-2026/Circular_Apar_06012026.pdf",
+   "sha256": "90298cce2763c890e618c250b975cab39f436accfc2efce56bed76c815d7dd3f",
+   "lang": "en",
+   "date": "2026-01-06",
+   "circular_no": "File No: HRD-II/65/2025/APAR/2024-25/1477",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "recent_digital",
+   "doc_id": 12246,
+   "path": "Circulars/Y2025-2026/APFC_ProbationersExaminationNotification.pdf",
+   "sha256": "5588acf31c9365bee82c4b61e1047f51af288daf609fa07823ce733aa4f12174",
+   "lang": "en",
+   "date": "2025-10-23",
+   "circular_no": "V5/PDUNASS/2025-26/APFC Prob. Exam/513",
+   "total_pages": 4,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "broken_text_layer",
+   "doc_id": 207,
+   "path": "Circulars/OldCirculars_Notifications/SO2276_30081989.pdf",
+   "sha256": "c54ca6ae910dd9caa62b007c7ee2e55103bac0a76249fd7345503af56db6fb63",
+   "lang": "en",
+   "date": null,
+   "circular_no": null,
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "broken_text_layer",
+   "doc_id": 7485,
+   "path": "Circulars/Y2016-2017/Hindi_Karyashala_296.pdf",
+   "sha256": "fc8afb07e7d50d73e301cd5757ed95b1234903bac5cc0c3935a114d1220e05bc",
+   "lang": "hi",
+   "date": "2016-05-02",
+   "circular_no": "मु.का. सं. हि.अ./हि. कार्यशाला/ संगठन/ 895/296",
+   "total_pages": 4,
+   "pages": [
+    1,
+    3
+   ]
+  },
+  {
+   "group": "broken_text_layer",
+   "doc_id": 873,
+   "path": "Circulars/Y2009-2010/NotifiUS131.PDF",
+   "sha256": "9aaccfd5ef7cc84301f67ea5d3a408e1436c1580046aa50e878290d52cf0e1aa",
+   "lang": "en",
+   "date": "2009-11-18",
+   "circular_no": "HO No. Coord/2(2)07/ Amend./u/s 13/24783",
+   "total_pages": 10,
+   "pages": [
+    1,
+    4
+   ]
+  },
+  {
+   "group": "broken_text_layer",
+   "doc_id": 12523,
+   "path": "Circulars/Y2025-2026/QuarterlySameeksha_Dec25_23032026.pdf",
+   "sha256": "fbf3880cf776ce528ce62315ba26975beb470e71449b19849c4f253e9782b57a",
+   "lang": "hi",
+   "date": "2026-03-23",
+   "circular_no": "पत्र सं. हि.अ./ति.प्र.रि/संगठन/2018/2480 ",
+   "total_pages": 8,
+   "pages": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "broken_text_layer",
+   "doc_id": 10400,
+   "path": "Circulars/Y2020-2021/PDNASS_HumanCapital_271.pdf",
+   "sha256": "adafd4c455c60751302bcbbe432308dbcf5459b4f6a6a4ed4f51ea9dd6d85db6",
+   "lang": "en",
+   "date": "2020-10-29",
+   "circular_no": "PDNASS No. 13/07/2020-2021/PDNASS/271",
+   "total_pages": 3,
+   "pages": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "broken_text_layer",
+   "doc_id": 176,
+   "path": "Circulars/OldCirculars_Notifications/GSR81_20011993.pdf",
+   "sha256": "2de05336c92beaeda76f9102eaa82fcb292403da96bdb86e44576ed16cb10da6",
+   "lang": "en",
+   "date": null,
+   "circular_no": null,
+   "total_pages": 7,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "broken_text_layer",
+   "doc_id": 12686,
+   "path": "Circulars/Y2026-2027/HINDISHABDFORWARDING_03062026.pdf",
+   "sha256": "5ddda1ea1a29e75dd9773f7630ec2ce4249640b3d886b3c0626b122b487339a1",
+   "lang": "hi",
+   "date": "2026-06-03",
+   "circular_no": "पत्र सं:  हि. अनु./हि.शि.यो./संगठन/2017/वॉल-III/228",
+   "total_pages": 11,
+   "pages": [
+    1,
+    4
+   ]
+  },
+  {
+   "group": "poor_scan",
+   "doc_id": 2275,
+   "path": "Circulars/Y2010-2011/UpdEsttMaster.pdf",
+   "sha256": "cccbe8056d821ccabdf5077801c0ee384b447e6fae82848e319aeadb23b691e1",
+   "lang": "en",
+   "date": "2010-09-07",
+   "circular_no": "HO No. Bkg/1(25)/NEFT/Electronic Data Transfer/19049",
+   "total_pages": 4,
+   "pages": [
+    1,
+    4
+   ]
+  },
+  {
+   "group": "poor_scan",
+   "doc_id": 3233,
+   "path": "Circulars/Y2012-2013/HRD_66015.pdf",
+   "sha256": "160dc30ca735cfb4bd1871d14ce43baa63cfb7b2997c64321c2b9e61a8a0da25",
+   "lang": "en",
+   "date": "2012-09-07",
+   "circular_no": "HO No. HRD/4(3)2012/Misc./66015",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "poor_scan",
+   "doc_id": 12541,
+   "path": "Circulars/Y2025-2026/Revised_SPFROI_Q1andQ2_2024-25.pdf",
+   "sha256": "bcfd05e99ab182321089cd3bf795c3e73cf4f46b02d0a421426aa32e4bad0079",
+   "lang": "en",
+   "date": "2025-07-21",
+   "circular_no": "संख्या: HRD/3 (2)2012/SPF/1396",
+   "total_pages": 3,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "poor_scan",
+   "doc_id": 12417,
+   "path": "Circulars/Y2025-2026/Letter_30032026_SportsREBudget_2025-2026.pdf",
+   "sha256": "85b98b7417d387f14fb16d2d940f9704d5e4852b93f12ed397c48d4a2ca97b03",
+   "lang": "en",
+   "date": "2026-03-30",
+   "circular_no": "No.HRD-II/2025-2026/RevisedEstimate_BudgetEstimate(E-1226839)/16704",
+   "total_pages": 2,
+   "pages": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "poor_scan",
+   "doc_id": 11029,
+   "path": "Circulars/Y2022-2023/GPF_Interest_Rate_revised_687.pdf",
+   "sha256": "31448eaae1d969c9b9e80e23cf626b2b7184a7ffcd0b4e2f328357aeb57fde0c",
+   "lang": "en",
+   "date": "2022-10-13",
+   "circular_no": "HO No. HRD/3(2)2012/SPF/687",
+   "total_pages": 3,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "poor_scan",
+   "doc_id": 983,
+   "path": "Circulars/Y2009-2010/QtrlyRtnEstt.PDF",
+   "sha256": "310263ec98023f8cc7944a512fe2d6f7e7c5e68bc2bcd00f23ec93ff385d0a7e",
+   "lang": "en",
+   "date": "2010-08-16",
+   "circular_no": "HO No. HRM-X/Q.Return/ 31.03.2010/ 28362-72",
+   "total_pages": 2,
+   "pages": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "poor_scan",
+   "doc_id": 10933,
+   "path": "Circulars/Y2022-2023/Circular_GPF_Resolution_2022-23.pdf",
+   "sha256": "e388b63c9eb7113c1ea1fa0d97cda9601e63068fda99297ac5a5de6972139e65",
+   "lang": "en",
+   "date": "2022-07-28",
+   "circular_no": "HO.No.HRD/3(2)2012/SPF/642",
+   "total_pages": 3,
+   "pages": [
+    1,
+    3
+   ]
+  },
+  {
+   "group": "known_ocr_errors",
+   "doc_id": 8128,
+   "path": "Circulars/Y2017-2018/BKG_ServiceCharges_100_Hindi_Sl.95.pdf",
+   "sha256": "db3addb278d41868ea2014167812374338c6c708a91d1d1a2b6db70f4952eefc",
+   "lang": "hi",
+   "date": "2017-05-26",
+   "circular_no": "HO No. Bkg./Service Charges/2007/100",
+   "total_pages": 1,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "known_ocr_errors",
+   "doc_id": 6262,
+   "path": "Circulars/Y2015-2016/Bkg_InterestCredit_348_Hindi_Sl.7.pdf",
+   "sha256": "97c166b58c8aae6b2759494d44ba8de40aceb2f589be6e16d4faaee190d9a660",
+   "lang": "hi",
+   "date": "2015-04-06",
+   "circular_no": "HO No. Bkg./O.D. Charges/2013/348",
+   "total_pages": 1,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "known_ocr_errors",
+   "doc_id": 2371,
+   "path": "Circulars/Y2011-2012/BudgetRE_BE_11045.pdf",
+   "sha256": "76062f8d4cd6b9ae02ea30edb3d9b4df0b3374baf13a4fdadec6b5345f417fa4",
+   "lang": "en",
+   "date": "2011-09-09",
+   "circular_no": "HO No. Budget 105(44) RE 2011-12/BE 2012-13/Main/11045",
+   "total_pages": 28,
+   "pages": [
+    1,
+    17
+   ]
+  },
+  {
+   "group": "known_ocr_errors",
+   "doc_id": 4866,
+   "path": "Circulars/Y2013-2014/PEN_OrderSCDRC_14707_Hindi.pdf",
+   "sha256": "10a7a2af6211097861dae8da23330eb2771bf5cbc347945b236271fdeed81e41",
+   "lang": "hi",
+   "date": "2013-11-14",
+   "circular_no": "HO No. Pen(A&C)/DCDRF Notice/HR/2012/R.K. Verma/14707",
+   "total_pages": 6,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "known_ocr_errors",
+   "doc_id": 2043,
+   "path": "Circulars/Y2010-2011/REBE200809_Ann.pdf",
+   "sha256": "ba803623a12c4ac3a71c5c7d373a982e8b496110350d556a8a181f158ddca8c5",
+   "lang": "en",
+   "date": null,
+   "circular_no": null,
+   "total_pages": 7,
+   "pages": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "known_ocr_errors",
+   "doc_id": 7844,
+   "path": "Circulars/Y2016-2017/PDUNASS_TrgPro_PubProcurement_1282.pdf",
+   "sha256": "e28adfa421447bc6ba983e90e957b302bff1c2d351871fc4c1e8c76b6fb88983",
+   "lang": "en",
+   "date": "2016-11-10",
+   "circular_no": "PDUNASS No. 13/29/2016-17/PDUNASS/PP/NIFM/1282",
+   "total_pages": 2,
+   "pages": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "known_ocr_errors",
+   "doc_id": 4037,
+   "path": "Circulars/Y2013-2014/CSD_PendencyCPGRAM_Hindi.pdf",
+   "sha256": "06a5977215bffcb4e3a18236efb3fd7fc1f19670389985d65e0c693ab3ff45c6",
+   "lang": "hi",
+   "date": "2013-12-13",
+   "circular_no": "HO No. ACC/PS/Misc./2013/14445",
+   "total_pages": 4,
+   "pages": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "annexure",
+   "doc_id": 5743,
+   "path": "Circulars/Y2014-2015/HRM8_DepuVac_EPFAT_16986.pdf",
+   "sha256": "2c5f0174084c760288c65f90dca29ec48b235957aa2746daf005338853d32eae",
+   "lang": "en",
+   "date": "2015-01-06",
+   "circular_no": "HO No. HRM-8/6(2)2009/16986 ",
+   "total_pages": 7,
+   "pages": [
+    1,
+    4
+   ]
+  },
+  {
+   "group": "annexure",
+   "doc_id": 8253,
+   "path": "Circulars/Y2017-2018/Exam_LDCE_CentreCoord_206.pdf",
+   "sha256": "4b85f8b1e4a247fe5413dbe0444e839a2f419d11287cc580d3ecf2db70fd2e02",
+   "lang": "en",
+   "date": "2017-11-07",
+   "circular_no": "HO No. Exam. 5(3)2017/206",
+   "total_pages": 9,
+   "pages": [
+    1,
+    3
+   ]
+  },
+  {
+   "group": "annexure",
+   "doc_id": 2777,
+   "path": "Circulars/Y2011-2012/MIS_ABPReturn2010-11.pdf",
+   "sha256": "c632f70dd98ad9bc7d35427d5c5b2143b3ebcda6768edcccee3f8f54a7132de1",
+   "lang": "en",
+   "date": "2012-01-10",
+   "circular_no": "HO No. MIS 3(1) ABP Return/2010-11/",
+   "total_pages": 2,
+   "pages": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "annexure",
+   "doc_id": 10323,
+   "path": "Circulars/Y2020-2021/HRM5_CompassionateApptt_473.pdf",
+   "sha256": "654d456f7951548784958a7cac5520fd9ee29bad4870a06ed591c8eb37bb907e",
+   "lang": "en",
+   "date": "2020-07-23",
+   "circular_no": "HO No. HRM-V/11(07)Compassionate Appointment/Policy Matter/2019/Vol.III/473/2020",
+   "total_pages": 4,
+   "pages": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "annexure",
+   "doc_id": 2243,
+   "path": "Circulars/Y2010-2011/Support3.PDF",
+   "sha256": "4b82699efd69b4b2c0e7d1af28aa80ccaaa54326481f5dbd716899d61693967c",
+   "lang": "en",
+   "date": null,
+   "circular_no": null,
+   "total_pages": 19,
+   "pages": [
+    1,
+    13
+   ]
+  },
+  {
+   "group": "annexure",
+   "doc_id": 10883,
+   "path": "Circulars/Y2022-2023/AKAM_COORD_02012023.pdf",
+   "sha256": "f987b5f860a010be8e92e6b665455c48bd9871f09c66a9f6f535adb7067d2acd",
+   "lang": "en",
+   "date": "2022-12-30",
+   "circular_no": "HO No. Coord/03(2)2021/AKAM/15162",
+   "total_pages": 11,
+   "pages": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "annexure",
+   "doc_id": 6027,
+   "path": "Circulars/Y2014-2015/PFD_ModifiedMinutes3_B&C_14042.pdf",
+   "sha256": "bae78f61ccbfe1ceeef3f3a5628e0349b399ee786d3c9154591e1904e98c63ba",
+   "lang": "en",
+   "date": "2014-12-10",
+   "circular_no": "HO No. CS-3(4)/Sub-Committee/B & C/2014/14042",
+   "total_pages": 7,
+   "pages": [
+    1,
+    7
+   ]
+  },
+  {
+   "group": "table",
+   "doc_id": 13919,
+   "path": "Acts_Schemes_Manuals/09_SOPs/SOP_Joint_Declaration_Version2.pdf",
+   "sha256": "b029969fc76369287ca3f428c13ec57648b741b9efe3f4b5a134a9707f0a8a70",
+   "lang": "en",
+   "date": null,
+   "circular_no": null,
+   "total_pages": 32,
+   "pages": [
+    1,
+    11
+   ]
+  },
+  {
+   "group": "table",
+   "doc_id": 5159,
+   "path": "Circulars/Y2014-2015/Bkg_InterestChargedDebitBal_305.pdf",
+   "sha256": "a0df6cd47c123cbecaf0e350d1395a0f1ddf040a2f0fa7d7ebbcb8318e80cf43",
+   "lang": "en",
+   "date": "2014-11-05",
+   "circular_no": "HO No. Bkg./O.D. Charges/2013/305",
+   "total_pages": 1,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "table",
+   "doc_id": 3136,
+   "path": "Circulars/Y2012-2013/CSD1_PendingDPGCases_1671.pdf",
+   "sha256": "86e203f0b650e465af3365d657a428b5106262ca60e495999eff69965607b9de",
+   "lang": "en",
+   "date": "2012-04-27",
+   "circular_no": "HO No. CSD-I/DPG/Pendency/2012/1671",
+   "total_pages": 8,
+   "pages": [
+    1,
+    3
+   ]
+  },
+  {
+   "group": "table",
+   "doc_id": 5326,
+   "path": "Circulars/Y2014-2015/CSD1_PendingLEMRef_11122014.pdf",
+   "sha256": "a9b02cf98fb184a8e3c8ae8a66dfcac89dd2508da91a94933df167f9eba3895b",
+   "lang": "en",
+   "date": "2014-12-11",
+   "circular_no": "HO No. CSD-I/Misc./2014/",
+   "total_pages": 3,
+   "pages": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "table",
+   "doc_id": 10567,
+   "path": "Circulars/Y2021-2022/Coord_SpCampaign_6422.pdf",
+   "sha256": "a87b69b100d987aaea2b0244e79979385e02f0afe6fc9c8fb5f05b69f125aec5",
+   "lang": "en",
+   "date": "2022-03-28",
+   "circular_no": "HO No. Coord./40(1)2013/VIP Reference/6422",
+   "total_pages": 3,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "table",
+   "doc_id": 3009,
+   "path": "Circulars/Y2012-2013/ACR_Cir.pdf",
+   "sha256": "0292ac8f17c45ab598c4687e33ddf5e88a3dfcbf5f59c3a584fb62d2c4afa36a",
+   "lang": "en",
+   "date": "2012-12-11",
+   "circular_no": "HO No. ACR-2/2012/RPFC/Vol-I",
+   "total_pages": 9,
+   "pages": [
+    1,
+    8
+   ]
+  },
+  {
+   "group": "table",
+   "doc_id": 13823,
+   "path": "Circulars/YOld Circulars/Vigilance_3017.PDF",
+   "sha256": "4cd460a07bd1b69bc050e6fc04f9b347eee944dadd16e8c756b7e3c57bb0ee52",
+   "lang": "en",
+   "date": "2010-08-04",
+   "circular_no": "HO No. Vig.XXV(02)2000/3017",
+   "total_pages": 14,
+   "pages": [
+    1,
+    9
+   ]
+  },
+  {
+   "group": "hindi_or_bilingual",
+   "doc_id": 10032,
+   "path": "Circulars/Y2019-2020/PDNASS_IWS_Dec2019_1465_H.pdf",
+   "sha256": "80515404e6e3e0da59050f9a7d4762362d010f60b5c2e47be87552f2d5050603",
+   "lang": "hi",
+   "date": "2019-11-25",
+   "circular_no": "PDNASS No. 13/44/2019-20/1465",
+   "total_pages": 3,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "hindi_or_bilingual",
+   "doc_id": 3844,
+   "path": "Circulars/Y2013-2014/Bkg_EchallanNewProcess_197_Sl.7_Hindi.pdf",
+   "sha256": "2061136bfab2c2040224af9d17123047971b319083a3067fd50a73d4f526abd9",
+   "lang": "hi",
+   "date": "2013-04-03",
+   "circular_no": "HO No. Bkg.1(11)10/e-challan/ New Process/ Vol.-I/197",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "hindi_or_bilingual",
+   "doc_id": 7843,
+   "path": "Circulars/Y2016-2017/PDUNASS_TrgPro_PubProcurement_1169_Hindi_Sl.429.pdf",
+   "sha256": "6ae297456bebc50d9b7723b69a2bb369dfd0be8376b5e593755973260e398e45",
+   "lang": "hi",
+   "date": "2016-10-24",
+   "circular_no": "PDUNASS No. 13/29/2016-17/PDUNASS/PP/NIFM/1169",
+   "total_pages": 3,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "hindi_or_bilingual",
+   "doc_id": 3829,
+   "path": "Circulars/Y2013-2014/BKG_CBT_SBI_Agreement_9425_Sl.305_Hindi.pdf",
+   "sha256": "36778f7a2cf1f89c13aa984612be458dcf1e0f2ecd52dd82506d81b316e3e453",
+   "lang": "hi",
+   "date": "2013-08-19",
+   "circular_no": "HO No. Bkg.1(5)2006/Bank Agreement/Part-II/9425",
+   "total_pages": 3,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "hindi_or_bilingual",
+   "doc_id": 8638,
+   "path": "Circulars/Y2017-2018/Manual_FilingOnlineClaim_293_Hindi_Sl.174.pdf",
+   "sha256": "72143962d9a4b3d991d42af80a57454df64c39cf6317ca331292e62614501f8c",
+   "lang": "hi",
+   "date": "2017-07-07",
+   "circular_no": "HO No. Manual/Amendment/2011/Pt./293",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "hindi_or_bilingual",
+   "doc_id": 4743,
+   "path": "Circulars/Y2013-2014/NATRSS_Trg_Inquiry_Presenting_Officers_972_Hindi_Sl.346.pdf",
+   "sha256": "fdcc31ff6702f9d73f0ea14bbf783a8c4e1d183e2719be4de02ffe071f1739bd",
+   "lang": "hi",
+   "date": "2013-08-30",
+   "circular_no": "NATRSS No. 13/20/2013-2014/NATRSS/972",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "hindi_or_bilingual",
+   "doc_id": 7048,
+   "path": "Circulars/Y2015-2016/PQ_BudgetSess2016_39706_Hindi_Sl.694.pdf",
+   "sha256": "bb132e231dfdc6e908fcdcb32335aecbfdbf60e839cc04bfa481534d16c16b5f",
+   "lang": "hi",
+   "date": "2016-02-12",
+   "circular_no": "HO No. PQ/6(107)2016/Calendar/39706-39866",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "old_scan",
+   "doc_id": 13030,
+   "path": "Circulars/YOld Circulars/CS_AC_92034.pdf",
+   "sha256": "6bbd229a7702970069dc48fa0a91eee1be32b3ee0fcbb48e8083d0b312f4e170",
+   "lang": "en",
+   "date": "2011-01-24",
+   "circular_no": "HO No. CS-3(6)/2009/Air-conditioner/92034",
+   "total_pages": 3,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "old_scan",
+   "doc_id": 3214,
+   "path": "Circulars/Y2012-2013/HindiSection_8161.pdf",
+   "sha256": "f3be3cfaf3418179d847381dd47e751f26ec8a5d36cdb368e29954603a239d9e",
+   "lang": "en",
+   "date": "2012-10-31",
+   "circular_no": "HO No. 8(2)/2009-2010/Ann.Prg./8161",
+   "total_pages": 1,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "old_scan",
+   "doc_id": 2451,
+   "path": "Circulars/Y2011-2012/CS3_AC_23836.pdf",
+   "sha256": "50f673e9664d8cfe59229e1774ab8151b3425313fd580a86bcb7d5ccc495112e",
+   "lang": "en",
+   "date": "2012-01-31",
+   "circular_no": "HO No. CS- 3(6)/2009/Air-conditioner/Part-III/23836",
+   "total_pages": 1,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "old_scan",
+   "doc_id": 3511,
+   "path": "Circulars/Y2012-2013/NATRSS_CRM_Trg.pdf",
+   "sha256": "d0f7b7dc6303ad6280697b3669c2349b0084532d80cccda89949243bf618dea6",
+   "lang": "en",
+   "date": "2012-04-20",
+   "circular_no": "NATRSS No. 13/06/2012-2013-NATRSS/24",
+   "total_pages": 1,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "old_scan",
+   "doc_id": 13376,
+   "path": "Circulars/YOld Circulars/MISletter13052009.pdf",
+   "sha256": "73f9227020c833271e6f8b1f1520aed44557bc42a7b83882949308586bf08f20",
+   "lang": "en",
+   "date": "2009-05-13",
+   "circular_no": "HO No. MIS 1(1)AR/2008-09/3357",
+   "total_pages": 4,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "old_scan",
+   "doc_id": 3406,
+   "path": "Circulars/Y2012-2013/HRM8_MedSchPensioner_19338.pdf",
+   "sha256": "ad27f56ea34f0e6995da8b752979fdbf450e39fa1604230360164904a1cc65d1",
+   "lang": "en",
+   "date": "2012-09-21",
+   "circular_no": "HO No. HRM-8/V/12(03)07/ Medical Scheme/Pensioners/19338",
+   "total_pages": 1,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "old_scan",
+   "doc_id": 2740,
+   "path": "Circulars/Y2011-2012/IS_RegSite_1483.pdf",
+   "sha256": "d69826ef6035f0cea611aa2da8aa4584bc3b40244f3dd01e35f10e5a0929761d",
+   "lang": "en",
+   "date": "2011-04-08",
+   "circular_no": "HO No. IS/WEB/REG.SITES/2010/1483",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "no_current_official_url",
+   "doc_id": 3946,
+   "path": "Circulars/Y2013-2014/CONF_202CBT_16982_Hindi_Sl.645.pdf",
+   "sha256": "7d45148d4b37a498f7d9f100e9ca907df0ced99cd2540e692cdf2f3ef49da612",
+   "lang": "hi",
+   "date": "2014-01-07",
+   "circular_no": "HO No. Conf.1(1)202nd CBT/2013/16892",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "no_current_official_url",
+   "doc_id": 3313,
+   "path": "Circulars/Y2012-2013/HRM1_ShSubbaReddy_26695.pdf",
+   "sha256": "ce1fb7a71e62e53716f7cbacb3d798506f517a7334080ae94f0d7a30798f1ff6",
+   "lang": "en",
+   "date": "2013-01-31",
+   "circular_no": "HO No.HRM-I/A-10(88)90/26695",
+   "total_pages": 1,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "no_current_official_url",
+   "doc_id": 11901,
+   "path": "Circulars/Y2024-2025/Circular_HRD_04072024.pdf",
+   "sha256": "4016730795170bf5d7a20183727d7d1b74f7e6807c3ddd1debf0e70ef8f0f916",
+   "lang": "en",
+   "date": "2024-07-04",
+   "circular_no": "No.HRD/1(71)2020/Misc./Pt/1058",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "no_current_official_url",
+   "doc_id": 2429,
+   "path": "Circulars/Y2011-2012/Coord_ClaimSettlement_HindiVer.pdf",
+   "sha256": "7fe929d63b16a371aeb5b3f375cfc91eee2eac25e9d5899f0282c6faea5e7681",
+   "lang": "hi",
+   "date": "2011-11-04",
+   "circular_no": "HO No. Coord./40(1)2011/claim settlement/33462",
+   "total_pages": 4,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "no_current_official_url",
+   "doc_id": 9810,
+   "path": "Circulars/Y2019-2020/HRD_Bio-metric_387.pdf",
+   "sha256": "bc25608c412069062b0940e37bf1c022de437ff1a6e46d589f23249f37ecb5c9",
+   "lang": "en",
+   "date": "2020-03-06",
+   "circular_no": "HO No.HRD/1(71)2014/Misc./Pt.II/387",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "no_current_official_url",
+   "doc_id": 11470,
+   "path": "Circulars/Y2023-2024/Circular_Publicity_08032024.pdf",
+   "sha256": "6d4414a8e1e276fbf133abc36e5a0fd5ff5363715326d833a89b6d943a11bc4e",
+   "lang": "en",
+   "date": "2024-03-07",
+   "circular_no": "No.C&PR/2022/New_Initiatives/E-5584",
+   "total_pages": 2,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "group": "no_current_official_url",
+   "doc_id": 3269,
+   "path": "Circulars/Y2012-2013/HRD_MiscCir_14491.pdf",
+   "sha256": "6f01fe1e935b869f59d46b9a81004812a9051bc6eb43d0418eaee8b2129a2bad",
+   "lang": "en",
+   "date": "2013-02-19",
+   "circular_no": "HO No. HRD/4(3)2012/Misc.Circular/ 14491",
+   "total_pages": 5,
+   "pages": [
+    1
+   ]
+  }
+ ]
+}
