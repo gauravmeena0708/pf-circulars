@@ -14,6 +14,11 @@ run resumes; results go to ``_searchable_log.jsonl`` in the output folder.
     python -m scripts.make_searchable_copy --sample 50 --tessdata %USERPROFILE%/tessdata   # pilot
     python -m scripts.make_searchable_copy --tessdata %USERPROFILE%/tessdata --workers 4  # everything scanned
     python -m scripts.make_searchable_copy --copy-rest                                    # add the other files
+    python -m scripts.make_searchable_copy --missing --workers 3      # files the copy lacks, indexed or not
+    python -m scripts.make_searchable_copy --redo-hindi --workers 3   # copies read in the order hin+eng
+
+``--missing`` reads only the pages without text, because the meeting papers and annual reports added later hold about
+100,000 pages, nearly all with text. ``--redo-hindi`` replaces a copy only when its new conversion succeeds.
 
 Needs: ``pip install ocrmypdf`` (no Ghostscript for plain PDF output) and Tesseract with eng and hin data.
 """
@@ -37,6 +42,7 @@ from epfo.tesseract import WINDOWS_DEFAULT
 
 INDEX = '_offline_index/circulars.sqlite'
 LOG = '_searchable_log.jsonl'
+MIN_TEXT = 20  # a page with fewer characters has no text worth searching
 
 
 def scanned_documents(db_path, scanned_only=True):
@@ -84,17 +90,27 @@ def pilot_sample(rows, size, seed=7):
 
 
 def languages(lang, english):
-    return 'hin+eng' if lang == 'hi' else english
+    return 'eng+hin' if lang == 'hi' else english
 
 
-def convert(source, target, lang, timeout):
-    """Run OCRmyPDF on one file into target; returns (status, detail, seconds)."""
+def convert(source, target, lang, timeout, pages=None):
+    """Run OCRmyPDF on one file (or only the given pages) into target; returns (status, detail, seconds)."""
     started = time.monotonic()
-    status, detail = _convert(source, target, lang, timeout)
+    try:
+        if pages == []:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            part = target.with_name(target.name + '.part')
+            shutil.copy2(source, part)
+            part.replace(target)
+            status, detail = 'copied_has_text', ''
+        else:
+            status, detail = _convert(source, target, lang, timeout, pages)
+    except OSError as error:  # for example the copy is open in a PDF reader; the rest of the run goes on
+        status, detail = 'error_file', str(error)
     return status, detail, round(time.monotonic() - started, 1)
 
 
-def _convert(source, target, lang, timeout):
+def _convert(source, target, lang, timeout, pages=None):
     target.parent.mkdir(parents=True, exist_ok=True)
     part = target.with_name(target.name + '.part')
     command = [
@@ -116,6 +132,7 @@ def _convert(source, target, lang, timeout):
         '300',
         '-l',
         lang,
+        *(['--pages', ','.join(map(str, pages))] if pages else []),
         str(source),
         str(part),
     ]
@@ -163,6 +180,31 @@ def failed_files(output):
     return {rel for rel, status in latest.items() if status.startswith('error') or status == 'timeout'}
 
 
+def misread_hindi(output):
+    """Files whose last good conversion used hin+eng, the order that drops digits from dates."""
+    good = {}
+    for line in (output / LOG).read_text(encoding='utf-8').splitlines():
+        if line.strip():
+            entry = json.loads(line)
+            if entry['status'] == 'ok':
+                good[entry['file']] = entry['lang']
+    return {rel for rel, lang in good.items() if lang == 'hin+eng'}
+
+
+def missing_files(root, output):
+    """Relative paths of the mirror's files that the copy lacks."""
+    paths = (p for p in root.rglob('*') if p.is_file())
+    rels = (p.relative_to(root).as_posix() for p in paths)
+    return sorted(r for r in rels if not r.startswith('_offline_index/') and not (output / r).exists())
+
+
+def missing_job(root, rel):
+    """(row as from scanned_documents, pages to read) for a file that may not be in the offline index."""
+    counts = (text_chars(root / rel) or []) if rel.lower().endswith('.pdf') else []
+    unread = [n for n, count in enumerate(counts, 1) if count < MIN_TEXT]
+    return (rel, 'en', len(counts), len(counts) - len(unread), None), unread
+
+
 def copy_rest(root, output, db_path):
     """Copy files that need no OCR, and the originals of files that could not be converted, so the copy is a
     complete mirror. Files still waiting for conversion are left alone, so this is safe during a run."""
@@ -196,6 +238,8 @@ def main(argv=None):
         help='copy the files that need no OCR, and the originals of files that failed',
     )
     p.add_argument('--scanned-only', action='store_true', help='only files with pages lacking a text layer')
+    p.add_argument('--missing', action='store_true', help='add every file the copy lacks; read pages without text')
+    p.add_argument('--redo-hindi', action='store_true', help='convert again the files read as hin+eng')
     args = p.parse_args(argv)
     if not args.root:
         load_dotenv()
@@ -219,9 +263,18 @@ def main(argv=None):
         print(f'Copied {copy_rest(root, output, db_path)} files that need no OCR into {output}')
         return
 
-    rows = scanned_documents(db_path, scanned_only=args.scanned_only)
-    jobs = pilot_sample(rows, args.sample) if args.sample else [('all', r) for r in rows]
-    jobs = [(g, r) for g, r in jobs if not (output / r[0]).exists()]
+    only = {}
+    if args.missing:
+        found = [missing_job(root, rel) for rel in missing_files(root, output)]
+        only = {row[0]: unread for row, unread in found}
+        jobs = [('missing', row) for row, _ in found]
+    elif args.redo_hindi:
+        wanted = misread_hindi(output)
+        jobs = [('redo_hindi', r) for r in scanned_documents(db_path, scanned_only=False) if r[0] in wanted]
+    else:
+        rows = scanned_documents(db_path, scanned_only=args.scanned_only)
+        jobs = pilot_sample(rows, args.sample) if args.sample else [('all', r) for r in rows]
+        jobs = [(g, r) for g, r in jobs if not (output / r[0]).exists()]
     if args.limit:
         jobs = jobs[: args.limit]
     pages = sum(r[2] for _, r in jobs)
@@ -231,7 +284,7 @@ def main(argv=None):
         futures = {}
         for group, (rel, lang, total, text_pages, conf) in jobs:
             lang_used = languages(lang, args.english_lang)
-            future = pool.submit(convert, root / rel, output / rel, lang_used, args.timeout)
+            future = pool.submit(convert, root / rel, output / rel, lang_used, args.timeout, only.get(rel))
             futures[future] = (group, rel, lang_used, total, text_pages, conf)
         for n, future in enumerate(as_completed(futures), 1):
             group, rel, lang_used, total, text_pages, conf = futures[future]

@@ -6,6 +6,7 @@ import {
   GitBranch,
 } from "lucide-react";
 import { laterChanges } from "./chains.js";
+import ReadingLink from "./ReadingLink.jsx";
 import { useI18n } from "./UiLanguage.jsx";
 import { dateText, showTimelineEntry } from "./lib";
 
@@ -126,6 +127,7 @@ export default function Timeline({
                   <ArrowUpRight size={14} />
                 </button>
               )}
+              <ReadingLink readingKey={d.reading_key} sourceUrl={d.source_url} />
             </article>
           );
         })}

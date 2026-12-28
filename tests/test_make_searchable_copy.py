@@ -1,3 +1,4 @@
+import json
 import sqlite3
 
 import pytest
@@ -42,7 +43,7 @@ def test_readable_pdfs_are_converted_and_scanned_only_narrows_them(tmp_path):
 
 
 def test_hindi_files_always_read_hindi_and_english():
-    assert m.languages('hi', 'eng') == 'hin+eng'
+    assert m.languages('hi', 'eng') == 'eng+hin'
     assert m.languages('en', 'eng+hin') == 'eng+hin'
 
 
@@ -84,3 +85,41 @@ def test_a_signed_file_is_copied_unchanged(tmp_path, monkeypatch):
     monkeypatch.setattr(m.subprocess, 'run', lambda *a, **k: Done())
     assert m._convert(source, target, 'eng', 60) == ('copied_signed', '')
     assert target.read_bytes() == b'%PDF signed'
+
+
+def test_missing_files_are_found_and_only_their_pages_without_text_are_read(tmp_path, monkeypatch):
+    pymupdf = pytest.importorskip('pymupdf')
+    root, output = tmp_path / 'mirror', tmp_path / 'copy'
+    for folder in (root / 'CBT', root / '_offline_index', output):
+        folder.mkdir(parents=True)
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((72, 72), 'Minutes of the meeting of the Central Board')
+        doc.new_page()
+        doc.save(root / 'CBT/part.pdf')
+        doc.delete_page(1)
+        doc.save(root / 'CBT/full.pdf')
+    (root / 'CBT/list.xlsx').write_bytes(b'x')
+    (root / '_offline_index/i.log').write_bytes(b'x')
+    assert m.missing_files(root, output) == ['CBT/full.pdf', 'CBT/list.xlsx', 'CBT/part.pdf']
+    asked = []
+    monkeypatch.setattr(m, '_convert', lambda s, t, lang, limit, pages: asked.append((s.name, pages)) or ('ok', ''))
+    m.main(['--root', str(root), '--output', str(output), '--missing', '--workers', '1'])
+    assert asked == [('part.pdf', [2])]
+    assert (output / 'CBT/full.pdf').read_bytes() == (root / 'CBT/full.pdf').read_bytes()
+    assert (output / 'CBT/list.xlsx').exists()
+
+
+def test_a_copy_is_redone_until_it_was_read_in_the_right_order(tmp_path):
+    entries = [('a', 'hin+eng', 'ok'), ('a', 'eng+hin', 'ok'), ('b', 'hin+eng', 'ok'), ('b', 'eng+hin', 'error_4')]
+    entries += [('c', 'eng+hin', 'ok'), ('d', 'hin+eng', 'copied_signed')]
+    lines = [json.dumps({'file': f, 'lang': lang, 'status': status}) for f, lang, status in entries]
+    (tmp_path / m.LOG).write_text('\n'.join(lines), encoding='utf-8')
+    assert m.misread_hindi(tmp_path) == {'b'}
+
+
+def test_a_file_in_use_does_not_stop_the_run(tmp_path, monkeypatch):
+    def locked(*_):
+        raise PermissionError('in use')
+
+    monkeypatch.setattr(m, '_convert', locked)
+    assert m.convert(tmp_path / 'a.pdf', tmp_path / 'b.pdf', 'eng', 10)[:2] == ('error_file', 'in use')

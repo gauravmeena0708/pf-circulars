@@ -7,7 +7,8 @@ const context = { window: {} };
 context.window.PDF_LINKS = {
     old_prefix: 'https://www.epfindia.gov.in/site_docs/PDFs/Circulars/',
     new_prefix: 'https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/',
-    links: { 'Y2024-2025/WSU_CircularCovid-19_advance-discontinue.pdf': '2025/09/WSU_CircularCovid-19_advance-discontinue.pdf' },
+    links: { 'Y2024-2025/WSU_CircularCovid-19_advance-discontinue.pdf': '2025/09/WSU_CircularCovid-19_advance-discontinue.pdf',
+        'Y2016-2017/B.pdf': 'https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/09/B-1.pdf' },
 };
 vm.runInNewContext(fs.readFileSync('pdf-links.js', 'utf8'), context);
 const officialPdf = context.window.officialPdf;
@@ -18,6 +19,10 @@ assert.strictEqual(moved.kind, 'current');
 
 // The same old path written with the epfo.gov.in host resolves too.
 assert.strictEqual(officialPdf('https://www.epfo.gov.in/site_docs/PDFs/Circulars/Y2024-2025/WSU_CircularCovid-19_advance-discontinue.pdf').href, moved.href);
+
+// A file that only the site's own host serves is recorded with its full address.
+assert.strictEqual(officialPdf('https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2016-2017/B.pdf').href,
+    'https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/09/B-1.pdf');
 
 const old = officialPdf('https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2009-2010/DEO_13.pdf');
 assert.strictEqual(old.kind, 'archived');

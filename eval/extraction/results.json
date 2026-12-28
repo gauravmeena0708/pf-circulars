@@ -1,0 +1,2309 @@
+{
+ "reference_pages": 10,
+ "reference_pages_verified_by_a_person": 0,
+ "setups": {
+  "default": {
+   "measured": {
+    "pages": 10,
+    "cer": 0.4525,
+    "wer": 0.5053,
+    "word_recall": 0.6687,
+    "hindi_word_recall": 0.0,
+    "order_kept": 0.9704,
+    "table_rows_kept": 0.375,
+    "cer_english": 0.2882,
+    "cer_hindi": 0.7811,
+    "values_found": {
+     "number": [
+      4,
+      7
+     ],
+     "date": [
+      20,
+      26
+     ],
+     "amount": [
+      53,
+      57
+     ],
+     "date_ignoring_ordinal": [
+      20,
+      26
+     ],
+     "reference": [
+      6,
+      6
+     ]
+    },
+    "by_page": [
+     {
+      "path": "Circulars/YOld Circulars/CS_AC_92034.pdf",
+      "page": 1,
+      "group": "old_scan",
+      "script": "english",
+      "word_recall": 0.8418,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        2,
+        2
+       ],
+       "amount": [
+        1,
+        1
+       ],
+       "date_ignoring_ordinal": [
+        2,
+        2
+       ]
+      },
+      "cer": 0.1068,
+      "wer": 0.1614,
+      "order_kept": 1.0
+     },
+     {
+      "path": "Circulars/Y2010-2011/UpdEsttMaster.pdf",
+      "page": 4,
+      "group": "poor_scan",
+      "script": "english",
+      "word_recall": 0.9095,
+      "values_found": {
+       "date": [
+        0,
+        1
+       ],
+       "amount": [
+        50,
+        50
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        1
+       ]
+      },
+      "cer": 0.8148,
+      "wer": 0.9181,
+      "order_kept": null,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2017-2018/BKG_ServiceCharges_100_Hindi_Sl.95.pdf",
+      "page": 1,
+      "group": "known_ocr_errors",
+      "script": "hindi",
+      "word_recall": 0.0833,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        3,
+        6
+       ],
+       "amount": [
+        0,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        3,
+        6
+       ]
+      },
+      "cer": 0.8362,
+      "wer": 0.9199,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.0
+     },
+     {
+      "path": "Circulars/Y2014-2015/HRM8_DepuVac_EPFAT_16986.pdf",
+      "page": 4,
+      "group": "annexure",
+      "script": "english",
+      "word_recall": 0.9588,
+      "values_found": {},
+      "cer": 0.284,
+      "wer": 0.2882,
+      "order_kept": 0.9167
+     },
+     {
+      "path": "Acts_Schemes_Manuals/09_SOPs/SOP_Joint_Declaration_Version2.pdf",
+      "page": 11,
+      "group": "table",
+      "script": "english",
+      "word_recall": 0.9581,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "reference": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.0519,
+      "wer": 0.0419,
+      "order_kept": 1.0,
+      "table_rows_kept": 1.0
+     },
+     {
+      "path": "Circulars/Y2019-2020/PDNASS_IWS_Dec2019_1465_H.pdf",
+      "page": 1,
+      "group": "hindi_or_bilingual",
+      "script": "hindi",
+      "word_recall": 0.1369,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        0,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        2
+       ]
+      },
+      "cer": 0.7841,
+      "wer": 0.8631,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.0
+     },
+     {
+      "path": "Circulars/Y2013-2014/CONF_202CBT_16982_Hindi_Sl.645.pdf",
+      "page": 1,
+      "group": "no_current_official_url",
+      "script": "hindi",
+      "word_recall": 0.1543,
+      "values_found": {
+       "date": [
+        1,
+        1
+       ],
+       "amount": [
+        2,
+        4
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      },
+      "cer": 0.7231,
+      "wer": 0.8457,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.0
+     },
+     {
+      "path": "Circulars/Y2025-2026/Circular_Sparrow_26082025.pdf",
+      "page": 1,
+      "group": "long_manual",
+      "script": "english",
+      "word_recall": 0.8449,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        10,
+        10
+       ],
+       "date_ignoring_ordinal": [
+        10,
+        10
+       ]
+      },
+      "cer": 0.3022,
+      "wer": 0.3449,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.0,
+      "table_rows_kept": 0.125
+     },
+     {
+      "path": "Circulars/Y2022-2023/Communication-Social-Media-10.pdf",
+      "page": 1,
+      "group": "recent_digital",
+      "script": "english",
+      "word_recall": 0.851,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        3,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.1694,
+      "wer": 0.1647,
+      "order_kept": 0.8462,
+      "hindi_word_recall": 0.0
+     },
+     {
+      "path": "Circulars/OldCirculars_Notifications/SO2276_30081989.pdf",
+      "page": 1,
+      "group": "broken_text_layer",
+      "script": "english_part",
+      "word_recall": 0.9485,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        1,
+        1
+       ],
+       "reference": [
+        3,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      }
+     }
+    ]
+   },
+   "indicators": {
+    "pages": 102,
+    "failed": 0,
+    "under_80_characters": 7,
+    "mean_seconds": 11.9252,
+    "median_seconds": 10.12,
+    "peak_rss_mb": 1867,
+    "json_kb_per_page": 24.142,
+    "unknown_word_share_by_group": {
+     "annexure": 0.0407,
+     "broken_text_layer": 0.3047,
+     "hindi_or_bilingual": 0.3651,
+     "known_ocr_errors": 0.1381,
+     "long_manual": 0.065,
+     "no_current_official_url": 0.0901,
+     "old_scan": 0.0386,
+     "poor_scan": 0.1069,
+     "recent_digital": 0.0218,
+     "table": 0.0359
+    },
+    "words_by_group": {
+     "annexure": 184,
+     "broken_text_layer": 274,
+     "hindi_or_bilingual": 86,
+     "known_ocr_errors": 201,
+     "long_manual": 225,
+     "no_current_official_url": 146,
+     "old_scan": 216,
+     "poor_scan": 153,
+     "recent_digital": 246,
+     "table": 184
+    }
+   }
+  },
+  "easyocr_en_hi": {
+   "measured": {
+    "pages": 10,
+    "cer": 0.5361,
+    "wer": 0.5965,
+    "word_recall": 0.4576,
+    "hindi_word_recall": 0.3186,
+    "order_kept": 0.8952,
+    "table_rows_kept": 0.0667,
+    "cer_english": 0.4648,
+    "cer_hindi": 0.6787,
+    "values_found": {
+     "number": [
+      1,
+      7
+     ],
+     "date": [
+      3,
+      26
+     ],
+     "amount": [
+      1,
+      57
+     ],
+     "date_ignoring_ordinal": [
+      3,
+      26
+     ],
+     "reference": [
+      2,
+      6
+     ]
+    },
+    "by_page": [
+     {
+      "path": "Circulars/YOld Circulars/CS_AC_92034.pdf",
+      "page": 1,
+      "group": "old_scan",
+      "script": "english",
+      "word_recall": 0.7025,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        0,
+        2
+       ],
+       "amount": [
+        0,
+        1
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        2
+       ]
+      },
+      "cer": 0.3188,
+      "wer": 0.3354,
+      "order_kept": 0.8
+     },
+     {
+      "path": "Circulars/Y2010-2011/UpdEsttMaster.pdf",
+      "page": 4,
+      "group": "poor_scan",
+      "script": "english",
+      "word_recall": 0.0043,
+      "values_found": {
+       "date": [
+        0,
+        1
+       ],
+       "amount": [
+        0,
+        50
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        1
+       ]
+      },
+      "cer": 0.9607,
+      "wer": 0.9957,
+      "order_kept": null,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2017-2018/BKG_ServiceCharges_100_Hindi_Sl.95.pdf",
+      "page": 1,
+      "group": "known_ocr_errors",
+      "script": "hindi",
+      "word_recall": 0.3494,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        1,
+        6
+       ],
+       "amount": [
+        0,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        6
+       ]
+      },
+      "cer": 0.6479,
+      "wer": 0.6763,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.3939
+     },
+     {
+      "path": "Circulars/Y2014-2015/HRM8_DepuVac_EPFAT_16986.pdf",
+      "page": 4,
+      "group": "annexure",
+      "script": "english",
+      "word_recall": 0.7706,
+      "values_found": {},
+      "cer": 0.3312,
+      "wer": 0.4882,
+      "order_kept": null
+     },
+     {
+      "path": "Acts_Schemes_Manuals/09_SOPs/SOP_Joint_Declaration_Version2.pdf",
+      "page": 11,
+      "group": "table",
+      "script": "english",
+      "word_recall": 0.6138,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "reference": [
+        2,
+        3
+       ]
+      },
+      "cer": 0.3574,
+      "wer": 0.4102,
+      "order_kept": 1.0,
+      "table_rows_kept": 0.2
+     },
+     {
+      "path": "Circulars/Y2019-2020/PDNASS_IWS_Dec2019_1465_H.pdf",
+      "page": 1,
+      "group": "hindi_or_bilingual",
+      "script": "hindi",
+      "word_recall": 0.3439,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        0,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        2
+       ]
+      },
+      "cer": 0.646,
+      "wer": 0.6943,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.3908
+     },
+     {
+      "path": "Circulars/Y2013-2014/CONF_202CBT_16982_Hindi_Sl.645.pdf",
+      "page": 1,
+      "group": "no_current_official_url",
+      "script": "hindi",
+      "word_recall": 0.5638,
+      "values_found": {
+       "date": [
+        1,
+        1
+       ],
+       "amount": [
+        1,
+        4
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      },
+      "cer": 0.7421,
+      "wer": 0.7606,
+      "order_kept": 0.8,
+      "hindi_word_recall": 0.5867
+     },
+     {
+      "path": "Circulars/Y2025-2026/Circular_Sparrow_26082025.pdf",
+      "page": 1,
+      "group": "long_manual",
+      "script": "english",
+      "word_recall": 0.5823,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        0,
+        10
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        10
+       ]
+      },
+      "cer": 0.38,
+      "wer": 0.4905,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.0476,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2022-2023/Communication-Social-Media-10.pdf",
+      "page": 1,
+      "group": "recent_digital",
+      "script": "english",
+      "word_recall": 0.5529,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        1,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        3
+       ]
+      },
+      "cer": 0.4407,
+      "wer": 0.5176,
+      "order_kept": 0.6667,
+      "hindi_word_recall": 0.1739
+     },
+     {
+      "path": "Circulars/OldCirculars_Notifications/SO2276_30081989.pdf",
+      "page": 1,
+      "group": "broken_text_layer",
+      "script": "english_part",
+      "word_recall": 0.0928,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        0,
+        1
+       ],
+       "reference": [
+        0,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        1
+       ]
+      }
+     }
+    ]
+   },
+   "indicators": {
+    "pages": 27,
+    "failed": 0,
+    "under_80_characters": 1,
+    "mean_seconds": 84.7374,
+    "median_seconds": 78.28,
+    "peak_rss_mb": 5396,
+    "json_kb_per_page": 14.0925,
+    "unknown_word_share_by_group": {
+     "annexure": 0.0645,
+     "broken_text_layer": null,
+     "hindi_or_bilingual": null,
+     "known_ocr_errors": null,
+     "long_manual": 0.0357,
+     "no_current_official_url": null,
+     "old_scan": 0.0087,
+     "poor_scan": null,
+     "recent_digital": 0.0826,
+     "table": 0.0
+    },
+    "words_by_group": {
+     "annexure": 158,
+     "broken_text_layer": 79,
+     "hindi_or_bilingual": 112,
+     "known_ocr_errors": 68,
+     "long_manual": 252,
+     "no_current_official_url": 130,
+     "old_scan": 233,
+     "poor_scan": 43,
+     "recent_digital": 189,
+     "table": 221
+    }
+   }
+  },
+  "existing": {
+   "measured": {
+    "pages": 10,
+    "cer": 0.2296,
+    "wer": 0.2962,
+    "word_recall": 0.7889,
+    "hindi_word_recall": 0.5652,
+    "order_kept": 0.9782,
+    "table_rows_kept": 0.0,
+    "cer_english": 0.2899,
+    "cer_hindi": 0.1089,
+    "values_found": {
+     "number": [
+      3,
+      7
+     ],
+     "date": [
+      6,
+      26
+     ],
+     "amount": [
+      4,
+      57
+     ],
+     "date_ignoring_ordinal": [
+      12,
+      26
+     ],
+     "reference": [
+      5,
+      6
+     ]
+    },
+    "by_page": [
+     {
+      "path": "Circulars/YOld Circulars/CS_AC_92034.pdf",
+      "page": 1,
+      "group": "old_scan",
+      "script": "english",
+      "word_recall": 0.9272,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        2,
+        2
+       ],
+       "amount": [
+        1,
+        1
+       ],
+       "date_ignoring_ordinal": [
+        2,
+        2
+       ]
+      },
+      "cer": 0.0727,
+      "wer": 0.0949,
+      "order_kept": 1.0
+     },
+     {
+      "path": "Circulars/Y2010-2011/UpdEsttMaster.pdf",
+      "page": 4,
+      "group": "poor_scan",
+      "script": "english",
+      "word_recall": 0.0086,
+      "values_found": {
+       "date": [
+        0,
+        1
+       ],
+       "amount": [
+        0,
+        50
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        1
+       ]
+      },
+      "cer": 0.8156,
+      "wer": 1.0,
+      "order_kept": null,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2017-2018/BKG_ServiceCharges_100_Hindi_Sl.95.pdf",
+      "page": 1,
+      "group": "known_ocr_errors",
+      "script": "hindi",
+      "word_recall": 0.8974,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        0,
+        6
+       ],
+       "amount": [
+        1,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        6
+       ]
+      },
+      "cer": 0.1316,
+      "wer": 0.2147,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.9356
+     },
+     {
+      "path": "Circulars/Y2014-2015/HRM8_DepuVac_EPFAT_16986.pdf",
+      "page": 4,
+      "group": "annexure",
+      "script": "english",
+      "word_recall": 0.9294,
+      "values_found": {},
+      "cer": 0.2759,
+      "wer": 0.3176,
+      "order_kept": 1.0
+     },
+     {
+      "path": "Acts_Schemes_Manuals/09_SOPs/SOP_Joint_Declaration_Version2.pdf",
+      "page": 11,
+      "group": "table",
+      "script": "english",
+      "word_recall": 1.0,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "reference": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.0032,
+      "wer": 0.006,
+      "order_kept": 1.0,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2019-2020/PDNASS_IWS_Dec2019_1465_H.pdf",
+      "page": 1,
+      "group": "hindi_or_bilingual",
+      "script": "hindi",
+      "word_recall": 0.9236,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        0,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        2
+       ]
+      },
+      "cer": 0.0579,
+      "wer": 0.1019,
+      "order_kept": 0.9167,
+      "hindi_word_recall": 0.9502
+     },
+     {
+      "path": "Circulars/Y2013-2014/CONF_202CBT_16982_Hindi_Sl.645.pdf",
+      "page": 1,
+      "group": "no_current_official_url",
+      "script": "hindi",
+      "word_recall": 0.8989,
+      "values_found": {
+       "date": [
+        0,
+        1
+       ],
+       "amount": [
+        2,
+        4
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        1
+       ]
+      },
+      "cer": 0.1372,
+      "wer": 0.3085,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.94
+     },
+     {
+      "path": "Circulars/Y2025-2026/Circular_Sparrow_26082025.pdf",
+      "page": 1,
+      "group": "long_manual",
+      "script": "english",
+      "word_recall": 0.8165,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        0,
+        10
+       ],
+       "date_ignoring_ordinal": [
+        6,
+        10
+       ]
+      },
+      "cer": 0.2741,
+      "wer": 0.3671,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.0,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2022-2023/Communication-Social-Media-10.pdf",
+      "page": 1,
+      "group": "recent_digital",
+      "script": "english",
+      "word_recall": 0.7451,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        3,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.2981,
+      "wer": 0.2549,
+      "order_kept": 0.9091,
+      "hindi_word_recall": 0.0
+     },
+     {
+      "path": "Circulars/OldCirculars_Notifications/SO2276_30081989.pdf",
+      "page": 1,
+      "group": "broken_text_layer",
+      "script": "english_part",
+      "word_recall": 0.7423,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        1,
+        1
+       ],
+       "reference": [
+        2,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      }
+     }
+    ]
+   },
+   "indicators": {
+    "pages": 102,
+    "failed": 0,
+    "under_80_characters": 1,
+    "mean_seconds": 3.187,
+    "median_seconds": 2.98,
+    "peak_rss_mb": null,
+    "json_kb_per_page": null,
+    "unknown_word_share_by_group": {
+     "annexure": 0.0615,
+     "broken_text_layer": 0.4545,
+     "hindi_or_bilingual": 0.3348,
+     "known_ocr_errors": 0.1529,
+     "long_manual": 0.068,
+     "no_current_official_url": 0.1435,
+     "old_scan": 0.0807,
+     "poor_scan": 0.2797,
+     "recent_digital": 0.0395,
+     "table": 0.1293
+    },
+    "words_by_group": {
+     "annexure": 217,
+     "broken_text_layer": 348,
+     "hindi_or_bilingual": 315,
+     "known_ocr_errors": 320,
+     "long_manual": 219,
+     "no_current_official_url": 241,
+     "old_scan": 280,
+     "poor_scan": 213,
+     "recent_digital": 251,
+     "table": 287
+    }
+   }
+  },
+  "rapid_devanagari": {
+   "measured": {
+    "pages": 3,
+    "cer": 0.5497,
+    "wer": 0.6058,
+    "word_recall": 0.4046,
+    "hindi_word_recall": 0.3405,
+    "order_kept": 0.9167,
+    "table_rows_kept": null,
+    "cer_english": null,
+    "cer_hindi": 0.5497,
+    "values_found": {
+     "number": [
+      1,
+      2
+     ],
+     "date": [
+      3,
+      9
+     ],
+     "amount": [
+      1,
+      6
+     ],
+     "date_ignoring_ordinal": [
+      3,
+      9
+     ]
+    },
+    "by_page": [
+     {
+      "path": "Circulars/Y2017-2018/BKG_ServiceCharges_100_Hindi_Sl.95.pdf",
+      "page": 1,
+      "group": "known_ocr_errors",
+      "script": "hindi",
+      "word_recall": 0.4071,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        3,
+        6
+       ],
+       "amount": [
+        1,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        3,
+        6
+       ]
+      },
+      "cer": 0.5413,
+      "wer": 0.6122,
+      "order_kept": 0.75,
+      "hindi_word_recall": 0.3674
+     },
+     {
+      "path": "Circulars/Y2019-2020/PDNASS_IWS_Dec2019_1465_H.pdf",
+      "page": 1,
+      "group": "hindi_or_bilingual",
+      "script": "hindi",
+      "word_recall": 0.3758,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        0,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        2
+       ]
+      },
+      "cer": 0.5714,
+      "wer": 0.6306,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.2874
+     },
+     {
+      "path": "Circulars/Y2013-2014/CONF_202CBT_16982_Hindi_Sl.645.pdf",
+      "page": 1,
+      "group": "no_current_official_url",
+      "script": "hindi",
+      "word_recall": 0.4309,
+      "values_found": {
+       "date": [
+        0,
+        1
+       ],
+       "amount": [
+        0,
+        4
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        1
+       ]
+      },
+      "cer": 0.5364,
+      "wer": 0.5745,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.3667
+     }
+    ]
+   },
+   "indicators": {
+    "pages": 20,
+    "failed": 0,
+    "under_80_characters": 1,
+    "mean_seconds": 13.7595,
+    "median_seconds": 9.59,
+    "peak_rss_mb": 2141,
+    "json_kb_per_page": 19.4561,
+    "unknown_word_share_by_group": {
+     "broken_text_layer": null,
+     "hindi_or_bilingual": 0.0,
+     "known_ocr_errors": 0.4317,
+     "no_current_official_url": null
+    },
+    "words_by_group": {
+     "broken_text_layer": 153,
+     "hindi_or_bilingual": 165,
+     "known_ocr_errors": 191,
+     "no_current_official_url": 125
+    }
+   }
+  },
+  "replace_broken": {
+   "measured": {
+    "pages": 10,
+    "cer": 0.4525,
+    "wer": 0.5053,
+    "word_recall": 0.6687,
+    "hindi_word_recall": 0.0,
+    "order_kept": 0.9704,
+    "table_rows_kept": 0.375,
+    "cer_english": 0.2882,
+    "cer_hindi": 0.7811,
+    "values_found": {
+     "number": [
+      4,
+      7
+     ],
+     "date": [
+      20,
+      26
+     ],
+     "amount": [
+      53,
+      57
+     ],
+     "date_ignoring_ordinal": [
+      20,
+      26
+     ],
+     "reference": [
+      6,
+      6
+     ]
+    },
+    "by_page": [
+     {
+      "path": "Circulars/YOld Circulars/CS_AC_92034.pdf",
+      "page": 1,
+      "group": "old_scan",
+      "script": "english",
+      "word_recall": 0.8418,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        2,
+        2
+       ],
+       "amount": [
+        1,
+        1
+       ],
+       "date_ignoring_ordinal": [
+        2,
+        2
+       ]
+      },
+      "cer": 0.1068,
+      "wer": 0.1614,
+      "order_kept": 1.0
+     },
+     {
+      "path": "Circulars/Y2010-2011/UpdEsttMaster.pdf",
+      "page": 4,
+      "group": "poor_scan",
+      "script": "english",
+      "word_recall": 0.9095,
+      "values_found": {
+       "date": [
+        0,
+        1
+       ],
+       "amount": [
+        50,
+        50
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        1
+       ]
+      },
+      "cer": 0.8148,
+      "wer": 0.9181,
+      "order_kept": null,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2017-2018/BKG_ServiceCharges_100_Hindi_Sl.95.pdf",
+      "page": 1,
+      "group": "known_ocr_errors",
+      "script": "hindi",
+      "word_recall": 0.0833,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        3,
+        6
+       ],
+       "amount": [
+        0,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        3,
+        6
+       ]
+      },
+      "cer": 0.8362,
+      "wer": 0.9199,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.0
+     },
+     {
+      "path": "Circulars/Y2014-2015/HRM8_DepuVac_EPFAT_16986.pdf",
+      "page": 4,
+      "group": "annexure",
+      "script": "english",
+      "word_recall": 0.9588,
+      "values_found": {},
+      "cer": 0.284,
+      "wer": 0.2882,
+      "order_kept": 0.9167
+     },
+     {
+      "path": "Acts_Schemes_Manuals/09_SOPs/SOP_Joint_Declaration_Version2.pdf",
+      "page": 11,
+      "group": "table",
+      "script": "english",
+      "word_recall": 0.9581,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "reference": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.0519,
+      "wer": 0.0419,
+      "order_kept": 1.0,
+      "table_rows_kept": 1.0
+     },
+     {
+      "path": "Circulars/Y2019-2020/PDNASS_IWS_Dec2019_1465_H.pdf",
+      "page": 1,
+      "group": "hindi_or_bilingual",
+      "script": "hindi",
+      "word_recall": 0.1369,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        0,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        2
+       ]
+      },
+      "cer": 0.7841,
+      "wer": 0.8631,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.0
+     },
+     {
+      "path": "Circulars/Y2013-2014/CONF_202CBT_16982_Hindi_Sl.645.pdf",
+      "page": 1,
+      "group": "no_current_official_url",
+      "script": "hindi",
+      "word_recall": 0.1543,
+      "values_found": {
+       "date": [
+        1,
+        1
+       ],
+       "amount": [
+        2,
+        4
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      },
+      "cer": 0.7231,
+      "wer": 0.8457,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.0
+     },
+     {
+      "path": "Circulars/Y2025-2026/Circular_Sparrow_26082025.pdf",
+      "page": 1,
+      "group": "long_manual",
+      "script": "english",
+      "word_recall": 0.8449,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        10,
+        10
+       ],
+       "date_ignoring_ordinal": [
+        10,
+        10
+       ]
+      },
+      "cer": 0.3022,
+      "wer": 0.3449,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.0,
+      "table_rows_kept": 0.125
+     },
+     {
+      "path": "Circulars/Y2022-2023/Communication-Social-Media-10.pdf",
+      "page": 1,
+      "group": "recent_digital",
+      "script": "english",
+      "word_recall": 0.851,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        3,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.1694,
+      "wer": 0.1647,
+      "order_kept": 0.8462,
+      "hindi_word_recall": 0.0
+     },
+     {
+      "path": "Circulars/OldCirculars_Notifications/SO2276_30081989.pdf",
+      "page": 1,
+      "group": "broken_text_layer",
+      "script": "english_part",
+      "word_recall": 0.9485,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        1,
+        1
+       ],
+       "reference": [
+        3,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      }
+     }
+    ]
+   },
+   "indicators": {
+    "pages": 102,
+    "failed": 0,
+    "under_80_characters": 7,
+    "mean_seconds": 12.0672,
+    "median_seconds": 10.45,
+    "peak_rss_mb": 1990,
+    "json_kb_per_page": 24.0117,
+    "unknown_word_share_by_group": {
+     "annexure": 0.0407,
+     "broken_text_layer": 0.3047,
+     "hindi_or_bilingual": 0.3651,
+     "known_ocr_errors": 0.1381,
+     "long_manual": 0.065,
+     "no_current_official_url": 0.0901,
+     "old_scan": 0.0386,
+     "poor_scan": 0.1069,
+     "recent_digital": 0.0218,
+     "table": 0.0359
+    },
+    "words_by_group": {
+     "annexure": 184,
+     "broken_text_layer": 228,
+     "hindi_or_bilingual": 86,
+     "known_ocr_errors": 201,
+     "long_manual": 225,
+     "no_current_official_url": 146,
+     "old_scan": 216,
+     "poor_scan": 153,
+     "recent_digital": 246,
+     "table": 184
+    }
+   }
+  },
+  "reread": {
+   "measured": {
+    "pages": 10,
+    "cer": 0.1389,
+    "wer": 0.1962,
+    "word_recall": 0.9124,
+    "hindi_word_recall": 0.9134,
+    "order_kept": 0.9666,
+    "table_rows_kept": 0.2667,
+    "cer_english": 0.1629,
+    "cer_hindi": 0.0911,
+    "values_found": {
+     "number": [
+      6,
+      7
+     ],
+     "date": [
+      15,
+      26
+     ],
+     "amount": [
+      13,
+      57
+     ],
+     "date_ignoring_ordinal": [
+      21,
+      26
+     ],
+     "reference": [
+      5,
+      6
+     ]
+    },
+    "by_page": [
+     {
+      "path": "Circulars/YOld Circulars/CS_AC_92034.pdf",
+      "page": 1,
+      "group": "old_scan",
+      "script": "english",
+      "word_recall": 0.9589,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        2,
+        2
+       ],
+       "amount": [
+        1,
+        1
+       ],
+       "date_ignoring_ordinal": [
+        2,
+        2
+       ]
+      },
+      "cer": 0.0441,
+      "wer": 0.0633,
+      "order_kept": 1.0
+     },
+     {
+      "path": "Circulars/Y2010-2011/UpdEsttMaster.pdf",
+      "page": 4,
+      "group": "poor_scan",
+      "script": "english",
+      "word_recall": 0.6379,
+      "values_found": {
+       "date": [
+        1,
+        1
+       ],
+       "amount": [
+        6,
+        50
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      },
+      "cer": 0.3689,
+      "wer": 0.4224,
+      "order_kept": null,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2017-2018/BKG_ServiceCharges_100_Hindi_Sl.95.pdf",
+      "page": 1,
+      "group": "known_ocr_errors",
+      "script": "hindi",
+      "word_recall": 0.9455,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        6,
+        6
+       ],
+       "amount": [
+        2,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        6,
+        6
+       ]
+      },
+      "cer": 0.1269,
+      "wer": 0.1827,
+      "order_kept": 0.9333,
+      "hindi_word_recall": 0.947
+     },
+     {
+      "path": "Circulars/Y2014-2015/HRM8_DepuVac_EPFAT_16986.pdf",
+      "page": 4,
+      "group": "annexure",
+      "script": "english",
+      "word_recall": 0.9353,
+      "values_found": {},
+      "cer": 0.2868,
+      "wer": 0.3353,
+      "order_kept": 1.0
+     },
+     {
+      "path": "Acts_Schemes_Manuals/09_SOPs/SOP_Joint_Declaration_Version2.pdf",
+      "page": 11,
+      "group": "table",
+      "script": "english",
+      "word_recall": 0.991,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "reference": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.0246,
+      "wer": 0.0389,
+      "order_kept": 0.9286,
+      "table_rows_kept": 0.8
+     },
+     {
+      "path": "Circulars/Y2019-2020/PDNASS_IWS_Dec2019_1465_H.pdf",
+      "page": 1,
+      "group": "hindi_or_bilingual",
+      "script": "hindi",
+      "word_recall": 0.9618,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        2,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        2,
+        2
+       ]
+      },
+      "cer": 0.0348,
+      "wer": 0.0701,
+      "order_kept": 0.9333,
+      "hindi_word_recall": 0.954
+     },
+     {
+      "path": "Circulars/Y2013-2014/CONF_202CBT_16982_Hindi_Sl.645.pdf",
+      "page": 1,
+      "group": "no_current_official_url",
+      "script": "hindi",
+      "word_recall": 0.9149,
+      "values_found": {
+       "date": [
+        1,
+        1
+       ],
+       "amount": [
+        4,
+        4
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      },
+      "cer": 0.1116,
+      "wer": 0.2181,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.9267
+     },
+     {
+      "path": "Circulars/Y2025-2026/Circular_Sparrow_26082025.pdf",
+      "page": 1,
+      "group": "long_manual",
+      "script": "english",
+      "word_recall": 0.9019,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        0,
+        10
+       ],
+       "date_ignoring_ordinal": [
+        5,
+        10
+       ]
+      },
+      "cer": 0.2043,
+      "wer": 0.2785,
+      "order_kept": 1.0,
+      "hindi_word_recall": 1.0,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2022-2023/Communication-Social-Media-10.pdf",
+      "page": 1,
+      "group": "recent_digital",
+      "script": "english",
+      "word_recall": 0.949,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        2,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.0485,
+      "wer": 0.1569,
+      "order_kept": 0.9375,
+      "hindi_word_recall": 0.7391
+     },
+     {
+      "path": "Circulars/OldCirculars_Notifications/SO2276_30081989.pdf",
+      "page": 1,
+      "group": "broken_text_layer",
+      "script": "english_part",
+      "word_recall": 0.9278,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        1,
+        1
+       ],
+       "reference": [
+        2,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      }
+     }
+    ]
+   },
+   "indicators": {
+    "pages": 102,
+    "failed": 0,
+    "under_80_characters": 1,
+    "mean_seconds": 5.4191,
+    "median_seconds": 4.37,
+    "peak_rss_mb": null,
+    "json_kb_per_page": null,
+    "unknown_word_share_by_group": {
+     "annexure": 0.0408,
+     "broken_text_layer": 0.1363,
+     "hindi_or_bilingual": 0.0312,
+     "known_ocr_errors": 0.1335,
+     "long_manual": 0.0591,
+     "no_current_official_url": 0.0362,
+     "old_scan": 0.0105,
+     "poor_scan": 0.0383,
+     "recent_digital": 0.0188,
+     "table": 0.0971
+    },
+    "words_by_group": {
+     "annexure": 226,
+     "broken_text_layer": 368,
+     "hindi_or_bilingual": 320,
+     "known_ocr_errors": 309,
+     "long_manual": 227,
+     "no_current_official_url": 252,
+     "old_scan": 286,
+     "poor_scan": 230,
+     "recent_digital": 270,
+     "table": 305
+    }
+   }
+  },
+  "tesseract_auto": {
+   "measured": {
+    "pages": 10,
+    "cer": 0.2178,
+    "wer": 0.2444,
+    "word_recall": 0.9185,
+    "hindi_word_recall": 0.9023,
+    "order_kept": 0.9576,
+    "table_rows_kept": 0.3333,
+    "cer_english": 0.2768,
+    "cer_hindi": 0.0999,
+    "values_found": {
+     "number": [
+      3,
+      7
+     ],
+     "date": [
+      15,
+      26
+     ],
+     "amount": [
+      57,
+      57
+     ],
+     "date_ignoring_ordinal": [
+      18,
+      26
+     ],
+     "reference": [
+      5,
+      6
+     ]
+    },
+    "by_page": [
+     {
+      "path": "Circulars/YOld Circulars/CS_AC_92034.pdf",
+      "page": 1,
+      "group": "old_scan",
+      "script": "english",
+      "word_recall": 0.9462,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        2,
+        2
+       ],
+       "amount": [
+        1,
+        1
+       ],
+       "date_ignoring_ordinal": [
+        2,
+        2
+       ]
+      },
+      "cer": 0.0391,
+      "wer": 0.0696,
+      "order_kept": 1.0
+     },
+     {
+      "path": "Circulars/Y2010-2011/UpdEsttMaster.pdf",
+      "page": 4,
+      "group": "poor_scan",
+      "script": "english",
+      "word_recall": 0.8017,
+      "values_found": {
+       "date": [
+        0,
+        1
+       ],
+       "amount": [
+        50,
+        50
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        1
+       ]
+      },
+      "cer": 0.8356,
+      "wer": 0.9353,
+      "order_kept": null,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2017-2018/BKG_ServiceCharges_100_Hindi_Sl.95.pdf",
+      "page": 1,
+      "group": "known_ocr_errors",
+      "script": "hindi",
+      "word_recall": 0.9199,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        6,
+        6
+       ],
+       "amount": [
+        2,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        6,
+        6
+       ]
+      },
+      "cer": 0.1295,
+      "wer": 0.1506,
+      "order_kept": 0.9286,
+      "hindi_word_recall": 0.9508
+     },
+     {
+      "path": "Circulars/Y2014-2015/HRM8_DepuVac_EPFAT_16986.pdf",
+      "page": 4,
+      "group": "annexure",
+      "script": "english",
+      "word_recall": 0.9529,
+      "values_found": {},
+      "cer": 0.3339,
+      "wer": 0.3294,
+      "order_kept": 1.0
+     },
+     {
+      "path": "Acts_Schemes_Manuals/09_SOPs/SOP_Joint_Declaration_Version2.pdf",
+      "page": 11,
+      "group": "table",
+      "script": "english",
+      "word_recall": 0.9581,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "reference": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.0519,
+      "wer": 0.0419,
+      "order_kept": 1.0,
+      "table_rows_kept": 1.0
+     },
+     {
+      "path": "Circulars/Y2019-2020/PDNASS_IWS_Dec2019_1465_H.pdf",
+      "page": 1,
+      "group": "hindi_or_bilingual",
+      "script": "hindi",
+      "word_recall": 0.9522,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        2,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        2,
+        2
+       ]
+      },
+      "cer": 0.0941,
+      "wer": 0.1115,
+      "order_kept": 0.875,
+      "hindi_word_recall": 0.9425
+     },
+     {
+      "path": "Circulars/Y2013-2014/CONF_202CBT_16982_Hindi_Sl.645.pdf",
+      "page": 1,
+      "group": "no_current_official_url",
+      "script": "hindi",
+      "word_recall": 0.9309,
+      "values_found": {
+       "date": [
+        1,
+        1
+       ],
+       "amount": [
+        4,
+        4
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      },
+      "cer": 0.076,
+      "wer": 0.1064,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.9267
+     },
+     {
+      "path": "Circulars/Y2025-2026/Circular_Sparrow_26082025.pdf",
+      "page": 1,
+      "group": "long_manual",
+      "script": "english",
+      "word_recall": 0.8797,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        0,
+        10
+       ],
+       "date_ignoring_ordinal": [
+        3,
+        10
+       ]
+      },
+      "cer": 0.2605,
+      "wer": 0.3133,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.9524,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2022-2023/Communication-Social-Media-10.pdf",
+      "page": 1,
+      "group": "recent_digital",
+      "script": "english",
+      "word_recall": 0.9255,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        3,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.1398,
+      "wer": 0.1412,
+      "order_kept": 0.8571,
+      "hindi_word_recall": 0.7391
+     },
+     {
+      "path": "Circulars/OldCirculars_Notifications/SO2276_30081989.pdf",
+      "page": 1,
+      "group": "broken_text_layer",
+      "script": "english_part",
+      "word_recall": 0.9175,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        1,
+        1
+       ],
+       "reference": [
+        2,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      }
+     }
+    ]
+   },
+   "indicators": {
+    "pages": 102,
+    "failed": 0,
+    "under_80_characters": 7,
+    "mean_seconds": 11.5121,
+    "median_seconds": 10.31,
+    "peak_rss_mb": 1599,
+    "json_kb_per_page": 30.5132,
+    "unknown_word_share_by_group": {
+     "annexure": 0.0331,
+     "broken_text_layer": 0.121,
+     "hindi_or_bilingual": 0.0645,
+     "known_ocr_errors": 0.2115,
+     "long_manual": 0.0689,
+     "no_current_official_url": 0.0503,
+     "old_scan": 0.0335,
+     "poor_scan": 0.0308,
+     "recent_digital": 0.0248,
+     "table": 0.0417
+    },
+    "words_by_group": {
+     "annexure": 205,
+     "broken_text_layer": 369,
+     "hindi_or_bilingual": 331,
+     "known_ocr_errors": 293,
+     "long_manual": 233,
+     "no_current_official_url": 243,
+     "old_scan": 257,
+     "poor_scan": 228,
+     "recent_digital": 271,
+     "table": 205
+    }
+   }
+  },
+  "tesseract_full": {
+   "measured": {
+    "pages": 10,
+    "cer": 0.2395,
+    "wer": 0.2705,
+    "word_recall": 0.9233,
+    "hindi_word_recall": 0.9046,
+    "order_kept": 0.9527,
+    "table_rows_kept": 0.2667,
+    "cer_english": 0.306,
+    "cer_hindi": 0.1065,
+    "values_found": {
+     "number": [
+      4,
+      7
+     ],
+     "date": [
+      15,
+      26
+     ],
+     "amount": [
+      57,
+      57
+     ],
+     "date_ignoring_ordinal": [
+      18,
+      26
+     ],
+     "reference": [
+      5,
+      6
+     ]
+    },
+    "by_page": [
+     {
+      "path": "Circulars/YOld Circulars/CS_AC_92034.pdf",
+      "page": 1,
+      "group": "old_scan",
+      "script": "english",
+      "word_recall": 0.9494,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        2,
+        2
+       ],
+       "amount": [
+        1,
+        1
+       ],
+       "date_ignoring_ordinal": [
+        2,
+        2
+       ]
+      },
+      "cer": 0.0381,
+      "wer": 0.0665,
+      "order_kept": 1.0
+     },
+     {
+      "path": "Circulars/Y2010-2011/UpdEsttMaster.pdf",
+      "page": 4,
+      "group": "poor_scan",
+      "script": "english",
+      "word_recall": 0.819,
+      "values_found": {
+       "date": [
+        0,
+        1
+       ],
+       "amount": [
+        50,
+        50
+       ],
+       "date_ignoring_ordinal": [
+        0,
+        1
+       ]
+      },
+      "cer": 0.9519,
+      "wer": 1.0733,
+      "order_kept": null,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2017-2018/BKG_ServiceCharges_100_Hindi_Sl.95.pdf",
+      "page": 1,
+      "group": "known_ocr_errors",
+      "script": "hindi",
+      "word_recall": 0.9295,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        6,
+        6
+       ],
+       "amount": [
+        2,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        6,
+        6
+       ]
+      },
+      "cer": 0.1508,
+      "wer": 0.1667,
+      "order_kept": 0.9333,
+      "hindi_word_recall": 0.9583
+     },
+     {
+      "path": "Circulars/Y2014-2015/HRM8_DepuVac_EPFAT_16986.pdf",
+      "page": 4,
+      "group": "annexure",
+      "script": "english",
+      "word_recall": 0.9471,
+      "values_found": {},
+      "cer": 0.3702,
+      "wer": 0.3882,
+      "order_kept": 0.9091
+     },
+     {
+      "path": "Acts_Schemes_Manuals/09_SOPs/SOP_Joint_Declaration_Version2.pdf",
+      "page": 11,
+      "group": "table",
+      "script": "english",
+      "word_recall": 0.9521,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "reference": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.0663,
+      "wer": 0.0719,
+      "order_kept": 1.0,
+      "table_rows_kept": 0.8
+     },
+     {
+      "path": "Circulars/Y2019-2020/PDNASS_IWS_Dec2019_1465_H.pdf",
+      "page": 1,
+      "group": "hindi_or_bilingual",
+      "script": "hindi",
+      "word_recall": 0.9554,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        2,
+        2
+       ],
+       "date_ignoring_ordinal": [
+        2,
+        2
+       ]
+      },
+      "cer": 0.0927,
+      "wer": 0.1083,
+      "order_kept": 0.9333,
+      "hindi_word_recall": 0.9464
+     },
+     {
+      "path": "Circulars/Y2013-2014/CONF_202CBT_16982_Hindi_Sl.645.pdf",
+      "page": 1,
+      "group": "no_current_official_url",
+      "script": "hindi",
+      "word_recall": 0.9309,
+      "values_found": {
+       "date": [
+        1,
+        1
+       ],
+       "amount": [
+        4,
+        4
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      },
+      "cer": 0.076,
+      "wer": 0.1064,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.9267
+     },
+     {
+      "path": "Circulars/Y2025-2026/Circular_Sparrow_26082025.pdf",
+      "page": 1,
+      "group": "long_manual",
+      "script": "english",
+      "word_recall": 0.8861,
+      "values_found": {
+       "number": [
+        0,
+        1
+       ],
+       "date": [
+        0,
+        10
+       ],
+       "date_ignoring_ordinal": [
+        3,
+        10
+       ]
+      },
+      "cer": 0.2704,
+      "wer": 0.3196,
+      "order_kept": 1.0,
+      "hindi_word_recall": 0.9524,
+      "table_rows_kept": 0.0
+     },
+     {
+      "path": "Circulars/Y2022-2023/Communication-Social-Media-10.pdf",
+      "page": 1,
+      "group": "recent_digital",
+      "script": "english",
+      "word_recall": 0.9255,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        3,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        3,
+        3
+       ]
+      },
+      "cer": 0.1393,
+      "wer": 0.1333,
+      "order_kept": 0.8462,
+      "hindi_word_recall": 0.7391
+     },
+     {
+      "path": "Circulars/OldCirculars_Notifications/SO2276_30081989.pdf",
+      "page": 1,
+      "group": "broken_text_layer",
+      "script": "english_part",
+      "word_recall": 0.9381,
+      "values_found": {
+       "number": [
+        1,
+        1
+       ],
+       "date": [
+        1,
+        1
+       ],
+       "reference": [
+        2,
+        3
+       ],
+       "date_ignoring_ordinal": [
+        1,
+        1
+       ]
+      }
+     }
+    ]
+   },
+   "indicators": {
+    "pages": 102,
+    "failed": 0,
+    "under_80_characters": 6,
+    "mean_seconds": 13.36,
+    "median_seconds": 11.26,
+    "peak_rss_mb": 1852,
+    "json_kb_per_page": 30.7144,
+    "unknown_word_share_by_group": {
+     "annexure": 0.1125,
+     "broken_text_layer": 0.1125,
+     "hindi_or_bilingual": 0.0,
+     "known_ocr_errors": 0.1476,
+     "long_manual": 0.0694,
+     "no_current_official_url": 0.0508,
+     "old_scan": 0.0364,
+     "poor_scan": 0.0379,
+     "recent_digital": 0.0207,
+     "table": 0.0388
+    },
+    "words_by_group": {
+     "annexure": 205,
+     "broken_text_layer": 357,
+     "hindi_or_bilingual": 331,
+     "known_ocr_errors": 291,
+     "long_manual": 222,
+     "no_current_official_url": 244,
+     "old_scan": 248,
+     "poor_scan": 233,
+     "recent_digital": 267,
+     "table": 210
+    }
+   }
+  }
+ }
+}

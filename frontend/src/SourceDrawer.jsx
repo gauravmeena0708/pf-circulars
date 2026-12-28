@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AlertTriangle, ArrowUpRight, BookOpen, X } from "lucide-react";
 import { laterText } from "./evidence.js";
+import ReadingLink from "./ReadingLink.jsx";
 import { useI18n } from "./UiLanguage.jsx";
 
 export default function SourceDrawer({ source, later, open, onClose }) {
@@ -145,6 +146,12 @@ export default function SourceDrawer({ source, later, open, onClose }) {
                   : tr("Open document")}
                 <ArrowUpRight size={14} />
               </a>
+            )}
+            {open && (
+              <ReadingLink
+                readingKey={source.reading_key}
+                sourceUrl={metadata.source_pdf || metadata.english_pdf_link}
+              />
             )}
           </div>
         </>

@@ -1,0 +1,103 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "EPFO document record (proposal)",
+ "type": "object",
+ "required": ["document_id", "sha256", "files", "review_status"],
+ "properties": {
+  "document_id": {"type": "string", "pattern": "^doc-[0-9a-f]{16}$", "description": "First 16 digits of the SHA-256 of the first file held; never changes"},
+  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "page_count": {"type": "integer", "minimum": 0},
+  "document_type": {"$ref": "#/$defs/field"},
+  "language": {"$ref": "#/$defs/field"},
+  "circular_no": {"$ref": "#/$defs/field"},
+  "circular_no_normalised": {"$ref": "#/$defs/field"},
+  "issue_date": {"$ref": "#/$defs/field"},
+  "subject": {"$ref": "#/$defs/field"},
+  "division": {"$ref": "#/$defs/field"},
+  "files": {
+   "type": "array",
+   "description": "Every local path of these bytes; copies are aliases, not new documents",
+   "items": {"type": "object", "required": ["path"], "properties": {"path": {"type": "string"}, "original_filename": {"type": "string"}}}
+  },
+  "legacy_ids": {"type": "array", "items": {"type": "string"}, "description": "Keys used today: retired URL, policy document id, offline index id"},
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["url", "kind", "status"],
+    "properties": {
+     "url": {"type": "string"},
+     "kind": {"enum": ["listing_page", "original_pdf", "resolved_pdf", "archive_copy"]},
+     "status": {"enum": ["VERIFIED_EXACT_HASH", "FINGERPRINT_MATCH", "VERIFIED_CONTENT_EQUIVALENT", "HIGH_CONFIDENCE_CANDIDATE", "AMBIGUOUS", "INACCESSIBLE", "UNRESOLVED", "NOT_CHECKED"]},
+     "checked_at": {"type": "string", "format": "date-time"},
+     "evidence": {"type": "string"}
+    }
+   }
+  },
+  "readings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["page", "engine", "version", "settings", "text_layer"],
+    "properties": {
+     "page": {"type": "integer", "minimum": 1},
+     "printed_page": {"type": ["string", "null"]},
+     "engine": {"type": "string"},
+     "version": {"type": "string"},
+     "settings": {"type": "object"},
+     "text_layer": {"enum": ["original", "normalised"]},
+     "text_sha256": {"type": "string"},
+     "flags": {"type": "array", "items": {"type": "string"}},
+     "confidence": {"type": ["number", "null"]}
+    }
+   }
+  },
+  "corrections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["page", "original", "proposed", "reason", "method", "status"],
+    "properties": {
+     "page": {"type": "integer", "minimum": 1},
+     "original": {"type": "string"},
+     "proposed": {"type": "string"},
+     "reason": {"type": "string"},
+     "method": {"type": "string"},
+     "status": {"enum": ["proposed", "verified", "rejected"]},
+     "reviewer": {"type": ["string", "null"]},
+     "at": {"type": "string", "format": "date-time"}
+    }
+   }
+  },
+  "relations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["type", "document_id", "status"],
+    "properties": {
+     "type": {"enum": ["same_text", "other_scan", "translation", "revised_copy", "supersedes", "partially_modifies", "clarifies", "references"]},
+     "document_id": {"type": "string"},
+     "status": {"enum": ["source_checked", "proposed"]},
+     "evidence": {"type": "string"}
+    }
+   }
+  },
+  "duplicate_group": {"type": ["string", "null"]},
+  "quality": {"type": "object"},
+  "review_status": {"enum": ["not_reviewed", "needs_review", "reviewed"]}
+ },
+ "$defs": {
+  "field": {
+   "type": "object",
+   "description": "A value with its origin. Other values found are kept in conflicts, never dropped",
+   "required": ["value", "basis", "source"],
+   "properties": {
+    "value": {"type": ["string", "null"]},
+    "basis": {"enum": ["extracted", "normalised", "inferred", "manually_verified"]},
+    "source": {"type": "string"},
+    "page": {"type": ["integer", "null"]},
+    "conflicts": {"type": "array", "items": {"type": "object", "required": ["value", "source"], "properties": {"value": {"type": "string"}, "source": {"type": "string"}, "page": {"type": ["integer", "null"]}}}}
+   }
+  }
+ }
+}

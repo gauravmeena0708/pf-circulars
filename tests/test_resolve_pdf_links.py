@@ -45,3 +45,15 @@ def test_listing_match_is_checked_by_size_and_used_without_a_local_copy(tmp_path
     assert found == (r.MIGRATION_FOLDER + "Other.pdf", "listing, no local copy to compare")
     # Two listed candidates and nothing to compare them with: no guess.
     assert r.resolve("Y2024-2025/Other.pdf", listed, mirror) == (None, "not found")
+
+
+def test_a_rerun_keeps_links_verified_elsewhere(tmp_path, monkeypatch):
+    monkeypatch.setattr(r, "OUTPUT", tmp_path / "links.json")
+    r.write_links(
+        {"Y1/A.pdf": "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/09/A.pdf", "Y1/Gone.pdf": "x.pdf"}
+    )
+    links = r.keep_known({"Y1/B.pdf": "2025/09/B.pdf"}, ["Y1/A.pdf", "Y1/B.pdf"])
+    assert links == {
+        "Y1/A.pdf": "https://pmvbry.epfindia.gov.in/wp-content/uploads/2025/09/A.pdf",
+        "Y1/B.pdf": "2025/09/B.pdf",
+    }

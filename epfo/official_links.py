@@ -3,10 +3,11 @@
 Stored data (the index, policy histories and their hashes) keeps URLs as originally recorded, usually
 ``https://www.epfindia.gov.in/site_docs/PDFs/Circulars/<year folder>/<file>.pdf``. Those addresses now return 404 on
 both epfindia.gov.in and epfo.gov.in. ``pdf_links.json`` (written by ``scripts/resolve_pdf_links.py``) records, for
-each one, the file on the current EPFO CDN whose size matched the old file. Links are rewritten only when shown or
+each one, the current official file that matched the old one: a path on the EPFO CDN, or a full address for a file that
+only the site's own host serves. Links are rewritten only when shown or
 fetched:
 
-1. a recorded current file on the EPFO CDN;
+1. a recorded current file on the EPFO CDN or the site's own host;
 2. otherwise, for a retired circular address, the Internet Archive copy (it may not exist);
 3. otherwise, other old-site pages move to www.epfo.gov.in with the same path.
 
@@ -42,14 +43,16 @@ def _links():
 
 
 def _retired(url):
-    """(current CDN url or None, original old-site url) for a retired circular address, else None."""
+    """(current official url or None, original old-site url) for a retired circular address, else None."""
     match = _RETIRED_CIRCULAR.match(url)
     if not match:
         return None
     prefix, links = _links()
     moved = links.get(match['path'])
     original = 'https://www.epfindia.gov.in/site_docs/PDFs/Circulars/' + match['path']
-    return (prefix + moved if moved else None), original
+    if moved and not moved.startswith('https://'):
+        moved = prefix + moved
+    return moved, original
 
 
 def official_url(url):

@@ -12,10 +12,13 @@ from contextlib import chdir
 from datetime import datetime
 from pathlib import Path
 
+from epfo.official_links import official_url
+from epfo.policy_registry import registered_policies
 from scripts.archive_topics import run_classification
 from scripts.build_division_register import build as build_division_register
 from scripts.build_framework import build as build_framework
 from scripts.build_policy_catalogue import build as build_policy_catalogue
+from scripts.build_policy_catalogue import extend_partial_readings
 from scripts.manual_changes import build as build_manual_changes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +99,8 @@ def build_static_search_index():
 
     documents = []
     postings = defaultdict(list)
+    reading_links = {}
+    incomplete = []
     documents_with_text = 0
     seen_keys = {}
     duplicates = []
@@ -139,6 +144,16 @@ def build_static_search_index():
                 1 if ocr_link and ocr_link == english_link else (2 if ocr_link and ocr_link == hindi_link else 0)
             )
 
+            if ocr_link:
+                reading_links[ocr_link] = ocr_link
+                reading_links.setdefault(official_url(ocr_link), ocr_link)
+            indexed = int(ocr_record.get('pages_indexed') or 0)
+            total = int(ocr_record.get('total_pages') or 0)
+            partial = indexed < total
+            if partial:
+                incomplete.append(
+                    dict(url=ocr_link or english_link or hindi_link, pages_indexed=indexed, total_pages=total)
+                )
             document_id = len(documents)
             documents.append(
                 [
@@ -155,6 +170,7 @@ def build_static_search_index():
                     circular.get('doc_type') or 'Circular',
                     circular.get('addl_link') or None,
                     circular.get('addl_link_title') or None,
+                    partial,
                 ]
             )
 
@@ -179,6 +195,9 @@ def build_static_search_index():
     output_directory = os.path.join('data', 'search')
     os.makedirs(output_directory, exist_ok=True)
 
+    save_compact_json_file(reading_links, 'data/search/reading-links.json')
+    save_compact_json_file(incomplete, 'data/search/incomplete.json')
+    print(f'{len(incomplete)} incomplete readings. Details in data/search/incomplete.json')
     bucket_contents = defaultdict(dict)
     for token in sorted(postings):
         bucket_contents[posting_bucket(token)][token] = postings[token]
@@ -233,6 +252,52 @@ def year_for(record):
     return f'{start}-{start + 1}'
 
 
+def archive_texts():
+    texts = {}
+    for folder in (ROOT / 'archive/data', ROOT / 'ocr_updates'):
+        for path in sorted(folder.glob('index-*.json')):
+            texts.update(load_json_file(path))
+    extend_partial_readings(texts, registered_policies())
+    return texts
+
+
+def supplement_readings(texts, supplements):
+    """Attach screened later pages only to the exact opening text they were checked against."""
+    for url, item in supplements.items():
+        record = texts.get(url)
+        if not record or record.get('pages'):
+            continue
+        start, total = item['start'], item['total']
+        original = record['ocr_content']
+        if (
+            int(record['pages_indexed']) != start
+            or int(record['total_pages']) != total
+            or hashlib.sha256(original.encode()).hexdigest() != item['original_sha256']
+        ):
+            continue
+        sections = []
+        if item.get('lengths'):
+            pos = 0
+            for number, length in enumerate(item['lengths'], 1):
+                sections.append(dict(page_number=number, text=original[pos : pos + length]))
+                pos += length + 2
+            if len(sections) != start or '\n\n'.join(p['text'] for p in sections) != original:
+                raise ValueError(f'Invalid opening page boundaries for {url}')
+        else:
+            sections.append(dict(page_number=None, text=original))
+        extra = sorted((int(n), body) for n, body in item['pages'].items())
+        if any(not (start < n <= total and body.strip()) for n, body in extra):
+            raise ValueError(f'Invalid supplemental page for {url}')
+        sections.extend(dict(page_number=n, text=body) for n, body in extra)
+        texts[url] = dict(
+            record,
+            pages=sections,
+            pages_indexed=start + len(extra),
+            ocr_content='\n\n'.join(p['text'] for p in sections),
+            method='supplemented',
+        )
+
+
 def build():
     source = ROOT / 'archive'
     target = ROOT / '_site'
@@ -252,10 +317,8 @@ def build():
             + ';\n',
             encoding='utf-8',
         )
-        texts = {}
-        for folder in (source / 'data', ROOT / 'ocr_updates'):
-            for path in sorted(folder.glob('index-*.json')):
-                texts.update(load_json_file(path))
+        texts = archive_texts()
+        supplement_readings(texts, load_json_file(source / 'extra-pages.json'))
         years = defaultdict(list)
         for record in records:
             years[year_for(record)].append(record)
@@ -273,7 +336,7 @@ def build():
             {'years': sorted(years, key=lambda y: '' if y == 'Unknown' else y, reverse=True)}, 'data/metadata.json'
         )
         build_static_search_index()
-        build_policy_catalogue(Path("data/policies"))
+        build_policy_catalogue(Path("data/policies"), load_json_file("data/search/reading-links.json"))
         build_manual_changes(Path('data/map/later-changes.json'))
         build_division_register(Path('data/divisions.json'))
         # Last: it counts what the other builders wrote.

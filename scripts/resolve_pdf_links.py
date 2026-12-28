@@ -121,6 +121,12 @@ def resolve(path, listed, mirror):
     return None, "not found"
 
 
+def keep_known(found, paths):
+    """Add recorded links this run did not find: recover_official_urls.py verified some under other names or hosts."""
+    known = json.loads(OUTPUT.read_bytes())["links"] if OUTPUT.exists() else {}
+    return {p: known[p] for p in paths if p in known} | found
+
+
 def write_links(links):
     data = {"old_prefix": OLD_PREFIX, "new_prefix": CDN, "links": dict(sorted(links.items()))}
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=0) + "\n", encoding="utf8", newline="\n")
@@ -186,7 +192,7 @@ def main(argv=None):
     missing = [p for p in paths if p not in done]
     if missing:
         print(f"{len(missing)} links could not be checked; run again to finish them")
-    links = {p: done[p]["new"] for p in paths if done.get(p, {}).get("new")}
+    links = keep_known({p: done[p]["new"] for p in paths if done.get(p, {}).get("new")}, paths)
     write_links(links)
     counts = defaultdict(int)
     for p in paths:

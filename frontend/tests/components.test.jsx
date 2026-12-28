@@ -109,6 +109,26 @@ function results(overrides = {}) {
 }
 
 describe("research results", () => {
+  test("the drawer offers the reading copy alongside the original", () => {
+    results({sourceOpen: true, source: {...RESULT.sources[0], pdf_url: "/api/original",
+      reading_key: "policy/bank_kyc/bank-2025"}});
+    expect(screen.getByRole("link", {name: "Open document"}).href).toContain("/api/original");
+    const link = screen.getByRole("link", {name: "Read reproduced text"});
+    expect(new URL(link.href).searchParams.get("doc")).toBe("policy/bank_kyc/bank-2025");
+  });
+  test("general search checks the archive by exact source URL", async () => {
+    const url = "https://example.org/one/161.pdf";
+    const fetchLinks = vi.fn().mockResolvedValue({ok: true, json: async () => ({[url]: url})});
+    vi.stubGlobal("fetch", fetchLinks);
+    try {
+      results({sourceOpen: true, source: {...RESULT.sources[1], metadata: {source_pdf: url}}});
+      const link = await screen.findByRole("link", {name: "Read reproduced text"});
+      expect(new URL(link.href).searchParams.get("doc")).toBe(url);
+      expect(fetchLinks.mock.calls[0][0]).toMatch(/\/reading-links.json$/);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   test("show the detected policy, the evidence date and a clickable citation", () => {
     const props = results();
     expect(screen.getByRole("heading", { name: RESULT.question })).toBeTruthy();

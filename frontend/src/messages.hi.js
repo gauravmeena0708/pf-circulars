@@ -270,6 +270,7 @@ export const hindi = {
   "Source passage checked": "स्रोत अंश जाँचा गया",
   "Target unresolved": "संबंध स्पष्ट नहीं है",
   "Review source": "स्रोत देखें",
+  "Read reproduced text": "पुनरुत्पादित पाठ पढ़ें",
   "Independent research assistance. Confirm the original source before acting.":
     "स्वतंत्र शोध सहायता। कार्रवाई से पहले मूल स्रोत की पुष्टि करें।",
   "Issue-date evidence · Traceable citations":

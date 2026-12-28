@@ -184,7 +184,7 @@ def ocr_hindi(images, workers):
     configure()
 
     def read(png):
-        return pytesseract.image_to_string(Image.open(io.BytesIO(png)), lang='hin+eng')
+        return pytesseract.image_to_string(Image.open(io.BytesIO(png)), lang='eng+hin')
 
     with ThreadPoolExecutor(workers) as pool:
         return list(pool.map(read, images))

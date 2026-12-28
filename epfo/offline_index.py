@@ -6,14 +6,14 @@ text, searchable through FTS5:
 * pages with a text layer are read in full, every page, with PyMuPDF;
 * scanned pages are read with local Tesseract only (no service, no token), at 300 dpi, every page
   (or only the first ``ocr_pages`` when a limit is given); English files with ``eng``, Hindi files
-  with ``hin+eng``;
+  with ``eng+hin`` (in the other order Tesseract drops digits: "26.05.2017" becomes "26.05.207");
 * the letterhead at the top of page 1 (organisation name, ministry, address, phone, website and the
   OCR noise these produce) is removed, since the website metadata already gives subject, number,
   date and division.
 
 The work is split so that the slow part can run unattended and resume: ``scan`` registers documents
 and reads text layers (minutes), ``ocr`` works through the queued scanned pages (hours), ``search``
-queries the index, and ``export_pf_circular`` writes the first pages back to the pf-circular site data.
+queries the index, and ``export_pf_circular`` writes available pages back to the pf-circular site data.
 """
 
 from __future__ import annotations
@@ -27,6 +27,7 @@ from datetime import datetime
 from pathlib import Path
 
 URL_BASE = 'https://www.epfindia.gov.in/site_docs/PDFs/Circulars/'
+HINDI_OCR = 'eng+hin'  # English first: the other order loses digits in dates and numbers
 MIN_TEXT_LAYER = 80  # characters on a page before it counts as having a text layer
 THIN_TEXT = 1200  # a page with less typed text than this that is mostly an image is also OCRed
 IMAGE_COVER = 0.5  # share of the page area covered by images for that rule
@@ -249,13 +250,13 @@ def scan(db: sqlite3.Connection, root: Path, rows: list[dict], ocr_pages: int | 
                         # typed text over a scan (often just the subject line): OCR too, keep the longer
                         db.execute(
                             'insert or replace into ocr_queue values (?,?,?,?)',
-                            (doc_id, number + 1, 'hin+eng' if lang == 'hi' else 'eng', priority(row, total)),
+                            (doc_id, number + 1, ocr_languages(lang), priority(row, total)),
                         )
                         queued += 1
                 elif within(number):
                     db.execute(
                         'insert or replace into ocr_queue values (?,?,?,?)',
-                        (doc_id, number + 1, 'hin+eng' if lang == 'hi' else 'eng', priority(row, total)),
+                        (doc_id, number + 1, ocr_languages(lang), priority(row, total)),
                     )
                     queued += 1
                 else:
@@ -297,7 +298,7 @@ def add_page(db, doc_id: int, page_no: int, text: str, method: str, conf: float 
 def requeue(db: sqlite3.Connection, root: Path, first_pages: int = 5, log=print) -> dict:
     """Queue pages for a fresh OCR pass: every page OCRed before, every page skipped by an earlier page limit,
     and text-layer pages that are thin typed text over a scan. Each new reading replaces the stored text only
-    when it is longer. The first ``first_pages`` pages of each document go first (they feed the pf-circular export).
+    when it is longer. The first ``first_pages`` pages of each document go first, without limiting the export.
     """
     import pymupdf
 
@@ -329,7 +330,7 @@ def requeue(db: sqlite3.Connection, root: Path, first_pages: int = 5, log=print)
                     (
                         doc_id,
                         page_no,
-                        'hin+eng' if lang == 'hi' else 'eng',
+                        ocr_languages(lang),
                         base + (0 if page_no <= first_pages else 1e7),
                     ),
                 )
@@ -406,6 +407,10 @@ def free_ram_gb() -> float:
         return 99.0
 
 
+def ocr_languages(lang: str) -> str:
+    return HINDI_OCR if lang == 'hi' else 'eng'
+
+
 def ocr_queue(
     db_path: Path,
     root: Path,
@@ -437,6 +442,8 @@ def ocr_queue(
             time.sleep(30)
         doc_id, page_no, lang, rel, subject = item
         try:
+            if lang == 'hin+eng':  # queued before the order was corrected
+                lang = HINDI_OCR
             text, conf = ocr_page(root / rel, page_no, lang)
             if page_no == 1:
                 text = strip_letterhead(text)
@@ -534,21 +541,23 @@ def search(
 # --- Export to pf-circular ------------------------------------------------------------------------
 
 
-def document_text(db: sqlite3.Connection, doc_id: int, max_pages: int) -> tuple[str, int, set]:
+def document_text(db: sqlite3.Connection, doc_id: int, max_pages: int | None = None) -> tuple[str, int, set]:
     rows = db.execute(
-        'select page_no, body, method from pages where doc_id = ? and page_no <= ? order by page_no',
-        (str(doc_id), max_pages),
+        'select page_no, body, method from pages where doc_id = ? and (? is null or cast(page_no as integer) <= ?) order by cast(page_no as integer)',
+        (str(doc_id), max_pages, max_pages),
     ).fetchall()
     return '\n\n'.join(r[1] for r in rows if r[1]), len(rows), {r[2] for r in rows}
 
 
-def export_pf_circular(db: sqlite3.Connection, repo: Path, max_pages: int = 5, log=print) -> dict:
-    """Write cleaned text of the first ``max_pages`` pages into pf-circular's ``data/index-<year>.json`` shards.
+def export_pf_circular(db: sqlite3.Connection, repo: Path, max_pages: int | None = None, log=print) -> dict:
+    """Write all available text unless an explicit page limit is given.
 
     Each website PDF URL is updated in the shard that already holds it, or else in the shard whose
     ``circulars-<year>.json`` lists it; records are replaced only when the new text is not shorter
     after letterhead removal is allowed for (at least 60% of the old length) or covers more pages.
     """
+    if max_pages is not None and max_pages < 1:
+        raise ValueError('--max-pages must be positive')
     data = repo / 'data'
     shard_of: dict[str, str] = {}
     shards: dict[str, dict] = {}
@@ -564,13 +573,14 @@ def export_pf_circular(db: sqlite3.Connection, repo: Path, max_pages: int = 5, l
             if url and url not in shard_of:
                 shard_of[url] = year
                 shards.setdefault(year, {})
-    stats = dict(updated=0, added=0, kept=0, not_listed=0)
+    stats = dict(updated=0, added=0, kept=0, not_listed=0, partial=0)
     changed = set()
     now = datetime.now().astimezone().isoformat(timespec='seconds')
     # One pass over the pages table: filtering the FTS table by doc_id scans it in full each time.
     by_doc: dict[str, list] = {}
     for doc, page_no, body, method in db.execute(
-        'select doc_id, page_no, body, method from pages where page_no <= ?', (max_pages,)
+        'select doc_id, page_no, body, method from pages where ? is null or cast(page_no as integer) <= ?',
+        (max_pages, max_pages),
     ):
         by_doc.setdefault(str(doc), []).append((int(page_no), body, method))
     for doc_id, rel, total in db.execute("select id, rel_path, total_pages from documents where lang = 'en'"):
@@ -579,32 +589,34 @@ def export_pf_circular(db: sqlite3.Connection, repo: Path, max_pages: int = 5, l
         if not year:
             stats['not_listed'] += 1
             continue
-        rows = sorted(by_doc.get(str(doc_id), []))
+        rows = sorted(row for row in by_doc.get(str(doc_id), []) if (row[1] or '').strip())
         text = '\n\n'.join(r[1] for r in rows if r[1])
         pages, methods = len(rows), {r[2] for r in rows}
         if not text:
             continue
         old = shards[year].get(url) or {}
         old_text, old_pages = old.get('ocr_content') or '', int(old.get('pages_indexed') or 0)
-        if old and len(text) < 0.6 * len(old_text) and not (old_pages and pages > old_pages):
+        if old_pages > pages or (old and len(text) < 0.6 * len(old_text) and not (old_pages and pages > old_pages)):
             stats['kept'] += 1
             continue
+        page_texts = list(old.get('pages') or [])
+        page_texts += [''] * (max(r[0] for r in rows) - len(page_texts))
+        for number, body, _ in rows:
+            if body and body.strip():
+                page_texts[number - 1] = body
+        pages = sum(bool((body or '').strip()) for body in page_texts)
+        if total and pages < total:
+            stats['partial'] += 1
         shards[year][url] = {
             **old,
-            'ocr_content': text,
+            'ocr_content': '\n\n'.join(body for body in page_texts if body and body.strip()),
+            'pages': page_texts,
             'method': '+'.join(sorted(methods)),
             'total_pages': str(total or ''),
             'pages_indexed': str(pages),
             'indexed_at': now,
             'source': 'offline_index',
         }
-        if isinstance(old.get('pages'), list):
-            # The importer reads page texts in preference to ocr_content, so they must not go stale.
-            page_texts = list(old['pages'])
-            page_texts += [''] * (max(r[0] for r in rows) - len(page_texts))
-            for number, body, _ in rows:
-                page_texts[number - 1] = body or page_texts[number - 1]
-            shards[year][url]['pages'] = page_texts
         stats['updated' if old else 'added'] += 1
         changed.add(year)
     for year in sorted(changed):

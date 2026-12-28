@@ -97,7 +97,7 @@ def test_scan_reads_text_layers_and_queues_only_the_first_scanned_pages(site):
     ).fetchall()
     scanned = sorted(p for f, p, _ in queue if f == 'Scanned_1.pdf')
     assert scanned == [1, 2, 3, 4, 5]
-    assert ('RRC_RecArrearDues_8093_Hindi.pdf', 1, 'hin+eng') in queue
+    assert ('RRC_RecArrearDues_8093_Hindi.pdf', 1, 'eng+hin') in queue
     hindi = db.execute("select lang, english_twin from documents where filename like '%Hindi%'").fetchone()
     assert hindi == ('hi', 'RRC_RecArrearDues_8093.pdf')
     assert db.execute("select ocr_skipped from documents where filename='Scanned_1.pdf'").fetchone()[0] == 2
@@ -121,6 +121,8 @@ def test_search_returns_the_full_local_path_and_page(site):
 
 def test_ocr_queue_records_pages_and_resumes(site, monkeypatch):
     root, db, _ = site
+    db.execute("update ocr_queue set lang = 'hin+eng' where lang = 'eng+hin'")  # queued before the order was changed
+    db.commit()
     db.close()
     calls = []
 
@@ -132,6 +134,7 @@ def test_ocr_queue_records_pages_and_resumes(site, monkeypatch):
     first = oi.ocr_queue(root.parent / 'idx.sqlite', root, limit=2, log=lambda *_: None)
     rest = oi.ocr_queue(root.parent / 'idx.sqlite', root, log=lambda *_: None)
     assert first['done'] == 2 and rest['done'] == 4 and len(set(calls)) == 6
+    assert {lang for name, _, lang in calls if 'Hindi' in name} == {'eng+hin'}
     db = oi.connect(root.parent / 'idx.sqlite')
     assert db.execute('select count(*) from ocr_queue').fetchone()[0] == 0
     assert [h['method'] for h in oi.search(db, 'EDLI assurance', root)] == ['ocr_eng']
@@ -151,6 +154,25 @@ def test_export_updates_pf_circular_shards(site, tmp_path):
     record = json.loads((repo / 'data/index-2016-2017.json').read_text(encoding='utf-8'))[url]
     assert 'not immediately realisable' in record['ocr_content'] and record['pages_indexed'] == '2'
     assert record['source'] == 'offline_index'
+
+
+@pytest.mark.parametrize('limit,expected', [(None, 7), (5, 5)])
+def test_export_all_pages_by_default_and_allow_an_explicit_limit(site, tmp_path, limit, expected):
+    _, db, _ = site
+    path = tmp_path / 'data/index-test.json'
+    path.parent.mkdir()
+    rel = 'Circulars/Y2016-2017/RRC_RecArrearDues_8093.pdf'
+    url = oi.URL_BASE + rel.split('/', 1)[1]
+    path.write_text(json.dumps({url: {}}))
+    doc = db.execute('select id from documents where rel_path=?', (rel,)).fetchone()[0]
+    db.execute('update documents set total_pages=7 where id=?', (doc,))
+    for n in range(3, 8):
+        oi.add_page(db, doc, n, f'Page {n}', 'text', None, None)
+    stats = oi.export_pf_circular(db, tmp_path, **({} if limit is None else {'max_pages': limit}))
+    reading = json.loads(path.read_bytes())[url]
+    assert reading['pages'][-1] == f'Page {expected}'
+    assert int(reading['pages_indexed']) == expected
+    assert stats['partial'] == (expected < 7)
 
 
 def test_plain_words_become_an_and_query_and_syntax_passes_through():

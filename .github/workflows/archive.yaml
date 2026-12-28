@@ -47,6 +47,7 @@ jobs:
           node ../archive/tests/test_chains.js
           node ../archive/tests/test_policies.js
           node ../archive/tests/test_policies_dom.mjs
+          node ../archive/tests/test_reproduction.mjs
           node ../archive/tests/test_divisions_dom.mjs
           node ../archive/tests/test_provisions_dom.mjs
           node ../archive/tests/test_framework_dom.mjs

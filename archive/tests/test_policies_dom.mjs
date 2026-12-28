@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
 import {JSDOM} from '../../frontend/node_modules/jsdom/lib/api.js';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
 const html = fs.readFileSync('policies.html', 'utf8');
 const expected = JSON.parse(fs.readFileSync('data/policies/index.json','utf8')).policies.length;
 const dom = new JSDOM(html,{url:'https://example.org/pf-circulars/policies.html#jd',runScripts:'outside-only',pretendToBeVisual:true});
@@ -14,11 +12,18 @@ w.HTMLElement.prototype.scrollIntoView = () => {};
 Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text => {copied=text;}}});
 w.fetch = async name => {
   const json = JSON.parse(fs.readFileSync(path.join(process.cwd(),name),'utf8'));
+  if (name.endsWith('/jd.json')) {
+    w.PDF_LINKS.links['test/mapped.pdf'] = '2025/09/replacement.pdf';
+    for (const [id,file] of [['jd-2024-03-26','mapped'],['jd-2024-07-31','missing']]) {
+      const doc = json.documents.find(item => item.id === id);
+      doc.source_url = w.PDF_LINKS.old_prefix + 'test/' + file + '.pdf';
+    }
+  }
   if (name.endsWith('/employee_benefits.json')) json.documents[0].notes = ['<img src=x onerror=alert(1)>'];
   return {ok:true,json:async () => json};
 };
 w.matchMedia = () => ({matches:false});
-for (const file of ['policies-data.js','chains.js','policies.js']) w.eval(fs.readFileSync(path.join(here,'..',file),'utf8'));
+for (const script of d.querySelectorAll('script[src]')) w.eval(fs.readFileSync(script.getAttribute('src'),'utf8'));
 async function until(test) {
   for (let i=0;i<100;i++) {
     if (test()) return;
@@ -29,9 +34,16 @@ async function until(test) {
 const title = () => d.querySelector('#policy-detail h2')?.textContent || '';
 const change = (id,value,event='input') => {d.getElementById(id).value=value;d.getElementById(id).dispatchEvent(new w.Event(event,{bubbles:true}));};
 await until(() => title().includes('JD'));
+const reading = d.querySelector('#doc-jd-2024-03-26 .source-actions a:nth-of-type(2)');
+assert.equal(new URL(reading.href).searchParams.get('doc'), 'policy/jd/jd-2024-03-26');
 assert.equal(d.querySelectorAll('.policy-card').length,expected);
 assert.ok(d.querySelector('#doc-jd-2024-03-26').textContent.includes('Version 2.0'));
 assert.ok(d.querySelector('#doc-jd-2024-07-31').textContent.includes('Version 3.0'));
+assert.match(d.querySelector('#doc-jd-2024-03-26 .source-link').href,
+  /^https:\/\/pmvbry-cdn\.epfindia\.gov\.in\/wp-content\/uploads\/2025\/09\/replacement\.pdf#page=1$/);
+const fallback = d.querySelector('#doc-jd-2024-07-31 .source-link');
+assert.ok(fallback.href.startsWith('https://web.archive.org/web/' + w.PDF_LINKS.old_prefix));
+assert.ok(fallback.textContent.includes('Internet Archive'));
 // The chain diagram: one lane for the JD collection, stops as buttons that open their entry.
 const stops = [...d.querySelectorAll('.lane .stop')];
 assert.ok(stops.length >= 5 && d.querySelector('.chains-head').textContent.includes('not that the instruction is in force'));
