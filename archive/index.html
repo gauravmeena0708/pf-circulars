@@ -1762,6 +1762,7 @@
                 doc_type: row[10] || '',
                 addl_link: row[11] || null,
                 addl_link_title: row[12] || null,
+                _partial: Boolean(row[13]),
             };
         }
 
@@ -1978,7 +1979,7 @@
 
             let docs = "";
             if (ocrLink) {
-                docs += `<button type="button" class="doc-reproduced" data-ocr-link="${escapeHtml(ocrLink)}" title="View reproduced circular text (instant, archived)">📄 Reproduced</button>`;
+                docs += `<button type="button" class="doc-reproduced" data-ocr-link="${escapeHtml(ocrLink)}" title="View reproduced circular text">📄 Reproduced${item._partial ? ' (partial)' : ''}</button>`;
             }
             docs +=
                 documentPill(item.english_pdf_link, "EN", "English") +

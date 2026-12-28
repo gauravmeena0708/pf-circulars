@@ -156,6 +156,25 @@ def test_export_updates_pf_circular_shards(site, tmp_path):
     assert record['source'] == 'offline_index'
 
 
+@pytest.mark.parametrize('limit,expected', [(None, 7), (5, 5)])
+def test_export_all_pages_by_default_and_allow_an_explicit_limit(site, tmp_path, limit, expected):
+    _, db, _ = site
+    path = tmp_path / 'data/index-test.json'
+    path.parent.mkdir()
+    rel = 'Circulars/Y2016-2017/RRC_RecArrearDues_8093.pdf'
+    url = oi.URL_BASE + rel.split('/', 1)[1]
+    path.write_text(json.dumps({url: {}}))
+    doc = db.execute('select id from documents where rel_path=?', (rel,)).fetchone()[0]
+    db.execute('update documents set total_pages=7 where id=?', (doc,))
+    for n in range(3, 8):
+        oi.add_page(db, doc, n, f'Page {n}', 'text', None, None)
+    stats = oi.export_pf_circular(db, tmp_path, **({} if limit is None else {'max_pages': limit}))
+    reading = json.loads(path.read_bytes())[url]
+    assert reading['pages'][-1] == f'Page {expected}'
+    assert int(reading['pages_indexed']) == expected
+    assert stats['partial'] == (expected < 7)
+
+
 def test_plain_words_become_an_and_query_and_syntax_passes_through():
     assert oi.fts_query('recovery dues') == '"recovery" "dues"'
     assert oi.fts_query('"arrear dues" OR NIR') == '"arrear dues" OR NIR'

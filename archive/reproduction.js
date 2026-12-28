@@ -11,14 +11,17 @@ window.Reproduction = (() => {
         const sections = (record.pages || []).map((page, i) => {
             const text = clean(typeof page === 'string' ? page : page.text);
             const number = typeof page === 'string' ? i + 1 : page.page_number;
-            return {label: compiled ? 'Compilation excerpt ' + (i + 1) : 'PDF page ' + number, text};
+            const label = Number.isInteger(number) && number > 0 ? 'PDF page ' + number : 'Opening text · page boundaries unavailable';
+            return {label: compiled ? 'Compilation excerpt ' + (i + 1) : label, text};
         }).filter(section => section.text.trim());
         if (!sections.length) sections.push({label: '', text: clean(record.ocr_content)});
         const indexed = Number(record.pages_indexed);
         const total = Number(record.total_pages);
         let coverage = 'Available text only. Some pages or passages may be missing.';
         if (compiled) coverage = 'From a compilation. Original page numbers are unavailable.';
-        else if (indexed > 0 && total >= indexed) coverage = indexed + ' of ' + total + ' pages indexed.';
+        else if (indexed > 0 && total >= indexed) {
+            coverage = (indexed < total ? 'Partial reproduction. ' : '') + indexed + ' of ' + total + ' pages indexed.';
+        }
         return {sections, coverage, text: sections.map(s => (s.label ? s.label + '\n\n' : '') + s.text).join('\n\n')};
     }
 

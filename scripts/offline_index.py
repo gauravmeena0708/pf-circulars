@@ -6,7 +6,7 @@
     python -m scripts.offline_index ocr --tessdata %USERPROFILE%/tessdata
     # 3. Search
     python -m scripts.offline_index search "not immediately realisable" --from 2014
-    # 4. Copy the first 5 pages of text into the pf-circular site data
+    # 4. Copy all available pages into the pf-circular site data
     python -m scripts.offline_index export-pf-circular --repo ../pf-circular
     # Fresh OCR pass (e.g. after an OCR change): OCRed, skipped and thin-text pages; longer text wins
     python -m scripts.offline_index requeue
@@ -56,14 +56,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('--lang', choices=['en', 'hi'])
     p.add_argument('--limit', type=int, default=20)
 
-    p = sub.add_parser('export-pf-circular', help='write the first pages of text to pf-circular data/index-*.json')
+    p = sub.add_parser('export-pf-circular', help='write available pages to pf-circular data/index-*.json')
     p.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[2] / 'pf-circular')
-    p.add_argument('--max-pages', type=int, default=5)
+    p.add_argument('--max-pages', type=int, help='Export only the first N pages (default: all)')
 
     sub.add_parser('requeue', help='queue OCRed, skipped and thin-text pages for a fresh OCR pass')
     sub.add_parser('status', help='counts of documents, pages and the OCR queue')
 
     args = parser.parse_args(argv)
+    if getattr(args, 'max_pages', None) is not None and args.max_pages < 1:
+        parser.error('--max-pages must be positive')
     if not args.root:
         load_dotenv()
         if not os.environ.get('OFFLINE_INDEX_ROOT'):

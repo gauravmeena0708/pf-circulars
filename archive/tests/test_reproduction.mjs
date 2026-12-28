@@ -37,6 +37,15 @@ const text = '  दिनांक 01/04/2026    15,000\r\n\r\n\r\nDo not deduct
 const result = format({pages: ['', text], total_pages: '9', pages_indexed: '2'});
 assert.equal(result.text, 'PDF page 2\n\n  दिनांक 01/04/2026    15,000\n\nDo not deduct.');
 assert.match(result.coverage, /2 of 9/);
+assert.match(result.coverage, /Partial reproduction/);
+const gap = format({pages: [{page_number: null, text: 'Opening'}, {page_number: 7, text: 'Later'}],
+    total_pages: 7, pages_indexed: 6});
+assert.match(gap.text, /page boundaries unavailable/);
+assert.ok(!gap.text.includes('page null'));
+assert.equal(gap.sections[1].label, 'PDF page 7');
+const partial = JSON.parse(read('data/search/incomplete.json'));
+assert.ok(partial.every(row => row.pages_indexed < row.total_pages));
+assert.equal(JSON.parse(read('data/search/catalog.json')).documents.filter(row => row[13]).length, partial.length);
 assert.ok(!format({compiled_copy: true, pages: [text]}).text.includes('PDF page'));
 assert.equal(format({ocr_content: 'Document only'}).text, 'Document only');
 const rows = ['one', 'two'].map(year => {

@@ -135,34 +135,39 @@ def ocr_image(image, lang):
     return text
 
 
-def read_pdf(path, max_pages, dpi, lang):
+def read_pdf(path, max_pages=None, dpi=250, lang='eng'):
     import pymupdf
     from PIL import Image
 
-    document = pymupdf.open(path)
-    total = len(document)
-    pages, methods = [], set()
-    for number in range(min(total, max_pages)):
-        page = document[number]
-        text = page.get_text().strip()
-        if len(text) >= 80:
-            methods.add('native')
-        else:
-            # Oversized pages (posters, wide scans) would exceed Tesseract's image limit: cap the longest side.
-            longest = max(page.rect.width, page.rect.height) / 72
-            pixmap = page.get_pixmap(dpi=min(dpi, int(4500 / longest)))
-            image = Image.frombytes('RGB', (pixmap.width, pixmap.height), pixmap.samples)
-            text = ocr_image(image, lang)
-            methods.add('tesseract_' + lang.replace('+', '_'))
-        text = re.sub(r'[ \t]+\n', '\n', text)
-        text = re.sub(r'\n{3,}', '\n\n', text)
-        pages.append(text)
+    if max_pages is not None and max_pages < 1:
+        raise ValueError('--max-pages must be positive')
+    with pymupdf.open(path) as document:
+        total = len(document)
+        pages, methods = [], set()
+        for number in range(total if max_pages is None else min(total, max_pages)):
+            page = document[number]
+            text = page.get_text().strip()
+            if len(text) >= 80:
+                methods.add('native')
+            else:
+                # Oversized pages (posters, wide scans) would exceed Tesseract's image limit: cap the longest side.
+                longest = max(page.rect.width, page.rect.height) / 72
+                pixmap = page.get_pixmap(dpi=min(dpi, int(4500 / longest)))
+                image = Image.frombytes('RGB', (pixmap.width, pixmap.height), pixmap.samples)
+                text = ocr_image(image, lang)
+                methods.add('tesseract_' + lang.replace('+', '_'))
+            text = re.sub(r'[ \t]+\n', '\n', text)
+            text = re.sub(r'\n{3,}', '\n\n', text)
+            pages.append(text)
+    indexed = sum(bool(p.strip()) for p in pages)
+    if indexed < total:
+        print(f'Partial reproduction: {indexed}/{total} pages with text in {Path(path).name}')
     return dict(
         ocr_content='\n\n'.join(p for p in pages if p),
         # Page texts in order from page 1, so the importer can cite the page a passage is on.
         pages=pages,
         total_pages=total,
-        pages_indexed=len(pages),
+        pages_indexed=indexed,
         method='+'.join(sorted(methods)) or 'none',
     )
 
@@ -173,13 +178,15 @@ def main():
     parser.add_argument('--sql', required=True, type=Path, help='circulars.sql dump from the website database')
     parser.add_argument('--passages-db', type=Path, default=ROOT / 'vector_store/data_index/faiss_index.passages.db')
     parser.add_argument('--out-dir', type=Path, default=ROOT / 'ocr_updates')
-    parser.add_argument('--max-pages', type=int, default=30)
+    parser.add_argument('--max-pages', type=int, help='Read only the first N pages (default: all)')
     parser.add_argument('--dpi', type=int, default=250)
     parser.add_argument('--lang', default='eng+hin')
     parser.add_argument('--tessdata', type=Path, help='Folder with eng/hin/osd .traineddata, if not system-wide')
     parser.add_argument('--tesseract', default=r'C:\Program Files\Tesseract-OCR\tesseract.exe')
     parser.add_argument('--dry-run', action='store_true', help='List what would be processed and stop')
     args = parser.parse_args()
+    if args.max_pages is not None and args.max_pages < 1:
+        parser.error('--max-pages must be positive')
 
     if args.tessdata:
         os.environ['TESSDATA_PREFIX'] = str(args.tessdata)

@@ -95,7 +95,7 @@ def _reader(max_pages, dpi):
     return read
 
 
-def read_circulars(records, download=download_pdf, read=None, max_pages=10000, dpi=250):
+def read_circulars(records, download=download_pdf, read=None, max_pages=None, dpi=250):
     """Return ({url: text record}, [(url, reason)]) for the given circular records."""
     read = read or _reader(max_pages, dpi)
     texts, failed = {}, []
@@ -208,9 +208,11 @@ def main():
     parser.add_argument('--ocr-only', action='store_true', help='Write ocr_updates/ but do not touch the index')
     parser.add_argument('--probe-url', help='Download and read one PDF, then stop without writing anything')
     parser.add_argument('--limit', type=int, default=0, help='Read at most this many circulars (0 = all)')
-    parser.add_argument('--max-pages', type=int, default=10000)
+    parser.add_argument('--max-pages', type=int, help='Read only the first N pages (default: all)')
     parser.add_argument('--dpi', type=int, default=250)
     args = parser.parse_args()
+    if args.max_pages is not None and args.max_pages < 1:
+        parser.error('--max-pages must be positive')
 
     if args.probe_url:
         texts, failed = read_circulars(

@@ -120,6 +120,26 @@ same source URL when their physical page numbers cover the recorded total and
 complete copies agree. This affects only the generated Pages files. The original
 OCR records and the chatbot search index stay unchanged.
 
+### Later pages from the offline mirror
+
+Local OCR, new circular ingestion and the offline export read every page by
+default. Use `--max-pages N` to limit a trial. Blank readings keep their position
+but do not count towards the number of pages with text.
+
+To refresh the archive supplement, set `OFFLINE_INDEX_ROOT` and run
+`python -m scripts.backfill_archive --output processed_pdf_data/extra-pages.json`.
+The script consults the offline index and available Tesseract rereads. It checks
+the PDF path, size, modification time, page count and opening text, then screens
+later pages for low confidence, lists, RTI material and personal details.
+These are automatic checks and may miss errors or exclude useful pages.
+Review the output before copying it to `archive/extra-pages.json`. Do not add
+the offline databases or unfiltered page dumps to Git.
+
+`python -m scripts.build_archive` applies the supplement only to matching
+opening text and page counts. A new complete policy reading takes precedence.
+The build lists known gaps in `_site/data/search/incomplete.json`. A missing
+page never changes the number of the following page.
+
 ## Official PDF links
 
 The catalogue keeps each circular's original address, because pages use it as the key for
