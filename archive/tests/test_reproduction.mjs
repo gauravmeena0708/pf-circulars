@@ -32,6 +32,31 @@ const content = d.querySelector('#modalOcrText');
 assert.equal(content.querySelectorAll('h3').length, doc.pages.length);
 assert.equal(content.querySelector('h3').textContent, 'PDF page 1');
 assert.equal(d.querySelector('#modalPdfLink').href, w.officialPdf(doc.source_url).href);
+// The combined download: one file with the text of every listed circular.
+const button = d.querySelector('#downloadCombinedBtn'), year = d.querySelector('#yearFilter');
+let combined;
+w.confirm = () => true;
+w.URL.createObjectURL = blob => { combined = blob; return 'blob:test'; };
+w.URL.revokeObjectURL = () => {};
+w.HTMLAnchorElement.prototype.click = () => {};
+const until = async test => {
+    for (let n = 0; n < 2000 && !test(); n++) await new Promise(resolve => setTimeout(resolve, 10));
+    assert.ok(test(), String(test));
+};
+await until(() => { year.value = '2009-2010'; return year.value === '2009-2010'; });
+year.dispatchEvent(new w.Event('change', {bubbles: true}));
+await until(() => !button.disabled);
+button.click();
+await until(() => combined || errors.length);
+assert.deepEqual(errors, []);
+const saved = await new Promise(resolve => {
+    const reader = new w.FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.readAsText(combined);
+});
+assert.match(saved, /COMBINED REPRODUCED CIRCULARS/);
+const count = Number(saved.match(/Circulars: +(\d+)/)[1]);
+assert.ok(count > 0 && saved.includes(`[${count}/${count}]`));
 const {format, find} = w.Reproduction;
 const text = '  दिनांक 01/04/2026    15,000\r\n\r\n\r\nDo not deduct.';
 const result = format({pages: ['', text], total_pages: '9', pages_indexed: '2'});
