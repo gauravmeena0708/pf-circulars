@@ -1114,6 +1114,12 @@ footer {
   height: 540px;
   border: 0;
 }
+.timeline .reading-link {
+  margin: 8px 12px 0 0;
+}
+.timeline button + .reading-link {
+  margin-left: 14px;
+}
 .source-foot {
   border-top: 1px solid var(--line);
   padding: 15px 18px;

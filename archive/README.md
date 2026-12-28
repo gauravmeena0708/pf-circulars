@@ -103,6 +103,23 @@ layout and components. Copy the header from any page when adding a new one and
 mark its own link with `aria-current="page"`. In the SOP view `policies.js` moves
 that mark to the SOPs link.
 
+## Reading copies
+
+The Policies and SOP views and the chatbot open the archive reader with
+`?doc=policy/<collection>/<document>` for a policy with extracted text. The build
+writes one JSON file per document under `data/policies/policy/`. The reader fetches
+that file on demand. Compilation excerpts do not carry original page numbers.
+
+For other circulars, `?doc=` takes the URL-encoded original PDF address. The
+chatbot checks the public `data/search/reading-links.json` lookup in the browser.
+It sends no search terms or session credentials with that request. Publish the
+Pages build before deploying a chatbot version that uses these links.
+
+The build can replace a partial archive reading with stored policy pages for the
+same source URL when their physical page numbers cover the recorded total and
+complete copies agree. This affects only the generated Pages files. The original
+OCR records and the chatbot search index stay unchanged.
+
 ## Official PDF links
 
 The catalogue keeps each circular's original address, because pages use it as the key for

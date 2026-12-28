@@ -18,7 +18,7 @@
     const archived = resolved.kind === 'archived';
     return el('a', {href,class:cls,target:'_blank',rel:'noopener noreferrer',
       title:archived ? 'The Internet Archive may have a saved copy.' : null},
-      archived ? label.replace(' ?','') + ' (Internet Archive) ?' : label);
+      archived ? label.replace(' ↗','') + ' (Internet Archive) ↗' : label);
   }
   const pill = (text,kind = '') => el('span',{class:'pill ' + kind},text);
   const details = (title,...body) => el('details',{},el('summary',{},title),...body);
@@ -113,6 +113,8 @@
       effective?.quote ? details(doc.compiled_copy ? 'Effective-date evidence in compiled copy' : 'Effective-date evidence · PDF page ' + effective.page_number,el('p',{},effective.quote),
         sourceLink(doc,effective.page_number,'View the evidence ↗')) : null,
       el('div',{class:'source-actions'},sourceLink(doc,first,'View cited source ↗','source-link'),
+        doc.reading_key ? el('a',{class:'source-link',href:'./?doc=' + encodeURIComponent(doc.reading_key),
+          target:'_blank',rel:'noopener noreferrer'},'Read reproduced text ↗') : null,
         pill(availability,doc.has_page_text && !doc.compiled_copy ? 'neutral' : 'warn'),
         el('button',{class:'copy-link','data-document':doc.id,'aria-label':'Copy a link to ' + doc.title},'Copy link')),
       doc.has_page_text ? el('div',{class:'evidence'},doc.compiled_copy ? 'Extracted from a compilation. Original page mapping is unavailable.' : doc.evidence_pages.length + ' physical PDF page' + (doc.evidence_pages.length === 1 ? '' : 's') + ' with extracted text') : null,

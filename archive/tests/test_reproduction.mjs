@@ -1,0 +1,57 @@
+// Run from _site, with the same scripts and exported page data a reader receives.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {JSDOM} from '../../frontend/node_modules/jsdom/lib/api.js';
+
+const read = path => fs.readFileSync(path, 'utf8');
+const key = 'policy/jd/jd-2024-03-26';
+const dom = new JSDOM(read('index.html'), {
+    url: 'https://example.org/pf-circulars/?doc=' + encodeURIComponent(key),
+    runScripts: 'outside-only', pretendToBeVisual: true,
+});
+const w = dom.window, d = w.document;
+const errors = [];
+w.alert = message => errors.push(message);
+w.HTMLElement.prototype.scrollIntoView = () => {};
+w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+w.fetch = async name => {
+    const file = name.split('?')[0];
+    const ok = fs.existsSync(file);
+    return {ok, json: async () => JSON.parse(read(file))};
+};
+for (const name of ['pdf-links-data.js', 'pdf-links.js', 'reproduction.js']) w.eval(read(name));
+const script = [...d.scripts].find(node => node.textContent.includes('function openOcrModal'));
+w.eval(script.textContent);
+for (let n = 0; n < 100 && !d.querySelector('#ocrModal').open && !errors.length; n++) {
+    await new Promise(resolve => setTimeout(resolve, 10));
+}
+assert.deepEqual(errors, []);
+assert.ok(d.querySelector('#ocrModal').open);
+const doc = JSON.parse(read('data/policies/' + key + '.json'));
+const content = d.querySelector('#modalOcrText');
+assert.equal(content.querySelectorAll('h3').length, doc.pages.length);
+assert.equal(content.querySelector('h3').textContent, 'PDF page 1');
+assert.equal(d.querySelector('#modalPdfLink').href, w.officialPdf(doc.source_url).href);
+const {format, find} = w.Reproduction;
+const text = '  दिनांक 01/04/2026    15,000\r\n\r\n\r\nDo not deduct.';
+const result = format({pages: ['', text], total_pages: '9', pages_indexed: '2'});
+assert.equal(result.text, 'PDF page 2\n\n  दिनांक 01/04/2026    15,000\n\nDo not deduct.');
+assert.match(result.coverage, /2 of 9/);
+assert.ok(!format({compiled_copy: true, pages: [text]}).text.includes('PDF page'));
+assert.equal(format({ocr_content: 'Document only'}).text, 'Document only');
+const rows = ['one', 'two'].map(year => {
+    const url = 'https://example.org/' + year + '/161.pdf';
+    return {_fy: year, english_pdf_link: url, _ocr_link: url};
+});
+assert.equal(find(rows, '161.pdf'), null);
+assert.equal(find(rows, '161.pdf', 'two'), rows[1]);
+assert.equal(find(rows, rows[0].english_pdf_link), rows[0]);
+const links = JSON.parse(read('data/search/reading-links.json'));
+const fallback = JSON.parse(read('data/policies/jd.json')).documents.find(doc => !doc.has_page_text && doc.reading_key);
+assert.equal(links[fallback.source_url], fallback.reading_key);
+await w.openDocFromQuery(fallback.reading_key);
+assert.ok(content.textContent.trim());
+assert.equal(d.querySelector('#modalPdfLink').href, w.officialPdf(fallback.source_url).href);
+assert.deepEqual(errors, []);
+dom.window.close();
+console.log('Reproduced policy pages, archive fallback and document identity passed.');

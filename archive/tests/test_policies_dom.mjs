@@ -34,6 +34,8 @@ async function until(test) {
 const title = () => d.querySelector('#policy-detail h2')?.textContent || '';
 const change = (id,value,event='input') => {d.getElementById(id).value=value;d.getElementById(id).dispatchEvent(new w.Event(event,{bubbles:true}));};
 await until(() => title().includes('JD'));
+const reading = d.querySelector('#doc-jd-2024-03-26 .source-actions a:nth-of-type(2)');
+assert.equal(new URL(reading.href).searchParams.get('doc'), 'policy/jd/jd-2024-03-26');
 assert.equal(d.querySelectorAll('.policy-card').length,expected);
 assert.ok(d.querySelector('#doc-jd-2024-03-26').textContent.includes('Version 2.0'));
 assert.ok(d.querySelector('#doc-jd-2024-07-31').textContent.includes('Version 3.0'));

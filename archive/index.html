@@ -1080,6 +1080,16 @@
             user-select: text;
         }
 
+        .paper-content h3 {
+            font: 600 0.82em/1.5 var(--sans);
+            color: var(--muted);
+            margin: 2em 0 1em;
+            border-bottom: 1px solid var(--line);
+            break-after: avoid;
+        }
+
+        .paper-content h3:first-child { margin-top: 0; }
+
         .paper-sheet.mode-serif .paper-content {
             font-family: Georgia, "Times New Roman", Cambria, serif;
             letter-spacing: 0.01em;
@@ -1487,7 +1497,7 @@
                     <div class="paper-disclaimer" role="note">
                         <div class="paper-disclaimer-icon" aria-hidden="true">⚠️</div>
                         <div class="paper-disclaimer-text">
-                            <strong>Temporary Reproduction</strong>: This is an automated OCR text reproduction from the archived circular. For official and updated information, please check the official EPFO website (<a href="https://www.epfo.gov.in" target="_blank" rel="noopener noreferrer">epfo.gov.in</a>).
+                            <strong id="readingCoverage"></strong> Automated reproduction for reference. Check dates, amounts and wording against the original. Tables and signatures may be incomplete.
                         </div>
                     </div>
 
@@ -1522,6 +1532,7 @@
     <script src="map-data.js"></script>
     <script src="pdf-links-data.js"></script>
     <script src="pdf-links.js"></script>
+    <script src="reproduction.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JHNCW79FZT"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -2416,14 +2427,24 @@
 
         async function openDocFromQuery(docQuery) {
             if (!docQuery) return;
-            const match = allCircularData.find(item => {
-                const en = item.english_pdf_link || "";
-                const hi = item.hindi_pdf_link || "";
-                return en === docQuery || hi === docQuery ||
-                       filenameFromUrl(en) === docQuery || filenameFromUrl(hi) === docQuery ||
-                       en.endsWith(docQuery) || hi.endsWith(docQuery);
-            });
-
+            if (/^policy\/[\w-]+\/[\w-]+$/.test(docQuery)) {
+                try {
+                    const response = await fetch('data/policies/' + docQuery + '.json');
+                    if (!response.ok) throw new Error('Missing policy text');
+                    const data = await response.json();
+                    const circular = {...data, date: data.issued_on.split('-').reverse().join('/'),
+                        _fy: fyFromUrl({english_pdf_link: data.source_url})};
+                    showReading(docQuery, circular, data, false);
+                } catch {
+                    alert('Could not load this reproduction. Please try again or open the original document.');
+                }
+                return;
+            }
+            const match = Reproduction.find(allCircularData, docQuery, yearFilter.value);
+            if (!match) {
+                alert('This link does not identify a single circular. Please search by title or number.');
+                return;
+            }
             if (match) {
                 const ocrLink = match._ocr_link;
 
@@ -2444,6 +2465,7 @@
         }
 
         let currentModalOcrText = "";
+        let currentReading;
 
         async function copyTextToClipboard(text) {
             if (!text) return false;
@@ -2501,9 +2523,14 @@
                 alert("Reproduced text is not currently available for this circular.");
                 return;
             }
-            const ocrData = allIndexData[link];
+            showReading(link, circular, allIndexData[link], updateUrl);
+        }
 
-            currentModalOcrText = ocrData.ocr_content || "";
+        function showReading(link, circular, ocrData, updateUrl) {
+            const reading = Reproduction.format(ocrData);
+            currentReading = {link, circular, coverage: reading.coverage};
+            currentModalOcrText = reading.text;
+            document.getElementById('readingCoverage').textContent = reading.coverage;
 
             const rawTitle = circular.title || "Circular Content";
             modalTitle.innerHTML = highlightText(escapeHtml(rawTitle), currentTerms);
@@ -2513,10 +2540,25 @@
             const fy = fyFromUrl(circular);
             modalCircularYear.textContent = fy || '—';
 
-            modalPdfLink.href = link;
-
-            const rawText = currentModalOcrText || "No extracted text available.";
-            modalOcrText.innerHTML = highlightText(escapeHtml(rawText), currentTerms);
+            const source = officialPdf(link.startsWith('policy/') ? circular.source_url : link);
+            const safe = /^https?:\/\//i.test(source.href);
+            modalPdfLink.style.display = safe ? '' : 'none';
+            if (safe) modalPdfLink.href = source.href;
+            else modalPdfLink.removeAttribute('href');
+            modalPdfLink.title = source.note;
+            modalPdfLink.querySelector('span').textContent = source.kind === 'archived' ? 'Internet Archive' :
+                (link.startsWith('policy/') ? 'Cited source' : 'Official PDF');
+            modalOcrText.replaceChildren();
+            for (const section of reading.sections) {
+                if (section.label) {
+                    const heading = document.createElement('h3');
+                    heading.textContent = section.label;
+                    modalOcrText.append(heading);
+                }
+                const body = document.createElement('div');
+                body.innerHTML = highlightText(escapeHtml(section.text), currentTerms);
+                modalOcrText.append(body);
+            }
 
             if (ocrData.indexed_at) {
                 const indexedDate = new Date(ocrData.indexed_at);
@@ -2530,7 +2572,7 @@
 
             // Update browser URL if requested so user can copy from address bar
             if (updateUrl) {
-                const docName = filenameFromUrl(link);
+                const docName = link;
                 const url = new URL(window.location.href);
                 if (fy) url.searchParams.set('fy', fy);
                 if (docName) url.searchParams.set('doc', docName);
@@ -2637,12 +2679,8 @@
 
         if (copyLinkBtn) {
             copyLinkBtn.addEventListener('click', async () => {
-                const currentLink = modalPdfLink.href;
-                if (!currentLink) return;
-                const circular = allCircularData.find(c => c.english_pdf_link === currentLink || c.hindi_pdf_link === currentLink) || {};
+                const {link: doc, circular} = currentReading;
                 const fy = fyFromUrl(circular);
-                const doc = filenameFromUrl(currentLink);
-
                 const shareUrl = new URL(window.location.origin + window.location.pathname);
                 if (fy) shareUrl.searchParams.set('fy', fy);
                 if (doc) shareUrl.searchParams.set('doc', doc);
@@ -2663,8 +2701,8 @@
                 const text = currentModalOcrText || (modalOcrText ? modalOcrText.innerText : "");
                 if (!text) return;
 
-                const currentLink = modalPdfLink.href;
-                const circular = allCircularData.find(c => c.english_pdf_link === currentLink || c.hindi_pdf_link === currentLink) || {};
+                const {circular, coverage} = currentReading;
+                const currentLink = modalPdfLink.getAttribute('href') || 'Unavailable';
                 const circularNo = (circular.circular_no || '').replace(/[/\\?%*:|"<>]/g, '_').trim();
                 const circularDate = (circular.date || '').replace(/[/\\?%*:|"<>]/g, '-').trim();
                 const filename = `EPFO_Circular_${circularNo || 'Record'}_${circularDate || 'Archive'}.txt`;
@@ -2678,6 +2716,7 @@
                     `Date of Issue:  ${circular.date ? displayDate(circular.date) : '—'}`,
                     `Financial Year: ${fyFromUrl(circular) || '—'}`,
                     `Source URL:     ${currentLink}`,
+                    coverage,
                     "Disclaimer:     Automated OCR reproduction for reference only.",
                     "                Official and updated details: https://www.epfo.gov.in",
                     "=======================================================================\n\n"
@@ -2720,9 +2759,9 @@
                     await Promise.all([...yearsNeeded].filter(Boolean).map(loadYearOcr));
 
                     const sections = items.map((item, index) => {
-                        const ocrText = item._ocr_link && allIndexData[item._ocr_link]
-                            ? (allIndexData[item._ocr_link].ocr_content || '').trim()
-                            : '';
+                        const record = item._ocr_link && allIndexData[item._ocr_link];
+                        const reading = record && Reproduction.format(record);
+                        const ocrText = reading?.text ? reading.coverage + '\n\n' + reading.text : '';
                         const body = ocrText
                             ? ocrText
                             : '[Reproduced text not available for this circular. See the official PDF link below.]';
@@ -2734,7 +2773,7 @@
                             `Circular No:    ${item.circular_no || '—'}`,
                             `Date of Issue:  ${item.date ? displayDate(item.date) : '—'}`,
                             `Financial Year: ${fyFromUrl(item) || '—'}`,
-                            `Official PDF:   ${item.english_pdf_link || item.hindi_pdf_link || '—'}`,
+                            `Source URL:     ${officialPdf(item._ocr_link || item.english_pdf_link || item.hindi_pdf_link).href || '—'}`,
                             `----------------------------------------------------------------------`,
                             '',
                             body,
@@ -2753,7 +2792,8 @@
                         `Search query:   ${currentQuery || '(none)'}`,
                         `Circulars:      ${items.length}`,
                         `Generated:      ${new Date().toISOString()}`,
-                        "Disclaimer:     Automated OCR reproduction for reference only.",
+                        coverage,
+                    "Disclaimer:     Automated OCR reproduction for reference only.",
                         "                Official and updated details: https://www.epfo.gov.in",
                         "=======================================================================\n\n",
                     ].join('\n');

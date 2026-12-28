@@ -175,6 +175,15 @@ def pdf_available(policy, document):
     return bool(pdf_path(policy, document) or policy_pdfs.has_public_original(policy.path.parent, document))
 
 
+def reading_key(policy_id, document_id):
+    """Matches the per-document text exported by build_policy_catalogue."""
+    if policy_id and document_id:
+        pages = history_for(policy_id).pages.get(document_id, [])
+        if any(page['text'].strip() for page in pages):
+            return f'policy/{policy_id}/{document_id}'
+    return None
+
+
 def corpus_date():
     path = ROOT / 'vector_store/data_index/faiss_index.passages.db'
     return currency.corpus_as_of(str(path)) if path.exists() else None
@@ -247,6 +256,7 @@ def policy_snapshot(id: str, as_of: date | None = None, topic: str | None = None
     except ValueError as error:
         raise HTTPException(422, str(error)) from None
     for doc in report['documents']:
+        doc['reading_key'] = reading_key(id, doc['id'])
         doc['pdf_url'] = f'/api/policies/{id}/documents/{doc["id"]}/pdf' if pdf_available(policy, doc) else None
         doc.update(official_links({k: doc[k] for k in ('source_url', 'original_source_url') if k in doc}))
     return dict(label=policy.label, scope=policy.scope, **report)
@@ -316,6 +326,7 @@ def search(request: SearchRequest, http_request: Request):
     for chunk in result['chunks']:
         chunk['metadata'] = official_links(chunk.get('metadata', {}))
     for document in (result['policy_context'] or {}).get('documents', []):
+        document['reading_key'] = reading_key(result['policy_context']['policy_id'], document['id'])
         document.update(
             official_links({k: document[k] for k in ('source_url', 'original_source_url') if k in document})
         )
@@ -330,7 +341,10 @@ def search(request: SearchRequest, http_request: Request):
             doc = history_for(pid).documents.get(doc_id)
             if pdf_available(policy, doc or {}):
                 local = f'/api/policies/{pid}/documents/{doc_id}/pdf'
-        sources.append(dict(id=number, text=chunk['text'], metadata=meta, document_id=doc_id, pdf_url=local))
+        key = reading_key((result['policy_context'] or {}).get('policy_id'), doc_id)
+        sources.append(
+            dict(id=number, text=chunk['text'], metadata=meta, document_id=doc_id, pdf_url=local, reading_key=key)
+        )
     # Curated histories carry their own supersession review; the general collection does not.
     freshness = None
     if result['route'] == 'hybrid':

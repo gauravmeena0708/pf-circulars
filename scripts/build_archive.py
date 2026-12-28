@@ -12,10 +12,13 @@ from contextlib import chdir
 from datetime import datetime
 from pathlib import Path
 
+from epfo.official_links import official_url
+from epfo.policy_registry import registered_policies
 from scripts.archive_topics import run_classification
 from scripts.build_division_register import build as build_division_register
 from scripts.build_framework import build as build_framework
 from scripts.build_policy_catalogue import build as build_policy_catalogue
+from scripts.build_policy_catalogue import extend_partial_readings
 from scripts.manual_changes import build as build_manual_changes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +99,7 @@ def build_static_search_index():
 
     documents = []
     postings = defaultdict(list)
+    reading_links = {}
     documents_with_text = 0
     seen_keys = {}
     duplicates = []
@@ -139,6 +143,9 @@ def build_static_search_index():
                 1 if ocr_link and ocr_link == english_link else (2 if ocr_link and ocr_link == hindi_link else 0)
             )
 
+            if ocr_link:
+                reading_links[ocr_link] = ocr_link
+                reading_links.setdefault(official_url(ocr_link), ocr_link)
             document_id = len(documents)
             documents.append(
                 [
@@ -179,6 +186,7 @@ def build_static_search_index():
     output_directory = os.path.join('data', 'search')
     os.makedirs(output_directory, exist_ok=True)
 
+    save_compact_json_file(reading_links, 'data/search/reading-links.json')
     bucket_contents = defaultdict(dict)
     for token in sorted(postings):
         bucket_contents[posting_bucket(token)][token] = postings[token]
@@ -256,6 +264,7 @@ def build():
         for folder in (source / 'data', ROOT / 'ocr_updates'):
             for path in sorted(folder.glob('index-*.json')):
                 texts.update(load_json_file(path))
+        extend_partial_readings(texts, registered_policies())
         years = defaultdict(list)
         for record in records:
             years[year_for(record)].append(record)
@@ -273,7 +282,7 @@ def build():
             {'years': sorted(years, key=lambda y: '' if y == 'Unknown' else y, reverse=True)}, 'data/metadata.json'
         )
         build_static_search_index()
-        build_policy_catalogue(Path("data/policies"))
+        build_policy_catalogue(Path("data/policies"), load_json_file("data/search/reading-links.json"))
         build_manual_changes(Path('data/map/later-changes.json'))
         build_division_register(Path('data/divisions.json'))
         # Last: it counts what the other builders wrote.

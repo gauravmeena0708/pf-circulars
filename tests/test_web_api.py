@@ -18,6 +18,7 @@ def test_catalog_is_live_metadata_and_exposes_no_credentials():
 def test_history_preserves_supersession_and_missing_originals():
     report = client.get('/api/policies/jd?as_of=2025-01-16').json()
     assert all(d['issued_on'] <= '2025-01-16' for d in report['documents'])
+    assert any(d['reading_key'] == 'policy/jd/jd-2025-01-16' for d in report['documents'])
     assert any(r['source'] == 'jd-2025-01-16' and r['type'] == 'supersedes' for r in report['relationships'])
     report = client.get('/api/policies/jd?as_of=2026-10-28').json()
     assert next(d for d in report['documents'] if d['id'] == 'jd-2025-12-26')['status'] == 'source_unverified'
@@ -83,6 +84,7 @@ def test_search_uses_real_curated_bank_history_without_models(monkeypatch):
     assert result['route'] == 'bank_kyc_policy'
     assert result['policy_context']['as_of'] == '2025-04-03'
     assert result['sources']
+    assert any(s['reading_key'] == 'policy/bank_kyc/' + s['document_id'] for s in result['sources'])
     assert any(s['pdf_url'] and s['metadata']['date'] == '2025-04-03' for s in result['sources'])
     assert [s['id'] for s in result['sources']] == list(range(1, len(result['sources']) + 1))
 
