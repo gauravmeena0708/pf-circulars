@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EPFO retrieval benchmark item",
+  "description": "One question with its verified evidence. Answers are written and verified by a person; a model may only propose candidates (verification = candidate).",
+  "type": "object",
+  "required": ["id", "question", "category", "as_of", "required_evidence", "verification"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "question": {"type": "string", "minLength": 8},
+    "language": {"enum": ["en", "hi", "mixed"], "default": "en"},
+    "category": {
+      "enum": [
+        "single_document", "multi_document", "multi_hop", "amendment", "supersession",
+        "date_dependent", "exception", "conflicting", "unanswerable", "numbered_provision"
+      ]
+    },
+    "as_of": {"type": "string", "format": "date", "description": "Date at which the question is asked; evidence issued later is not applicable."},
+    "expected_answer": {"type": ["string", "null"], "description": "Written by a person from the cited pages. Null until verified."},
+    "required_evidence": {
+      "description": "Every item is needed for a complete answer (complete evidence-set recall). Empty for unanswerable questions.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "alternative_evidence_sets": {
+      "description": "Other complete sets that would also support the answer (for example the Hindi copy, or a later consolidation).",
+      "type": "array",
+      "items": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+    },
+    "superseded_evidence": {
+      "description": "Relevant but no longer applicable at as_of. Retrieving it is allowed only if the answer says it was superseded; citing it as current is an error.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "dependencies": {
+      "description": "Reasoning links between evidence items, using the curated relationship vocabulary.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "type"],
+        "properties": {
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "type": {"enum": ["supersedes", "partially_modifies", "clarifies", "references", "exception_to", "effective_from", "derives_authority_from"]}
+        }
+      }
+    },
+    "must_state": {"type": "array", "items": {"type": "string"}, "description": "Facts a correct answer contains (checked by a person or a regex, as in eval/answers)."},
+    "must_not_state": {"type": "array", "items": {"type": "string"}},
+    "difficulty": {"enum": ["easy", "medium", "hard"]},
+    "source_of_item": {"type": "string", "description": "How the item was produced, e.g. curated_relationship:<policy>/<relationship id>."},
+    "verification": {"enum": ["candidate", "drafted", "verified", "rejected"]},
+    "verified_by": {"type": ["string", "null"], "description": "Role of the reviewer, not a name."},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["doc"],
+      "additionalProperties": false,
+      "properties": {
+        "doc": {"type": "string", "description": "Curated document id, or the passage store's source_pdf"},
+        "url": {"type": "string"},
+        "page": {"type": "integer", "minimum": 1, "description": "Physical PDF page"},
+        "paragraph": {"type": "string", "description": "Paragraph or clause label as printed, e.g. 68J or 2(b)"},
+        "quote": {"type": "string", "description": "Short checked quote that locates the evidence"},
+        "issued_on": {"type": "string", "format": "date"},
+        "effective_from": {"type": "string", "format": "date"}
+      }
+    }
+  }
+}
